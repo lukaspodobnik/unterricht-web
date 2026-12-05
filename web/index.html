@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Unterrichtsmaterialien für Informatik und Mathematik am Gymnasium. Erklärungen, Aufgaben und interaktive Beispiele zum gemeinsamen Lernen.">
+    <meta name="description" content="Unterrichtsmaterialien für Informatik, nach Jahrgangsstufe geordnet.">
     <title>Unterrichtsmaterialien · unterricht-web</title>
-    <link rel="stylesheet" href="css/site.css?v=2">
+    <link rel="stylesheet" href="css/site.css?v=7">
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -13,89 +13,153 @@
     <div class="page-layout">
       <aside class="sidebar" aria-label="Seitennavigation">
         <a class="brand" href="./" aria-label="unterricht-web · Startseite">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect x="3" y="3" width="9" height="9" rx="2" fill="currentColor"/>
-            <rect x="16" y="3" width="9" height="9" rx="2" fill="currentColor" opacity=".45"/>
-            <rect x="3" y="16" width="9" height="9" rx="2" fill="currentColor" opacity=".45"/>
-            <rect x="16" y="16" width="9" height="9" rx="2" fill="currentColor" opacity=".2"/>
-          </svg>
           <span>unterricht<span class="brand-suffix">-web</span></span>
         </a>
 
         <nav class="site-navigation" aria-label="Hauptnavigation">
           <ul class="site-links">
             <li><a href="./" aria-current="page">Startseite</a></li>
-            <li><a href="informatik/09/">Informatik 9</a></li>
           </ul>
         </nav>
 
-        <div class="sidebar-course">
-          <p class="eyebrow">Unterricht am Gymnasium</p>
-          <p class="sidebar-title">Deine Materialien</p>
-          <p class="sidebar-subtitle">An einem Ort.</p>
-        </div>
-
-        <nav aria-label="Fächer auf dieser Seite">
-          <p class="nav-title">Fächer</p>
-          <ul class="section-links">
-            <li><a href="#informatik">Informatik</a></li>
-            <li><a href="#mathematik">Mathematik</a></li>
+        <nav class="section-navigation grade-navigation" aria-label="Jahrgangsstufen">
+          <p class="nav-title">Jahrgangsstufen</p>
+          <ul class="grade-jumps">
+            <li><a href="#jahrgang-6" aria-label="Jahrgangsstufe 6">6</a></li>
+            <li><a href="#jahrgang-7" aria-label="Jahrgangsstufe 7">7</a></li>
+            <li><a href="#jahrgang-9" aria-label="Jahrgangsstufe 9">9</a></li>
+            <li><a href="#jahrgang-10" aria-label="Jahrgangsstufe 10">10</a></li>
+            <li><a href="#jahrgang-11" aria-label="Jahrgangsstufe 11">11</a></li>
+            <li><a href="#jahrgang-12" aria-label="Jahrgangsstufe 12">12</a></li>
+            <li><a href="#jahrgang-13" aria-label="Jahrgangsstufe 13">13</a></li>
           </ul>
         </nav>
-
-        <p class="sidebar-note">Lesen. Ausprobieren.<br>Zusammenhänge verstehen.</p>
       </aside>
 
-      <main id="inhalt" class="page-content overview" tabindex="-1">
-        <header class="page-header overview-header">
-          <p class="eyebrow">Informatik &amp; Mathematik</p>
-          <h1>Dein Unterricht.<br>Zum Mitdenken.</h1>
-          <p class="lead">Erklärungen, Aufgaben und kleine Entdeckungen – hier findest du die Materialien für unseren Unterricht.</p>
-          <p class="intro-note">Wähle dein Fach und deine Jahrgangsstufe.</p>
+      <main id="inhalt" class="page-content" tabindex="-1">
+        <header class="page-header home-header">
+          <h1>Informatik</h1>
+          <p class="page-intro">Die Materialien auf dieser Seite begleiten unseren Unterricht. Du kannst sie auch zum Nacharbeiten und Wiederholen nutzen.</p>
         </header>
 
-        <section class="catalog-section" aria-labelledby="faecher-titel">
-          <div class="section-heading">
-            <h2 id="faecher-titel">Die Fächer</h2>
-            <span class="section-meta">Schritt für Schritt ergänzt</span>
-          </div>
-
-          <section id="informatik" class="subject-row" aria-labelledby="informatik-titel">
-            <div class="subject-symbol" aria-hidden="true">{ }</div>
-            <div class="subject-body">
-              <h3 id="informatik-titel">Informatik</h3>
-              <p>Daten verstehen, Abläufe durchdenken und eigene Lösungen entwickeln.</p>
-              <div class="subject-actions">
-                <a class="course-link" href="informatik/09/">Jahrgangsstufe 9</a>
-                <span class="availability">1 Einheit verfügbar</span>
-              </div>
-            </div>
-          </section>
-
-          <section id="mathematik" class="subject-row" aria-labelledby="mathematik-titel">
-            <div class="subject-symbol subject-symbol-math" aria-hidden="true">x²</div>
-            <div class="subject-body">
-              <h3 id="mathematik-titel">Mathematik</h3>
-              <p>Muster entdecken, Zusammenhänge erkennen und Gedanken begründen.</p>
-              <p class="availability empty-subject">Hier gibt es noch keine Materialien.</p>
-            </div>
-          </section>
+        <section id="jahrgang-6" class="grade-group" aria-labelledby="jahrgang-6-titel">
+          <h2 id="jahrgang-6-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">6</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/06/" aria-labelledby="jahrgang-6-titel kurs-06-titel" aria-describedby="kurs-06-themen">
+                <span id="kurs-06-titel" class="course-title">Natur und Technik · Informatik</span>
+                <span id="kurs-06-themen" class="course-description">Grafiken, Texte, Präsentationen und Dateiverwaltung.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
         </section>
 
-        <section class="featured-unit" aria-labelledby="einstieg-titel">
-          <p class="section-label">Ein erster Einblick</p>
-          <h2 id="einstieg-titel">Wie findet man ein Buch<br>unter Tausenden?</h2>
-          <p>Entdecke am Beispiel einer Schulbibliothek, wie Datenbanken aufgebaut sind und wie eine gezielte Abfrage funktioniert.</p>
-          <div class="featured-actions">
-            <a class="text-action" href="informatik/09/datenbanken/einfuehrung/">Einführung in Datenbanken öffnen</a>
-            <span class="availability">Informatik · Klasse 9</span>
-          </div>
+        <section id="jahrgang-7" class="grade-group" aria-labelledby="jahrgang-7-titel">
+          <h2 id="jahrgang-7-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">7</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/07/" aria-labelledby="jahrgang-7-titel kurs-07-titel" aria-describedby="kurs-07-themen">
+                <span id="kurs-07-titel" class="course-title">Natur und Technik · Informatik</span>
+                <span id="kurs-07-themen" class="course-description">Vernetzte Informationen, digitale Kommunikation und Algorithmen.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
         </section>
 
-        <footer class="page-footer">
-          <span>Unterricht am Gymnasium</span>
-          <span>Informatik &amp; Mathematik</span>
-        </footer>
+        <section id="jahrgang-9" class="grade-group" aria-labelledby="jahrgang-9-titel">
+          <h2 id="jahrgang-9-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">9</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/09/" aria-labelledby="jahrgang-9-titel kurs-09-titel" aria-describedby="kurs-09-themen">
+                <span id="kurs-09-titel" class="course-title">NTG</span>
+                <span id="kurs-09-themen" class="course-description">Tabellenkalkulation, Datenbanken, Programmierung und Datenschutz.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="jahrgang-10" class="grade-group" aria-labelledby="jahrgang-10-titel">
+          <h2 id="jahrgang-10-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">10</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/10/" aria-labelledby="jahrgang-10-titel kurs-10-titel" aria-describedby="kurs-10-themen">
+                <span id="kurs-10-titel" class="course-title">NTG</span>
+                <span id="kurs-10-themen" class="course-description">Datenbanken, objektorientierte Programmierung und ein eigenes Projekt.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="jahrgang-11" class="grade-group" aria-labelledby="jahrgang-11-titel">
+          <h2 id="jahrgang-11-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">11</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/11/ntg/" aria-labelledby="jahrgang-11-titel kurs-11-ntg-titel" aria-describedby="kurs-11-ntg-themen">
+                <span id="kurs-11-ntg-titel" class="course-title">NTG</span>
+                <span id="kurs-11-ntg-themen" class="course-description">Graphen, Verschlüsselung, Netzwerke und künstliche Intelligenz.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="course-link" href="informatik/11/spaet-beginnend/" aria-labelledby="jahrgang-11-titel kurs-11-spaet-beginnend-titel" aria-describedby="kurs-11-spaet-beginnend-themen">
+                <span id="kurs-11-spaet-beginnend-titel" class="course-title">Spät beginnend</span>
+                <span id="kurs-11-spaet-beginnend-themen" class="course-description">Algorithmen, Verschlüsselung, Netzwerke und künstliche Intelligenz.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="jahrgang-12" class="grade-group" aria-labelledby="jahrgang-12-titel">
+          <h2 id="jahrgang-12-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">12</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/12/grundlegend/" aria-labelledby="jahrgang-12-titel kurs-12-grundlegend-titel" aria-describedby="kurs-12-grundlegend-themen">
+                <span id="kurs-12-grundlegend-titel" class="course-title">Grundlegend</span>
+                <span id="kurs-12-grundlegend-themen" class="course-description">Rekursion, Listen, Binärbäume, Nebenläufigkeit und Informationssicherheit.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="course-link" href="informatik/12/leistungsfach/" aria-labelledby="jahrgang-12-titel kurs-12-leistungsfach-titel" aria-describedby="kurs-12-leistungsfach-themen">
+                <span id="kurs-12-leistungsfach-titel" class="course-title">Leistungsfach</span>
+                <span id="kurs-12-leistungsfach-themen" class="course-description">Rekursion, Datenstrukturen, Rechneraufbau, Betriebssysteme und Informationssicherheit.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="course-link" href="informatik/12/spaet-beginnend/" aria-labelledby="jahrgang-12-titel kurs-12-spaet-beginnend-titel" aria-describedby="kurs-12-spaet-beginnend-themen">
+                <span id="kurs-12-spaet-beginnend-titel" class="course-title">Spät beginnend</span>
+                <span id="kurs-12-spaet-beginnend-themen" class="course-description">Objekte und Klassen, Rekursion, Listen, Graphen und Informationssicherheit.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="jahrgang-13" class="grade-group" aria-labelledby="jahrgang-13-titel">
+          <h2 id="jahrgang-13-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">13</span></h2>
+          <ul class="course-list">
+            <li>
+              <a class="course-link" href="informatik/13/grundlegend/" aria-labelledby="jahrgang-13-titel kurs-13-grundlegend-titel" aria-describedby="kurs-13-grundlegend-themen">
+                <span id="kurs-13-grundlegend-titel" class="course-title">Grundlegend</span>
+                <span id="kurs-13-grundlegend-themen" class="course-description">Automaten, Rechneraufbau, Berechenbarkeit und künstliche Intelligenz.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="course-link" href="informatik/13/leistungsfach/" aria-labelledby="jahrgang-13-titel kurs-13-leistungsfach-titel" aria-describedby="kurs-13-leistungsfach-themen">
+                <span id="kurs-13-leistungsfach-titel" class="course-title">Leistungsfach</span>
+                <span id="kurs-13-leistungsfach-themen" class="course-description">Internet der Dinge, künstliche Intelligenz, Automaten und Komplexität.</span>
+                <span class="course-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </main>
     </div>
   </body>
