@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Erzeugte Website und ausführbare Dateien
+/dist/
+/bin/
+
+# Lokale Konfiguration mit möglichen Zugangsdaten
+.env
+.env.*
+!.env.example
