@@ -3,9 +3,11 @@
 - Sachlich und ehrlich antworten; falsche Annahmen ausdrücklich korrigieren.
 - Der Nutzer hat Informatik studiert und unterrichtet Informatik und Mathematik am bayerischen Gymnasium. Programmierkenntnisse voraussetzen; Webarchitektur bei Bedarf erklären.
 - Keine CSS-Erklärungen oder CSS-Lernaufgaben anbieten. Der Nutzer beschreibt die Gestaltung; der Agent setzt sie um.
+- Die Gestaltung soll einfach, dezent und gut lesbar sein. Zunächst ein helles Layout entwickeln; Darkmode folgt später. AnuPpuccin ist eine mögliche lose Anregung, keine verbindliche Designvorlage.
 - Bei JavaScript vor allem Aufgaben im Browser, Schnittstellen und das Zusammenspiel der Projektteile erklären. Syntaxdetails nur bei konkretem Bedarf oder auf Nachfrage erläutern.
 - Go und die Architektur in kleinen, nachvollziehbaren und lauffähigen Etappen entwickeln. Keine vollständige Plattform vorab implementieren.
 - Das benachbarte Projekt PULT bleibt eigenständig und unverändert, sofern der Nutzer keine Änderung daran ausdrücklich beauftragt.
+- Die persönlichen PULT-Unterrichtsmaterialien liegen unter `/Users/lukaspodobnik/Pult/sequences`, getrennt vom PULT-Quellcode. Angeforderte Referenzmaterialien dort nur lesen.
 
 # Architekturleitlinien
 

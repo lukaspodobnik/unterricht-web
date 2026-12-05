@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ein erster Blick auf Datenbanken: Tabellen verstehen und Informationen in einer Schulbibliothek finden. Informatik, Jahrgangsstufe 9.">
+    <title>Einführung in Datenbanken · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=2">
+    <script src="../../../../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Navigation der Unterrichtseinheit">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="16" y="3" width="9" height="9" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="3" y="16" width="9" height="9" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="16" y="16" width="9" height="9" rx="2" fill="currentColor" opacity=".2"/>
+          </svg>
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../">Startseite</a></li>
+            <li><a href="../../">Informatik 9</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-course">
+          <p class="eyebrow">Informatik · 9. Klasse</p>
+          <p class="sidebar-title">Datenbanken</p>
+          <p class="sidebar-subtitle">Einführung</p>
+        </div>
+
+        <nav aria-label="In dieser Einheit">
+          <p class="nav-title">In dieser Einheit</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Daten im Alltag</a></li>
+            <li><a href="#begriffe">Die Grundbegriffe</a></li>
+            <li><a href="#aufgabe">Deine Aufgabe</a></li>
+            <li><a href="#abfrage">Eine erste Abfrage</a></li>
+            <li><a href="#sicherung">Deine Sicherung</a></li>
+          </ol>
+        </nav>
+
+        <p class="sidebar-note">Lesen. Ausprobieren.<br>Zusammenhänge verstehen.</p>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <ol>
+            <li><a href="../../../../">Startseite</a></li>
+            <li><a href="../../">Informatik 9</a></li>
+            <li><span aria-current="page">Einführung in Datenbanken</span></li>
+          </ol>
+        </nav>
+        <header class="page-header">
+          <p class="eyebrow"><span class="subject-label">Informatik</span> Jahrgangsstufe 9</p>
+          <h1>Daten ordnen.<br>Informationen finden.</h1>
+          <p class="lead">Einführung in Datenbanken – am Beispiel einer Schulbibliothek.</p>
+          <div class="learning-goal">
+            <span class="small-label">Darum geht es</span>
+            <p>Du lernst, wie Daten in Tabellen aufgebaut sind und wie aus einer Frage eine gezielte Abfrage wird.</p>
+          </div>
+        </header>
+
+        <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
+          <p class="section-label">Einstieg</p>
+          <h2 id="einstieg-titel">Welches Buch passt zu deiner Suche?</h2>
+          <p>In der Schulbibliothek stehen Hunderte Bücher. Du suchst ein Abenteuerbuch, das du heute ausleihen kannst. Eine geordnete Sammlung von Daten hilft dabei, passende Bücher zu finden.</p>
+          <p>Hier siehst du einen kleinen Ausschnitt aus der Tabelle <code>Buch</code>:</p>
+
+          <div class="table-scroll" role="region" aria-label="Bücher der Schulbibliothek" tabindex="0">
+            <table>
+              <caption><span>Tabelle <strong>Buch</strong></span><span>4 Datensätze · erfundene Beispiele</span></caption>
+              <thead>
+                <tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="identifier">101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr>
+                <tr><td class="identifier">102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr>
+                <tr><td class="identifier">103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr>
+                <tr><td class="identifier">104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout" aria-label="Denkimpuls">
+            <p class="callout-title">Ein Gedanke zum Einstieg</p>
+            <p>Vier Bücher überblickst du sofort. Was müsste ein Programm leisten, wenn diese Tabelle 10.000 Bücher enthielte?</p>
+          </aside>
+        </section>
+
+        <section id="begriffe" class="lesson-section" aria-labelledby="begriffe-titel">
+          <p class="section-label">Grundwissen</p>
+          <h2 id="begriffe-titel">Eine gemeinsame Sprache für Daten</h2>
+          <p>Eine <strong>Datenbank</strong> ist eine strukturierte Sammlung zusammengehöriger Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, mit der diese Daten gespeichert, abgefragt und verändert werden. Zusammen bilden sie ein <strong>Datenbanksystem</strong>.</p>
+          <p>In einer relationalen Datenbank werden Daten in Tabellen organisiert. Für den Aufbau einer Tabelle verwenden wir drei Begriffe:</p>
+
+          <dl class="concept-list">
+            <div><dt>Datensatz</dt><dd>Eine Zeile der Tabelle: beispielsweise alle Angaben zum Buch mit der <code>BuchID 101</code>.</dd></div>
+            <div><dt>Attribut</dt><dd>Eine Eigenschaft, die eine Spalte beschreibt: beispielsweise <code>Titel</code> oder <code>Kategorie</code>.</dd></div>
+            <div><dt>Attributwert</dt><dd>Der konkrete Wert in einer Zelle: beispielsweise <code>Abenteuer</code> als Kategorie eines Buchs.</dd></div>
+          </dl>
+        </section>
+
+        <section id="aufgabe" class="lesson-section" aria-labelledby="aufgabe-titel" data-task-id="db-tabellenbegriffe">
+          <p class="section-label">Aufgabe 1</p>
+          <h2 id="aufgabe-titel">Lies die Tabelle</h2>
+          <p id="arbeitsauftrag">Betrachte das Buch mit der <code>BuchID 103</code>. Beschreibe den Unterschied zwischen einem Datensatz, einem Attribut und einem Attributwert. Nenne zu jedem Begriff ein Beispiel aus der Tabelle.</p>
+
+          <form id="antwort-form" class="answer-form">
+            <label for="db-tabellenbegriffe-antwort">Deine Antwort</label>
+            <textarea id="db-tabellenbegriffe-antwort" name="db-tabellenbegriffe-antwort" rows="6" required aria-describedby="arbeitsauftrag antwort-hinweis" placeholder="Ein Datensatz ist …"></textarea>
+            <p id="antwort-hinweis" class="field-hint">Du kannst deine Antwort nach der Besprechung überarbeiten. Sie bleibt nur erhalten, solange diese Seite geöffnet ist.</p>
+            <div class="form-actions">
+              <button id="antwort-uebernehmen" type="submit" disabled>In die Sicherung übernehmen</button>
+              <p id="antwort-status" class="form-status" role="status"></p>
+            </div>
+            <noscript><p>Zum Übernehmen deiner Antwort muss JavaScript im Browser aktiviert sein.</p></noscript>
+          </form>
+
+          <details class="hint">
+            <summary>Ein kleiner Hinweis</summary>
+            <p>Gehe von groß nach klein: die ganze Zeile, die Eigenschaft einer Spalte und schließlich ein einzelner Wert.</p>
+          </details>
+        </section>
+
+        <section id="abfrage" class="lesson-section" aria-labelledby="abfrage-titel">
+          <p class="section-label">Ausblick auf SQL</p>
+          <h2 id="abfrage-titel">Eine Frage an die Datenbank</h2>
+          <p>„Wie heißen alle Abenteuerbücher?“ Mit der Datenbanksprache SQL lässt sich diese Frage so formulieren:</p>
+
+          <figure class="query-example">
+            <figcaption>SQL · Beispielabfrage</figcaption>
+            <pre><code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch
+<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre>
+          </figure>
+
+          <p><code>FROM</code> benennt die Tabelle. <code>WHERE</code> legt die Bedingung fest. <code>SELECT</code> bestimmt, welche Spalten im Ergebnis erscheinen.</p>
+          <details class="query-result">
+            <summary>Die Ergebnistabelle ansehen</summary>
+            <table>
+              <caption>Ergebnis der Beispielabfrage</caption>
+              <thead><tr><th scope="col">Titel</th></tr></thead>
+              <tbody>
+                <tr><td>Die Insel hinter dem Nebel</td></tr>
+                <tr><td>Ein Sommer voller Rätsel</td></tr>
+              </tbody>
+            </table>
+            <p>Die Verfügbarkeit spielt in dieser Abfrage noch keine Rolle. Deshalb erscheinen beide Abenteuerbücher.</p>
+          </details>
+          <p class="key-takeaway"><strong>Merke:</strong> Eine <code>SELECT</code>-Abfrage liefert eine Ergebnistabelle. Die Ausgangstabelle wird dabei nicht verändert.</p>
+        </section>
+
+        <section id="sicherung" class="lesson-section" aria-labelledby="sicherung-titel">
+          <p class="section-label">Dein Arbeitsstand</p>
+          <h2 id="sicherung-titel">Das hältst du fest</h2>
+          <div class="answer-preview">
+            <h3>Aufgabe 1 · Tabellenbegriffe</h3>
+            <p class="answer-context">Datensatz, Attribut und Attributwert am Beispiel des Buchs mit der <code>BuchID 103</code> unterscheiden.</p>
+            <p id="sicherung-leer" class="empty-answer">Hier erscheint deine Antwort, sobald du sie oben übernimmst.</p>
+            <p id="sicherung-antwort" class="saved-answer" hidden></p>
+            <p id="sicherung-hinweis" class="field-hint" hidden>Dies ist die zuletzt übernommene Fassung deiner Antwort.</p>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../../">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
