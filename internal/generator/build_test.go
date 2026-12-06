@@ -3,8 +3,11 @@ package generator
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+
+	"go.yaml.in/yaml/v4"
 )
 
 const lessonSource = "content/informatik/09/datenbanken/einfuehrung.md"
@@ -18,7 +21,7 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 1 || files[0] != filepath.Join(root, lessonOutput) {
+	if len(files) != 13 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
@@ -41,35 +44,25 @@ func TestBuildExistingLesson(t *testing.T) {
 			t.Errorf("Ausgabe enthält nicht %q", expected)
 		}
 	}
+	before := outputSnapshot(t, files)
 	if _, err := Build(root); err != nil {
 		t.Fatal(err)
 	}
-	if repeated := readTestFile(t, root, lessonOutput); repeated != output {
-		t.Fatal("erneuter Build verändert die Ausgabe ohne Änderungen an der Quelle")
-	}
-	if home := readTestFile(t, root, "web/index.html"); home != "Startseite bleibt erhalten" {
-		t.Fatal("Startseite wurde überschrieben")
+	assertOutputUnchanged(t, before)
+	if asset := readTestFile(t, root, "web/material/anhang.txt"); asset != "Material bleibt erhalten" {
+		t.Fatal("Material wurde überschrieben")
 	}
 }
 
 func TestBuildMultipleCourses(t *testing.T) {
 	root := exampleProject(t)
-	catalog := readTestFile(t, root, "content/courses.yaml") + `
-informatik-12-leistungsfach:
-  title: Informatik 12
-  variant: Leistungsfach
-  year: 12
-  path: informatik/12/leistungsfach
-  areas: [graphen]
-`
-	writeTestFile(t, root, "content/courses.yaml", catalog)
-	writeTestFile(t, root, "web/informatik/12/leistungsfach/index.html", "Kursübersicht")
-	writeTestFile(t, root, "content/informatik/12/leistungsfach/graphen/einstieg.md", `---
+	writeTestFile(t, root, "content/informatik/12/spaet-beginnend/graphen/einstieg.md", `---
 id: graphen-einstieg
 title: 'Alice & <Bob>'
 description: Eine zweite Einheit
-course: informatik-12-leistungsfach
+course: informatik-12-spaet-beginnend
 area: graphen
+order: 10
 ---
 
 ## Ein Graph
@@ -80,10 +73,10 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 2 {
-		t.Fatalf("2 Seiten erwartet, erhalten: %d", len(files))
+	if len(files) != 14 {
+		t.Fatalf("14 Seiten erwartet, erhalten: %d", len(files))
 	}
-	output := readTestFile(t, root, "web/informatik/12/leistungsfach/graphen/einstieg/index.html")
+	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{
 		`<h1>Alice &amp; &lt;Bob&gt;</h1>`,
 		`<h2>Ein Graph</h2>`,
@@ -98,6 +91,12 @@ Ein **Knoten** und eine Kante.
 	}
 	if strings.Contains(output, "<script") || strings.Contains(output, `aria-label="Auf dieser Seite"`) {
 		t.Fatal("optionale Skripte oder Abschnittsnavigation trotz fehlender Metadaten eingebunden")
+	}
+	for _, path := range []string{"web/informatik/12/spaet-beginnend/index.html", "web/informatik/12/leistungsfach/index.html"} {
+		hasLesson := strings.Contains(readTestFile(t, root, path), "Alice &amp; &lt;Bob&gt;")
+		if hasLesson != strings.Contains(path, "spaet-beginnend") {
+			t.Errorf("Einheit dem falschen Kurs zugeordnet: %s", path)
+		}
 	}
 }
 
@@ -130,29 +129,62 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 		}, "scriptz"},
 		{"Vorlagenfehler", func(t *testing.T, root string) {
 			replaceTestText(t, root, "templates/lesson.html", "{{ .Title }}", "{{ .Unbekannt }}")
-		}, "HTML-Vorlage ausführen"},
+		}, "HTML-Vorlage lesson.html ausführen"},
 		{"ungültiger Katalogpfad", func(t *testing.T, root string) {
-			replaceTestText(t, root, "content/courses.yaml", "path: informatik/09", "path: ../falsch")
+			editCatalog(t, root, func(courses map[string]course) {
+				c := courses["informatik-09-ntg"]
+				c.Path = "../falsch"
+				courses[c.ID] = c
+			})
 		}, "ungültiger Pfad"},
+		{"doppelte Einheitenposition", func(t *testing.T, root string) {
+			writeTestFile(t, root, "content/informatik/09/datenbanken/zweitens.md", strings.ReplaceAll(readTestFile(t, root, lessonSource), "db-einfuehrung", "zweite-einheit"))
+		}, "doppeltes order"},
+		{"doppelte Kurspfade", func(t *testing.T, root string) {
+			editCatalog(t, root, func(courses map[string]course) {
+				c := courses["informatik-10-ntg"]
+				c.Path = "informatik/09"
+				courses[c.ID] = c
+			})
+		}, "denselben Pfad"},
+		{"doppelte Kursposition", func(t *testing.T, root string) {
+			editCatalog(t, root, func(courses map[string]course) {
+				c := courses["informatik-11-spaet-beginnend"]
+				c.Order = 10
+				courses[c.ID] = c
+			})
+		}, "doppeltes order"},
+		{"Kurs und Einheit mit gleicher Ausgabe", func(t *testing.T, root string) {
+			editCatalog(t, root, func(courses map[string]course) {
+				c := courses["informatik-10-ntg"]
+				c.Path = "informatik/09/datenbanken/einfuehrung"
+				courses[c.ID] = c
+			})
+		}, "dieselbe Ausgabedatei"},
+		{"Fehler in Kursvorlage", func(t *testing.T, root string) {
+			replaceTestText(t, root, "templates/course.html", "{{ .Course.Title }}", "{{ .Unbekannt }}")
+		}, "HTML-Vorlage course.html ausführen"},
+		{"Fehler in Startseitenvorlage", func(t *testing.T, root string) {
+			replaceTestText(t, root, "templates/home.html", "{{ .Course.Topics }}", "{{ .Unbekannt }}")
+		}, "HTML-Vorlage home.html ausführen"},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			root := exampleProject(t)
-			if _, err := Build(root); err != nil {
+			files, err := Build(root)
+			if err != nil {
 				t.Fatal(err)
 			}
-			before := readTestFile(t, root, lessonOutput)
+			before := outputSnapshot(t, files)
 			// Eine gültige Änderung darf bei einem späteren Fehler ebenfalls
 			// noch nicht auf der Website landen.
 			replaceTestText(t, root, lessonSource, "title: Einführung in Datenbanken", "title: Neuer Titel")
 			test.change(t, root)
-			_, err := Build(root)
+			_, err = Build(root)
 			if err == nil || !strings.Contains(err.Error(), test.want) {
 				t.Fatalf("Fehler mit %q erwartet, erhalten: %v", test.want, err)
 			}
-			if after := readTestFile(t, root, lessonOutput); after != before {
-				t.Fatal("fehlgeschlagener Build hat die bisherige Ausgabe verändert")
-			}
+			assertOutputUnchanged(t, before)
 		})
 	}
 }
@@ -162,12 +194,44 @@ func exampleProject(t *testing.T) string {
 	root := t.TempDir()
 	for _, file := range []string{
 		lessonSource, "content/courses.yaml", "templates/lesson.html",
-		"web/js/main.js", "web/informatik/09/index.html",
+		"templates/course.html", "templates/home.html", "web/js/main.js", "web/css/site.css",
 	} {
 		writeTestFile(t, root, file, readTestFile(t, "../..", file))
 	}
-	writeTestFile(t, root, "web/index.html", "Startseite bleibt erhalten")
+	writeTestFile(t, root, "web/material/anhang.txt", "Material bleibt erhalten")
 	return root
+}
+
+func editCatalog(t *testing.T, root string, change func(map[string]course)) {
+	t.Helper()
+	catalog, err := readCatalog(filepath.Join(root, "content", "courses.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	change(catalog)
+	data, err := yaml.Marshal(catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeTestFile(t, root, "content/courses.yaml", string(data))
+}
+
+func outputSnapshot(t *testing.T, files []string) map[string]string {
+	t.Helper()
+	result := make(map[string]string)
+	for _, file := range files {
+		result[file] = readTestFile(t, "", file)
+	}
+	return result
+}
+
+func assertOutputUnchanged(t *testing.T, before map[string]string) {
+	t.Helper()
+	for file, content := range before {
+		if readTestFile(t, "", file) != content {
+			t.Errorf("unerwartet veränderte Ausgabe: %s", file)
+		}
+	}
 }
 
 func readTestFile(t *testing.T, root, name string) string {

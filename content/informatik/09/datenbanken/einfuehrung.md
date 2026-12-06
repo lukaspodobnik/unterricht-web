@@ -2,8 +2,10 @@
 id: db-einfuehrung
 title: Einführung in Datenbanken
 description: Grundbegriffe relationaler Datenbanken und eine erste SQL-Abfrage am Beispiel einer Schulbibliothek.
+summary: Grundbegriffe, Tabellen und eine erste SQL-Abfrage.
 course: informatik-09-ntg
 area: datenbanken
+order: 10
 scripts:
   - js/main.js
 navigation:

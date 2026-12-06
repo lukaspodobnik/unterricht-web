@@ -11,6 +11,7 @@ title: Beispiel
 description: Eine Beschreibung
 course: informatik-09-ntg
 area: datenbanken
+order: 10
 ---
 
 Ein **Absatz**.
@@ -37,6 +38,8 @@ func TestParseLessonErrors(t *testing.T) {
 		{"ohne Dateikopf", "## Text", "beginnen"},
 		{"ohne Abschluss", "---\nid: beispiel", "abschließende"},
 		{"fehlende ID", strings.Replace(validLesson, "id: beispiel\n", "", 1), `Pflichtfeld "id"`},
+		{"fehlende Reihenfolge", strings.Replace(validLesson, "order: 10\n", "", 1), "order muss"},
+		{"negative Reihenfolge", strings.Replace(validLesson, "order: 10", "order: -1", 1), "order muss"},
 		{"doppeltes Feld", strings.Replace(validLesson, "id: beispiel", "id: beispiel\nid: zweites", 1), "already"},
 		{"leerer Unterrichtstext", strings.Split(validLesson, "Ein **Absatz**")[0], "Unterrichtstext fehlt"},
 		{"doppelte Navigation", strings.Replace(validLesson, "area: datenbanken", "area: datenbanken\nnavigation:\n  - {id: test, label: Test}\n  - {id: test, label: Wiederholt}", 1), "doppelter Navigationseintrag"},

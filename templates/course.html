@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Course.Description }}">
+    <title>{{ .Course.Title }}{{ with .Course.Variant }} · {{ . }}{{ end }} · unterricht-web</title>
+    <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="{{ .YearURL }}">Jahrgang wechseln</a></li>
+            <li><a href="./" aria-current="page">{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+          </ul>
+        </nav>
+
+        <nav class="section-navigation" aria-label="Lernbereiche">
+          <p class="nav-title">Lernbereiche</p>
+          <ol class="section-links">
+            {{- range .Areas }}
+            <li><a href="#{{ .Area.ID }}">{{ .Area.NavigationLabel }}</a></li>
+            {{- end }}
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content{{ if not .HasLessons }} course-outline{{ end }}" tabindex="-1">
+        <header class="page-header">
+          <h1>{{ .Course.Title }}</h1>
+          {{- with .Course.Subtitle }}
+          <p class="course-subtitle">{{ . }}</p>
+          {{- end }}
+          <p class="curriculum-source"><a href="{{ .Course.CurriculumURL }}">{{ .Course.CurriculumLabel }}</a></p>
+          {{- if not .HasLessons }}
+          <p class="course-status">Noch keine Unterrichtseinheiten vorhanden.</p>
+          {{- end }}
+        </header>
+
+        {{- range .Areas }}
+        <section id="{{ .Area.ID }}" class="catalog-section curriculum-section" aria-labelledby="{{ .Area.ID }}-titel">
+          <p class="area-label">Lernbereich {{ .Area.Number }}</p>
+          <h2 id="{{ .Area.ID }}-titel">{{ .Area.Title }}</h2>
+          {{- if .Lessons }}
+          <ol class="unit-list">
+            {{- range .Lessons }}
+            <li>
+              <a class="unit-link" href="{{ .URL }}">
+                <div class="unit-copy">
+                  <h3>{{ .Title }}</h3>
+                  {{- with .Summary }}
+                  <p>{{ . }}</p>
+                  {{- end }}
+                </div>
+              </a>
+            </li>
+            {{- end }}
+          </ol>
+          {{- else if $.HasLessons }}
+          <p class="empty-subject">Noch keine Unterrichtseinheiten.</p>
+          {{- end }}
+        </section>
+        {{- end }}
+      </main>
+    </div>
+  </body>
+</html>

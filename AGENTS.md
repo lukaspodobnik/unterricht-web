@@ -18,6 +18,7 @@
 
 - Unterrichtsinhalte, Website-Erzeugung, Lernwerkzeuge im Browser, persönliche Arbeitsstände und spätere Serverfunktionen voneinander trennen.
 - Markdown als geplantes Inhaltsformat und Go als Sprache für den Generator verwenden. Ein späteres Backend ist ebenfalls vorzugsweise in Go umzusetzen.
+- Startseite, Kursübersichten und Unterrichtsseiten unter `web/` werden durch `go run ./cmd/build` erzeugt. Änderungen an diesen Seiten in `content/` oder `templates/` vornehmen und anschließend neu bauen. Kursangaben stehen in `content/courses.yaml`; CSS, JavaScript und zusätzliche Materialien werden weiterhin direkt unter `web/` gepflegt.
 - Eine Inhaltsdatei pro Unterrichtseinheit ist die Ausgangsidee; eine Einheit muss nicht genau einer Schulstunde entsprechen. Zugehörige Materialien können im selben Inhaltsordner liegen.
 - Einheiten und Aufgaben erhalten stabile IDs, unabhängig von Titel, Dateipfad, Reihenfolge und konkretem Unterrichtstermin.
 - Lernwerkzeuge wiederverwendbar entwickeln. Unterrichtsinhalte konfigurieren die Werkzeuge, statt deren Implementierung zu duplizieren. Nur benötigte Werkzeuge laden.

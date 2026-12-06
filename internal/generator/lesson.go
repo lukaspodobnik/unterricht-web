@@ -22,15 +22,19 @@ type lessonMetadata struct {
 	ID          string           `yaml:"id"`
 	Title       string           `yaml:"title"`
 	Description string           `yaml:"description"`
+	Summary     string           `yaml:"summary"`
 	Course      string           `yaml:"course"`
 	Area        string           `yaml:"area"`
+	Order       int              `yaml:"order"`
 	Scripts     []string         `yaml:"scripts"`
 	Navigation  []navigationItem `yaml:"navigation"`
 }
 
 type lesson struct {
-	Metadata lessonMetadata
-	Markdown []byte
+	Metadata  lessonMetadata
+	Markdown  []byte
+	Source    string // Quelldatei für Fehlermeldungen
+	OutputDir string // Ausgabeordner relativ zu web/, mit / als Trenner
 }
 
 var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
@@ -81,6 +85,9 @@ func (meta lessonMetadata) validate() error {
 	}
 	if !idPattern.MatchString(meta.ID) {
 		return fmt.Errorf("ungültige Einheiten-ID %q: Kleinbuchstaben, Ziffern und Bindestriche verwenden", meta.ID)
+	}
+	if meta.Order <= 0 {
+		return errors.New("order muss eine positive ganze Zahl sein")
 	}
 	seen := make(map[string]bool)
 	for _, item := range meta.Navigation {

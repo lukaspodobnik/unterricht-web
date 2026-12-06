@@ -19,5 +19,5 @@ func main() {
 	for _, file := range files {
 		fmt.Println(file)
 	}
-	fmt.Printf("%d Unterrichtseinheit(en) erzeugt.\n", len(files))
+	fmt.Printf("%d HTML-Seite(n) erzeugt.\n", len(files))
 }

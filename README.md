@@ -14,7 +14,7 @@ Die Übersicht für Informatik 9 (NTG) enthält die vier offiziellen Lernbereich
 
 Die Datenbankeinheit enthält eine Beispieltabelle, Grundbegriffe, eine Textaufgabe und eine statische SQL-Beispielabfrage. JavaScript übernimmt die eingegebene Antwort in eine Sicherungsansicht; eine dauerhafte Speicherung ist noch nicht vorhanden. Die Übersichtsseiten benötigen kein JavaScript.
 
-Der Nutzer hat in `cmd/preview/main.go` einen lokalen HTTP-Server mit der Go-Standardbibliothek implementiert. Das zweite Go-Kommando `cmd/build` erzeugt die Unterrichtseinheiten aus Markdown und einer gemeinsamen HTML-Vorlage. Der Vorschau-Server liefert die fertigen Dateien unter `web/` aus. Nach Änderungen an Inhalten oder Vorlage wird der Generator erneut ausgeführt und die Browserseite neu geladen.
+Der Nutzer hat in `cmd/preview/main.go` einen lokalen HTTP-Server mit der Go-Standardbibliothek implementiert. Das zweite Go-Kommando `cmd/build` erzeugt die Startseite, alle Kursübersichten und die Unterrichtseinheiten aus dem Kurskatalog, Markdown und drei HTML-Vorlagen. Der Vorschau-Server liefert die fertigen Dateien unter `web/` aus. Nach Änderungen an Inhalten oder Vorlage wird der Generator erneut ausgeführt und die Browserseite neu geladen.
 
 ## Website erzeugen
 
@@ -27,9 +27,9 @@ go run ./cmd/preview
 
 `build` liest alle `.md`-Dateien unter `content/`, einschließlich der Unterordner, und beendet sich nach dem Schreiben. `preview` läuft weiter und stellt die Website unter `http://127.0.0.1:8080/` bereit. Läuft der Vorschau-Server schon, genügt es, `go run ./cmd/build` in einem zweiten Terminal auszuführen und die Seite neu zu laden. Einen automatischen Dateiwächter gibt es noch nicht.
 
-Die Unterrichtsseiten unter `web/` sind jetzt erzeugte Dateien: Änderungen gehören in `content/` oder `templates/`, sonst überschreibt der nächste Build sie. Die erzeugten Seiten bleiben zunächst mit im Git-Repository, damit `web/` eine vollständige, direkt auslieferbare Website enthält. Startseite, Kursübersichten, CSS und JavaScript werden weiterhin direkt unter `web/` gepflegt.
+Startseite, Kursübersichten und Unterrichtsseiten unter `web/` sind erzeugte Dateien: Änderungen gehören in `content/` oder `templates/`, sonst überschreibt der nächste Build sie. Die erzeugten Seiten bleiben zunächst mit im Git-Repository, damit `web/` eine vollständige, direkt auslieferbare Website enthält. CSS, JavaScript und zusätzliche Materialdateien werden weiterhin direkt unter `web/` gepflegt. Der allgemeine Einführungstext der Startseite steht in `templates/home.html`; die Kursangaben stehen in `content/courses.yaml`.
 
-Bei einem Fehler in Inhalt, Metadaten oder Vorlage schreibt der Generator keine Seiten und nennt die betroffene Datei. Anschließend ersetzt er jede fertige Seite einzeln über eine temporäre Datei. Ein Schreibfehler, etwa durch eine volle Festplatte, kann den Vorgang nach einigen bereits ersetzten Seiten abbrechen; der gesamte Build ist keine Dateisystem-Transaktion. Vorhandene Dateien ohne zugehörige Markdown-Quelle werden nicht gelöscht. Beim Umbenennen oder Entfernen einer Quelle muss deshalb die alte erzeugte Seite vorerst ebenfalls manuell entfernt werden.
+Bei einem Fehler in Inhalt, Metadaten oder Vorlage schreibt der Generator keine Seiten und nennt die betroffene Datei. Anschließend ersetzt er jede fertige Seite einzeln über eine temporäre Datei. Ein Schreibfehler, etwa durch eine volle Festplatte, kann den Vorgang nach einigen bereits ersetzten Seiten abbrechen; der gesamte Build ist keine Dateisystem-Transaktion. Alte Ausgabedateien werden nicht automatisch gelöscht. Beim Umbenennen oder Entfernen einer Einheit oder eines Kurses muss deshalb die alte erzeugte Seite vorerst manuell entfernt werden. Die neu erzeugte Navigation enthält nur noch die aktuell vorhandenen Einheiten und Kurse.
 
 ## Go-Code lesen
 
@@ -38,14 +38,19 @@ Der Einstieg ist `cmd/build/main.go`; die eigentliche Logik liegt in `internal/g
 Eine sinnvolle Lesereihenfolge:
 
 1. `cmd/build/main.go`: Generator aufrufen, Fehler melden, erzeugte Dateien ausgeben.
-2. `internal/generator/build.go`: `Build` koordiniert das Einlesen, Prüfen, Rendern und Schreiben.
-3. `internal/generator/lesson.go`: YAML-Dateikopf vom Markdown trennen und Metadaten einlesen.
-4. `internal/generator/catalog.go`: Kursangaben einlesen und prüfen.
-5. `internal/generator/render.go`: Markdown in HTML umwandeln, Navigationslinks berechnen und die Vorlage ausführen.
+2. `internal/generator/build.go`: `Build` koordiniert die einzelnen Arbeitsschritte.
+3. `internal/generator/catalog.go`: Kurskatalog mit Lernbereichen einlesen und prüfen.
+4. `internal/generator/collect.go` und `lesson.go`: Markdown-Dateien finden, Dateiköpfe lesen, Zuordnung und Reihenfolge prüfen.
+5. `internal/generator/site.go`: die Einheiten zu Lernbereichen und Kursen zuordnen und alles nach Jahrgang und Position sortieren.
+6. `internal/generator/render.go`: Vorlagen laden, Links berechnen, Markdown umwandeln und alle Seiten rendern.
+
+Der Ablauf ist `Katalog und Einheiten lesen → Website im Speicher ordnen → alle Seiten rendern → Ausgabeziele prüfen → Dateien schreiben`. Die Struktur `site` enthält Jahrgänge mit Kursen, diese wiederum Lernbereiche mit Einheiten. `organizeSite` erzeugt diese Struktur aus den eingelesenen Daten. Die Templates bekommen daraus die jeweils benötigten Angaben.
+
+Die Templates heißen `home.html`, `course.html` und `lesson.html`. `renderSite` führt die passende Vorlage für jede Seite aus. Auch ohne Markdown-Einheiten entstehen die Startseite und die im Katalog angegebenen Kursübersichten. Der vorhandene Stand erzeugt 13 HTML-Seiten: eine Startseite, elf Kursübersichten und eine Unterrichtseinheit.
 
 Für die Formatparser verwenden wir [Goldmark](https://github.com/yuin/goldmark) und [go-yaml](https://github.com/yaml/go-yaml). `html/template`, Dateizugriffe und der Vorschau-Server stammen aus der Go-Standardbibliothek. Die Versionen der Bibliotheken stehen in `go.mod`, ihre Prüfsummen in `go.sum`. Go lädt sie beim ersten Aufruf selbst herunter; dafür wird Internetzugang benötigt.
 
-Die Tests prüfen den vollständigen Build der Beispielseite, eine zweite Kursvariante, relative Links, HTML-Maskierung, eingebettete Formulare und Fehlerfälle. Ausführen mit:
+Die Tests prüfen den vollständigen Build, automatisch ergänzte und entfernte Navigationseinträge, Kursvarianten, leere Kurse, Reihenfolge, relative Links, HTML-Maskierung und eingebettete Formulare. Ungültige Quellen, doppelte Positionen, kollidierende Ausgabeziele und Vorlagenfehler dürfen vor dem Schreiben keine vorhandenen Seiten verändern. Ausführen mit:
 
 ```sh
 go test ./...
@@ -61,6 +66,8 @@ go vet ./...
 | `id` | Stabile Kennung der Einheit; bleibt bei Umbenennungen erhalten. |
 | `title`, `description` | Seitentitel und Beschreibung für den HTML-Kopf. |
 | `course`, `area` | Zuordnung zum Kurs und dessen Lernbereich. |
+| `order` | Positive ganze Zahl für die Reihenfolge innerhalb dieses Lernbereichs. |
+| `summary` | Optionaler kurzer Text unter dem Titel des Links in der Kursübersicht. |
 | `scripts` | Benötigte Skripte, relativ zum Ordner `web/`. |
 | `navigation` | Abschnitts-IDs mit kurzen Beschriftungen für die Seitenleiste. |
 
@@ -76,20 +83,40 @@ Der Generator übergibt der Vorlage folgende Daten:
 - `Course.Title`, `Course.Variant`, `Course.URL` und `Course.YearURL`: die Kursbezeichnung und die relativ zur Ausgabeseite berechneten Navigationsziele. Für die erste Einheit sind dies `Informatik 9`, `NTG`, `../../` und `../../../../#jahrgang-9`. Die Kursangaben stammen aus `content/courses.yaml`.
 - `OverviewURL`: den Rückverweis zum Lernbereich, hier `../../#datenbanken`.
 
-Der Ablauf ist `Markdown samt Metadaten → Markdown-Parser → HTML-Inhalt → html/template → fertige HTML-Datei`. Aus `content/informatik/09/datenbanken/einfuehrung.md` entsteht `web/informatik/09/datenbanken/einfuehrung/index.html`. Kurs- und Startseiten werden in dieser Etappe noch nicht auf Vorlagen umgestellt.
+Der Ablauf ist `Markdown samt Metadaten → Markdown-Parser → HTML-Inhalt → html/template → fertige HTML-Datei`. Aus `content/informatik/09/datenbanken/einfuehrung.md` entsteht `web/informatik/09/datenbanken/einfuehrung/index.html`. Aus `templates/course.html` und dem Katalog entstehen die Kursübersichten; aus `templates/home.html` entsteht die Startseite.
 
 `html/template` maskiert gewöhnliche Textwerte automatisch. Nur das vom Generator aus den lokalen, selbst verfassten Inhalten erzeugte `Content` wird als `template.HTML` eingesetzt. Goldmark erhält das eingebettete HTML dieser Autoreninhalte durch seine Option `WithUnsafe`. Dieser Verarbeitungspfad ist ausschließlich für vertrauenswürdige Autoreninhalte gedacht. Schülerantworten bleiben davon getrennt und werden weiterhin im Browser als Text behandelt.
+
+## Kurskatalog und Reihenfolge
+
+`content/courses.yaml` enthält alle elf Kurse der aktuellen Navigationsvorschau. Der Schlüssel eines Eintrags ist die Kurs-ID, auf die eine Einheit mit `course` verweist.
+
+| Angabe | Zweck |
+| --- | --- |
+| `title`, `variant`, `subtitle` | Kursbezeichnung und ergänzende Beschriftungen; Variante und Unterzeile sind optional. |
+| `description` | Beschreibung für den HTML-Kopf der Kursübersicht. |
+| `year`, `order` | Jahrgangsstufe und Position der Kursvariante innerhalb dieses Jahrgangs; beide positiv und ganzzahlig. |
+| `path` | Ausgabeordner des Kurses, relativ zu `web/`. |
+| `home_label`, `topics` | Beschriftung des Kurslinks und Themenvorschau auf der Startseite. |
+| `curriculum_url`, `curriculum_label` | Lehrplanlink und dessen sichtbare Beschriftung. |
+| `areas` | Geordnete Liste der Lernbereiche. |
+
+Jeder Lernbereich enthält `id`, `number`, `title` und `navigation_label`. `number` ist ein String, damit auch Nummern wie `"2.1"` möglich sind. Die vollständige Überschrift steht in `title`, die kurze Bezeichnung für die Seitenleiste in `navigation_label`. Zusätzliche Lernbereichsbeschreibungen werden nicht eingeführt.
+
+Jahrgänge werden numerisch sortiert, Kursvarianten innerhalb eines Jahrgangs nach `order`. Lernbereiche folgen ihrer Listenreihenfolge im Katalog. Einheiten innerhalb eines Lernbereichs werden nach ihrem eigenen `order` sortiert. Werte wie 10, 20, 30 lassen Platz für Einschübe. Doppelte Kurspositionen innerhalb eines Jahrgangs oder doppelte Einheitenpositionen innerhalb desselben Lernbereichs desselben Kurses führen zu einem Fehler. IDs und URLs ändern sich beim Umordnen nicht.
+
+Kurse ohne Einheiten bleiben auf der Startseite sichtbar und erhalten eine Kursübersicht mit ihren Lernbereichen und dem Lehrplanlink. Die Inhalte der bisherigen HTML-Übersichten wurden unverändert in den Katalog übertragen.
 
 ## Weitere Einheiten hinzufügen
 
 1. Eine `.md`-Datei unter `content/<Kurspfad>/<Lernbereich>/<Einheit>.md` anlegen. Für den bestehenden Kurs etwa `content/informatik/09/datenbanken/tabellenschema.md`.
-2. Einen YAML-Dateikopf wie im vorhandenen Beispiel ergänzen. `id`, `title`, `description`, `course` und `area` sind Pflichtfelder. Jede Einheit braucht eine eigene stabile ID; `scripts` und `navigation` sind optional.
-3. Bei einem neuen Kurs dessen Angaben in `content/courses.yaml` ergänzen. `path` bezeichnet seinen Ordner relativ zu `web/`, `year` den Jahrgang auf der Startseite und `areas` die Abschnitts-IDs seiner Kursübersicht. Zunächst ist nur Informatik 9 eingetragen, weil nur dafür Markdown-Inhalte vorhanden sind.
-4. `go run ./cmd/build` ausführen. Die neue Seite ist danach unter dem entsprechenden Pfad erreichbar. Den Link in der Kursübersicht vorerst von Hand ergänzen.
+2. Einen YAML-Dateikopf wie im vorhandenen Beispiel ergänzen. `id`, `title`, `description`, `course`, `area` und `order` sind Pflichtfelder. Jede Einheit braucht eine eigene stabile ID; `summary`, `scripts` und `navigation` sind optional.
+3. Bei einem neuen Kurs dessen Angaben und Lernbereiche in `content/courses.yaml` ergänzen.
+4. `go run ./cmd/build` ausführen. Die neue Seite und ihr Link in der Kursübersicht werden gemeinsam erzeugt. Ein neuer Kurs erscheint automatisch auf der Startseite.
 
 Datei- und Ordnernamen der Inhalte sowie IDs verwenden Kleinbuchstaben, Ziffern und Bindestriche. Die Einheit muss unter dem angegebenen Kurs und Lernbereich liegen. Einträge in `navigation` verweisen auf selbst gesetzte HTML-IDs im Unterrichtstext; deren Existenz wird noch nicht automatisch geprüft. `scripts` nennt vorhandene lokale `.js`-Dateien relativ zu `web/`.
 
-Die Kursübersicht muss bereits existieren; sie wird durch den Katalog noch nicht erzeugt. Andere Dateien unter `content/`, etwa Bilder oder PDFs, werden derzeit nicht kopiert. Solche Materialien können vorerst direkt in `web/` liegen. Links im Unterrichtstext bleiben unverändert und beziehen sich auf den Ordner der **fertigen HTML-Seite**: Aus `datenbanken/einfuehrung.md` wird der Seitenordner `datenbanken/einfuehrung/`.
+Andere Dateien unter `content/`, etwa Bilder oder PDFs, werden derzeit nicht kopiert. Solche Materialien können vorerst direkt in `web/` liegen. Links im Unterrichtstext bleiben unverändert und beziehen sich auf den Ordner der **fertigen HTML-Seite**: Aus `datenbanken/einfuehrung.md` wird der Seitenordner `datenbanken/einfuehrung/`.
 
 ## Dateien und Vorschau
 
@@ -97,11 +124,14 @@ Die Kursübersicht muss bereits existieren; sie wird durch den Katalog noch nich
 cmd/build/main.go     Einstiegspunkt des Generators
 cmd/preview/main.go   Lokaler Vorschau-Server
 internal/generator/  Generatorlogik und Tests
-content/courses.yaml Kursangaben für die vorhandenen Markdown-Einheiten
+content/courses.yaml Alle Kurse, Lernbereiche, Lehrplanlinks und Themenvorschauen
 content/informatik/09/datenbanken/einfuehrung.md
                      Quelle der ersten Einheit
+templates/home.html  Vorlage für die Startseite
+templates/course.html
+                     Vorlage für Kursübersichten
 templates/lesson.html
-                     Gemeinsame HTML-Vorlage für Unterrichtseinheiten
+                     Vorlage für Unterrichtseinheiten
 web/
 ├── index.html       Startseite
 ├── css/site.css     Gemeinsame Gestaltung und einfache Druckbasis
