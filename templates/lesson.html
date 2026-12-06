@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Description }}">
+    <title>{{ .Title }} · unterricht-web</title>
+    <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+    {{- range .Scripts }}
+    <script src="{{ $.RootPath }}{{ . }}" defer></script>
+    {{- end }}
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Navigation der Unterrichtseinheit">
+        <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="{{ .Course.YearURL }}">Jahrgang wechseln</a></li>
+            <li><a href="{{ .Course.URL }}">{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+          </ul>
+        </nav>
+
+        {{- if .Navigation }}
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            {{- range .Navigation }}
+            <li><a href="#{{ .ID }}">{{ .Label }}</a></li>
+            {{- end }}
+          </ol>
+        </nav>
+        {{- end }}
+      </aside>
+
+      <main id="inhalt" class="page-content" data-unit-id="{{ .ID }}" tabindex="-1">
+        <header class="page-header">
+          <h1>{{ .Title }}</h1>
+        </header>
+
+        {{ .Content }}
+
+        <footer class="page-footer">
+          <a href="{{ .OverviewURL }}">Zur Übersicht {{ .Course.Title }}</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

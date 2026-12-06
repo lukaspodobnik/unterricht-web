@@ -1,0 +1,12 @@
+# Hier stehen zunächst nur Kurse, für die es bereits Markdown-Einheiten gibt.
+# path ist relativ zu web/; die areas entsprechen den IDs in der Kursübersicht.
+informatik-09-ntg:
+  title: Informatik 9
+  variant: NTG
+  year: 9
+  path: informatik/09
+  areas:
+    - funktionen
+    - datenbanken
+    - programmierung
+    - datenschutz
