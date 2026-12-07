@@ -55,32 +55,32 @@ func loadTemplates(root string) (*template.Template, error) {
 	}).Option("missingkey=error").ParseFiles(files...)
 }
 
-func renderSite(templates *template.Template, site site, webDir string) ([]outputPage, error) {
+func renderSite(templates *template.Template, site site, webDir string) ([]outputFile, error) {
 	homeHTML, err := executeTemplate(templates, "home.html", site)
 	if err != nil {
 		return nil, err
 	}
-	pages := []outputPage{{Filename: filepath.Join(webDir, "index.html"), HTML: homeHTML}}
+	pages := []outputFile{{Filename: filepath.Join(webDir, "index.html"), Data: homeHTML}}
 	for _, year := range site.Years {
 		for _, contents := range year.Courses {
 			courseHTML, err := renderCourse(templates, contents, false)
 			if err != nil {
 				return nil, fmt.Errorf("Kurs %q: %w", contents.Course.ID, err)
 			}
-			pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "index.html"), HTML: courseHTML})
+			pages = append(pages, outputFile{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "index.html"), Data: courseHTML})
 			if contents.HasTheory {
 				theoryHTML, err := renderCourse(templates, contents, true)
 				if err != nil {
 					return nil, fmt.Errorf("Theorieübersicht %q: %w", contents.Course.ID, err)
 				}
-				pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "theorie", "index.html"), HTML: theoryHTML})
+				pages = append(pages, outputFile{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "theorie", "index.html"), Data: theoryHTML})
 			}
 			for _, doc := range contents.Documents {
 				contentHTML, err := renderDocument(templates, doc, contents, site)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %w", doc.Source, err)
 				}
-				pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(doc.OutputDir), "index.html"), HTML: contentHTML})
+				pages = append(pages, outputFile{Filename: filepath.Join(webDir, filepath.FromSlash(doc.OutputDir), "index.html"), Data: contentHTML})
 			}
 		}
 	}

@@ -9,9 +9,9 @@ import (
 	"regexp"
 )
 
-type outputPage struct {
+type outputFile struct {
 	Filename string
-	HTML     []byte
+	Data     []byte
 }
 
 // Build liest erst alle Quellen, ordnet sie und rendert sämtliche Seiten im
@@ -26,6 +26,14 @@ func Build(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	var sqlFiles []outputFile
+	for i := range documents {
+		files, err := prepareSQL(root, &documents[i])
+		if err != nil {
+			return nil, err
+		}
+		sqlFiles = append(sqlFiles, files...)
+	}
 	site := organizeSite(courses, documents)
 
 	templates, err := loadTemplates(root)
@@ -36,6 +44,7 @@ func Build(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	pages = append(pages, sqlFiles...)
 	// Auch ein Kurs und eine Einheit dürfen nicht dieselbe Zieldatei haben.
 	if err := validateOutputPaths(pages); err != nil {
 		return nil, err
@@ -43,7 +52,7 @@ func Build(root string) ([]string, error) {
 
 	var files []string
 	for _, page := range pages {
-		if err := writePage(page); err != nil {
+		if err := writeOutput(page); err != nil {
 			return nil, fmt.Errorf("%s schreiben: %w", page.Filename, err)
 		}
 		files = append(files, page.Filename)
@@ -51,7 +60,7 @@ func Build(root string) ([]string, error) {
 	return files, nil
 }
 
-func validateOutputPaths(pages []outputPage) error {
+func validateOutputPaths(pages []outputFile) error {
 	seen := make(map[string]bool)
 	for _, page := range pages {
 		if seen[page.Filename] {
@@ -88,12 +97,12 @@ func requireFile(filename string) error {
 
 // Jede fertige Seite ersetzt ihre bisherige Version in einem Schritt. So kann
 // der Vorschau-Server beim Schreiben keine halbe HTML-Datei ausliefern.
-func writePage(page outputPage) error {
+func writeOutput(page outputFile) error {
 	dir := filepath.Dir(page.Filename)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(dir, ".document-*.html")
+	file, err := os.CreateTemp(dir, ".output-*")
 	if err != nil {
 		return err
 	}
@@ -102,7 +111,7 @@ func writePage(page outputPage) error {
 	if err := file.Chmod(0o644); err != nil {
 		return err
 	}
-	if _, err := file.Write(page.HTML); err != nil {
+	if _, err := file.Write(page.Data); err != nil {
 		return err
 	}
 	if err := file.Close(); err != nil {

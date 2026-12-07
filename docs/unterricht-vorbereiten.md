@@ -32,7 +32,7 @@ Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite u
 
 ## 5. Übungen und Zusatzaufgaben ergänzen
 
-Aufgaben zur Anwendung, Festigung und Vertiefung erstellen, einschließlich Lösungen und geeigneter Rückmeldungen. Zusatzaufgaben stehen gesammelt am Ende des jeweiligen Aufgabenteils und bieten frei zugängliche Lösungen. Die Auswahl für den Aufgabenexport festlegen; Zusatzaufgaben und deren Lösungen bleiben nach der bisherigen Vereinbarung ausgeschlossen.
+Aufgaben zur Anwendung, Festigung und Vertiefung erstellen, einschließlich Lösungen und geeigneter Rückmeldungen. Zusätzliche Übungsmenge und Vertiefung können bereits Teil einer abgestuften Übungsreihe mit frei zugänglichen Lösungen sein; ein eigener Zusatzaufgabenblock ist dann nicht erforderlich. Separate Zusatzaufgaben stehen andernfalls gesammelt am Ende des jeweiligen Aufgabenteils und bieten frei zugängliche Lösungen. Die Auswahl für den Aufgabenexport festlegen; Zusatzaufgaben und deren Lösungen bleiben nach der bisherigen Vereinbarung ausgeschlossen.
 
 ## 6. Medien fertigstellen und den Ablauf prüfen
 
@@ -42,7 +42,7 @@ Geplante Animationen und Interaktionen umsetzen und an passenden Stellen wiederv
 
 | Bereich | Aufgabe |
 | --- | --- |
-| Unterricht | Gemeinsame Arbeitsseite der Einheit mit Einstieg, Erarbeitungsaufgaben, Übungen und Zusatzaufgaben. Alle Arbeitsaufträge und benötigten Materialien sind dort zugänglich. |
+| Unterricht | Gemeinsame Arbeitsseite der Einheit mit Einstieg, Erarbeitungsaufgaben, Übungen und gegebenenfalls Zusatzaufgaben. Alle Arbeitsaufträge und benötigten Materialien sind dort zugänglich. |
 | Theorie | Eigenständig verständliche Referenz zum Nachlesen, Nacharbeiten und Selbstlernen, auch für Vertretungsstunden. Enthält dieselben zentralen Probleme und Beispiele, einschließlich Animationen und interaktiver Demonstrationen. |
 | Präsentation | Begleitet das Unterrichtsgespräch und steuert den Wechsel zwischen Erklärung, eigener Tätigkeit und Besprechung. HTML-Präsentationen werden erprobt. |
 | Sicherung | Kompakte Ansicht ausgewählter Arbeitsergebnisse mit vorbereiteter Struktur und Erläuterungen. Entsteht während der Erarbeitung, ohne dass Ergebnisse erneut abgeschrieben werden müssen. |

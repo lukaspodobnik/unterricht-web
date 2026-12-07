@@ -1,5 +1,5 @@
-// Auswahlaufgaben prüfen feste Beispiele. Eigene SQL-Abfragen benötigen später
-// eine echte SQL-Engine; dieses Werkzeug interpretiert keinen SQL-Quelltext.
+// Auswahlaufgaben prüfen feste Beispiele. Eigene SQL-Abfragen führt separat
+// sql-workbench.js mit SQLite aus; dieses Werkzeug interpretiert keinen SQL-Quelltext.
 (() => {
   "use strict";
   const refreshAfterRestore = [];

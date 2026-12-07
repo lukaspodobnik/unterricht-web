@@ -20,21 +20,22 @@ type navigationItem struct {
 
 // Die yaml-Tags ordnen die Namen im Dateikopf den Go-Feldern zu.
 type pageMetadata struct {
-	ID          string           `yaml:"id"`
-	Type        string           `yaml:"type"` // lesson (Standard), theory, summary oder presentation
-	Title       string           `yaml:"title"`
-	Description string           `yaml:"description"`
-	Summary     string           `yaml:"summary"`
-	Course      string           `yaml:"course"`
-	Area        string           `yaml:"area"`
-	Order       int              `yaml:"order"`
-	Context     string           `yaml:"context"`
-	Theory      string           `yaml:"theory"` // stabile ID des zugehörigen Theoriekapitels
-	Lesson      string           `yaml:"lesson"` // Einheit einer Sicherung oder Präsentation
-	Data        string           `yaml:"data"`   // JSON-Datei relativ zu data/
-	Styles      []string         `yaml:"styles"`
-	Scripts     []string         `yaml:"scripts"`
-	Navigation  []navigationItem `yaml:"navigation"`
+	ID           string           `yaml:"id"`
+	Type         string           `yaml:"type"` // lesson (Standard), theory, summary oder presentation
+	Title        string           `yaml:"title"`
+	Description  string           `yaml:"description"`
+	Summary      string           `yaml:"summary"`
+	Course       string           `yaml:"course"`
+	Area         string           `yaml:"area"`
+	Order        int              `yaml:"order"`
+	Context      string           `yaml:"context"`
+	Theory       string           `yaml:"theory"`        // stabile ID des zugehörigen Theoriekapitels
+	Lesson       string           `yaml:"lesson"`        // Einheit einer Sicherung oder Präsentation
+	Data         string           `yaml:"data"`          // JSON-Datei relativ zu data/
+	SQLExercises string           `yaml:"sql_exercises"` // Aufgaben relativ zu data/; Daten stammen aus data.
+	Styles       []string         `yaml:"styles"`
+	Scripts      []string         `yaml:"scripts"`
+	Navigation   []navigationItem `yaml:"navigation"`
 }
 
 type document struct {
@@ -44,6 +45,7 @@ type document struct {
 	OutputDir string // Ausgabeordner relativ zu web/, mit / als Trenner
 	Format    string // .md oder .html; HTML enthält nur den Inhalt, keine Seitenhülle
 	Data      map[string]dataTable
+	SQL       *sqlExercises
 }
 
 var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)

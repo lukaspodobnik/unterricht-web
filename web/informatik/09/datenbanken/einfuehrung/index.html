@@ -11,10 +11,13 @@
     <link rel="stylesheet" href="../../../../css/sql-meaning.css?v=84af70745e43">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
     <link rel="stylesheet" href="../../../../css/library-catalog.css?v=1800c864bb19">
-    <script src="../../../../js/work-state.js?v=89488bafd902" defer></script>
-    <script src="../../../../js/lesson-work.js?v=acc1e133bde5" defer></script>
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=58ed5b9c9a3a">
+    <script src="../../../../js/work-state.js?v=33de839a0939" defer></script>
+    <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
     <script src="../../../../js/library-catalog.js?v=bba385808a51" defer></script>
+    <script src="../../../../js/sql-highlight.js?v=6e98b9b285c7" defer></script>
+    <script src="../../../../js/sql-workbench.js?v=0e0bc322deb8" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -40,7 +43,7 @@
             <li><a href="#reihenfolge">Aufgabe 2</a></li>
             <li><a href="#festhalten">Aufgabe 3</a></li>
             <li><a href="#filterablauf">Aufgabe 4</a></li>
-            <li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li>
+            <li><a href="#sql-uebungen">SQL-Übungen</a></li>
           </ol>
         </nav>
       </aside>
@@ -56,7 +59,7 @@
         </header>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#zeilen">Aufgabe 1</a></li><li><a href="#reihenfolge">Aufgabe 2</a></li><li><a href="#festhalten">Aufgabe 3</a></li><li><a href="#filterablauf">Aufgabe 4</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#zeilen">Aufgabe 1</a></li><li><a href="#reihenfolge">Aufgabe 2</a></li><li><a href="#festhalten">Aufgabe 3</a></li><li><a href="#filterablauf">Aufgabe 4</a></li><li><a href="#sql-uebungen">SQL-Übungen</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -404,30 +407,335 @@
   </div>
 </section>
 
-<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
-  <p class="task-label">Zur Erarbeitung</p>
-  <h2 id="zusatzaufgaben-titel">Zusatzaufgaben</h2>
-  <aside class="extra-task"><h3>Zusatzaufgabe 1 · Alle Spalten</h3>
-    <p><code>SELECT *</code> wählt alle Spalten. Ersetze in der Abfrage aus Aufgabe 1 <code>SELECT Titel, Autor</code> durch <code>SELECT *</code>. Beschreibe, was sich an der Ergebnistabelle ändert und was gleich bleibt.</p>
-    <textarea data-answer="extra-star-buch" rows="2" aria-label="Antwort zu Zusatzaufgabe 1"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Alle Spalten der Tabelle <code>Buch</code> erscheinen im Ergebnis. Im gezeigten Ausschnitt kommen <code>BuchID</code> und <code>Kategorie</code> hinzu. Dieselben beiden Abenteuerbücher bleiben ausgewählt, weil sich die Bedingung nicht geändert hat.</p></details>
-  </aside>
-  <aside class="extra-task"><h3>Zusatzaufgabe 2 · Eine passende Frage</h3>
-    <p>Formuliere eine Frage in Alltagssprache, die mit dieser Abfrage beantwortet wird.</p>
-    <pre class="work-query"><code>SELECT Titel, Autor
+
+<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-url="../../../../data/db-einfuehrung-sql.json?v=10e500ee32b2" data-worker-url="../../../../js/sql-worker.js?v=88597516eb3e">
+  <p class="task-label">Üben</p>
+  <h2 id="sql-uebungen-titel">SQL-Abfragen schreiben</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl" data-sql-select><optgroup label="Einfache Abfragen"><option value="db-sql-buchtitel">5 · Buchtitel</option><option value="db-sql-alle-zeitschriften">6 · Alle Angaben zu Zeitschriften</option></optgroup><optgroup label="Logische Verknüpfungen"><option value="db-sql-raum-beamer">7 · Räume für eine Klasse</option><option value="db-sql-ag-tage">8 · AGs an zwei Tagen</option><option value="db-sql-geraete-pruefen">9 · Geräte überprüfen</option><option value="db-sql-abenteuer-verfuegbar">10 · Abenteuer zum Ausleihen</option><option value="db-sql-ag-neunte">11 · Eine AG für die 9. Klasse</option><option value="db-sql-geraete-ausleihbar">12 · Ausleihbare Geräte</option></optgroup><optgroup label="Bedingungen mit Klammern"><option value="db-sql-buecher-klammern">13 · Abenteuer oder Fantasy</option><option value="db-sql-raeume-klammern">14 · Räume in zwei Gebäuden</option><option value="db-sql-ag-ausschliessen">15 · Zwei Tage ausschließen</option><option value="db-sql-geraete-klammern">16 · Geräte für ein Projekt</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-sql-buchtitel" data-sql-task data-task-id="db-sql-buchtitel" data-requires="" aria-labelledby="db-sql-buchtitel-titel">
+    <p class="sql-task-group">Einfache Abfragen · Aufgabe 5</p>
+    <h3 id="db-sql-buchtitel-titel">Buchtitel</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel aller Bücher ermittelt.</p>
+
+    <details class="sql-source" open><summary>Tabelle Buch · 3 von 240 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-buchtitel-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-buchtitel-sql" class="sql-editor" data-sql-editor data-answer="db-sql-buchtitel:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 5" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-alle-zeitschriften" data-sql-task data-task-id="db-sql-alle-zeitschriften" data-requires="* " aria-labelledby="db-sql-alle-zeitschriften-titel">
+    <p class="sql-task-group">Einfache Abfragen · Aufgabe 6</p>
+    <h3 id="db-sql-alle-zeitschriften-titel">Alle Angaben zu Zeitschriften</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.</p>
+<p class="sql-note">Das Sternchen in SELECT * steht für alle Spalten einer Tabelle.</p>
+    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 6 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
+<tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
+<tr><td>202</td><td>Natur entdecken</td><td>Natur</td><td>11/2026</td></tr>
+<tr><td>203</td><td>Technik im Alltag</td><td>Technik</td><td>10/2026</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-alle-zeitschriften-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-alle-zeitschriften-sql" class="sql-editor" data-sql-editor data-answer="db-sql-alle-zeitschriften:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 6" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT *
+FROM Zeitschrift;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-raum-beamer" data-sql-task data-task-id="db-sql-raum-beamer" data-requires="" aria-labelledby="db-sql-raum-beamer-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 7</p>
+    <h3 id="db-sql-raum-beamer-titel">Räume für eine Klasse</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Raumnummer und Sitzplaetze der Räume mit mindestens 28 Sitzplätzen und einem Beamer ermittelt.</p>
+
+    <details class="sql-source" open><summary>Tabelle Raum · 3 von 24 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">Raumnummer</th><th scope="col">Gebaeude</th><th scope="col">Stockwerk</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>H001</td><td>Hauptbau</td><td>0</td><td>30</td><td>ja</td></tr>
+<tr><td>H002</td><td>Hauptbau</td><td>0</td><td>24</td><td>ja</td></tr>
+<tr><td>H003</td><td>Hauptbau</td><td>0</td><td>32</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-raum-beamer-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-raum-beamer-sql" class="sql-editor" data-sql-editor data-answer="db-sql-raum-beamer:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 7" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Raumnummer, Sitzplaetze
+FROM Raum
+WHERE Sitzplaetze &gt;= 28 AND Beamer = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-ag-tage" data-sql-task data-task-id="db-sql-ag-tage" data-requires="" aria-labelledby="db-sql-ag-tage-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 8</p>
+    <h3 id="db-sql-ag-tage-titel">AGs an zwei Tagen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Name und Wochentag der AGs ermittelt, die am Dienstag oder am Donnerstag stattfinden.</p>
+
+    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-ag-tage-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-ag-tage-sql" class="sql-editor" data-sql-editor data-answer="db-sql-ag-tage:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 8" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Name, Wochentag
+FROM AG
+WHERE Wochentag = &#39;Dienstag&#39; OR Wochentag = &#39;Donnerstag&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-geraete-pruefen" data-sql-task data-task-id="db-sql-geraete-pruefen" data-requires="NOT " aria-labelledby="db-sql-geraete-pruefen-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 9</p>
+    <h3 id="db-sql-geraete-pruefen-titel">Geräte überprüfen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Geraetenummer, Geraeteart und Zustand der Geräte ermittelt, deren Zustand nicht „einsatzbereit“ ist. Verwende NOT.</p>
+
+    <details class="sql-source" open><summary>Tabelle Geraet · 3 von 32 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Geraet" tabindex="0"><table><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Geraeteart</th><th scope="col">Hersteller</th><th scope="col">Anschaffungsjahr</th><th scope="col">Zustand</th><th scope="col">Ausleihbar</th></tr></thead><tbody>
+<tr><td>G001</td><td>Tablet</td><td>Nordbyte</td><td>2021</td><td>einsatzbereit</td><td>nein</td></tr>
+<tr><td>G002</td><td>Notebook</td><td>DataPlus</td><td>2022</td><td>in Wartung</td><td>ja</td></tr>
+<tr><td>G003</td><td>Dokumentenkamera</td><td>CompuTec</td><td>2023</td><td>defekt</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-geraete-pruefen-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-geraete-pruefen-sql" class="sql-editor" data-sql-editor data-answer="db-sql-geraete-pruefen:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 9" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Geraetenummer, Geraeteart, Zustand
+FROM Geraet
+WHERE NOT Zustand = &#39;einsatzbereit&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-abenteuer-verfuegbar" data-sql-task data-task-id="db-sql-abenteuer-verfuegbar" data-requires="" aria-labelledby="db-sql-abenteuer-verfuegbar-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 10</p>
+    <h3 id="db-sql-abenteuer-verfuegbar-titel">Abenteuer zum Ausleihen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Autor der verfügbaren Bücher aus der Kategorie Abenteuer ermittelt.</p>
+
+    <details class="sql-source" open><summary>Tabelle Buch · 3 von 240 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-abenteuer-verfuegbar-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-abenteuer-verfuegbar-sql" class="sql-editor" data-sql-editor data-answer="db-sql-abenteuer-verfuegbar:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 10" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Autor
 FROM Buch
-WHERE Kategorie = 'Sachbuch';</code></pre>
-    <textarea data-answer="extra-question" rows="2" aria-label="Antwort zu Zusatzaufgabe 2"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Zum Beispiel: „Welche Sachbücher gibt es in der Bibliothek? Gib ihren Titel und Autor an.“ Die Verfügbarkeit spielt bei dieser Abfrage keine Rolle.</p></details>
-  </aside>
-  <aside class="extra-task"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Bedeutung?</h3>
-    <p>Eine Tabelle enthält nur Abenteuerbücher. Alice lässt <code>WHERE Kategorie = 'Abenteuer'</code> weg und erhält trotzdem dieselben Titel. Begründe, warum die Bedingung nicht grundsätzlich überflüssig ist.</p>
-    <textarea data-answer="extra-condition" rows="2" aria-label="Antwort zu Zusatzaufgabe 3"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Sobald etwa ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Ohne Bedingung erscheint auch dessen Titel. Mit der Bedingung werden weiterhin nur Abenteuerbücher ausgewählt.</p></details>
-  </aside>
+WHERE Kategorie = &#39;Abenteuer&#39; AND Verfügbar = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-ag-neunte" data-sql-task data-task-id="db-sql-ag-neunte" data-requires="" aria-labelledby="db-sql-ag-neunte-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 11</p>
+    <h3 id="db-sql-ag-neunte-titel">Eine AG für die 9. Klasse</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Name und FreiePlaetze der AGs ermittelt, an denen ein Schüler der 9. Jahrgangsstufe teilnehmen kann und die noch freie Plätze haben. Der Mindestjahrgang darf höchstens 9, der Höchstjahrgang muss mindestens 9 sein.</p>
+
+    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-ag-neunte-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-ag-neunte-sql" class="sql-editor" data-sql-editor data-answer="db-sql-ag-neunte:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 11" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Name, FreiePlaetze
+FROM AG
+WHERE Mindestjahrgang &lt;= 9
+  AND Hoechstjahrgang &gt;= 9
+  AND FreiePlaetze &gt; 0;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-geraete-ausleihbar" data-sql-task data-task-id="db-sql-geraete-ausleihbar" data-requires="AND NOT " aria-labelledby="db-sql-geraete-ausleihbar-titel">
+    <p class="sql-task-group">Logische Verknüpfungen · Aufgabe 12</p>
+    <h3 id="db-sql-geraete-ausleihbar-titel">Ausleihbare Geräte</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Geraetenummer, Geraeteart und Anschaffungsjahr der ausleihbaren Geräte ermittelt, die nicht vor 2022 angeschafft wurden. Verwende AND und NOT.</p>
+
+    <details class="sql-source" open><summary>Tabelle Geraet · 3 von 32 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Geraet" tabindex="0"><table><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Geraeteart</th><th scope="col">Hersteller</th><th scope="col">Anschaffungsjahr</th><th scope="col">Zustand</th><th scope="col">Ausleihbar</th></tr></thead><tbody>
+<tr><td>G001</td><td>Tablet</td><td>Nordbyte</td><td>2021</td><td>einsatzbereit</td><td>nein</td></tr>
+<tr><td>G002</td><td>Notebook</td><td>DataPlus</td><td>2022</td><td>in Wartung</td><td>ja</td></tr>
+<tr><td>G003</td><td>Dokumentenkamera</td><td>CompuTec</td><td>2023</td><td>defekt</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-geraete-ausleihbar-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-geraete-ausleihbar-sql" class="sql-editor" data-sql-editor data-answer="db-sql-geraete-ausleihbar:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 12" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Geraetenummer, Geraeteart, Anschaffungsjahr
+FROM Geraet
+WHERE Ausleihbar = &#39;ja&#39; AND NOT Anschaffungsjahr &lt; 2022;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-buecher-klammern" data-sql-task data-task-id="db-sql-buecher-klammern" data-requires="" aria-labelledby="db-sql-buecher-klammern-titel">
+    <p class="sql-task-group">Bedingungen mit Klammern · Aufgabe 13</p>
+    <h3 id="db-sql-buecher-klammern-titel">Abenteuer oder Fantasy</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Autor der verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy ermittelt. Die Verfügbarkeit soll für beide Kategorien gelten.</p>
+
+    <details class="sql-source" open><summary>Tabelle Buch · 3 von 240 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-buecher-klammern-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-buecher-klammern-sql" class="sql-editor" data-sql-editor data-answer="db-sql-buecher-klammern:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 13" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Autor
+FROM Buch
+WHERE (Kategorie = &#39;Abenteuer&#39; OR Kategorie = &#39;Fantasy&#39;) AND Verfügbar = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-raeume-klammern" data-sql-task data-task-id="db-sql-raeume-klammern" data-requires="" aria-labelledby="db-sql-raeume-klammern-titel">
+    <p class="sql-task-group">Bedingungen mit Klammern · Aufgabe 14</p>
+    <h3 id="db-sql-raeume-klammern-titel">Räume in zwei Gebäuden</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Raumnummer, Gebaeude und Sitzplaetze der Räume im Hauptbau oder im Neubau ermittelt. In beiden Gebäuden sollen die Räume mindestens 28 Sitzplätze und einen Beamer haben.</p>
+
+    <details class="sql-source" open><summary>Tabelle Raum · 3 von 24 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">Raumnummer</th><th scope="col">Gebaeude</th><th scope="col">Stockwerk</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>H001</td><td>Hauptbau</td><td>0</td><td>30</td><td>ja</td></tr>
+<tr><td>H002</td><td>Hauptbau</td><td>0</td><td>24</td><td>ja</td></tr>
+<tr><td>H003</td><td>Hauptbau</td><td>0</td><td>32</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-raeume-klammern-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-raeume-klammern-sql" class="sql-editor" data-sql-editor data-answer="db-sql-raeume-klammern:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 14" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Raumnummer, Gebaeude, Sitzplaetze
+FROM Raum
+WHERE (Gebaeude = &#39;Hauptbau&#39; OR Gebaeude = &#39;Neubau&#39;) AND Sitzplaetze &gt;= 28 AND Beamer = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-ag-ausschliessen" data-sql-task data-task-id="db-sql-ag-ausschliessen" data-requires="NOT OR ( " aria-labelledby="db-sql-ag-ausschliessen-titel">
+    <p class="sql-task-group">Bedingungen mit Klammern · Aufgabe 15</p>
+    <h3 id="db-sql-ag-ausschliessen-titel">Zwei Tage ausschließen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Name, Wochentag und FreiePlaetze der AGs mit freien Plätzen ermittelt, die weder am Montag noch am Freitag stattfinden. Fasse die beiden ausgeschlossenen Tage mit OR zusammen und verneine diese Bedingung mit NOT.</p>
+
+    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-ag-ausschliessen-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-ag-ausschliessen-sql" class="sql-editor" data-sql-editor data-answer="db-sql-ag-ausschliessen:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 15" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Name, Wochentag, FreiePlaetze
+FROM AG
+WHERE NOT (Wochentag = &#39;Montag&#39; OR Wochentag = &#39;Freitag&#39;) AND FreiePlaetze &gt; 0;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-sql-geraete-klammern" data-sql-task data-task-id="db-sql-geraete-klammern" data-requires="( " aria-labelledby="db-sql-geraete-klammern-titel">
+    <p class="sql-task-group">Bedingungen mit Klammern · Aufgabe 16</p>
+    <h3 id="db-sql-geraete-klammern-titel">Geräte für ein Projekt</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Geraetenummer und Geraeteart der ausleihbaren Tablets oder Notebooks ermittelt. Die Geräte sollen ab 2023 angeschafft worden sein oder den Zustand „einsatzbereit“ haben. Gruppiere die Alternativen mit Klammern.</p>
+
+    <details class="sql-source" open><summary>Tabelle Geraet · 3 von 32 Datensätzen</summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Geraet" tabindex="0"><table><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Geraeteart</th><th scope="col">Hersteller</th><th scope="col">Anschaffungsjahr</th><th scope="col">Zustand</th><th scope="col">Ausleihbar</th></tr></thead><tbody>
+<tr><td>G001</td><td>Tablet</td><td>Nordbyte</td><td>2021</td><td>einsatzbereit</td><td>nein</td></tr>
+<tr><td>G002</td><td>Notebook</td><td>DataPlus</td><td>2022</td><td>in Wartung</td><td>ja</td></tr>
+<tr><td>G003</td><td>Dokumentenkamera</td><td>CompuTec</td><td>2023</td><td>defekt</td><td>nein</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-sql-geraete-klammern-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-sql-geraete-klammern-sql" class="sql-editor" data-sql-editor data-answer="db-sql-geraete-klammern:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 16" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Geraetenummer, Geraeteart
+FROM Geraet
+WHERE (Geraeteart = &#39;Tablet&#39; OR Geraeteart = &#39;Notebook&#39;)
+  AND (Anschaffungsjahr &gt;= 2023 OR Zustand = &#39;einsatzbereit&#39;)
+  AND Ausleihbar = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
 </section>
+
+
 <p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
-<noscript><p>Für die Auswahl der Ergebnistabellen und die automatische Rückmeldung benötigst du JavaScript. Texte, Tabellen und Zusatzlösungen bleiben lesbar.</p></noscript>
+<noscript><p>Für die Auswahl der Ergebnistabellen und die automatische Rückmeldung benötigst du JavaScript. Texte, Tabellen und Lösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">
           <a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a class="presentation-link" href="praesentation/">Präsentation</a>

@@ -1,0 +1,251 @@
+package generator
+
+import (
+	"crypto/sha256"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+
+	_ "modernc.org/sqlite"
+)
+
+// Aufgaben und Musterlösungen kommen aus den Autorenquellen. Die Lösung wird
+// aufklappbar angezeigt; für die Prüfung werden ihre Ergebnisse bereitgestellt.
+type sqlTask struct {
+	ID       string    `yaml:"id"`
+	Title    string    `yaml:"title"`
+	Table    string    `yaml:"table"`
+	Prompt   string    `yaml:"prompt"`
+	Note     string    `yaml:"note"`
+	Solution string    `yaml:"solution"`
+	Requires []string  `yaml:"requires"`
+	Number   int       `yaml:"-"`
+	Source   dataTable `yaml:"-"`
+	Preview  dataTable `yaml:"-"`
+}
+type sqlGroup struct {
+	Title string    `yaml:"title"`
+	Tasks []sqlTask `yaml:"tasks"`
+}
+type sqlExercises struct {
+	StartNumber int        `yaml:"start_number"`
+	Groups      []sqlGroup `yaml:"groups"`
+	DatabaseURL string     `yaml:"-"`
+	ChecksURL   string     `yaml:"-"`
+	WorkerURL   string     `yaml:"-"`
+}
+type sqlResult struct {
+	Columns []string `json:"columns"`
+	Values  [][]any  `json:"values"`
+}
+
+func prepareSQL(root string, doc *document) ([]outputFile, error) {
+	if doc.Metadata.SQLExercises == "" {
+		return nil, nil
+	}
+	if doc.Metadata.Type != "lesson" || len(doc.Data) == 0 {
+		return nil, fmt.Errorf("%s: SQL-Aufgaben benötigen eine Unterrichtsseite mit data", doc.Source)
+	}
+	filename := doc.Metadata.SQLExercises
+	if err := checkAsset(filepath.Join(root, "data"), filename, ".yaml"); err != nil {
+		return nil, err
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "data", filename))
+	if err != nil {
+		return nil, err
+	}
+	var exercises sqlExercises
+	if err := decodeYAML(raw, &exercises); err != nil {
+		return nil, fmt.Errorf("%s: %w", filename, err)
+	}
+	seen := make(map[string]bool)
+	number := exercises.StartNumber
+	if number < 1 || len(exercises.Groups) == 0 {
+		return nil, fmt.Errorf("%s: SQL-Aufgaben oder start_number fehlen", filename)
+	}
+	for gi := range exercises.Groups {
+		group := &exercises.Groups[gi]
+		if group.Title == "" || len(group.Tasks) == 0 {
+			return nil, fmt.Errorf("%s: leere Aufgabengruppe", filename)
+		}
+		for ti := range group.Tasks {
+			task := &group.Tasks[ti]
+			source, exists := doc.Data[task.Table]
+			if !idPattern.MatchString(task.ID) || seen[task.ID] || task.Title == "" || task.Prompt == "" || !exists {
+				return nil, fmt.Errorf("%s: ungültige oder doppelte SQL-Aufgabe %q", filename, task.ID)
+			}
+			if !strings.HasPrefix(strings.ToUpper(strings.TrimSpace(task.Solution)), "SELECT ") {
+				return nil, fmt.Errorf("%s: Musterlösung für %s muss eine SELECT-Abfrage sein", filename, task.ID)
+			}
+			for _, requirement := range task.Requires {
+				if !slices.Contains([]string{"NOT", "AND", "OR", "*", "("}, requirement) {
+					return nil, fmt.Errorf("%s: unbekannte SQL-Anforderung %q", filename, requirement)
+				}
+			}
+			seen[task.ID] = true
+			task.Number = number
+			task.Source = source
+			task.Preview = source
+			task.Preview.Rows = source.Rows[:min(3, len(source.Rows))]
+			number++
+		}
+	}
+	temporary, err := os.MkdirTemp("", "unterricht-sql-*")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(temporary)
+	databasePath := filepath.Join(temporary, "exercise.sqlite")
+	db, err := sql.Open("sqlite", databasePath)
+	if err != nil {
+		return nil, err
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if err := fillSQLDatabase(db, doc.Data); err != nil {
+		return nil, err
+	}
+	if _, err := db.Exec("PRAGMA query_only=ON"); err != nil {
+		return nil, err
+	}
+	checks := make(map[string]sqlResult)
+	for _, group := range exercises.Groups {
+		for _, task := range group.Tasks {
+			result, err := expectedSQLResult(db, task.Solution)
+			if err != nil {
+				return nil, fmt.Errorf("%s, Aufgabe %s: %w", filename, task.ID, err)
+			}
+			if len(result.Values) == 0 {
+				return nil, fmt.Errorf("%s: Musterlösung für %s liefert keine Datensätze", filename, task.ID)
+			}
+			checks[task.ID] = result
+		}
+	}
+	if err := db.Close(); err != nil {
+		return nil, err
+	}
+	database, err := os.ReadFile(databasePath)
+	if err != nil {
+		return nil, err
+	}
+	checkData, err := json.Marshal(checks)
+	if err != nil {
+		return nil, err
+	}
+	webDir := filepath.Join(root, "web")
+	rootURL, err := relativeDirectoryURL(doc.OutputDir, ".")
+	if err != nil {
+		return nil, err
+	}
+	databaseName := "data/" + doc.Metadata.ID + ".sqlite"
+	checksName := "data/" + doc.Metadata.ID + "-sql.json"
+	exercises.DatabaseURL = rootURL + versionedBytes(databaseName, database)
+	exercises.ChecksURL = rootURL + versionedBytes(checksName, checkData)
+	workerURL, err := assetVersions(webDir)("js/sql-worker.js")
+	if err != nil {
+		return nil, err
+	}
+	exercises.WorkerURL = rootURL + workerURL
+	for name, extension := range map[string]string{"vendor/sql.js-1.17.0/sql-wasm.js": ".js", "vendor/sql.js-1.17.0/sql-wasm.wasm": ".wasm"} {
+		if err := checkAsset(webDir, name, extension); err != nil {
+			return nil, err
+		}
+	}
+	doc.SQL = &exercises
+	return []outputFile{
+		{Filename: filepath.Join(webDir, filepath.FromSlash(databaseName)), Data: database},
+		{Filename: filepath.Join(webDir, filepath.FromSlash(checksName)), Data: checkData},
+	}, nil
+}
+
+func versionedBytes(name string, data []byte) string {
+	hash := sha256.Sum256(data)
+	return fmt.Sprintf("%s?v=%x", name, hash[:6])
+}
+func quoteIdentifier(name string) string { return `"` + strings.ReplaceAll(name, `"`, `""`) + `"` }
+
+// Explizite Typen verhindern lexikographische Zahlenvergleiche. Sortierte
+// Tabellen und feste Einfügereihenfolgen ergeben reproduzierbare Dateien.
+func fillSQLDatabase(db *sql.DB, tables map[string]dataTable) error {
+	names := make([]string, 0, len(tables))
+	for name := range tables {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, name := range names {
+		table := tables[name]
+		columns := make([]string, len(table.Columns))
+		placeholders := make([]string, len(table.Columns))
+		for i, column := range table.Columns {
+			kind := table.Types[column]
+			if kind == "" {
+				kind = "TEXT"
+			}
+			columns[i] = quoteIdentifier(column) + " " + kind + " NOT NULL"
+			placeholders[i] = "?"
+		}
+		if _, err = tx.Exec("CREATE TABLE " + quoteIdentifier(name) + " (" + strings.Join(columns, ",") + ") STRICT"); err != nil {
+			return err
+		}
+		insert, err := tx.Prepare("INSERT INTO " + quoteIdentifier(name) + " VALUES (" + strings.Join(placeholders, ",") + ")")
+		if err != nil {
+			return err
+		}
+		for rowIndex, row := range table.Rows {
+			values := make([]any, len(table.Columns))
+			for i, column := range table.Columns {
+				values[i] = row[column]
+				if table.Types[column] == "INTEGER" {
+					number, err := strconv.ParseInt(row[column], 10, 64)
+					if err != nil {
+						insert.Close()
+						return fmt.Errorf("%s, Zeile %d, %s: ganze Zahl erwartet", name, rowIndex+1, column)
+					}
+					values[i] = number
+				}
+			}
+			if _, err = insert.Exec(values...); err != nil {
+				insert.Close()
+				return err
+			}
+		}
+		if err := insert.Close(); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+func expectedSQLResult(db *sql.DB, query string) (sqlResult, error) {
+	rows, err := db.Query(query)
+	if err != nil {
+		return sqlResult{}, err
+	}
+	defer rows.Close()
+	columns, err := rows.Columns()
+	if err != nil {
+		return sqlResult{}, err
+	}
+	result := sqlResult{Columns: columns, Values: make([][]any, 0)}
+	for rows.Next() {
+		values := make([]any, len(columns))
+		targets := make([]any, len(columns))
+		for i := range values {
+			targets[i] = &values[i]
+		}
+		if err := rows.Scan(targets...); err != nil {
+			return result, err
+		}
+		result.Values = append(result.Values, values)
+	}
+	return result, rows.Err()
+}

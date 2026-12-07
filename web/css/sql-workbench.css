@@ -1,0 +1,61 @@
+.sql-task-navigation { padding: 1rem 1.25rem; margin-bottom: 1.75rem; background: var(--sidebar); border-radius: var(--radius); }
+.sql-task-navigation label { font-size: .8125rem; color: var(--muted); margin-bottom: .45rem; }
+.sql-task-navigation > div { display: flex; gap: .75rem; }
+.sql-task-navigation select { flex: 1; min-width: 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--page); color: var(--text); font: inherit; font-size: 1rem; }
+.sql-task-navigation button { min-width: 2.75rem; padding: .5rem; }
+.sql-task + .sql-task { margin-top: 2rem; }
+.sql-workbench[data-ready] .sql-task { margin-top: 0; }
+.sql-task-group { font-size: .8125rem; color: var(--muted); margin-bottom: .6rem; }
+.sql-task h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+.sql-prompt { max-width: none; }
+.sql-note { padding: .75rem 1rem; border-left: 3px solid #bca7d6; border-radius: 0 var(--radius) var(--radius) 0; background: var(--lavender); font-size: .9375rem; }
+.sql-source { margin: 1.5rem 0 1.4rem; }
+.sql-source summary { cursor: pointer; color: var(--muted); font-size: .875rem; width: fit-content; }
+.sql-source .table-scroll { max-height: 13rem; margin: .75rem 0; border: 1px solid var(--line); border-radius: .4rem; }
+.sql-source th { position: sticky; top: 0; z-index: 1; background: var(--sidebar); }
+.sql-source th, .sql-source td { padding: .5rem .75rem; white-space: nowrap; }
+.sql-code-editor { position: relative; border: 1px solid #b9bfce; border-radius: var(--radius); background: #fcfcfe; overflow: hidden; }
+.sql-code-editor:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sql-code-editor .sql-highlight, .sql-code-editor .sql-editor { margin: 0; border: 0; padding: 1rem; font: 1rem/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace; letter-spacing: normal; tab-size: 2; white-space: pre; overflow-wrap: normal; }
+.sql-code-editor .sql-editor { position: relative; min-height: 9.5rem; background: transparent; outline: none; border-radius: 0; }
+.sql-code-editor .sql-highlight { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sql-code-editor .sql-highlight code { display: block; width: max-content; min-width: 100%; padding: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; }
+.sql-code-editor.is-highlighted .sql-highlight { display: block; }
+.sql-code-editor.is-highlighted .sql-editor { color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--text); }
+.sql-code-editor.is-highlighted .sql-editor::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); }
+.sql-code-editor.is-highlighted .sql-editor::selection { background: #b9a2d466; }
+.sql-token-keyword { color: #73529c; }
+.sql-token-string { color: #267265; }
+.sql-token-number { color: #976121; }
+.sql-token-operator { color: #88603a; }
+.sql-token-comment { color: var(--muted); }
+.sql-solution { margin-top: 1.25rem; }
+.sql-solution summary { width: fit-content; color: var(--accent-hover); font-size: .9375rem; cursor: pointer; }
+.sql-solution pre { margin-top: .75rem; padding: 1rem; border-radius: var(--radius); background: var(--code); }
+.sql-solution code { font: 1rem/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace; color: var(--text); }
+.sql-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.sql-output { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .75rem; }
+.sql-output h4 { font-size: .875rem; font-weight: 550; margin: 0; color: var(--muted); }
+.sql-output .table-scroll { max-height: 24rem; margin: .65rem 0 0; border: 1px solid var(--line); border-radius: .4rem; }
+.sql-output table { min-width: 100%; width: max-content; max-width: none; }
+.sql-output th { position: sticky; top: 0; background: var(--sidebar); z-index: 1; }
+.sql-output td { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 30rem; }
+.sql-output th, .sql-output td { padding: .6rem .8rem; }
+.sql-null { color: var(--muted); font-style: italic; }
+.sql-task .work-feedback[data-result="error"] { color: #9c3d3d; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .sql-task-navigation { padding: .8rem; }
+  .sql-task-navigation > div { gap: .4rem; }
+  .sql-task-navigation select { font-size: .9rem; padding: .5rem; }
+}
+@media print {
+  .sql-task-navigation, .sql-actions, .sql-solution, .sql-task .work-feedback, .sql-code-editor .sql-highlight { display: none !important; }
+  .sql-code-editor.is-highlighted .sql-editor { color: var(--text); -webkit-text-fill-color: var(--text); }
+  .sql-workbench .sql-task[hidden] { display: block !important; }
+  .sql-workbench .sql-task { break-inside: avoid; margin-top: 1.5rem; }
+  .sql-output .table-scroll { max-height: none; overflow: visible; }
+}
+@media (forced-colors: active) {
+  .sql-code-editor .sql-highlight { display: none !important; }
+  .sql-code-editor.is-highlighted .sql-editor { color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}

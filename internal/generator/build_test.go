@@ -22,7 +22,7 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 17 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != 19 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
@@ -75,8 +75,8 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 18 {
-		t.Fatalf("18 Seiten erwartet, erhalten: %d", len(files))
+	if len(files) != 20 {
+		t.Fatalf("20 Dateien erwartet, erhalten: %d", len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{
@@ -194,7 +194,7 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 func exampleProject(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	for _, dir := range []string{"content", "templates", "data", "web/css", "web/js"} {
+	for _, dir := range []string{"content", "templates", "data", "web/css", "web/js", "web/vendor"} {
 		err := filepath.WalkDir(filepath.Join("../..", dir), func(file string, entry fs.DirEntry, err error) error {
 			if err != nil {
 				return err

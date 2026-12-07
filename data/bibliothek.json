@@ -1929,7 +1929,10 @@
         "Sprache": "Spanisch",
         "Verfügbar": "nein"
       }
-    ]
+    ],
+    "types": {
+      "BuchID": "INTEGER"
+    }
   },
   "Zeitschrift": {
     "columns": [
@@ -1975,6 +1978,605 @@
         "Thema": "Geografie",
         "Ausgabe": "11/2026"
       }
-    ]
+    ],
+    "types": {
+      "ZeitschriftID": "INTEGER"
+    }
+  },
+  "Raum": {
+    "columns": [
+      "Raumnummer",
+      "Gebaeude",
+      "Stockwerk",
+      "Sitzplaetze",
+      "Beamer"
+    ],
+    "rows": [
+      {
+        "Raumnummer": "H001",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "H002",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "24",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "H003",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "32",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "H101",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "28",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "H102",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "30",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "H103",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "26",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "H201",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "32",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "H202",
+        "Gebaeude": "Hauptbau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "20",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "N001",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "28",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "N002",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "N003",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "26",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "N101",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "24",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "N102",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "32",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "N103",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "28",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "N201",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "N202",
+        "Gebaeude": "Neubau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "22",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "A001",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "32",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "A002",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "0",
+        "Sitzplaetze": "28",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "A101",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "A102",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "1",
+        "Sitzplaetze": "24",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "A201",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "20",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "A202",
+        "Gebaeude": "Altbau",
+        "Stockwerk": "2",
+        "Sitzplaetze": "28",
+        "Beamer": "ja"
+      },
+      {
+        "Raumnummer": "S001",
+        "Gebaeude": "Sporttrakt",
+        "Stockwerk": "0",
+        "Sitzplaetze": "40",
+        "Beamer": "nein"
+      },
+      {
+        "Raumnummer": "S101",
+        "Gebaeude": "Sporttrakt",
+        "Stockwerk": "1",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      }
+    ],
+    "types": {
+      "Stockwerk": "INTEGER",
+      "Sitzplaetze": "INTEGER"
+    }
+  },
+  "AG": {
+    "columns": [
+      "Name",
+      "Wochentag",
+      "Mindestjahrgang",
+      "Hoechstjahrgang",
+      "FreiePlaetze"
+    ],
+    "rows": [
+      {
+        "Name": "Robotik",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "12",
+        "FreiePlaetze": "4"
+      },
+      {
+        "Name": "Schulchor",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "12"
+      },
+      {
+        "Name": "Theater",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "7",
+        "Hoechstjahrgang": "10",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Schach",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "6"
+      },
+      {
+        "Name": "Schulgarten",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "8",
+        "FreiePlaetze": "5"
+      },
+      {
+        "Name": "Schülerzeitung",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "3"
+      },
+      {
+        "Name": "Fußball",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "7",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Basketball",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "2"
+      },
+      {
+        "Name": "Fotografie",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "12",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Orchester",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "4"
+      },
+      {
+        "Name": "Umweltgruppe",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "6",
+        "Hoechstjahrgang": "10",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Programmieren",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "11",
+        "FreiePlaetze": "7"
+      },
+      {
+        "Name": "Töpfern",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "6",
+        "FreiePlaetze": "8"
+      },
+      {
+        "Name": "Debattieren",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "10",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "6"
+      },
+      {
+        "Name": "Technikteam",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "2"
+      },
+      {
+        "Name": "Brettspiele",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "9",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Spanisch",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "10",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "5"
+      },
+      {
+        "Name": "Laufgruppe",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "7",
+        "Hoechstjahrgang": "9",
+        "FreiePlaetze": "1"
+      }
+    ],
+    "types": {
+      "Mindestjahrgang": "INTEGER",
+      "Hoechstjahrgang": "INTEGER",
+      "FreiePlaetze": "INTEGER"
+    }
+  },
+  "Geraet": {
+    "columns": [
+      "Geraetenummer",
+      "Geraeteart",
+      "Hersteller",
+      "Anschaffungsjahr",
+      "Zustand",
+      "Ausleihbar"
+    ],
+    "rows": [
+      {
+        "Geraetenummer": "G001",
+        "Geraeteart": "Tablet",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2021",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G002",
+        "Geraeteart": "Notebook",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G003",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G004",
+        "Geraeteart": "Beamer",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2024",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G005",
+        "Geraeteart": "Tablet",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G006",
+        "Geraeteart": "Notebook",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2025",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G007",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G008",
+        "Geraeteart": "Beamer",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2021",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G009",
+        "Geraeteart": "Tablet",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G010",
+        "Geraeteart": "Notebook",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2024",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G011",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2020",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G012",
+        "Geraeteart": "Beamer",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G013",
+        "Geraeteart": "Tablet",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G014",
+        "Geraeteart": "Notebook",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2021",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G015",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G016",
+        "Geraeteart": "Beamer",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G017",
+        "Geraeteart": "Tablet",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2020",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G018",
+        "Geraeteart": "Notebook",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G019",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2025",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G020",
+        "Geraeteart": "Beamer",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G021",
+        "Geraeteart": "Tablet",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G022",
+        "Geraeteart": "Notebook",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G023",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2024",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G024",
+        "Geraeteart": "Beamer",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2020",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G025",
+        "Geraeteart": "Tablet",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2025",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G026",
+        "Geraeteart": "Notebook",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G027",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2021",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G028",
+        "Geraeteart": "Beamer",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2022",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G029",
+        "Geraeteart": "Tablet",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2024",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G030",
+        "Geraeteart": "Notebook",
+        "Hersteller": "CompuTec",
+        "Anschaffungsjahr": "2020",
+        "Zustand": "einsatzbereit",
+        "Ausleihbar": "ja"
+      },
+      {
+        "Geraetenummer": "G031",
+        "Geraeteart": "Dokumentenkamera",
+        "Hersteller": "Nordbyte",
+        "Anschaffungsjahr": "2023",
+        "Zustand": "in Wartung",
+        "Ausleihbar": "nein"
+      },
+      {
+        "Geraetenummer": "G032",
+        "Geraeteart": "Beamer",
+        "Hersteller": "DataPlus",
+        "Anschaffungsjahr": "2025",
+        "Zustand": "defekt",
+        "Ausleihbar": "nein"
+      }
+    ],
+    "types": {
+      "Anschaffungsjahr": "INTEGER"
+    }
   }
 }

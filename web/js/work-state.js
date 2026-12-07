@@ -8,6 +8,7 @@
   const key = `unterricht-web:${unit}:${role}:v2`;
   let state = { version: 2, unit, role, answers: {} };
   let available = true;
+  const boundFields = new WeakSet();
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved?.version === 2 && saved.unit === unit && saved.role === role &&
@@ -43,8 +44,10 @@
     set(name, value) { state.answers[name] = value; save(); },
     // Gemeinsames Datenformat auch für einen späteren Import/Export der Arbeit.
     export: () => JSON.stringify(state, null, 2),
-    bindFields() {
-      for (const field of document.querySelectorAll("[data-answer]")) {
+    bindFields(root = document) {
+      for (const field of root.querySelectorAll("[data-answer]")) {
+        if (boundFields.has(field)) continue;
+        boundFields.add(field);
         const name = field.dataset.answer;
         const saved = state.answers[name];
         if (field.type === "checkbox") {

@@ -17,6 +17,7 @@ import (
 type dataTable struct {
 	Columns []string            `json:"columns"`
 	Rows    []map[string]string `json:"rows"`
+	Types   map[string]string   `json:"types,omitempty"` // Ohne Angabe: TEXT; Zahlen explizit als INTEGER.
 }
 
 func readData(dataDir, filename string) (map[string]dataTable, error) {
@@ -65,6 +66,11 @@ func readData(dataDir, filename string) (map[string]dataTable, error) {
 				if _, ok := row[column]; !ok {
 					return nil, fmt.Errorf("%s, %s, Zeile %d: Spalte %q fehlt", filename, name, i+1, column)
 				}
+			}
+		}
+		for column, kind := range table.Types {
+			if !seen[column] || (kind != "TEXT" && kind != "INTEGER") {
+				return nil, fmt.Errorf("%s, %s: ungültiger SQL-Typ für Spalte %q", filename, name, column)
 			}
 		}
 	}

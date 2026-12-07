@@ -1,0 +1,112 @@
+start_number: 5
+groups:
+  - title: Einfache Abfragen
+    tasks:
+      - id: db-sql-buchtitel
+        title: Buchtitel
+        table: Buch
+        prompt: Gib eine SQL-Abfrage an, die die Titel aller Bücher ermittelt.
+        solution: |-
+          SELECT Titel
+          FROM Buch;
+      - id: db-sql-alle-zeitschriften
+        title: Alle Angaben zu Zeitschriften
+        requires: ["*"]
+        table: Zeitschrift
+        prompt: Gib eine SQL-Abfrage an, die alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.
+        note: Das Sternchen in SELECT * steht für alle Spalten einer Tabelle.
+        solution: |-
+          SELECT *
+          FROM Zeitschrift;
+  - title: Logische Verknüpfungen
+    tasks:
+      - id: db-sql-raum-beamer
+        title: Räume für eine Klasse
+        table: Raum
+        prompt: Gib eine SQL-Abfrage an, die Raumnummer und Sitzplaetze der Räume mit mindestens 28 Sitzplätzen und einem Beamer ermittelt.
+        solution: |-
+          SELECT Raumnummer, Sitzplaetze
+          FROM Raum
+          WHERE Sitzplaetze >= 28 AND Beamer = 'ja';
+      - id: db-sql-ag-tage
+        title: AGs an zwei Tagen
+        table: AG
+        prompt: Gib eine SQL-Abfrage an, die Name und Wochentag der AGs ermittelt, die am Dienstag oder am Donnerstag stattfinden.
+        solution: |-
+          SELECT Name, Wochentag
+          FROM AG
+          WHERE Wochentag = 'Dienstag' OR Wochentag = 'Donnerstag';
+      - id: db-sql-geraete-pruefen
+        title: Geräte überprüfen
+        requires: [NOT]
+        table: Geraet
+        prompt: Gib eine SQL-Abfrage an, die Geraetenummer, Geraeteart und Zustand der Geräte ermittelt, deren Zustand nicht „einsatzbereit“ ist. Verwende NOT.
+        solution: |-
+          SELECT Geraetenummer, Geraeteart, Zustand
+          FROM Geraet
+          WHERE NOT Zustand = 'einsatzbereit';
+      - id: db-sql-abenteuer-verfuegbar
+        title: Abenteuer zum Ausleihen
+        table: Buch
+        prompt: Gib eine SQL-Abfrage an, die Titel und Autor der verfügbaren Bücher aus der Kategorie Abenteuer ermittelt.
+        solution: |-
+          SELECT Titel, Autor
+          FROM Buch
+          WHERE Kategorie = 'Abenteuer' AND Verfügbar = 'ja';
+      - id: db-sql-ag-neunte
+        title: Eine AG für die 9. Klasse
+        table: AG
+        prompt: Gib eine SQL-Abfrage an, die Name und FreiePlaetze der AGs ermittelt, an denen ein Schüler der 9. Jahrgangsstufe teilnehmen kann und die noch freie Plätze haben. Der Mindestjahrgang darf höchstens 9, der Höchstjahrgang muss mindestens 9 sein.
+        solution: |-
+          SELECT Name, FreiePlaetze
+          FROM AG
+          WHERE Mindestjahrgang <= 9
+            AND Hoechstjahrgang >= 9
+            AND FreiePlaetze > 0;
+      - id: db-sql-geraete-ausleihbar
+        title: Ausleihbare Geräte
+        requires: [AND, NOT]
+        table: Geraet
+        prompt: Gib eine SQL-Abfrage an, die Geraetenummer, Geraeteart und Anschaffungsjahr der ausleihbaren Geräte ermittelt, die nicht vor 2022 angeschafft wurden. Verwende AND und NOT.
+        solution: |-
+          SELECT Geraetenummer, Geraeteart, Anschaffungsjahr
+          FROM Geraet
+          WHERE Ausleihbar = 'ja' AND NOT Anschaffungsjahr < 2022;
+  - title: Bedingungen mit Klammern
+    tasks:
+      - id: db-sql-buecher-klammern
+        title: Abenteuer oder Fantasy
+        table: Buch
+        prompt: Gib eine SQL-Abfrage an, die Titel und Autor der verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy ermittelt. Die Verfügbarkeit soll für beide Kategorien gelten.
+        solution: |-
+          SELECT Titel, Autor
+          FROM Buch
+          WHERE (Kategorie = 'Abenteuer' OR Kategorie = 'Fantasy') AND Verfügbar = 'ja';
+      - id: db-sql-raeume-klammern
+        title: Räume in zwei Gebäuden
+        table: Raum
+        prompt: Gib eine SQL-Abfrage an, die Raumnummer, Gebaeude und Sitzplaetze der Räume im Hauptbau oder im Neubau ermittelt. In beiden Gebäuden sollen die Räume mindestens 28 Sitzplätze und einen Beamer haben.
+        solution: |-
+          SELECT Raumnummer, Gebaeude, Sitzplaetze
+          FROM Raum
+          WHERE (Gebaeude = 'Hauptbau' OR Gebaeude = 'Neubau') AND Sitzplaetze >= 28 AND Beamer = 'ja';
+      - id: db-sql-ag-ausschliessen
+        title: Zwei Tage ausschließen
+        requires: [NOT, OR, "("]
+        table: AG
+        prompt: Gib eine SQL-Abfrage an, die Name, Wochentag und FreiePlaetze der AGs mit freien Plätzen ermittelt, die weder am Montag noch am Freitag stattfinden. Fasse die beiden ausgeschlossenen Tage mit OR zusammen und verneine diese Bedingung mit NOT.
+        solution: |-
+          SELECT Name, Wochentag, FreiePlaetze
+          FROM AG
+          WHERE NOT (Wochentag = 'Montag' OR Wochentag = 'Freitag') AND FreiePlaetze > 0;
+      - id: db-sql-geraete-klammern
+        title: Geräte für ein Projekt
+        requires: ["("]
+        table: Geraet
+        prompt: Gib eine SQL-Abfrage an, die Geraetenummer und Geraeteart der ausleihbaren Tablets oder Notebooks ermittelt. Die Geräte sollen ab 2023 angeschafft worden sein oder den Zustand „einsatzbereit“ haben. Gruppiere die Alternativen mit Klammern.
+        solution: |-
+          SELECT Geraetenummer, Geraeteart
+          FROM Geraet
+          WHERE (Geraeteart = 'Tablet' OR Geraeteart = 'Notebook')
+            AND (Anschaffungsjahr >= 2023 OR Zustand = 'einsatzbereit')
+            AND Ausleihbar = 'ja';

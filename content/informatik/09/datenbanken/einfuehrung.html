@@ -10,23 +10,27 @@ order: 10
 context: Datenbanken
 theory: db-grundlagen
 data: bibliothek.json
+sql_exercises: datenbanken-sql.yaml
 styles:
   - css/lesson-work.css
   - css/sql-meaning.css
   - css/order-task.css
   - css/library-catalog.css
+  - css/sql-workbench.css
 scripts:
   - js/work-state.js
   - js/lesson-work.js
   - js/order-task.js
   - js/library-catalog.js
+  - js/sql-highlight.js
+  - js/sql-workbench.js
 navigation:
   - {id: einstieg, label: Einstieg}
   - {id: zeilen, label: Aufgabe 1}
   - {id: reihenfolge, label: Aufgabe 2}
   - {id: festhalten, label: Aufgabe 3}
   - {id: filterablauf, label: Aufgabe 4}
-  - {id: zusatzaufgaben, label: Zusatzaufgaben}
+  - {id: sql-uebungen, label: SQL-Übungen}
 ---
 
 <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -93,27 +97,7 @@ navigation:
   </div>
 </section>
 
-<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
-  <p class="task-label">Zur Erarbeitung</p>
-  <h2 id="zusatzaufgaben-titel">Zusatzaufgaben</h2>
-  <aside class="extra-task"><h3>Zusatzaufgabe 1 · Alle Spalten</h3>
-    <p><code>SELECT *</code> wählt alle Spalten. Ersetze in der Abfrage aus Aufgabe 1 <code>SELECT Titel, Autor</code> durch <code>SELECT *</code>. Beschreibe, was sich an der Ergebnistabelle ändert und was gleich bleibt.</p>
-    <textarea data-answer="extra-star-buch" rows="2" aria-label="Antwort zu Zusatzaufgabe 1"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Alle Spalten der Tabelle <code>Buch</code> erscheinen im Ergebnis. Im gezeigten Ausschnitt kommen <code>BuchID</code> und <code>Kategorie</code> hinzu. Dieselben beiden Abenteuerbücher bleiben ausgewählt, weil sich die Bedingung nicht geändert hat.</p></details>
-  </aside>
-  <aside class="extra-task"><h3>Zusatzaufgabe 2 · Eine passende Frage</h3>
-    <p>Formuliere eine Frage in Alltagssprache, die mit dieser Abfrage beantwortet wird.</p>
-    <pre class="work-query"><code>SELECT Titel, Autor
-FROM Buch
-WHERE Kategorie = 'Sachbuch';</code></pre>
-    <textarea data-answer="extra-question" rows="2" aria-label="Antwort zu Zusatzaufgabe 2"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Zum Beispiel: „Welche Sachbücher gibt es in der Bibliothek? Gib ihren Titel und Autor an.“ Die Verfügbarkeit spielt bei dieser Abfrage keine Rolle.</p></details>
-  </aside>
-  <aside class="extra-task"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Bedeutung?</h3>
-    <p>Eine Tabelle enthält nur Abenteuerbücher. Alice lässt <code>WHERE Kategorie = 'Abenteuer'</code> weg und erhält trotzdem dieselben Titel. Begründe, warum die Bedingung nicht grundsätzlich überflüssig ist.</p>
-    <textarea data-answer="extra-condition" rows="2" aria-label="Antwort zu Zusatzaufgabe 3"></textarea>
-    <details><summary>Lösung anzeigen</summary><p>Sobald etwa ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Ohne Bedingung erscheint auch dessen Titel. Mit der Bedingung werden weiterhin nur Abenteuerbücher ausgewählt.</p></details>
-  </aside>
-</section>
+{{ template "components/sql-exercises" . }}
+
 <p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
-<noscript><p>Für die Auswahl der Ergebnistabellen und die automatische Rückmeldung benötigst du JavaScript. Texte, Tabellen und Zusatzlösungen bleiben lesbar.</p></noscript>
+<noscript><p>Für die Auswahl der Ergebnistabellen und die automatische Rückmeldung benötigst du JavaScript. Texte, Tabellen und Lösungen bleiben lesbar.</p></noscript>
