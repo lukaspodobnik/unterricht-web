@@ -1,0 +1,65 @@
+---
+id: db-einfuehrung
+type: lesson
+title: Einführung in Datenbanken
+description: Aufgaben zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.
+summary: Grundbegriffe, Tabellen und eine erste SQL-Abfrage.
+course: informatik-09-ntg
+area: datenbanken
+order: 10
+context: Datenbanken
+theory: db-grundlagen
+scripts:
+  - js/lesson-preview.js
+navigation:
+  - {id: aufgabe, label: '1 · Tabellen lesen'}
+  - {id: verwalten, label: '2 · Daten und Software'}
+  - {id: abfragen, label: '3 · Abfragen'}
+  - {id: zusatzaufgaben, label: Zusatzaufgaben}
+---
+
+<section id="aufgabe" class="lesson-section" data-task-id="db-tabellenbegriffe" aria-labelledby="aufgabe-titel">
+  <p class="task-label">Aufgabe 1</p><div class="section-heading"><h2 id="aufgabe-titel">Tabellen lesen</h2><a href="{{ pageURL "db-grundlagen" }}#tabellen">Theorie: Tabellen und Begriffe</a></div>
+  <p>Die Tabelle <code>Buch</code> enthält einen Ausschnitt aus dem Bestand einer Schulbibliothek. Ordne den drei Beispielen unter der Tabelle jeweils den passenden Fachbegriff zu.</p>
+  <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><caption>Tabelle Buch</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr></thead><tbody><tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr><tr><td>102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr><tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr><tr><td>104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr></tbody></table></div>
+  <form class="task-form" data-quiz data-success="Die Zuordnung stimmt: Ein Datensatz umfasst eine ganze Zeile. Titel ist ein Attribut, Abenteuer ein konkreter Attributwert." data-retry="Prüfe die Zuordnung noch einmal: Unterscheide die ganze Zeile, die Eigenschaft einer Spalte und einen einzelnen Wert.">
+    <fieldset><legend>Ordne die Beispiele zu.</legend><div class="choice-grid">
+      <label for="begriff-zeile">Alle Angaben zum Buch mit BuchID 103<select id="begriff-zeile" data-answer="begriff-zeile" data-correct="datensatz" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+      <label for="begriff-spalte">Die Eigenschaft Titel<select id="begriff-spalte" data-answer="begriff-spalte" data-correct="attribut" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+      <label for="begriff-wert">Der Wert Abenteuer<select id="begriff-wert" data-answer="begriff-wert" data-correct="attributwert" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+    </div></fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
+  <div class="task-note"><label for="db-tabellenbegriffe-antwort">Deine Notiz</label><textarea id="db-tabellenbegriffe-antwort" data-answer="db-tabellenbegriffe-antwort" rows="3" placeholder="Ein Beispiel oder eine offene Frage …"></textarea><p class="field-hint">Optional. Deine Notiz erscheint auch in der Sicherung.</p></div>
+</section>
+<section id="verwalten" class="lesson-section" data-task-id="db-systembestandteile" aria-labelledby="verwalten-titel">
+  <p class="task-label">Aufgabe 2</p><div class="section-heading"><h2 id="verwalten-titel">Daten und Software unterscheiden</h2><a href="{{ pageURL "db-grundlagen" }}#daten-verwalten">Theorie: Datenbanksystem</a></div>
+  <p>Alice ergänzt im Bibliotheksprogramm ein neues Buch. Die Angaben werden dauerhaft gespeichert. Bob sucht anschließend nach dem Titel.</p>
+  <form class="task-form" data-quiz data-success="Richtig. Die Datenbank enthält die gespeicherten Daten. Das DBMS ist die Software, die diese Daten verwaltet. Das Bibliotheksprogramm greift darauf zu." data-retry="Achte auf den Unterschied zwischen den gespeicherten Daten und der Software, die sie verwaltet.">
+    <fieldset><legend>Wähle die zutreffende Aussage aus.</legend>
+      <label class="choice"><input type="radio" name="system" value="data" data-answer="system-data" data-correct="false" required>Das DBMS ist die Sammlung der gespeicherten Buchangaben.</label>
+      <label class="choice"><input type="radio" name="system" value="software" data-answer="system-software" data-correct="true">Das DBMS verwaltet die Daten und bearbeitet Anfragen an die Datenbank.</label>
+      <label class="choice"><input type="radio" name="system" value="window" data-answer="system-window" data-correct="false">Die Datenbank besteht nur aus den gerade sichtbaren Suchergebnissen.</label>
+    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
+</section>
+<section id="abfragen" class="lesson-section" data-task-id="db-abfrageergebnis" aria-labelledby="abfragen-titel">
+  <p class="task-label">Aufgabe 3</p><div class="section-heading"><h2 id="abfragen-titel">Eine Abfrage nachvollziehen</h2><a href="{{ pageURL "db-grundlagen" }}#sql">Theorie: SQL Schritt für Schritt</a></div>
+  <p>Bestimme für die Tabelle <code>Buch</code> aus Aufgabe 1 die Ergebnistabelle dieser Abfrage. Wähle alle Titel aus, die im Ergebnis erscheinen.</p>
+  <figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch
+<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure>
+  <form class="task-form" data-quiz data-success="Das Ergebnis stimmt: Beide Abenteuerbücher werden ausgegeben. Ihre Verfügbarkeit wird in dieser Abfrage nicht geprüft." data-retry="Prüfe nur die Kategorie. Die Bedingung lautet Abenteuer; ob ein Buch verfügbar ist, spielt hier keine Rolle.">
+    <fieldset><legend>Welche Titel erscheinen im Ergebnis?</legend>
+    <label class="choice"><input type="checkbox" data-answer="ergebnis-101" data-correct="true">Die Insel hinter dem Nebel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-102" data-correct="false">Unser Sonnensystem</label><label class="choice"><input type="checkbox" data-answer="ergebnis-103" data-correct="true">Ein Sommer voller Rätsel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-104" data-correct="false">Wie Computer denken</label>
+    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
+  <details class="hint"><summary>Hinweis anzeigen</summary><p><code>WHERE</code> wählt passende Datensätze aus. <code>SELECT Titel</code> legt fest, welche Spalte angezeigt wird.</p></details>
+</section>
+<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
+  <h2 id="zusatzaufgaben-titel">Zusatzaufgaben</h2>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 1 · Gleicher Titel, anderes Buch</h3><p>Zwei Bücher tragen denselben Titel. Begründe, warum der Titel allein dann nicht genügt, um ein bestimmtes Buch eindeutig auszuwählen. Schlage eine geeignete zusätzliche Angabe vor.</p><details><summary>Lösung anzeigen</summary><p>Mit dem Titel könnten beide Bücher gemeint sein. Eine eindeutige BuchID unterscheidet die erfassten Bücher auch dann, wenn ihr Titel gleich ist. Auch der Autor allein würde die Eindeutigkeit nicht allgemein garantieren.</p></details></aside>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 2 · Ein Fenster wird geschlossen</h3><p>Alice schließt das Bibliotheksprogramm. Bob behauptet: „Damit ist auch die Datenbank weg.“ Beurteile seine Aussage.</p><details><summary>Lösung anzeigen</summary><p>Bobs Aussage ist falsch: Das Schließen des Programmfensters löscht die dauerhaft gespeicherten Daten nicht. Wenn Alice das Programm erneut öffnet, kann es wieder auf die Daten zugreifen. Ob das DBMS dabei weiterläuft, hängt vom Aufbau des Systems ab.</p></details></aside>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Abfrage?</h3><p>Auf einer zweiten Tabelle stehen ausschließlich Abenteuerbücher. Eine Abfrage mit der Bedingung Kategorie = &#39;Abenteuer&#39; und eine Abfrage ohne WHERE liefern dort dieselben Titel. Begründe, warum die Abfragen trotzdem nicht allgemein dasselbe bewirken.</p><details><summary>Lösung anzeigen</summary><p>Sobald beispielsweise ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Die Abfrage ohne WHERE gibt auch dessen Titel aus. Die Abfrage mit der Bedingung berücksichtigt weiterhin nur Abenteuerbücher. Gleiche Ergebnisse auf einem einzelnen Datenbestand beweisen daher keine allgemeine Gleichwertigkeit.</p></details></aside>
+</section>
+<p class="storage-note" data-storage-note role="status"></p>
+<noscript><p class="prototype-noscript">Für die automatische Prüfung und das Speichern deiner Eingaben benötigst du JavaScript. Zusatzlösungen und Theorie sind auch ohne JavaScript zugänglich.</p></noscript>

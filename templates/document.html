@@ -4,17 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ .Description }}">
-    <title>{{ .Title }} · unterricht-web</title>
+    <title>{{ .Title }}{{ if eq .Type "theory" }} · Theorie{{ end }} · unterricht-web</title>
     <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+    <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+    {{- range .Styles }}
+    <link rel="stylesheet" href="{{ $.RootPath }}{{ . }}">
+    {{- end }}
     {{- range .Scripts }}
     <script src="{{ $.RootPath }}{{ . }}" defer></script>
     {{- end }}
   </head>
-  <body>
+  <body class="preview-page{{ if eq .Type "theory" }} reading-page theory-page{{ else if eq .Type "summary" }} summary-sheet{{ end }}">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
     <div class="page-layout">
-      <aside class="sidebar" aria-label="Navigation der Unterrichtseinheit">
+      <aside class="sidebar" aria-label="Seitennavigation">
         <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
           <span>unterricht<span class="brand-suffix">-web</span></span>
         </a>
@@ -23,6 +27,9 @@
           <ul class="site-links">
             <li><a href="{{ .Course.YearURL }}">Jahrgang wechseln</a></li>
             <li><a href="{{ .Course.URL }}">{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+            {{- if .TheoryOverviewURL }}
+            <li><a href="{{ .TheoryOverviewURL }}">Theorieübersicht</a></li>
+            {{- end }}
           </ul>
         </nav>
 
@@ -38,10 +45,25 @@
         {{- end }}
       </aside>
 
-      <main id="inhalt" class="page-content" data-unit-id="{{ .ID }}" tabindex="-1">
+      <main id="inhalt" class="page-content" data-page-id="{{ .ID }}"{{ with .UnitID }} data-unit-id="{{ . }}"{{ end }} tabindex="-1">
         <header class="page-header">
+          {{- with .Context }}<p class="page-context">{{ . }}</p>{{ end }}
           <h1>{{ .Title }}</h1>
+          {{- if .Views }}
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            {{- range .Views }}
+            <a href="{{ .URL }}"{{ if .Current }} aria-current="page"{{ end }}{{ if .Summary }} class="summary-link"{{ end }}>{{ .Label }}</a>
+            {{- end }}
+          </nav>
+          {{- end }}
         </header>
+
+        {{- if and (eq .Type "theory") .Navigation }}
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol>{{ range .Navigation }}<li><a href="#{{ .ID }}">{{ .Label }}</a></li>{{ end }}</ol>
+        </details>
+        {{- end }}
 
         {{ .Content }}
 

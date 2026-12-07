@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Theorie zu {{ .Course.Title }}: Erklärungen und Beispiele.">
+  <title>{{ .Course.Title }} · Theorie · unterricht-web</title>
+  <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+  <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+</head>
+<body class="preview-page">
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite"><span>unterricht<span class="brand-suffix">-web</span></span></a>
+      <nav class="site-navigation" aria-label="Hauptnavigation"><ul class="site-links">
+        <li><a href="{{ .YearURL }}">Jahrgang wechseln</a></li>
+        <li><a href="{{ .CourseURL }}">{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+        <li><a href="./" aria-current="page">Theorieübersicht</a></li>
+      </ul></nav>
+      <nav class="section-navigation" aria-label="Auf dieser Seite"><p class="nav-title">Auf dieser Seite</p><ol class="section-links">
+        {{- range .Areas }}<li><a href="#{{ .Area.ID }}">{{ .Area.NavigationLabel }}</a></li>{{ end }}
+      </ol></nav>
+    </aside>
+    <main id="inhalt" class="page-content" tabindex="-1">
+      <header class="page-header">
+        {{- with .Course.Subtitle }}<p class="page-context">{{ . }}</p>{{ end }}
+        <h1>{{ .Course.Title }}</h1>
+        <nav class="view-navigation" aria-label="Kursansicht"><a href="{{ .CourseURL }}">Unterrichtseinheiten</a><a href="./" aria-current="page">Theorie</a></nav>
+      </header>
+      {{- range .Areas }}
+      <section id="{{ .Area.ID }}" class="catalog-section curriculum-section" aria-labelledby="{{ .Area.ID }}-titel">
+        <p class="area-label">Lernbereich {{ .Area.Number }}</p><h2 id="{{ .Area.ID }}-titel">{{ .Area.Title }}</h2>
+        {{- range .Lessons }}
+        <a class="unit-link" href="{{ .URL }}"><div class="unit-copy"><h3>{{ .Title }}</h3>{{ with .Summary }}<p>{{ . }}</p>{{ end }}</div></a>
+        {{- if .Navigation }}
+        <ol class="chapter-list">
+          {{ $url := .URL }}{{ range $index, $item := .Navigation }}<li><a href="{{ $url }}#{{ .ID }}"><span class="chapter-number">{{ chapterNumber $index }}</span><strong>{{ .Label }}</strong><span aria-hidden="true">→</span></a></li>{{ end }}
+        </ol>
+        {{- end }}
+        {{- end }}
+      </section>
+      {{- end }}
+      <footer class="page-footer"><a href="{{ .CourseURL }}">Zur Übersicht {{ .Course.Title }}</a><a href="#inhalt">Zum Anfang</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+---
+id: db-grundlagen
+type: theory
+title: Einführung in Datenbanken
+description: 'Bücherdaten mit SQL untersuchen: Tabellenbegriffe, SELECT, FROM, WHERE, logische Verknüpfungen und der Aufbau eines Datenbanksystems.'
+summary: Tabellen, SQL-Abfragen und der Aufbau eines Datenbanksystems.
+course: informatik-09-ntg
+area: datenbanken
+order: 10
+context: Theorie · Datenbanken
+data: bibliothek.json
+styles:
+  - css/database-theory.css
+scripts:
+  - js/database-theory.js
+navigation:
+  - {id: ausgangsfrage, label: Bücher gezielt finden}
+  - {id: tabellen, label: Relationale Datenbanken}
+  - {id: sql, label: Daten mit SQL auswählen}
+  - {id: daten-verwalten, label: Das Datenbanksystem}
+---
+
+<section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
+        <p class="task-label">01 · Ausgangsfrage</p>
+        <h2 id="ausgangsfrage-titel">Bücher gezielt finden</h2>
+        <p>Eine Schulbibliothek speichert ihren Bestand in Tabellen. In <code>Buch</code> stehen die Angaben zu {{ len .Data.Buch.Rows }} Büchern. Die Tabelle <code>Zeitschrift</code> enthält unabhängig davon die vorhandenen Zeitschriften.</p>
+        <blockquote class="opening-question">Welche verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy sind nicht auf Englisch verfasst? Gib Titel und Autor an.</blockquote>
+        <div class="catalog-browser">
+          <div class="catalog-controls" role="group" aria-label="Tabelle im Bibliotheksbestand" hidden>
+            <button type="button" class="secondary-button" data-catalog="books" aria-pressed="true" aria-controls="catalog-books">Buch <span>{{ len .Data.Buch.Rows }}</span></button>
+            <button type="button" class="secondary-button" data-catalog="magazines" aria-pressed="false" aria-controls="catalog-magazines">Zeitschrift <span>{{ len .Data.Zeitschrift.Rows }}</span></button>
+          </div>
+          <div id="catalog-books" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Buch, {{ len .Data.Buch.Rows }} Datensätze, scrollbar" tabindex="0">
+<table data-books><caption>Tabelle Buch · {{ len .Data.Buch.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Buch }}</table>
+          </div>
+          <div id="catalog-magazines" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, {{ len .Data.Zeitschrift.Rows }} Datensätze, scrollbar" tabindex="0">
+<table data-magazines><caption>Tabelle Zeitschrift · {{ len .Data.Zeitschrift.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table>
+          </div>
+        </div>
+        <p>Die passenden Bücher einzeln herauszusuchen, ist aufwendig. Das muss auch besser gehen!</p>
+
+      </section>
+
+      <section id="tabellen" class="lesson-section" aria-labelledby="tabellen-titel">
+        <p class="task-label">02 · Relationale Datenbanken</p>
+        <h2 id="tabellen-titel">Relationale Datenbanken</h2>
+        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Die Tabellen <code>Buch</code> und <code>Zeitschrift</code> unserer Schulbibliothek gehören zu einer solchen Datenbank. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
+        <dl class="concept-list">
+          <div><dt>Datensatz</dt><dd>Die zusammengehörigen Angaben einer <strong>Zeile</strong>.</dd></div>
+          <div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine <strong>Spalte</strong>.</dd></div>
+          <div><dt>Attributwert</dt><dd>Der Wert eines Attributs in einem bestimmten Datensatz.</dd></div>
+        </dl>
+        <div class="term-controls" role="group" aria-label="Begriff in der Tabelle hervorheben" hidden>
+          <button type="button" class="secondary-button" data-term="record" aria-pressed="false">Datensatz</button>
+          <button type="button" class="secondary-button" data-term="attribute" aria-pressed="false">Attribut</button>
+          <button type="button" class="secondary-button" data-term="value" aria-pressed="false">Attributwert</button>
+        </div>
+        <div class="table-scroll book-table" role="region" aria-label="Ausschnitt aus Buch, horizontal scrollbar" tabindex="0">
+<table id="buechertabelle" data-term-table><caption>Buch · Ausschnitt</caption>{{ template "components/table-content" (table .Data.Buch "" 3) }}</table>
+        </div>
+        <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
+      </section>
+
+      <section id="sql" class="lesson-section" aria-labelledby="sql-titel">
+        <p class="task-label">03 · SQL</p>
+        <h2 id="sql-titel">Daten gezielt auswählen</h2>
+        <p>Aus der Tabellenkalkulation kennst du Funktionen: Sie verarbeiten eine Eingabe und liefern eine Ausgabe. Für unsere Suche brauchen wir eine Funktion, die aus einer Tabelle die gesuchten Angaben auswählt und als neue Tabelle zurückgibt. Diesen Vorgang nennen wir eine <strong>Abfrage</strong>, die Ausgabe eine <strong>Ergebnistabelle</strong>.</p>
+        <figure class="data-flow" aria-label="Ausgangstabelle, Abfrage als Funktion, Ergebnistabelle">
+          <div><strong>Ausgangstabelle</strong></div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-operation"><strong>Abfrage</strong><span>Funktion</span></div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div><strong>Ergebnistabelle</strong></div>
+        </figure>
+        <p>Mit <strong>SQL</strong> (<span lang="en">Structured Query Language</span>) formulieren wir solche Abfragen. Dabei legen wir fest, welche Tabelle, Zeilen und Spalten wir benötigen.</p>
+        <dl class="sql-meaning" aria-label="Bedeutung der SQL-Bestandteile">
+          <div><dt><code>SELECT</code></dt><dd>Welche <strong>Spalten</strong> sollen im Ergebnis stehen? <span class="sql-short-note"><code>SELECT *</code> wählt alle Spalten.</span></dd></div>
+          <div><dt><code>FROM</code></dt><dd>Aus welcher <strong>Tabelle</strong> stammen die Daten?</dd></div>
+          <div><dt><code>WHERE</code></dt><dd>Welche <strong>Zeilen</strong> erfüllen die Bedingung?</dd></div>
+        </dl>
+        <p>Geschrieben wird die Abfrage in der Reihenfolge <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>. Die <strong>logische Abarbeitung</strong> hat eine andere Reihenfolge: <code>FROM</code> → <code>WHERE</code> → <code>SELECT</code>.</p>
+        <div id="sql-demo" class="sql-demo" data-sql-demo>
+          <div class="demo-choice" hidden>
+            <label for="query-choice">Beispielabfrage</label>
+            <select id="query-choice" data-query-choice aria-describedby="query-preview-note">
+              <option value="all" selected>Alle Buchtitel</option>
+              <option value="adventure">Nur Abenteuerbücher</option>
+              <option value="magazines">Titel der Zeitschriften</option>
+              <option value="all-columns">Zeitschriften: alle Spalten (*)</option>
+              <option value="borrowed">Nicht verfügbare Bücher: Autor und Titel</option>
+              <option value="issues">Novemberhefte: Thema und Ausgabe</option>
+              <option value="combined">Die Ausgangsfrage</option>
+            </select>
+            <p class="demo-caption" id="query-preview-note">Die Beispiele zeigen nur Ausschnitte der Tabellen.</p>
+          </div>
+          <div class="demo-controls" hidden>
+            <div class="demo-steps" role="group" aria-label="Schritt der Veranschaulichung">
+              <button type="button" data-query-step="0" aria-pressed="false">1 · FROM</button>
+              <button type="button" data-query-step="1" aria-pressed="false">2 · WHERE</button>
+              <button type="button" data-query-step="2" aria-pressed="false">3 · SELECT</button>
+            </div>
+            <button type="button" data-query-next>Nächster Schritt →</button>
+          </div>
+          <p class="logic-note" id="bedingungen" data-logic-note hidden>Aus der Tabellenkalkulation bekannt: <code>AND</code> bedeutet UND, <code>OR</code> ODER und <code>NOT</code> NICHT.</p>
+          <div class="demo-instruction" data-instruction aria-live="polite" hidden><strong data-step-title>Abfrage nachvollziehen</strong><p data-query-note></p></div>
+          <figure class="query-flow" aria-label="Ausgangstabelle, SQL-Abfrage und Ergebnistabelle">
+            <div class="flow-panel flow-source">
+              <div class="source-tables" data-source-tables hidden><span data-table-name="Buch">Buch</span><span data-table-name="Zeitschrift">Zeitschrift</span></div>
+              <div class="table-scroll" data-demo-source role="region" aria-label="Ausgangstabelle der Beispielabfrage" tabindex="0">
+<table >{{ template "components/table-content" (table .Data.Buch "Titel,Kategorie" 3) }}</table>
+              </div>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-panel flow-query"><p class="flow-label">SQL-Abfrage</p><pre><code data-demo-code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch;</code></pre></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-panel flow-result">
+              <p class="flow-label">Ergebnistabelle</p>
+              <div data-demo-result role="region" aria-label="Ergebnistabelle der Beispielabfrage, horizontal scrollbar" tabindex="0">
+<table >{{ template "components/table-content" (table .Data.Buch "Titel" 3) }}</table>
+              </div>
+              <p class="result-placeholder" data-result-placeholder hidden>Die Ergebnistabelle erscheint nach der Spaltenauswahl.</p>
+            </div>
+          </figure>
+          <details class="full-result" data-full-result hidden>
+            <summary>Ergebnis für den vollständigen Bücherbestand</summary>
+            <div class="table-scroll answer-scroll" role="region" aria-label="Vollständiges Ergebnis der Ausgangsfrage, scrollbar" tabindex="0">
+<table data-final-result><caption>Ergebnistabelle · vollständiger Bücherbestand</caption><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
+{{ range .Data.Buch.Rows }}{{ if and (eq (index . "Verfügbar") "ja") (or (eq .Kategorie "Abenteuer") (eq .Kategorie "Fantasy")) (ne .Sprache "Englisch") }}
+<tr><td>{{ .Titel }}</td><td>{{ .Autor }}</td></tr>
+{{ end }}{{ end }}
+</tbody></table>
+            </div>
+          </details>
+        </div>
+        <p>Mehrere Spalten trennen wir durch Kommas, etwa <code>SELECT Titel, Autor</code>. Textwerte stehen in einfachen Anführungszeichen: <code>WHERE Kategorie = 'Abenteuer'</code>. Das Semikolon (Strichpunkt: <code>;</code>) schließt die Abfrage ab. Die Ausgangstabelle bleibt unverändert.</p>
+      </section>
+
+      <section id="daten-verwalten" class="lesson-section" aria-labelledby="daten-verwalten-titel">
+        <p class="task-label">04 · Das Datenbanksystem</p>
+        <h2 id="daten-verwalten-titel">Daten und Software</h2>
+        <p>Die <strong>Datenbank</strong> ist <strong>nur</strong> die strukturierte Sammlung der gespeicherten Daten – in unserem Beispiel die Tabellen <code>Buch</code> und <code>Zeitschrift</code>. Um mit diesen Tabellen zu arbeiten, etwa SQL-Abfragen auszuführen oder Daten zu ändern, benötigen wir ein Programm. Diese Software heißt <strong>Datenbankmanagementsystem (DBMS)</strong>. Wie ein Tabellenkalkulationsprogramm Formeln auswertet, führt das DBMS unsere SQL-Abfragen aus.</p>
+        <figure class="database-system">
+          <div class="system-frame">
+            <p class="system-frame-label">Datenbanksystem</p>
+            <div class="system-diagram">
+              <div class="system-part"><strong>DBMS</strong><span>Software zum Verwalten der Daten und Ausführen der Abfragen</span></div>
+              <span class="system-arrow" aria-hidden="true">↔</span>
+              <div class="system-part"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
+            </div>
+          </div>
+          <figcaption>Datenbank und DBMS bilden zusammen das Datenbanksystem.</figcaption>
+        </figure>
+      </section>

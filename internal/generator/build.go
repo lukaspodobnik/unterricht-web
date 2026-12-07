@@ -1,4 +1,4 @@
-// Package generator erzeugt die statische Website aus Kurskatalog, Markdown und Vorlagen.
+// Package generator erzeugt die statische Website aus Kurskatalog, Markdown/HTML, Beispieldaten und Vorlagen.
 package generator
 
 import (
@@ -22,11 +22,11 @@ func Build(root string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", catalogFile, err)
 	}
-	lessons, err := collectLessons(root, courses)
+	documents, err := collectDocuments(root, courses)
 	if err != nil {
 		return nil, err
 	}
-	site := organizeSite(courses, lessons)
+	site := organizeSite(courses, documents)
 
 	templates, err := loadTemplates(root)
 	if err != nil {
@@ -62,13 +62,17 @@ func validateOutputPaths(pages []outputPage) error {
 	return nil
 }
 
-var scriptPathPattern = regexp.MustCompile(`^[a-zA-Z0-9_-][a-zA-Z0-9_./-]*\.js$`)
+var assetPathPattern = regexp.MustCompile(`^[a-zA-Z0-9_-][a-zA-Z0-9_./-]*$`)
 
 func checkScript(webDir, script string) error {
-	if !scriptPathPattern.MatchString(script) || path.Clean(script) != script {
-		return fmt.Errorf("Skript %q muss ein relativer .js-Pfad innerhalb von web/ sein", script)
+	return checkAsset(webDir, script, ".js")
+}
+
+func checkAsset(baseDir, filename, extension string) error {
+	if !assetPathPattern.MatchString(filename) || path.Clean(filename) != filename || path.Ext(filename) != extension {
+		return fmt.Errorf("Datei %q muss ein relativer %s-Pfad innerhalb von %s/ sein", filename, extension, filepath.Base(baseDir))
 	}
-	return requireFile(filepath.Join(webDir, filepath.FromSlash(script)))
+	return requireFile(filepath.Join(baseDir, filepath.FromSlash(filename)))
 }
 
 func requireFile(filename string) error {
@@ -89,7 +93,7 @@ func writePage(page outputPage) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(dir, ".lesson-*.html")
+	file, err := os.CreateTemp(dir, ".document-*.html")
 	if err != nil {
 		return err
 	}

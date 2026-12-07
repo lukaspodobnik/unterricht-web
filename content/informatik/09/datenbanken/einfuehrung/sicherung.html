@@ -1,0 +1,25 @@
+---
+id: db-einfuehrung-sicherung
+type: summary
+title: Einführung in Datenbanken
+description: Zusammenfassung zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-einfuehrung
+context: Sicherung · Datenbanken
+scripts:
+  - js/lesson-preview.js
+navigation:
+  - {id: system, label: Datenbanksystem}
+  - {id: begriffe, label: Tabellenbegriffe}
+  - {id: abfrage, label: SQL-Abfrage}
+---
+
+<div class="summary-toolbar"><button type="button" data-print hidden>Drucken / als PDF speichern</button><p>Kompakte Zusammenfassung</p></div>
+<section id="system" class="lesson-section"><h2>Datenbanksystem</h2><p>Eine <strong>Datenbank</strong> enthält zusammengehörige, strukturiert gespeicherte Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, die diese Daten verwaltet. Beide bilden zusammen das <strong>Datenbanksystem</strong>.</p></section>
+<section id="begriffe" class="lesson-section"><h2>Tabellenbegriffe</h2><dl class="concept-list"><div><dt>Datensatz</dt><dd>Alle Angaben einer Tabellenzeile, etwa zu einem Buch.</dd></div><div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine Spalte, etwa <code>Titel</code>.</dd></div><div><dt>Attributwert</dt><dd>Ein konkreter Wert, etwa „Abenteuer“ für das Attribut <code>Kategorie</code>.</dd></div></dl></section>
+<section id="abfrage" class="lesson-section"><h2>Eine SQL-Abfrage</h2><figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch
+<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure><p><code>FROM</code> bestimmt die Tabelle, <code>WHERE</code> die Bedingung für die Datensätze und <code>SELECT</code> die Attribute im Ergebnis.</p><div class="table-scroll"><table><caption>Ergebnistabelle zum Beispiel aus der Einheit</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody><tr><td>Die Insel hinter dem Nebel</td></tr><tr><td>Ein Sommer voller Rätsel</td></tr></tbody></table></div><p><strong>Die Ausgangstabelle bleibt unverändert.</strong> Auch das nicht verfügbare Abenteuerbuch erscheint im Ergebnis: Die Abfrage enthält keine Bedingung zur Verfügbarkeit.</p></section>
+<section id="notiz" class="lesson-section" data-personal-section hidden><h2>Deine Notiz</h2><p class="summary-source">Eigene Formulierung aus Aufgabe 1 · nicht automatisch geprüft</p><p class="personal-note" data-personal-note></p></section>
+<p class="summary-source">Einführung in Datenbanken · Informatik 9</p>

@@ -1,0 +1,4 @@
+{{ define "components/table-content" }}<thead><tr>{{ range .Columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead><tbody>
+{{ range .Rows }}<tr>{{ $row := . }}{{ range $.Columns }}<td>{{ index $row . }}</td>{{ end }}</tr>
+{{ end }}</tbody>
+{{ end }}

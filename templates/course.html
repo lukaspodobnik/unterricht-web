@@ -6,8 +6,11 @@
     <meta name="description" content="{{ .Course.Description }}">
     <title>{{ .Course.Title }}{{ with .Course.Variant }} · {{ . }}{{ end }} · unterricht-web</title>
     <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+    {{- if .HasTheory }}
+    <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+    {{- end }}
   </head>
-  <body>
+  <body{{ if .HasTheory }} class="preview-page"{{ end }}>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
     <div class="page-layout">
@@ -40,6 +43,9 @@
           <p class="course-subtitle">{{ . }}</p>
           {{- end }}
           <p class="curriculum-source"><a href="{{ .Course.CurriculumURL }}">{{ .Course.CurriculumLabel }}</a></p>
+          {{- if .HasTheory }}
+          <nav class="view-navigation" aria-label="Kursansicht"><a href="./" aria-current="page">Unterrichtseinheiten</a><a href="{{ .TheoryURL }}">Theorie</a></nav>
+          {{- end }}
           {{- if not .HasLessons }}
           <p class="course-status">Noch keine Unterrichtseinheiten vorhanden.</p>
           {{- end }}

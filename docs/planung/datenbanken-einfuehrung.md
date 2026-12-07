@@ -1,6 +1,6 @@
 # Einführung in Datenbanken – Planungsentwurf
 
-Stand: 7. Dezember 2026. Lernweg und Sicherungsinhalte sind abgestimmt. Für Schritt 3 des [Vorbereitungsablaufs](../unterricht-vorbereiten.md) liegt ein vollständiger erster Theorieentwurf als direkt gepflegte HTML-Vorschau unter `web/informatik/09/theorie/datenbanken/index.html` vor. Er enthält bereits bedienbare Veranschaulichungen; die inhaltliche Beurteilung und spätere Produktion weiterer Medien stehen noch aus. Präsentation, Erarbeitungsaufgaben und Sicherung werden anschließend darauf abgestimmt. Die Übernahme in den Generator steht noch aus.
+Stand: 7. Dezember 2026. Lernweg und Sicherungsinhalte sind abgestimmt; der ausgearbeitete Theorieteil mit seinen interaktiven Darstellungen ist vom Nutzer bestätigt. Er wird aus `content/informatik/09/theorie/datenbanken.html` vom Generator erzeugt. Die gemeinsamen Tabellendaten stehen in `data/bibliothek.json`. Präsentation, Erarbeitungsaufgaben und Sicherung werden als nächster fachlicher Schritt darauf abgestimmt. Die vorhandenen Unterrichts- und Sicherungsseiten sind weiterhin ältere Funktionsentwürfe; sie sind inzwischen ebenfalls in den Generator übernommen.
 
 ## Grundlage und Umfang
 
@@ -30,7 +30,7 @@ Planungsrahmen ist zunächst eine Doppelstunde von etwa 90 Minuten. Erarbeitung 
 
 > Welche verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy sind nicht auf Englisch verfasst? Gib Titel und Autor an.
 
-Dieser Wortlaut ist im Theorieentwurf umgesetzt und noch zu beurteilen. Die Frage wird durch eine Ergebnistabelle beantwortet und benötigt weder eine Aggregatfunktion noch eine zusätzliche Zählfunktion. Sie bietet einen Anlass für Spaltenauswahl und verknüpfte Bedingungen.
+Dieser Wortlaut ist im bestätigten Theorieteil umgesetzt. Die Frage wird durch eine Ergebnistabelle beantwortet und benötigt weder eine Aggregatfunktion noch eine zusätzliche Zählfunktion. Sie bietet einen Anlass für Spaltenauswahl und verknüpfte Bedingungen.
 
 Zu Beginn steht eine größere Büchertabelle auf der Website. Ihr Umfang macht das händische Heraussuchen aufwendig. Eine vollständige manuelle Suche ist nicht vorgesehen; das Problem wird kurz erkundet und besprochen. Während der Erarbeitung werden kleine Ausschnitte beziehungsweise überschaubare Tabellen im selben Kontext verwendet.
 
@@ -82,7 +82,7 @@ Der Text beginnt mit dem Bibliotheksproblem und dem Wunsch nach einer besseren S
 
 Der Einstieg zeigt die Tabelle `Buch` mit 240 erfundenen Datensätzen in einem begrenzten Scrollbereich. Die zweite Tabelle `Zeitschrift` enthält sechs Datensätze und hat keine Verknüpfung zu `Buch`. Beide Tabellen gehören zur Beispieldatenbank; alle Abfragen wählen mit `FROM` genau eine davon. Verbundabfragen werden nicht vorweggenommen.
 
-Die ersten sechs Bücher entsprechen dem bisherigen Theorieentwurf. Die Tabellenbegriffe werden an den ersten drei Büchern erklärt. Die Abfragen verwenden kleine Tabellenausschnitte; beim Beispiel zur Ausgangsfrage lässt sich zusätzlich das Ergebnis für den vollständigen Bücherbestand aufklappen. Die Daten sind derzeit direkt im HTML enthalten, nicht Teil einer laufenden SQL-Datenbank.
+Die ersten sechs Bücher entsprechen dem bisherigen Theorieentwurf. Die Tabellenbegriffe werden an den ersten drei Büchern erklärt. Die Abfragen verwenden kleine Tabellenausschnitte; beim Beispiel zur Ausgangsfrage lässt sich zusätzlich das Ergebnis für den vollständigen Bücherbestand aufklappen. Die Daten werden aus `data/bibliothek.json` in die HTML-Ausgabe eingesetzt. Sie sind noch nicht Teil einer laufenden SQL-Datenbank. Auch die Ausschnitte und das vollständige Ergebnis der Ausgangsfrage entstehen aus dieser gemeinsamen Quelle.
 
 Bedienbare Darstellungen:
 
@@ -94,11 +94,10 @@ Bedienbare Darstellungen:
 
 Die Begriffsdefinitionen sind kurz; Wiederholungen und Nebenhinweise wurden entfernt. Die Bedeutung von `SELECT`, `FROM` und `WHERE` steht in einem eigenen hervorgehobenen Baustein; ein kurzer Zusatz erklärt `SELECT *` als Auswahl aller Spalten. Schreibreihenfolge und logische Abarbeitung (`FROM` → `WHERE` → `SELECT`) werden ausdrücklich unterschieden. Ein dauerhaft sichtbarer Hinweis unter der Beispielauswahl macht deutlich, dass die Darstellung Tabellenausschnitte verwendet. Logische Verknüpfungen erscheinen nur als kurze Erinnerung beim ausgewählten Beispiel zur Ausgangsfrage. Text, Tabellen und Abbildungen nutzen dieselbe äußere Inhaltsbreite.
 
-Diese Darstellungen sind ein erster visueller Entwurf. Die SQL-Beispiele sind fest definiert; ein Interpreter für eigene Abfragen folgt mit der Unterrichtsseite. Fertige Manim-Animationen und Präsentationsfolien sind noch nicht enthalten.
+Diese Darstellungen sind als Ausgangspunkt für die weitere Vorbereitung bestätigt. Die SQL-Beispiele sind fest definiert; ein Interpreter für eigene Abfragen folgt mit der Unterrichtsseite. Fertige Manim-Animationen und Präsentationsfolien sind noch nicht enthalten.
 
 ### Bei der weiteren Ausarbeitung konkretisieren
 
-- Den Theorieentwurf mit seiner kleinen Beispieltabelle, der Abfolge der Abfragen und den Formulierungen beurteilen; bei Bedarf gemeinsam anpassen.
 - Den vorhandenen Bestand für die Unterrichtsseite übernehmen und passende Erarbeitungs- und Übungsaufgaben entwickeln.
 - Die kompakte Beispielabfrage der Sicherung mit einem knappen Hinweis auf eine verwendete logische Verknüpfung.
 

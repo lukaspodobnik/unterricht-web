@@ -88,8 +88,10 @@ func TestBuildWithoutLessonsAndAfterRemovingLesson(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		if err := os.Remove(filepath.Join(root, lessonSource)); err != nil {
-			t.Fatal(err)
+		for _, source := range []string{lessonSource, theorySource, summarySource} {
+			if err := os.Remove(filepath.Join(root, source)); err != nil {
+				t.Fatal(err)
+			}
 		}
 		files, err := Build(root)
 		if err != nil {

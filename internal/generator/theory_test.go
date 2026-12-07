@@ -1,0 +1,166 @@
+package generator
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const theorySource = "content/informatik/09/theorie/datenbanken.html"
+const theoryOutput = "web/informatik/09/theorie/datenbanken/index.html"
+const summarySource = "content/informatik/09/datenbanken/einfuehrung/sicherung.html"
+const summaryOutput = "web/informatik/09/datenbanken/einfuehrung/sicherung/index.html"
+
+func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
+	root := exampleProject(t)
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	theory := readTestFile(t, root, theoryOutput)
+	for _, part := range []string{
+		`class="preview-page reading-page theory-page"`,
+		`href="../../../../css/database-theory.css"`,
+		`src="../../../../js/database-theory.js"`,
+		`href="../../datenbanken/einfuehrung/"`,
+		`href="../../datenbanken/einfuehrung/sicherung/"`,
+		`data-page-id="db-grundlagen"`, `data-query-next`, `data-term-table`,
+		`<td>Die Insel hinter dem Nebel</td>`, `240 Büchern`,
+	} {
+		if !strings.Contains(theory, part) {
+			t.Errorf("Theorie enthält nicht %q", part)
+		}
+	}
+	for _, table := range []struct {
+		marker string
+		rows   int
+	}{
+		{"data-books", 240}, {"data-magazines", 6}, {"data-final-result", 59},
+	} {
+		content := strings.SplitN(strings.SplitN(theory, "<table "+table.marker, 2)[1], "</table>", 2)[0]
+		if got := strings.Count(content, "<tr>") - 1; got != table.rows {
+			t.Errorf("%s: %d statt %d Datensätze", table.marker, got, table.rows)
+		}
+	}
+	summary := readTestFile(t, root, summaryOutput)
+	for _, part := range []string{`data-unit-id="db-einfuehrung"`, `href="../"`, `href="../../../theorie/datenbanken/"`, `data-personal-note`} {
+		if !strings.Contains(summary, part) {
+			t.Errorf("Sicherung enthält nicht %q", part)
+		}
+	}
+	index := readTestFile(t, root, "web/informatik/09/theorie/index.html")
+	for _, part := range []string{`href="datenbanken/"`, `href="datenbanken/#sql"`, `class="chapter-number">03</span>`} {
+		if !strings.Contains(index, part) {
+			t.Errorf("Theorieübersicht enthält nicht %q", part)
+		}
+	}
+	if strings.Contains(index, "<script") || strings.Contains(index, `id="funktionen"`) {
+		t.Fatal("Theorieübersicht lädt unnötige Skripte oder zeigt leere Lernbereiche")
+	}
+	if strings.Contains(readTestFile(t, root, "web/informatik/10/index.html"), `aria-label="Kursansicht"`) {
+		t.Fatal("Theorienavigation ohne Theoriekapitel")
+	}
+}
+
+func TestTheoryReferencesSurviveMovingChapter(t *testing.T) {
+	root := exampleProject(t)
+	if err := os.Rename(filepath.Join(root, theorySource), filepath.Join(root, "content/informatik/09/theorie/sql.html")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range []string{lessonOutput, summaryOutput} {
+		output := readTestFile(t, root, file)
+		if strings.Contains(output, "theorie/datenbanken/") || !strings.Contains(output, "theorie/sql/") {
+			t.Errorf("ID-Verweis in %s wurde nicht aktualisiert", file)
+		}
+	}
+	if !strings.Contains(readTestFile(t, root, lessonOutput), `href="../../theorie/sql/#tabellen"`) {
+		t.Fatal("ID-Link im Inhaltsfragment wurde nicht aktualisiert")
+	}
+}
+
+func TestTheoryCanBeSharedAndExistWithoutLessons(t *testing.T) {
+	root := exampleProject(t)
+	writeTestFile(t, root, "content/informatik/09/datenbanken/uebung.md", `---
+id: db-uebung
+title: Weitere Abfragen
+description: Eine Übung
+course: informatik-09-ntg
+area: datenbanken
+order: 20
+theory: db-grundlagen
+---
+
+Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
+`)
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	output := readTestFile(t, root, theoryOutput)
+	assertInOrder(t, output, []string{`>Unterricht · Einführung in Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
+	for _, file := range []string{lessonSource, summarySource, "content/informatik/09/datenbanken/uebung.md"} {
+		if err := os.Remove(filepath.Join(root, file)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	files, err := Build(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(files) != 14 {
+		t.Fatalf("14 Seiten erwartet, erhalten %d", len(files))
+	}
+	if strings.Contains(readTestFile(t, root, theoryOutput), `aria-label="Unterrichtseinheit"`) {
+		t.Fatal("Ein alleinstehendes Theoriekapitel soll keine leere Einheiten-Navigation haben")
+	}
+}
+
+func TestContentErrorsLeaveAllPagesUntouched(t *testing.T) {
+	for _, test := range []struct{ name, file, old, replacement, want string }{
+		{"Typ", theorySource, "type: theory", "type: thory", "unbekannter Seitentyp"},
+		{"Referenz", lessonSource, "theory: db-grundlagen", "theory: fehlt", "Referenz"},
+		{"falscher Referenztyp", lessonSource, "theory: db-grundlagen", "theory: db-einfuehrung-sicherung", "vom Typ theory"},
+		{"fremder Lernbereich", theorySource, "area: datenbanken", "area: funktionen", "selben Kurs und Lernbereich"},
+		{"Sicherung ohne Einheit", summarySource, "lesson: db-einfuehrung", "lesson: fehlt", "Referenz"},
+		{"fehlende CSS-Datei", theorySource, "css/database-theory.css", "css/fehlt.css", "fehlt.css"},
+		{"Datenpfad", theorySource, "data: bibliothek.json", "data: ../bibliothek.json", "innerhalb von data/"},
+		{"fehlende Daten", theorySource, "data: bibliothek.json", "data: fehlt.json", "fehlt.json"},
+		{"defekte Daten", "data/bibliothek.json", `"columns":`, `"colums":`, "unknown field"},
+		{"fehlender Wert", "data/bibliothek.json", `"BuchID": "101",`, "", "Werte passen nicht"},
+		{"leere Tabelle", "data/bibliothek.json", `"columns": [`, `"columns": [], "unused": [`, "unknown field"},
+		{"Inhaltsvorlage", theorySource, ".Data.Buch", ".Data.Unbekannt", "Unbekannt"},
+		{"Baustein", "templates/components/table-content.html", ".Columns", ".Unbekannt", "Unbekannt"},
+		{"Inhaltslink", lessonSource, `pageURL "db-grundlagen"`, `pageURL "fehlt"`, "unbekannte Seiten-ID"},
+		{"Ausschnitt", theorySource, `"Titel,Kategorie"`, `"Titel,Fehlt"`, "unbekannte Tabellenspalte"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			root := exampleProject(t)
+			files, err := Build(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			before := outputSnapshot(t, files)
+			replaceTestText(t, root, test.file, test.old, test.replacement)
+			_, err = Build(root)
+			if err == nil || !strings.Contains(err.Error(), test.want) {
+				t.Fatalf("%q erwartet, erhalten %v", test.want, err)
+			}
+			assertOutputUnchanged(t, before)
+		})
+	}
+}
+
+func TestSharedTableDataIsEscapedAndReused(t *testing.T) {
+	root := exampleProject(t)
+	replaceTestText(t, root, "data/bibliothek.json", "Die Insel hinter dem Nebel", "Alice & <Bob>")
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	output := readTestFile(t, root, theoryOutput)
+	// Katalog, Begriffstabelle, Ausgangs- und Ergebnistabelle sowie Vollergebnis.
+	if strings.Count(output, "Alice &amp; &lt;Bob&gt;") != 5 || strings.Contains(output, "Alice & <Bob>") {
+		t.Fatal("Daten nicht überall wiederverwendet oder unmaskiertes HTML")
+	}
+}

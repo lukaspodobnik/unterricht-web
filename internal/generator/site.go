@@ -9,6 +9,7 @@ import (
 // Sie enthält noch keine gerenderten HTML-Seiten und keine Schülerantworten.
 type site struct {
 	Years []yearGroup
+	ByID  map[string]document
 }
 
 type yearGroup struct {
@@ -20,26 +21,30 @@ type courseContents struct {
 	Course     course
 	Areas      []areaContents
 	HasLessons bool
+	HasTheory  bool
+	Documents  []document
 }
 
 type areaContents struct {
-	Area    area
-	Lessons []lesson
+	Area     area
+	Lessons  []document
+	Theories []document
 }
 
 type areaKey struct {
 	Course string
 	Area   string
+	Type   string
 }
 
-func organizeSite(catalog map[string]course, lessons []lesson) site {
-	byArea := make(map[areaKey][]lesson)
+func organizeSite(catalog map[string]course, lessons []document) site {
+	byArea := make(map[areaKey][]document)
 	for _, unit := range lessons {
-		key := areaKey{unit.Metadata.Course, unit.Metadata.Area}
+		key := areaKey{unit.Metadata.Course, unit.Metadata.Area, unit.Metadata.Type}
 		byArea[key] = append(byArea[key], unit)
 	}
 	for _, units := range byArea {
-		slices.SortFunc(units, func(a, b lesson) int {
+		slices.SortFunc(units, func(a, b document) int {
 			return cmp.Compare(a.Metadata.Order, b.Metadata.Order)
 		})
 	}
@@ -57,14 +62,24 @@ func organizeSite(catalog map[string]course, lessons []lesson) site {
 		return cmp.Compare(a.Order, b.Order)
 	})
 
-	var result site
+	result := site{ByID: make(map[string]document)}
+	for _, doc := range lessons {
+		result.ByID[doc.Metadata.ID] = doc
+	}
 	for _, entry := range courses {
 		contents := courseContents{Course: entry}
 		// Lernbereiche bleiben in der ausdrücklich festgelegten YAML-Reihenfolge.
 		for _, area := range entry.Areas {
-			units := byArea[areaKey{entry.ID, area.ID}]
-			contents.Areas = append(contents.Areas, areaContents{Area: area, Lessons: units})
+			units := byArea[areaKey{entry.ID, area.ID, "lesson"}]
+			theories := byArea[areaKey{entry.ID, area.ID, "theory"}]
+			contents.Areas = append(contents.Areas, areaContents{Area: area, Lessons: units, Theories: theories})
 			contents.HasLessons = contents.HasLessons || len(units) > 0
+			contents.HasTheory = contents.HasTheory || len(theories) > 0
+		}
+		for _, doc := range lessons {
+			if doc.Metadata.Course == entry.ID {
+				contents.Documents = append(contents.Documents, doc)
+			}
 		}
 		last := len(result.Years) - 1
 		if last < 0 || result.Years[last].Number != entry.Year {

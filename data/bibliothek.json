@@ -1,0 +1,1980 @@
+{
+  "Buch": {
+    "columns": [
+      "BuchID",
+      "Titel",
+      "Autor",
+      "Kategorie",
+      "Sprache",
+      "Verfügbar"
+    ],
+    "rows": [
+      {
+        "BuchID": "101",
+        "Titel": "Die Insel hinter dem Nebel",
+        "Autor": "Mara Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "102",
+        "Titel": "Unser Sonnensystem",
+        "Autor": "Timo Reuter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "103",
+        "Titel": "Ein Sommer voller Rätsel",
+        "Autor": "Nora Falk",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "104",
+        "Titel": "Wie Computer denken",
+        "Autor": "Leon Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "105",
+        "Titel": "The Glass Tower",
+        "Autor": "Ella West",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "106",
+        "Titel": "Der Mond im Brunnen",
+        "Autor": "Jona Feld",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "107",
+        "Titel": "Das Geheimnis am Fluss",
+        "Autor": "Nora Wald",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "108",
+        "Titel": "Das Geheimnis im alten Haus",
+        "Autor": "Lara Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "109",
+        "Titel": "Das Geheimnis hinter den Bergen",
+        "Autor": "Leon Keller",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "110",
+        "Titel": "Das Geheimnis auf der Insel",
+        "Autor": "Luisa Kern",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "111",
+        "Titel": "Das Geheimnis unter den Sternen",
+        "Autor": "Clara Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "112",
+        "Titel": "Das Geheimnis im Nebel",
+        "Autor": "Emil Brandt",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "113",
+        "Titel": "Das Geheimnis am Meer",
+        "Autor": "Lina Brandt",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "114",
+        "Titel": "Das Geheimnis im Winterwald",
+        "Autor": "Mila Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "115",
+        "Titel": "Das Geheimnis im verborgenen Tal",
+        "Autor": "Leon Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "116",
+        "Titel": "Das Geheimnis hinter der Mauer",
+        "Autor": "Samuel Falk",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "117",
+        "Titel": "Das Geheimnis am Hafen",
+        "Autor": "Hanna Keller",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "118",
+        "Titel": "Das Geheimnis in der Wüste",
+        "Autor": "Jona Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "119",
+        "Titel": "Das Geheimnis im Garten",
+        "Autor": "Mara Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "120",
+        "Titel": "Das Geheimnis an der Grenze",
+        "Autor": "Hanna Feld",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "121",
+        "Titel": "Das Geheimnis unter dem Eis",
+        "Autor": "Timo Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "122",
+        "Titel": "Die Spuren am Fluss",
+        "Autor": "Timo Reuter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "123",
+        "Titel": "Die Spuren im alten Haus",
+        "Autor": "Felix Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "124",
+        "Titel": "Die Spuren hinter den Bergen",
+        "Autor": "Emil Stein",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "125",
+        "Titel": "Die Spuren auf der Insel",
+        "Autor": "Emil Berger",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "126",
+        "Titel": "Die Spuren unter den Sternen",
+        "Autor": "Anton Bach",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "127",
+        "Titel": "Die Spuren im Nebel",
+        "Autor": "Lina Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "128",
+        "Titel": "Die Spuren am Meer",
+        "Autor": "Leon Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "129",
+        "Titel": "Die Spuren im Winterwald",
+        "Autor": "Hanna Reuter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "130",
+        "Titel": "Die Spuren im verborgenen Tal",
+        "Autor": "Clara Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "131",
+        "Titel": "Die Spuren hinter der Mauer",
+        "Autor": "Timo Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "132",
+        "Titel": "Die Spuren am Hafen",
+        "Autor": "Samuel Berg",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "133",
+        "Titel": "Die Spuren in der Wüste",
+        "Autor": "Lara Fischer",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "134",
+        "Titel": "Die Spuren im Garten",
+        "Autor": "Samuel Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "135",
+        "Titel": "Die Spuren an der Grenze",
+        "Autor": "Lina Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "136",
+        "Titel": "Die Spuren unter dem Eis",
+        "Autor": "Samuel Sommer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "137",
+        "Titel": "Das Rätsel am Fluss",
+        "Autor": "Felix Reuter",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "138",
+        "Titel": "Das Rätsel im alten Haus",
+        "Autor": "Leon Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "139",
+        "Titel": "Das Rätsel hinter den Bergen",
+        "Autor": "Leon Winter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "140",
+        "Titel": "Das Rätsel auf der Insel",
+        "Autor": "Paul Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "141",
+        "Titel": "Das Rätsel unter den Sternen",
+        "Autor": "Lara Winter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "142",
+        "Titel": "Das Rätsel im Nebel",
+        "Autor": "Paul Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "143",
+        "Titel": "Das Rätsel am Meer",
+        "Autor": "Felix Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "144",
+        "Titel": "Das Rätsel im Winterwald",
+        "Autor": "Clara Falk",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "145",
+        "Titel": "Das Rätsel im verborgenen Tal",
+        "Autor": "Lina Winter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "146",
+        "Titel": "Das Rätsel hinter der Mauer",
+        "Autor": "Lara Kern",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "147",
+        "Titel": "Das Rätsel am Hafen",
+        "Autor": "Leon Kern",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "148",
+        "Titel": "Das Rätsel in der Wüste",
+        "Autor": "Lara Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "149",
+        "Titel": "Das Rätsel im Garten",
+        "Autor": "Lara Feld",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "150",
+        "Titel": "Das Rätsel an der Grenze",
+        "Autor": "Felix Bach",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "151",
+        "Titel": "Das Rätsel unter dem Eis",
+        "Autor": "Emil Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "152",
+        "Titel": "Die Entdeckung am Fluss",
+        "Autor": "Timo Winter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "153",
+        "Titel": "Die Entdeckung im alten Haus",
+        "Autor": "Lara Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "154",
+        "Titel": "Die Entdeckung hinter den Bergen",
+        "Autor": "Emil Stein",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "155",
+        "Titel": "Die Entdeckung auf der Insel",
+        "Autor": "Emil Bach",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "156",
+        "Titel": "Die Entdeckung unter den Sternen",
+        "Autor": "Mila Reuter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "157",
+        "Titel": "Die Entdeckung im Nebel",
+        "Autor": "Mara Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "158",
+        "Titel": "Die Entdeckung am Meer",
+        "Autor": "Mila Falk",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "159",
+        "Titel": "Die Entdeckung im Winterwald",
+        "Autor": "Timo Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "160",
+        "Titel": "Die Entdeckung im verborgenen Tal",
+        "Autor": "Anton Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "161",
+        "Titel": "Die Entdeckung hinter der Mauer",
+        "Autor": "Clara Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "162",
+        "Titel": "Die Entdeckung am Hafen",
+        "Autor": "Timo Berg",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "163",
+        "Titel": "Die Entdeckung in der Wüste",
+        "Autor": "Nora Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "164",
+        "Titel": "Die Entdeckung im Garten",
+        "Autor": "Samuel Winter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "165",
+        "Titel": "Die Entdeckung an der Grenze",
+        "Autor": "Paul Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "166",
+        "Titel": "Die Entdeckung unter dem Eis",
+        "Autor": "Paul Falk",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "167",
+        "Titel": "Die Reise am Fluss",
+        "Autor": "Jona Keller",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "168",
+        "Titel": "Die Reise im alten Haus",
+        "Autor": "Lina Winter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "169",
+        "Titel": "Die Reise hinter den Bergen",
+        "Autor": "Lina Winter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "170",
+        "Titel": "Die Reise auf der Insel",
+        "Autor": "Lara Stein",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "171",
+        "Titel": "Die Reise unter den Sternen",
+        "Autor": "Mara Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "172",
+        "Titel": "Die Reise im Nebel",
+        "Autor": "Clara Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "173",
+        "Titel": "Die Reise am Meer",
+        "Autor": "Emil Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "174",
+        "Titel": "Die Reise im Winterwald",
+        "Autor": "Timo Brandt",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "175",
+        "Titel": "Die Reise im verborgenen Tal",
+        "Autor": "Samuel Feld",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "176",
+        "Titel": "Die Reise hinter der Mauer",
+        "Autor": "Felix Bach",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "177",
+        "Titel": "Die Reise am Hafen",
+        "Autor": "Emil Stein",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "178",
+        "Titel": "Die Reise in der Wüste",
+        "Autor": "Leon Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "179",
+        "Titel": "Die Reise im Garten",
+        "Autor": "Nora Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "180",
+        "Titel": "Die Reise an der Grenze",
+        "Autor": "Nora Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "181",
+        "Titel": "Die Reise unter dem Eis",
+        "Autor": "Emil Feld",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "182",
+        "Titel": "Die Geschichte am Fluss",
+        "Autor": "Mila Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "183",
+        "Titel": "Die Geschichte im alten Haus",
+        "Autor": "Luisa Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "184",
+        "Titel": "Die Geschichte hinter den Bergen",
+        "Autor": "Nora Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "185",
+        "Titel": "Die Geschichte auf der Insel",
+        "Autor": "Lina Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "186",
+        "Titel": "Die Geschichte unter den Sternen",
+        "Autor": "Lara Bach",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "187",
+        "Titel": "Die Geschichte im Nebel",
+        "Autor": "Lara Lenz",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "188",
+        "Titel": "Die Geschichte am Meer",
+        "Autor": "Clara Sommer",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "189",
+        "Titel": "Die Geschichte im Winterwald",
+        "Autor": "Hanna Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "190",
+        "Titel": "Die Geschichte im verborgenen Tal",
+        "Autor": "Lara Fischer",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "191",
+        "Titel": "Die Geschichte hinter der Mauer",
+        "Autor": "Lara Keller",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "192",
+        "Titel": "Die Geschichte am Hafen",
+        "Autor": "Timo Falk",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "193",
+        "Titel": "Die Geschichte in der Wüste",
+        "Autor": "Mila Keller",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "194",
+        "Titel": "Die Geschichte im Garten",
+        "Autor": "Timo Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "195",
+        "Titel": "Die Geschichte an der Grenze",
+        "Autor": "Mara Keller",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "196",
+        "Titel": "Die Geschichte unter dem Eis",
+        "Autor": "Luisa Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "197",
+        "Titel": "Die Rückkehr am Fluss",
+        "Autor": "Lina Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "198",
+        "Titel": "Die Rückkehr im alten Haus",
+        "Autor": "Mila Falk",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "199",
+        "Titel": "Die Rückkehr hinter den Bergen",
+        "Autor": "Emil Keller",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "200",
+        "Titel": "Die Rückkehr auf der Insel",
+        "Autor": "Timo Feld",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "201",
+        "Titel": "Die Rückkehr unter den Sternen",
+        "Autor": "Mara Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "202",
+        "Titel": "Die Rückkehr im Nebel",
+        "Autor": "Timo Reuter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "203",
+        "Titel": "Die Rückkehr am Meer",
+        "Autor": "Timo Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "204",
+        "Titel": "Die Rückkehr im Winterwald",
+        "Autor": "Leon Bach",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "205",
+        "Titel": "Die Rückkehr im verborgenen Tal",
+        "Autor": "Felix Feld",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "206",
+        "Titel": "Die Rückkehr hinter der Mauer",
+        "Autor": "Mila Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "207",
+        "Titel": "Die Rückkehr am Hafen",
+        "Autor": "Clara Wald",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "208",
+        "Titel": "Die Rückkehr in der Wüste",
+        "Autor": "Lara Feld",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "209",
+        "Titel": "Die Rückkehr im Garten",
+        "Autor": "Emil Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "210",
+        "Titel": "Die Rückkehr an der Grenze",
+        "Autor": "Timo Bach",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "211",
+        "Titel": "Die Rückkehr unter dem Eis",
+        "Autor": "Samuel Fischer",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "212",
+        "Titel": "Die Suche am Fluss",
+        "Autor": "Paul Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "213",
+        "Titel": "Die Suche im alten Haus",
+        "Autor": "Hanna Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "214",
+        "Titel": "Die Suche hinter den Bergen",
+        "Autor": "Lara Brandt",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "215",
+        "Titel": "Die Suche auf der Insel",
+        "Autor": "Lina Reuter",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "216",
+        "Titel": "Die Suche unter den Sternen",
+        "Autor": "Emil Berg",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "217",
+        "Titel": "Die Suche im Nebel",
+        "Autor": "Jona Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "218",
+        "Titel": "Die Suche am Meer",
+        "Autor": "Clara Stein",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "219",
+        "Titel": "Die Suche im Winterwald",
+        "Autor": "Samuel Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "220",
+        "Titel": "Die Suche im verborgenen Tal",
+        "Autor": "Mila Reuter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "221",
+        "Titel": "Die Suche hinter der Mauer",
+        "Autor": "Jona Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "222",
+        "Titel": "Die Suche am Hafen",
+        "Autor": "Felix Berger",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "223",
+        "Titel": "Die Suche in der Wüste",
+        "Autor": "Felix Sommer",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "224",
+        "Titel": "Die Suche im Garten",
+        "Autor": "Nora Falk",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "225",
+        "Titel": "Die Suche an der Grenze",
+        "Autor": "Lara Sommer",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "226",
+        "Titel": "Die Suche unter dem Eis",
+        "Autor": "Samuel Feld",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "227",
+        "Titel": "Die Karte am Fluss",
+        "Autor": "Mila Berg",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "228",
+        "Titel": "Die Karte im alten Haus",
+        "Autor": "Mara Reuter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "229",
+        "Titel": "Die Karte hinter den Bergen",
+        "Autor": "Lina Berg",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "230",
+        "Titel": "Die Karte auf der Insel",
+        "Autor": "Paul Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "231",
+        "Titel": "Die Karte unter den Sternen",
+        "Autor": "Mara Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "232",
+        "Titel": "Die Karte im Nebel",
+        "Autor": "Felix Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "233",
+        "Titel": "Die Karte am Meer",
+        "Autor": "Lina Reuter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "234",
+        "Titel": "Die Karte im Winterwald",
+        "Autor": "Anton Stein",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "235",
+        "Titel": "Die Karte im verborgenen Tal",
+        "Autor": "Anton Brandt",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "236",
+        "Titel": "Die Karte hinter der Mauer",
+        "Autor": "Clara Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "237",
+        "Titel": "Die Karte am Hafen",
+        "Autor": "Emil Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "238",
+        "Titel": "Die Karte in der Wüste",
+        "Autor": "Paul Bach",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "239",
+        "Titel": "Die Karte im Garten",
+        "Autor": "Paul Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "240",
+        "Titel": "Die Karte an der Grenze",
+        "Autor": "Paul Kern",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "241",
+        "Titel": "Die Karte unter dem Eis",
+        "Autor": "Paul Berg",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "242",
+        "Titel": "Das Wunder am Fluss",
+        "Autor": "Lina Feld",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "243",
+        "Titel": "Das Wunder im alten Haus",
+        "Autor": "Clara Wald",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "244",
+        "Titel": "Das Wunder hinter den Bergen",
+        "Autor": "Leon Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "245",
+        "Titel": "Das Wunder auf der Insel",
+        "Autor": "Emil Bach",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "246",
+        "Titel": "Das Wunder unter den Sternen",
+        "Autor": "Nora Bach",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "247",
+        "Titel": "Das Wunder im Nebel",
+        "Autor": "Felix Wald",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "248",
+        "Titel": "Das Wunder am Meer",
+        "Autor": "Lara Berger",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "249",
+        "Titel": "Das Wunder im Winterwald",
+        "Autor": "Clara Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "250",
+        "Titel": "Das Wunder im verborgenen Tal",
+        "Autor": "Samuel Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "251",
+        "Titel": "Das Wunder hinter der Mauer",
+        "Autor": "Felix Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "252",
+        "Titel": "Das Wunder am Hafen",
+        "Autor": "Hanna Keller",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "253",
+        "Titel": "Das Wunder in der Wüste",
+        "Autor": "Anton Reuter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "254",
+        "Titel": "Das Wunder im Garten",
+        "Autor": "Jona Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "255",
+        "Titel": "Das Wunder an der Grenze",
+        "Autor": "Felix Stein",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "256",
+        "Titel": "Das Wunder unter dem Eis",
+        "Autor": "Nora Keller",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "257",
+        "Titel": "Die Stimme am Fluss",
+        "Autor": "Timo Winter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "258",
+        "Titel": "Die Stimme im alten Haus",
+        "Autor": "Hanna Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "259",
+        "Titel": "Die Stimme hinter den Bergen",
+        "Autor": "Mila Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "260",
+        "Titel": "Die Stimme auf der Insel",
+        "Autor": "Mara Bach",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "261",
+        "Titel": "Die Stimme unter den Sternen",
+        "Autor": "Emil Lenz",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "262",
+        "Titel": "Die Stimme im Nebel",
+        "Autor": "Nora Reuter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "263",
+        "Titel": "Die Stimme am Meer",
+        "Autor": "Leon Sommer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "264",
+        "Titel": "Die Stimme im Winterwald",
+        "Autor": "Timo Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "265",
+        "Titel": "Die Stimme im verborgenen Tal",
+        "Autor": "Luisa Kern",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "266",
+        "Titel": "Die Stimme hinter der Mauer",
+        "Autor": "Clara Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "267",
+        "Titel": "Die Stimme am Hafen",
+        "Autor": "Felix Wald",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "268",
+        "Titel": "Die Stimme in der Wüste",
+        "Autor": "Leon Fischer",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "269",
+        "Titel": "Die Stimme im Garten",
+        "Autor": "Mila Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "270",
+        "Titel": "Die Stimme an der Grenze",
+        "Autor": "Anton Stein",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "271",
+        "Titel": "Die Stimme unter dem Eis",
+        "Autor": "Paul Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "272",
+        "Titel": "Die Tür am Fluss",
+        "Autor": "Hanna Reuter",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "273",
+        "Titel": "Die Tür im alten Haus",
+        "Autor": "Paul Sommer",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "274",
+        "Titel": "Die Tür hinter den Bergen",
+        "Autor": "Anton Brandt",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "275",
+        "Titel": "Die Tür auf der Insel",
+        "Autor": "Mara Fischer",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "276",
+        "Titel": "Die Tür unter den Sternen",
+        "Autor": "Nora Bach",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "277",
+        "Titel": "Die Tür im Nebel",
+        "Autor": "Mara Kern",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "278",
+        "Titel": "Die Tür am Meer",
+        "Autor": "Hanna Stein",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "279",
+        "Titel": "Die Tür im Winterwald",
+        "Autor": "Mara Berg",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "280",
+        "Titel": "Die Tür im verborgenen Tal",
+        "Autor": "Leon Keller",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "281",
+        "Titel": "Die Tür hinter der Mauer",
+        "Autor": "Paul Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "282",
+        "Titel": "Die Tür am Hafen",
+        "Autor": "Hanna Vogel",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "283",
+        "Titel": "Die Tür in der Wüste",
+        "Autor": "Clara Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "284",
+        "Titel": "Die Tür im Garten",
+        "Autor": "Paul Wald",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "285",
+        "Titel": "Die Tür an der Grenze",
+        "Autor": "Mara Reuter",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "286",
+        "Titel": "Die Tür unter dem Eis",
+        "Autor": "Mila Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "287",
+        "Titel": "Das Licht am Fluss",
+        "Autor": "Emil Falk",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "288",
+        "Titel": "Das Licht im alten Haus",
+        "Autor": "Paul Bach",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "289",
+        "Titel": "Das Licht hinter den Bergen",
+        "Autor": "Mara Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "290",
+        "Titel": "Das Licht auf der Insel",
+        "Autor": "Jona Feld",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "291",
+        "Titel": "Das Licht unter den Sternen",
+        "Autor": "Timo Sommer",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "292",
+        "Titel": "Das Licht im Nebel",
+        "Autor": "Lina Berger",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "293",
+        "Titel": "Das Licht am Meer",
+        "Autor": "Mila Brandt",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "294",
+        "Titel": "Das Licht im Winterwald",
+        "Autor": "Hanna Feld",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "295",
+        "Titel": "Das Licht im verborgenen Tal",
+        "Autor": "Lina Sommer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "296",
+        "Titel": "Das Licht hinter der Mauer",
+        "Autor": "Leon Feld",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "297",
+        "Titel": "Das Licht am Hafen",
+        "Autor": "Paul Brandt",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "298",
+        "Titel": "Das Licht in der Wüste",
+        "Autor": "Nora Falk",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "299",
+        "Titel": "Das Licht im Garten",
+        "Autor": "Clara Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "300",
+        "Titel": "Das Licht an der Grenze",
+        "Autor": "Clara Lenz",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "301",
+        "Titel": "Das Licht unter dem Eis",
+        "Autor": "Jona Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "302",
+        "Titel": "Der Weg am Fluss",
+        "Autor": "Mila Winter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "303",
+        "Titel": "Der Weg im alten Haus",
+        "Autor": "Hanna Berg",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "304",
+        "Titel": "Der Weg hinter den Bergen",
+        "Autor": "Samuel Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "305",
+        "Titel": "Der Weg auf der Insel",
+        "Autor": "Lara Kern",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "306",
+        "Titel": "Der Weg unter den Sternen",
+        "Autor": "Luisa Feld",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "307",
+        "Titel": "Der Weg im Nebel",
+        "Autor": "Jona Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "308",
+        "Titel": "Der Weg am Meer",
+        "Autor": "Paul Kern",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "309",
+        "Titel": "Der Weg im Winterwald",
+        "Autor": "Felix Feld",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "310",
+        "Titel": "Der Weg im verborgenen Tal",
+        "Autor": "Paul Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "311",
+        "Titel": "Der Weg hinter der Mauer",
+        "Autor": "Paul Vogel",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "312",
+        "Titel": "Der Weg am Hafen",
+        "Autor": "Felix Sommer",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "313",
+        "Titel": "Der Weg in der Wüste",
+        "Autor": "Jona Stein",
+        "Kategorie": "Krimi",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "314",
+        "Titel": "Der Weg im Garten",
+        "Autor": "Felix Lenz",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "315",
+        "Titel": "Der Weg an der Grenze",
+        "Autor": "Anton Lenz",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "316",
+        "Titel": "Der Weg unter dem Eis",
+        "Autor": "Samuel Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "317",
+        "Titel": "Die Erinnerung am Fluss",
+        "Autor": "Paul Vogel",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "318",
+        "Titel": "Die Erinnerung im alten Haus",
+        "Autor": "Mara Keller",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "319",
+        "Titel": "Die Erinnerung hinter den Bergen",
+        "Autor": "Jona Kern",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "320",
+        "Titel": "Die Erinnerung auf der Insel",
+        "Autor": "Felix Brandt",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "321",
+        "Titel": "Die Erinnerung unter den Sternen",
+        "Autor": "Jona Fischer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "322",
+        "Titel": "Die Erinnerung im Nebel",
+        "Autor": "Nora Wald",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "323",
+        "Titel": "Die Erinnerung am Meer",
+        "Autor": "Samuel Feld",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "324",
+        "Titel": "Die Erinnerung im Winterwald",
+        "Autor": "Mara Lenz",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "325",
+        "Titel": "Die Erinnerung im verborgenen Tal",
+        "Autor": "Emil Keller",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "326",
+        "Titel": "Die Erinnerung hinter der Mauer",
+        "Autor": "Emil Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "327",
+        "Titel": "Die Erinnerung am Hafen",
+        "Autor": "Nora Winter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "328",
+        "Titel": "Die Erinnerung in der Wüste",
+        "Autor": "Timo Berg",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "329",
+        "Titel": "Die Erinnerung im Garten",
+        "Autor": "Felix Wald",
+        "Kategorie": "Fantasy",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      },
+      {
+        "BuchID": "330",
+        "Titel": "Die Erinnerung an der Grenze",
+        "Autor": "Lara Falk",
+        "Kategorie": "Fantasy",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "331",
+        "Titel": "Die Erinnerung unter dem Eis",
+        "Autor": "Luisa Winter",
+        "Kategorie": "Krimi",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "332",
+        "Titel": "Das Abenteuer am Fluss",
+        "Autor": "Clara Feld",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Englisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "333",
+        "Titel": "Das Abenteuer im alten Haus",
+        "Autor": "Lara Fischer",
+        "Kategorie": "Krimi",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "334",
+        "Titel": "Das Abenteuer hinter den Bergen",
+        "Autor": "Leon Stein",
+        "Kategorie": "Krimi",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "335",
+        "Titel": "Das Abenteuer auf der Insel",
+        "Autor": "Hanna Reuter",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "336",
+        "Titel": "Das Abenteuer unter den Sternen",
+        "Autor": "Samuel Falk",
+        "Kategorie": "Sachbuch",
+        "Sprache": "Französisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "337",
+        "Titel": "Das Abenteuer im Nebel",
+        "Autor": "Anton Winter",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "338",
+        "Titel": "Das Abenteuer am Meer",
+        "Autor": "Hanna Fischer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "339",
+        "Titel": "Das Abenteuer im Winterwald",
+        "Autor": "Clara Sommer",
+        "Kategorie": "Fantasy",
+        "Sprache": "Deutsch",
+        "Verfügbar": "ja"
+      },
+      {
+        "BuchID": "340",
+        "Titel": "Das Abenteuer im verborgenen Tal",
+        "Autor": "Lara Kern",
+        "Kategorie": "Abenteuer",
+        "Sprache": "Spanisch",
+        "Verfügbar": "nein"
+      }
+    ]
+  },
+  "Zeitschrift": {
+    "columns": [
+      "ZeitschriftID",
+      "Titel",
+      "Thema",
+      "Ausgabe"
+    ],
+    "rows": [
+      {
+        "ZeitschriftID": "201",
+        "Titel": "Wissen heute",
+        "Thema": "Wissenschaft",
+        "Ausgabe": "11/2026"
+      },
+      {
+        "ZeitschriftID": "202",
+        "Titel": "Natur entdecken",
+        "Thema": "Natur",
+        "Ausgabe": "11/2026"
+      },
+      {
+        "ZeitschriftID": "203",
+        "Titel": "Technik im Alltag",
+        "Thema": "Technik",
+        "Ausgabe": "10/2026"
+      },
+      {
+        "ZeitschriftID": "204",
+        "Titel": "Sport im Blick",
+        "Thema": "Sport",
+        "Ausgabe": "11/2026"
+      },
+      {
+        "ZeitschriftID": "205",
+        "Titel": "Kunst und Farbe",
+        "Thema": "Kunst",
+        "Ausgabe": "10/2026"
+      },
+      {
+        "ZeitschriftID": "206",
+        "Titel": "Rund um die Welt",
+        "Thema": "Geografie",
+        "Ausgabe": "11/2026"
+      }
+    ]
+  }
+}

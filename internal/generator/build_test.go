@@ -1,6 +1,7 @@
 package generator
 
 import (
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -10,35 +11,36 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
-const lessonSource = "content/informatik/09/datenbanken/einfuehrung.md"
+const lessonSource = "content/informatik/09/datenbanken/einfuehrung.html"
 const lessonOutput = "web/informatik/09/datenbanken/einfuehrung/index.html"
 
-// Die echte Beispielseite prüft das Zusammenspiel aus Markdown, eingebettetem
-// HTML und unserer Vorlage. Jeder Test arbeitet ausschließlich in t.TempDir().
+// Die echte Beispielseite prüft das Zusammenspiel aus HTML-Inhalt, Daten
+// und unseren Vorlagen. Jeder Test arbeitet ausschließlich in t.TempDir().
 func TestBuildExistingLesson(t *testing.T) {
 	root := exampleProject(t)
 	files, err := Build(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 13 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != 16 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
 	for _, expected := range []string{
 		`<h1>Einführung in Datenbanken</h1>`,
 		`data-unit-id="db-einfuehrung"`,
-		`<strong>Datenbank</strong>`,
+		`data-quiz`,
 		`<code>Buch</code>`,
 		`data-task-id="db-tabellenbegriffe"`,
-		`<form id="antwort-form"`,
+		`data-correct="datensatz"`,
 		`id="db-tabellenbegriffe-antwort"`,
-		`id="sicherung-antwort"`,
-		`src="../../../../js/main.js"`,
+		`href="sicherung/"`,
+		`src="../../../../js/lesson-preview.js"`,
 		`href="../../../../css/site.css?v=7"`,
 		`href="../../../../#jahrgang-9"`,
 		`href="../../#datenbanken"`,
-		`href="#einstieg"`,
+		`href="#aufgabe"`,
+		`href="../../theorie/datenbanken/"`,
 	} {
 		if !strings.Contains(output, expected) {
 			t.Errorf("Ausgabe enthält nicht %q", expected)
@@ -73,8 +75,8 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 14 {
-		t.Fatalf("14 Seiten erwartet, erhalten: %d", len(files))
+	if len(files) != 17 {
+		t.Fatalf("17 Seiten erwartet, erhalten: %d", len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{
@@ -119,17 +121,17 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 			writeTestFile(t, root, "content/falsch.md", strings.ReplaceAll(readTestFile(t, root, lessonSource), "db-einfuehrung", "zweite-einheit"))
 		}, "muss unter content/"},
 		{"fehlendes Skript", func(t *testing.T, root string) {
-			replaceTestText(t, root, lessonSource, "js/main.js", "js/fehlt.js")
+			replaceTestText(t, root, lessonSource, "js/lesson-preview.js", "js/fehlt.js")
 		}, "fehlt.js"},
 		{"Skript außerhalb von web", func(t *testing.T, root string) {
-			replaceTestText(t, root, lessonSource, "js/main.js", "../geheim.js")
+			replaceTestText(t, root, lessonSource, "js/lesson-preview.js", "../geheim.js")
 		}, "innerhalb von web/"},
 		{"unbekanntes YAML-Feld", func(t *testing.T, root string) {
 			replaceTestText(t, root, lessonSource, "scripts:", "scriptz:")
 		}, "scriptz"},
 		{"Vorlagenfehler", func(t *testing.T, root string) {
-			replaceTestText(t, root, "templates/lesson.html", "{{ .Title }}", "{{ .Unbekannt }}")
-		}, "HTML-Vorlage lesson.html ausführen"},
+			replaceTestText(t, root, "templates/document.html", "{{ .Title }}", "{{ .Unbekannt }}")
+		}, "HTML-Vorlage document.html ausführen"},
 		{"ungültiger Katalogpfad", func(t *testing.T, root string) {
 			editCatalog(t, root, func(courses map[string]course) {
 				c := courses["informatik-09-ntg"]
@@ -192,11 +194,24 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 func exampleProject(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	for _, file := range []string{
-		lessonSource, "content/courses.yaml", "templates/lesson.html",
-		"templates/course.html", "templates/home.html", "web/js/main.js", "web/css/site.css",
-	} {
-		writeTestFile(t, root, file, readTestFile(t, "../..", file))
+	for _, dir := range []string{"content", "templates", "data", "web/css", "web/js"} {
+		err := filepath.WalkDir(filepath.Join("../..", dir), func(file string, entry fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if entry.IsDir() {
+				return nil
+			}
+			relative, err := filepath.Rel("../..", file)
+			if err != nil {
+				return err
+			}
+			writeTestFile(t, root, relative, readTestFile(t, "", file))
+			return nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
 	}
 	writeTestFile(t, root, "web/material/anhang.txt", "Material bleibt erhalten")
 	return root

@@ -1,59 +1,57 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bücherdaten mit SQL untersuchen: Tabellenbegriffe, SELECT, FROM, WHERE, logische Verknüpfungen und der Aufbau eines Datenbanksystems.">
-  <title>Einführung in Datenbanken · Theorie · unterricht-web</title>
-  <link rel="stylesheet" href="../../../../css/site.css?v=7">
-  <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
-  <link rel="stylesheet" href="../../../../css/database-theory.css?v=8">
-  <script src="../../../../js/database-theory.js?v=8" defer></script>
-</head>
-<body class="preview-page reading-page theory-page">
-  <!-- Inhaltlicher Theorieentwurf. Die Übernahme in den Generator folgt. -->
-  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <div class="page-layout">
-    <aside class="sidebar" aria-label="Seitennavigation">
-      <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">unterricht<span class="brand-suffix">-web</span></a>
-      <nav class="site-navigation" aria-label="Hauptnavigation">
-        <ul class="site-links">
-          <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
-          <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
-          <li><a href="../">Theorieübersicht</a></li>
-        </ul>
-      </nav>
-      <nav class="section-navigation" aria-label="Auf dieser Seite">
-        <p class="nav-title">Auf dieser Seite</p>
-        <ol class="section-links">
-          <li><a href="#ausgangsfrage">Bücher gezielt finden</a></li>
-          <li><a href="#tabellen">Relationale Datenbanken</a></li>
-          <li><a href="#sql">Daten mit SQL auswählen</a></li>
-          <li><a href="#daten-verwalten">Das Datenbanksystem</a></li>
-        </ol>
-      </nav>
-    </aside>
-    <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
-      <header class="page-header">
-        <p class="page-context">Theorie · Datenbanken</p>
-        <h1>Einführung in Datenbanken</h1>
-        <nav class="view-navigation" aria-label="Unterrichtseinheit">
-          <a href="../../datenbanken/einfuehrung/">Unterricht</a>
-          <a href="./" aria-current="page">Theorie</a>
-          <a href="../../datenbanken/einfuehrung/sicherung/" class="summary-link">Sicherung</a>
-        </nav>
-      </header>
-      <details class="mobile-contents">
-        <summary>In diesem Kapitel</summary>
-        <ol>
-          <li><a href="#ausgangsfrage">Bücher gezielt finden</a></li>
-          <li><a href="#tabellen">Relationale Datenbanken</a></li>
-          <li><a href="#sql">Daten mit SQL auswählen</a></li>
-          <li><a href="#daten-verwalten">Das Datenbanksystem</a></li>
-        </ol>
-      </details>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bücherdaten mit SQL untersuchen: Tabellenbegriffe, SELECT, FROM, WHERE, logische Verknüpfungen und der Aufbau eines Datenbanksystems.">
+    <title>Einführung in Datenbanken · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=7">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
+    <link rel="stylesheet" href="../../../../css/database-theory.css">
+    <script src="../../../../js/database-theory.js" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
-      <section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#ausgangsfrage">Bücher gezielt finden</a></li>
+            <li><a href="#tabellen">Relationale Datenbanken</a></li>
+            <li><a href="#sql">Daten mit SQL auswählen</a></li>
+            <li><a href="#daten-verwalten">Das Datenbanksystem</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-grundlagen" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Datenbanken</p>
+          <h1>Einführung in Datenbanken</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../datenbanken/einfuehrung/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+            <a href="../../datenbanken/einfuehrung/sicherung/" class="summary-link">Sicherung</a>
+          </nav>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#ausgangsfrage">Bücher gezielt finden</a></li><li><a href="#tabellen">Relationale Datenbanken</a></li><li><a href="#sql">Daten mit SQL auswählen</a></li><li><a href="#daten-verwalten">Das Datenbanksystem</a></li></ol>
+        </details>
+
+        <section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
         <p class="task-label">01 · Ausgangsfrage</p>
         <h2 id="ausgangsfrage-titel">Bücher gezielt finden</h2>
         <p>Eine Schulbibliothek speichert ihren Bestand in Tabellen. In <code>Buch</code> stehen die Angaben zu 240 Büchern. Die Tabelle <code>Zeitschrift</code> enthält unabhängig davon die vorhandenen Zeitschriften.</p>
@@ -305,7 +303,8 @@
 <tr><td>338</td><td>Das Abenteuer am Meer</td><td>Hanna Fischer</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>339</td><td>Das Abenteuer im Winterwald</td><td>Clara Sommer</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>340</td><td>Das Abenteuer im verborgenen Tal</td><td>Lara Kern</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
-</tbody></table>
+</tbody>
+</table>
           </div>
           <div id="catalog-magazines" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, 6 Datensätze, scrollbar" tabindex="0">
 <table data-magazines><caption>Tabelle Zeitschrift · 6 Datensätze</caption><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
@@ -315,7 +314,8 @@
 <tr><td>204</td><td>Sport im Blick</td><td>Sport</td><td>11/2026</td></tr>
 <tr><td>205</td><td>Kunst und Farbe</td><td>Kunst</td><td>10/2026</td></tr>
 <tr><td>206</td><td>Rund um die Welt</td><td>Geografie</td><td>11/2026</td></tr>
-</tbody></table>
+</tbody>
+</table>
           </div>
         </div>
         <p>Die passenden Bücher einzeln herauszusuchen, ist aufwendig. Das muss auch besser gehen!</p>
@@ -341,7 +341,8 @@
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
-</tbody></table>
+</tbody>
+</table>
         </div>
         <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
       </section>
@@ -394,7 +395,8 @@
 <tr><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td></tr>
 <tr><td>Unser Sonnensystem</td><td>Sachbuch</td></tr>
 <tr><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td></tr>
-</tbody></table>
+</tbody>
+</table>
               </div>
             </div>
             <span class="flow-arrow" aria-hidden="true">→</span>
@@ -408,7 +410,8 @@
 <tr><td>Die Insel hinter dem Nebel</td></tr>
 <tr><td>Unser Sonnensystem</td></tr>
 <tr><td>Ein Sommer voller Rätsel</td></tr>
-</tbody></table>
+</tbody>
+</table>
               </div>
               <p class="result-placeholder" data-result-placeholder hidden>Die Ergebnistabelle erscheint nach der Spaltenauswahl.</p>
             </div>
@@ -417,65 +420,125 @@
             <summary>Ergebnis für den vollständigen Bücherbestand</summary>
             <div class="table-scroll answer-scroll" role="region" aria-label="Vollständiges Ergebnis der Ausgangsfrage, scrollbar" tabindex="0">
 <table data-final-result><caption>Ergebnistabelle · vollständiger Bücherbestand</caption><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
+
 <tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
+
 <tr><td>Der Mond im Brunnen</td><td>Jona Feld</td></tr>
+
 <tr><td>Die Spuren am Fluss</td><td>Timo Reuter</td></tr>
+
 <tr><td>Die Spuren im alten Haus</td><td>Felix Wald</td></tr>
+
 <tr><td>Die Spuren am Hafen</td><td>Samuel Berg</td></tr>
+
 <tr><td>Das Rätsel hinter den Bergen</td><td>Leon Winter</td></tr>
+
 <tr><td>Das Rätsel unter den Sternen</td><td>Lara Winter</td></tr>
+
 <tr><td>Das Rätsel im verborgenen Tal</td><td>Lina Winter</td></tr>
+
 <tr><td>Das Rätsel im Garten</td><td>Lara Feld</td></tr>
+
 <tr><td>Die Entdeckung auf der Insel</td><td>Emil Bach</td></tr>
+
 <tr><td>Die Entdeckung unter den Sternen</td><td>Mila Reuter</td></tr>
+
 <tr><td>Die Entdeckung im verborgenen Tal</td><td>Anton Kern</td></tr>
+
 <tr><td>Die Entdeckung am Hafen</td><td>Timo Berg</td></tr>
+
 <tr><td>Die Entdeckung unter dem Eis</td><td>Paul Falk</td></tr>
+
 <tr><td>Die Reise hinter den Bergen</td><td>Lina Winter</td></tr>
+
 <tr><td>Die Reise im verborgenen Tal</td><td>Samuel Feld</td></tr>
+
 <tr><td>Die Reise am Hafen</td><td>Emil Stein</td></tr>
+
 <tr><td>Die Reise an der Grenze</td><td>Nora Wald</td></tr>
+
 <tr><td>Die Geschichte unter den Sternen</td><td>Lara Bach</td></tr>
+
 <tr><td>Die Geschichte am Meer</td><td>Clara Sommer</td></tr>
+
 <tr><td>Die Geschichte im Winterwald</td><td>Hanna Vogel</td></tr>
+
 <tr><td>Die Geschichte im Garten</td><td>Timo Wald</td></tr>
+
 <tr><td>Die Rückkehr unter den Sternen</td><td>Mara Wald</td></tr>
+
 <tr><td>Die Rückkehr im Winterwald</td><td>Leon Bach</td></tr>
+
 <tr><td>Die Rückkehr hinter der Mauer</td><td>Mila Lenz</td></tr>
+
 <tr><td>Die Rückkehr in der Wüste</td><td>Lara Feld</td></tr>
+
 <tr><td>Die Suche unter den Sternen</td><td>Emil Berg</td></tr>
+
 <tr><td>Die Karte auf der Insel</td><td>Paul Lenz</td></tr>
+
 <tr><td>Die Karte unter den Sternen</td><td>Mara Vogel</td></tr>
+
 <tr><td>Die Karte hinter der Mauer</td><td>Clara Wald</td></tr>
+
 <tr><td>Die Karte unter dem Eis</td><td>Paul Berg</td></tr>
+
 <tr><td>Das Wunder auf der Insel</td><td>Emil Bach</td></tr>
+
 <tr><td>Das Wunder unter den Sternen</td><td>Nora Bach</td></tr>
+
 <tr><td>Das Wunder im verborgenen Tal</td><td>Samuel Wald</td></tr>
+
 <tr><td>Das Wunder am Hafen</td><td>Hanna Keller</td></tr>
+
 <tr><td>Das Wunder in der Wüste</td><td>Anton Reuter</td></tr>
+
 <tr><td>Die Stimme am Fluss</td><td>Timo Winter</td></tr>
+
 <tr><td>Die Stimme auf der Insel</td><td>Mara Bach</td></tr>
+
 <tr><td>Die Stimme unter den Sternen</td><td>Emil Lenz</td></tr>
+
 <tr><td>Die Tür hinter den Bergen</td><td>Anton Brandt</td></tr>
+
 <tr><td>Die Tür am Meer</td><td>Hanna Stein</td></tr>
+
 <tr><td>Die Tür in der Wüste</td><td>Clara Vogel</td></tr>
+
 <tr><td>Das Licht am Fluss</td><td>Emil Falk</td></tr>
+
 <tr><td>Das Licht auf der Insel</td><td>Jona Feld</td></tr>
+
 <tr><td>Das Licht im Nebel</td><td>Lina Berger</td></tr>
+
 <tr><td>Das Licht am Hafen</td><td>Paul Brandt</td></tr>
+
 <tr><td>Das Licht in der Wüste</td><td>Nora Falk</td></tr>
+
 <tr><td>Das Licht im Garten</td><td>Clara Wald</td></tr>
+
 <tr><td>Das Licht an der Grenze</td><td>Clara Lenz</td></tr>
+
 <tr><td>Der Weg am Meer</td><td>Paul Kern</td></tr>
+
 <tr><td>Der Weg hinter der Mauer</td><td>Paul Vogel</td></tr>
+
 <tr><td>Die Erinnerung hinter den Bergen</td><td>Jona Kern</td></tr>
+
 <tr><td>Die Erinnerung auf der Insel</td><td>Felix Brandt</td></tr>
+
 <tr><td>Die Erinnerung unter den Sternen</td><td>Jona Fischer</td></tr>
+
 <tr><td>Die Erinnerung im Nebel</td><td>Nora Wald</td></tr>
+
 <tr><td>Die Erinnerung an der Grenze</td><td>Lara Falk</td></tr>
+
 <tr><td>Das Abenteuer im Nebel</td><td>Anton Winter</td></tr>
+
 <tr><td>Das Abenteuer am Meer</td><td>Hanna Fischer</td></tr>
+
 <tr><td>Das Abenteuer im Winterwald</td><td>Clara Sommer</td></tr>
+
 </tbody></table>
             </div>
           </details>
@@ -499,8 +562,12 @@
           <figcaption>Datenbank und DBMS bilden zusammen das Datenbanksystem.</figcaption>
         </figure>
       </section>
-      <footer class="page-footer"><a href="../../datenbanken/einfuehrung/">Zum Unterricht</a><a href="#inhalt">Zum Anfang</a></footer>
-    </main>
-  </div>
-</body>
+
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
 </html>

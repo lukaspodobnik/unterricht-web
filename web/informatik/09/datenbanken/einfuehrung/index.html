@@ -1,31 +1,52 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aufgaben zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.">
-  <title>Einführung in Datenbanken · unterricht-web</title>
-  <link rel="stylesheet" href="../../../../css/site.css?v=7">
-  <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
-  <script src="../../../../js/lesson-preview.js?v=1" defer></script>
-</head>
-<body class="preview-page ">
-  <!-- Designvorschau: direkt gepflegt, noch nicht Teil des Generators. -->
-  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <div class="page-layout">
-    <aside class="sidebar" aria-label="Seitennavigation">
-      <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite"><span>unterricht<span class="brand-suffix">-web</span></span></a>
-      <nav class="site-navigation" aria-label="Hauptnavigation"><ul class="site-links">
-        <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
-        <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
-        <li><a href="../../theorie/">Theorieübersicht</a></li>
-      </ul></nav>
-      <nav class="section-navigation" aria-label="Auf dieser Seite"><p class="nav-title">Auf dieser Seite</p><ol class="section-links"><li><a href="#aufgabe">1 · Tabellen lesen</a></li><li><a href="#verwalten">2 · Daten und Software</a></li><li><a href="#abfragen">3 · Abfragen</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol></nav>
-    </aside>
-    <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
-      <header class="page-header"><p class="page-context">Datenbanken</p><h1>Einführung in Datenbanken</h1><nav class="view-navigation" aria-label="Unterrichtseinheit"><a href="./" aria-current="page">Unterricht</a><a href="../../theorie/datenbanken/">Theorie</a><a href="sicherung/" class="summary-link">Sicherung</a></nav></header>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aufgaben zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.">
+    <title>Einführung in Datenbanken · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=7">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
+    <script src="../../../../js/lesson-preview.js" defer></script>
+  </head>
+  <body class="preview-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
-<section id="aufgabe" class="lesson-section" data-task-id="db-tabellenbegriffe" aria-labelledby="aufgabe-titel">
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#aufgabe">1 · Tabellen lesen</a></li>
+            <li><a href="#verwalten">2 · Daten und Software</a></li>
+            <li><a href="#abfragen">3 · Abfragen</a></li>
+            <li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-einfuehrung" data-unit-id="db-einfuehrung" tabindex="-1">
+        <header class="page-header"><p class="page-context">Datenbanken</p>
+          <h1>Einführung in Datenbanken</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="./" aria-current="page">Unterricht</a>
+            <a href="../../theorie/datenbanken/">Theorie</a>
+            <a href="sicherung/" class="summary-link">Sicherung</a>
+          </nav>
+        </header>
+
+        <section id="aufgabe" class="lesson-section" data-task-id="db-tabellenbegriffe" aria-labelledby="aufgabe-titel">
   <p class="task-label">Aufgabe 1</p><div class="section-heading"><h2 id="aufgabe-titel">Tabellen lesen</h2><a href="../../theorie/datenbanken/#tabellen">Theorie: Tabellen und Begriffe</a></div>
   <p>Die Tabelle <code>Buch</code> enthält einen Ausschnitt aus dem Bestand einer Schulbibliothek. Ordne den drei Beispielen unter der Tabelle jeweils den passenden Fachbegriff zu.</p>
   <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><caption>Tabelle Buch</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr></thead><tbody><tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr><tr><td>102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr><tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr><tr><td>104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr></tbody></table></div>
@@ -71,8 +92,11 @@
 <p class="storage-note" data-storage-note role="status"></p>
 <noscript><p class="prototype-noscript">Für die automatische Prüfung und das Speichern deiner Eingaben benötigst du JavaScript. Zusatzlösungen und Theorie sind auch ohne JavaScript zugänglich.</p></noscript>
 
-      <footer class="page-footer"><a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a href="#inhalt">Zum Anfang</a></footer>
-    </main>
-  </div>
-</body>
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
 </html>

@@ -5,18 +5,22 @@ import (
 	"fmt"
 	"html/template"
 	"path/filepath"
+	"strings"
 
 	"github.com/yuin/goldmark/v2/parser"
 	"github.com/yuin/goldmark/v2/renderer/html"
 )
 
-// Seitenhülle und Unterrichtsinhalt treffen erst hier aufeinander.
-type lessonPage struct {
-	lessonMetadata
-	Content     template.HTML
-	RootPath    string
-	Course      courseLinks
-	OverviewURL string
+// Seitenhülle und Inhalt treffen erst beim Rendern aufeinander.
+type contentPage struct {
+	pageMetadata
+	Content           template.HTML
+	RootPath          string
+	Course            courseLinks
+	OverviewURL       string
+	TheoryOverviewURL string
+	UnitID            string
+	Views             []viewLink
 }
 
 type courseLinks struct {
@@ -26,12 +30,24 @@ type courseLinks struct {
 	YearURL string
 }
 
+type viewLink struct {
+	Label   string
+	URL     string
+	Current bool
+	Summary bool
+}
+
 func loadTemplates(root string) (*template.Template, error) {
 	var files []string
-	for _, name := range []string{"lesson.html", "course.html", "home.html"} {
+	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html"} {
 		files = append(files, filepath.Join(root, "templates", name))
 	}
-	return template.New("lesson.html").Option("missingkey=error").ParseFiles(files...)
+	components, err := filepath.Glob(filepath.Join(root, "templates", "components", "*.html"))
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, components...)
+	return template.New("document.html").Funcs(template.FuncMap{"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) }}).Option("missingkey=error").ParseFiles(files...)
 }
 
 func renderSite(templates *template.Template, site site, webDir string) ([]outputPage, error) {
@@ -42,25 +58,24 @@ func renderSite(templates *template.Template, site site, webDir string) ([]outpu
 	pages := []outputPage{{Filename: filepath.Join(webDir, "index.html"), HTML: homeHTML}}
 	for _, year := range site.Years {
 		for _, contents := range year.Courses {
-			courseHTML, err := renderCourse(templates, contents)
+			courseHTML, err := renderCourse(templates, contents, false)
 			if err != nil {
 				return nil, fmt.Errorf("Kurs %q: %w", contents.Course.ID, err)
 			}
-			pages = append(pages, outputPage{
-				Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "index.html"),
-				HTML:     courseHTML,
-			})
-			for _, area := range contents.Areas {
-				for _, unit := range area.Lessons {
-					lessonHTML, err := renderLesson(templates, unit, contents.Course, unit.OutputDir)
-					if err != nil {
-						return nil, fmt.Errorf("%s: %w", unit.Source, err)
-					}
-					pages = append(pages, outputPage{
-						Filename: filepath.Join(webDir, filepath.FromSlash(unit.OutputDir), "index.html"),
-						HTML:     lessonHTML,
-					})
+			pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "index.html"), HTML: courseHTML})
+			if contents.HasTheory {
+				theoryHTML, err := renderCourse(templates, contents, true)
+				if err != nil {
+					return nil, fmt.Errorf("Theorieübersicht %q: %w", contents.Course.ID, err)
 				}
+				pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(contents.Course.Path), "theorie", "index.html"), HTML: theoryHTML})
+			}
+			for _, doc := range contents.Documents {
+				contentHTML, err := renderDocument(templates, doc, contents, site)
+				if err != nil {
+					return nil, fmt.Errorf("%s: %w", doc.Source, err)
+				}
+				pages = append(pages, outputPage{Filename: filepath.Join(webDir, filepath.FromSlash(doc.OutputDir), "index.html"), HTML: contentHTML})
 			}
 		}
 	}
@@ -71,7 +86,10 @@ type coursePage struct {
 	Course     course
 	RootPath   string
 	YearURL    string
+	CourseURL  string
+	TheoryURL  string
 	HasLessons bool
+	HasTheory  bool
 	Areas      []areaPage
 }
 
@@ -81,69 +99,134 @@ type areaPage struct {
 }
 
 type lessonLink struct {
-	Title   string
-	Summary string
-	URL     string
+	Title      string
+	Summary    string
+	URL        string
+	Navigation []navigationItem
 }
 
-func renderCourse(templates *template.Template, contents courseContents) ([]byte, error) {
-	rootURL, err := relativeDirectoryURL(contents.Course.Path, ".")
+// Beide Übersichten verwenden dieselben Kursdaten. In der Theorieübersicht
+// erscheinen nur Lernbereiche mit Kapiteln; die Kursübersicht zeigt alle.
+func renderCourse(templates *template.Template, contents courseContents, theory bool) ([]byte, error) {
+	outputDir := contents.Course.Path
+	templateName := "course.html"
+	if theory {
+		outputDir += "/theorie"
+		templateName = "theory-index.html"
+	}
+	rootURL, err := relativeDirectoryURL(outputDir, ".")
+	if err != nil {
+		return nil, err
+	}
+	courseURL, err := relativeDirectoryURL(outputDir, contents.Course.Path)
+	if err != nil {
+		return nil, err
+	}
+	theoryURL, err := relativeDirectoryURL(outputDir, contents.Course.Path+"/theorie")
 	if err != nil {
 		return nil, err
 	}
 	page := coursePage{
 		Course: contents.Course, RootPath: rootURL,
-		YearURL:    fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
-		HasLessons: contents.HasLessons,
+		YearURL:   fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
+		CourseURL: courseURL, TheoryURL: theoryURL,
+		HasLessons: contents.HasLessons, HasTheory: contents.HasTheory,
 	}
 	for _, section := range contents.Areas {
+		units := section.Lessons
+		if theory {
+			units = section.Theories
+			if len(units) == 0 {
+				continue
+			}
+		}
 		area := areaPage{Area: section.Area}
-		for _, unit := range section.Lessons {
-			url, err := relativeDirectoryURL(contents.Course.Path, unit.OutputDir)
+		for _, unit := range units {
+			url, err := relativeDirectoryURL(outputDir, unit.OutputDir)
 			if err != nil {
 				return nil, err
 			}
 			area.Lessons = append(area.Lessons, lessonLink{
-				Title: unit.Metadata.Title, Summary: unit.Metadata.Summary, URL: url,
+				Title: unit.Metadata.Title, Summary: unit.Metadata.Summary, URL: url, Navigation: unit.Metadata.Navigation,
 			})
 		}
 		page.Areas = append(page.Areas, area)
 	}
-	return executeTemplate(templates, "course.html", page)
+	return executeTemplate(templates, templateName, page)
 }
 
-func renderLesson(tmpl *template.Template, unit lesson, course course, outputDir string) ([]byte, error) {
+func renderDocument(tmpl *template.Template, doc document, contents courseContents, site site) ([]byte, error) {
+	rootURL, err := relativeDirectoryURL(doc.OutputDir, ".")
+	if err != nil {
+		return nil, err
+	}
+	courseURL, err := relativeDirectoryURL(doc.OutputDir, contents.Course.Path)
+	if err != nil {
+		return nil, err
+	}
+	views, unitID, err := documentViews(doc, contents, site.ByID)
+	if err != nil {
+		return nil, err
+	}
+	content, err := renderBody(tmpl, doc, site.ByID)
+	if err != nil {
+		return nil, err
+	}
+	page := contentPage{
+		pageMetadata: doc.Metadata,
+		// Nur lokale Autoreninhalte werden als HTML eingesetzt. Schülerantworten
+		// laufen niemals durch den Generator; Metadaten bleiben maskierte Texte.
+		Content: template.HTML(content), RootPath: rootURL,
+		Course: courseLinks{
+			Title: contents.Course.Title, Variant: contents.Course.Variant,
+			URL: courseURL, YearURL: fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
+		},
+		OverviewURL: courseURL + "#" + doc.Metadata.Area,
+		UnitID:      unitID, Views: views,
+	}
+	if contents.HasTheory {
+		page.TheoryOverviewURL = courseURL + "theorie/"
+	}
+	return executeTemplate(tmpl, "document.html", page)
+}
+
+func renderBody(shared *template.Template, doc document, byID map[string]document) (string, error) {
+	if doc.Format == ".html" {
+		// Jede HTML-Quelle bekommt einen eigenen Namensraum. Gemeinsame Bausteine
+		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
+		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
+			"table": tableExcerpt,
+			"pageURL": func(id string) (string, error) {
+				target, ok := byID[id]
+				if !ok {
+					return "", fmt.Errorf("unbekannte Seiten-ID %q", id)
+				}
+				return relativeDirectoryURL(doc.OutputDir, target.OutputDir)
+			},
+		})
+		// Nur Bausteine einbinden, keine vollständigen Seitenhüllen.
+		for _, component := range shared.Templates() {
+			if strings.HasPrefix(component.Name(), "components/") {
+				if _, err := tmpl.AddParseTree(component.Name(), component.Tree); err != nil {
+					return "", err
+				}
+			}
+		}
+		if _, err := tmpl.Parse(string(doc.Body)); err != nil {
+			return "", fmt.Errorf("HTML-Inhalt lesen: %w", err)
+		}
+		output, err := executeTemplate(tmpl, "content", doc)
+		return strings.TrimSpace(string(output)), err
+	}
 	var content bytes.Buffer
 	markdownParser := parser.New()
-	// Unsere lokalen Autoreninhalte enthalten absichtlich HTML, etwa Formulare.
-	// Diesen Pfad niemals für ungeprüfte Schülerantworten verwenden.
+	// Vertrauenswürdige Markdown-Quellen dürfen eingebettetes HTML enthalten.
 	markdownRenderer := html.New(html.WithUnsafe())
-	document := markdownParser.Parse(unit.Markdown)
-	if err := markdownRenderer.Render(&content, unit.Markdown, document); err != nil {
-		return nil, fmt.Errorf("Markdown umwandeln: %w", err)
+	node := markdownParser.Parse(doc.Body)
+	if err := markdownRenderer.Render(&content, doc.Body, node); err != nil {
+		return "", fmt.Errorf("Markdown umwandeln: %w", err)
 	}
-
-	rootURL, err := relativeDirectoryURL(outputDir, ".")
-	if err != nil {
-		return nil, err
-	}
-	courseURL, err := relativeDirectoryURL(outputDir, course.Path)
-	if err != nil {
-		return nil, err
-	}
-	page := lessonPage{
-		lessonMetadata: unit.Metadata,
-		// Nur das oben erzeugte HTML wird ausdrücklich als HTML eingesetzt.
-		// Titel, Beschreibung usw. maskiert html/template weiterhin automatisch.
-		Content:  template.HTML(content.String()),
-		RootPath: rootURL,
-		Course: courseLinks{
-			Title: course.Title, Variant: course.Variant,
-			URL: courseURL, YearURL: fmt.Sprintf("%s#jahrgang-%d", rootURL, course.Year),
-		},
-		OverviewURL: courseURL + "#" + unit.Metadata.Area,
-	}
-	return executeTemplate(tmpl, "lesson.html", page)
+	return content.String(), nil
 }
 
 func executeTemplate(templates *template.Template, name string, data any) ([]byte, error) {

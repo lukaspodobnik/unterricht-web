@@ -23,11 +23,11 @@ Ein weiterer Absatz nach einer Markdown-Trennlinie.
 
 func TestParseLesson(t *testing.T) {
 	for _, source := range []string{validLesson, "\ufeff" + strings.ReplaceAll(validLesson, "\n", "\r\n")} {
-		unit, err := parseLesson([]byte(source))
+		unit, err := parseDocument([]byte(source))
 		if err != nil {
 			t.Fatal(err)
 		}
-		if unit.Metadata.ID != "beispiel" || !strings.Contains(string(unit.Markdown), "\n---\n") {
+		if unit.Metadata.ID != "beispiel" || !strings.Contains(string(unit.Body), "\n---\n") {
 			t.Fatal("Dateikopf oder Markdown-Trennlinie falsch verarbeitet")
 		}
 	}
@@ -46,7 +46,7 @@ func TestParseLessonErrors(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			_, err := parseLesson([]byte(test.source))
+			_, err := parseDocument([]byte(test.source))
 			if err == nil || !strings.Contains(err.Error(), test.want) {
 				t.Fatalf("Fehler mit %q erwartet, erhalten: %v", test.want, err)
 			}
