@@ -1,135 +1,78 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Grundbegriffe relationaler Datenbanken und eine erste SQL-Abfrage am Beispiel einer Schulbibliothek.">
-    <title>Einführung in Datenbanken · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../css/site.css?v=7">
-    <script src="../../../../js/main.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aufgaben zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.">
+  <title>Einführung in Datenbanken · unterricht-web</title>
+  <link rel="stylesheet" href="../../../../css/site.css?v=7">
+  <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
+  <script src="../../../../js/lesson-preview.js?v=1" defer></script>
+</head>
+<body class="preview-page ">
+  <!-- Designvorschau: direkt gepflegt, noch nicht Teil des Generators. -->
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite"><span>unterricht<span class="brand-suffix">-web</span></span></a>
+      <nav class="site-navigation" aria-label="Hauptnavigation"><ul class="site-links">
+        <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+        <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+        <li><a href="../../theorie/">Theorieübersicht</a></li>
+      </ul></nav>
+      <nav class="section-navigation" aria-label="Auf dieser Seite"><p class="nav-title">Auf dieser Seite</p><ol class="section-links"><li><a href="#aufgabe">1 · Tabellen lesen</a></li><li><a href="#verwalten">2 · Daten und Software</a></li><li><a href="#abfragen">3 · Abfragen</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol></nav>
+    </aside>
+    <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
+      <header class="page-header"><p class="page-context">Datenbanken</p><h1>Einführung in Datenbanken</h1><nav class="view-navigation" aria-label="Unterrichtseinheit"><a href="./" aria-current="page">Unterricht</a><a href="../../theorie/datenbanken/">Theorie</a><a href="sicherung/" class="summary-link">Sicherung</a></nav></header>
 
-    <div class="page-layout">
-      <aside class="sidebar" aria-label="Navigation der Unterrichtseinheit">
-        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
-            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
-          </ul>
-        </nav>
-        <nav class="section-navigation" aria-label="Auf dieser Seite">
-          <p class="nav-title">Auf dieser Seite</p>
-          <ol class="section-links">
-            <li><a href="#einstieg">Schulbibliothek</a></li>
-            <li><a href="#begriffe">Grundbegriffe</a></li>
-            <li><a href="#aufgabe">Aufgabe 1</a></li>
-            <li><a href="#abfrage">SQL-Abfrage</a></li>
-            <li><a href="#sicherung">Sicherung</a></li>
-          </ol>
-        </nav>
-      </aside>
-
-      <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
-        <header class="page-header">
-          <h1>Einführung in Datenbanken</h1>
-        </header>
-
-        <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
-<h2 id="einstieg-titel">Eine Schulbibliothek</h2>
-<p>Du suchst in der Schulbibliothek ein Abenteuerbuch, das du heute ausleihen kannst. Angaben zu den Büchern sind in einer Datenbank gespeichert.</p>
-<p>Hier siehst du einen kleinen Ausschnitt aus der Tabelle <code>Buch</code>:</p>
-<div class="table-scroll" role="region" aria-label="Bücher der Schulbibliothek" tabindex="0">
-  <table>
-    <caption>Tabelle <strong>Buch</strong> · Beispieldaten</caption>
-    <thead>
-      <tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="identifier">101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr>
-      <tr><td class="identifier">102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr>
-      <tr><td class="identifier">103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr>
-      <tr><td class="identifier">104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr>
-    </tbody>
-  </table>
-</div>
-<aside class="callout" aria-label="Denkimpuls">
-  <p>Was müsste ein Programm leisten, wenn diese Tabelle 10.000 Bücher enthielte?</p>
-</aside>
+<section id="aufgabe" class="lesson-section" data-task-id="db-tabellenbegriffe" aria-labelledby="aufgabe-titel">
+  <p class="task-label">Aufgabe 1</p><div class="section-heading"><h2 id="aufgabe-titel">Tabellen lesen</h2><a href="../../theorie/datenbanken/#tabellen">Theorie: Tabellen und Begriffe</a></div>
+  <p>Die Tabelle <code>Buch</code> enthält einen Ausschnitt aus dem Bestand einer Schulbibliothek. Ordne den drei Beispielen unter der Tabelle jeweils den passenden Fachbegriff zu.</p>
+  <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><caption>Tabelle Buch</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr></thead><tbody><tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr><tr><td>102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr><tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr><tr><td>104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr></tbody></table></div>
+  <form class="task-form" data-quiz data-success="Die Zuordnung stimmt: Ein Datensatz umfasst eine ganze Zeile. Titel ist ein Attribut, Abenteuer ein konkreter Attributwert." data-retry="Prüfe die Zuordnung noch einmal: Unterscheide die ganze Zeile, die Eigenschaft einer Spalte und einen einzelnen Wert.">
+    <fieldset><legend>Ordne die Beispiele zu.</legend><div class="choice-grid">
+      <label for="begriff-zeile">Alle Angaben zum Buch mit BuchID 103<select id="begriff-zeile" data-answer="begriff-zeile" data-correct="datensatz" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+      <label for="begriff-spalte">Die Eigenschaft Titel<select id="begriff-spalte" data-answer="begriff-spalte" data-correct="attribut" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+      <label for="begriff-wert">Der Wert Abenteuer<select id="begriff-wert" data-answer="begriff-wert" data-correct="attributwert" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
+    </div></fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
+  <div class="task-note"><label for="db-tabellenbegriffe-antwort">Deine Notiz</label><textarea id="db-tabellenbegriffe-antwort" data-answer="db-tabellenbegriffe-antwort" rows="3" placeholder="Ein Beispiel oder eine offene Frage …"></textarea><p class="field-hint">Optional. Deine Notiz erscheint auch in der Sicherung.</p></div>
 </section>
-<section id="begriffe" class="lesson-section" aria-labelledby="begriffe-titel">
-<h2 id="begriffe-titel">Grundbegriffe</h2>
-<p>Eine <strong>Datenbank</strong> ist eine strukturierte Sammlung zusammengehöriger Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, mit der diese Daten gespeichert, abgefragt und verändert werden. Zusammen bilden sie ein <strong>Datenbanksystem</strong>.</p>
-<p>In einer relationalen Datenbank werden Daten in Tabellen organisiert. Für den Aufbau einer Tabelle verwenden wir drei Begriffe:</p>
-<dl class="concept-list">
-  <div><dt>Datensatz</dt><dd>Eine Zeile der Tabelle: beispielsweise alle Angaben zum Buch mit der <code>BuchID 101</code>.</dd></div>
-  <div><dt>Attribut</dt><dd>Eine Eigenschaft, die eine Spalte beschreibt: beispielsweise <code>Titel</code> oder <code>Kategorie</code>.</dd></div>
-  <div><dt>Attributwert</dt><dd>Der konkrete Wert in einer Zelle: beispielsweise <code>Abenteuer</code> als Kategorie eines Buchs.</dd></div>
-</dl>
+<section id="verwalten" class="lesson-section" data-task-id="db-systembestandteile" aria-labelledby="verwalten-titel">
+  <p class="task-label">Aufgabe 2</p><div class="section-heading"><h2 id="verwalten-titel">Daten und Software unterscheiden</h2><a href="../../theorie/datenbanken/#daten-verwalten">Theorie: Datenbanksystem</a></div>
+  <p>Alice ergänzt im Bibliotheksprogramm ein neues Buch. Die Angaben werden dauerhaft gespeichert. Bob sucht anschließend nach dem Titel.</p>
+  <form class="task-form" data-quiz data-success="Richtig. Die Datenbank enthält die gespeicherten Daten. Das DBMS ist die Software, die diese Daten verwaltet. Das Bibliotheksprogramm greift darauf zu." data-retry="Achte auf den Unterschied zwischen den gespeicherten Daten und der Software, die sie verwaltet.">
+    <fieldset><legend>Wähle die zutreffende Aussage aus.</legend>
+      <label class="choice"><input type="radio" name="system" value="data" data-answer="system-data" data-correct="false" required>Das DBMS ist die Sammlung der gespeicherten Buchangaben.</label>
+      <label class="choice"><input type="radio" name="system" value="software" data-answer="system-software" data-correct="true">Das DBMS verwaltet die Daten und bearbeitet Anfragen an die Datenbank.</label>
+      <label class="choice"><input type="radio" name="system" value="window" data-answer="system-window" data-correct="false">Die Datenbank besteht nur aus den gerade sichtbaren Suchergebnissen.</label>
+    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
 </section>
-<section id="aufgabe" class="lesson-section" aria-labelledby="aufgabe-titel" data-task-id="db-tabellenbegriffe">
-<h2 id="aufgabe-titel">Aufgabe 1: Tabellenbegriffe</h2>
-<p id="arbeitsauftrag">Betrachte das Buch mit der <code>BuchID 103</code>. Beschreibe den Unterschied zwischen einem Datensatz, einem Attribut und einem Attributwert. Nenne zu jedem Begriff ein Beispiel aus der Tabelle.</p>
-<form id="antwort-form" class="answer-form">
-  <label for="db-tabellenbegriffe-antwort">Deine Antwort</label>
-  <textarea id="db-tabellenbegriffe-antwort" name="db-tabellenbegriffe-antwort" rows="6" required aria-describedby="arbeitsauftrag antwort-hinweis" placeholder="Ein Datensatz ist …"></textarea>
-  <p id="antwort-hinweis" class="field-hint">Deine Antwort wird noch nicht dauerhaft gespeichert.</p>
-  <div class="form-actions">
-    <button id="antwort-uebernehmen" type="submit" disabled>In die Sicherung übernehmen</button>
-    <p id="antwort-status" class="form-status" role="status"></p>
-  </div>
-  <noscript><p>Zum Übernehmen deiner Antwort muss JavaScript im Browser aktiviert sein.</p></noscript>
-</form>
-<details class="hint">
-  <summary>Hinweis</summary>
-  <p>Gehe von groß nach klein: die ganze Zeile, die Eigenschaft einer Spalte und schließlich ein einzelner Wert.</p>
-</details>
-</section>
-<section id="abfrage" class="lesson-section" aria-labelledby="abfrage-titel">
-<h2 id="abfrage-titel">Eine SQL-Abfrage</h2>
-<p>„Wie heißen alle Abenteuerbücher?“ Mit der Datenbanksprache SQL lässt sich diese Frage so formulieren:</p>
-<figure class="query-example">
-  <figcaption>SQL · Beispielabfrage</figcaption>
-  <pre><code><span class="sql-keyword">SELECT</span> Titel
+<section id="abfragen" class="lesson-section" data-task-id="db-abfrageergebnis" aria-labelledby="abfragen-titel">
+  <p class="task-label">Aufgabe 3</p><div class="section-heading"><h2 id="abfragen-titel">Eine Abfrage nachvollziehen</h2><a href="../../theorie/datenbanken/#sql">Theorie: SQL Schritt für Schritt</a></div>
+  <p>Bestimme für die Tabelle <code>Buch</code> aus Aufgabe 1 die Ergebnistabelle dieser Abfrage. Wähle alle Titel aus, die im Ergebnis erscheinen.</p>
+  <figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
 <span class="sql-keyword">FROM</span> Buch
-<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre>
-</figure>
-<p><code>FROM</code> benennt die Tabelle. <code>WHERE</code> legt die Bedingung fest. <code>SELECT</code> bestimmt, welche Spalten im Ergebnis erscheinen.</p>
-<details class="query-result">
-  <summary>Ergebnistabelle</summary>
-  <table>
-    <caption>Ergebnis der Beispielabfrage</caption>
-    <thead><tr><th scope="col">Titel</th></tr></thead>
-    <tbody>
-      <tr><td>Die Insel hinter dem Nebel</td></tr>
-      <tr><td>Ein Sommer voller Rätsel</td></tr>
-    </tbody>
-  </table>
-  <p>Die Verfügbarkeit spielt in dieser Abfrage noch keine Rolle. Deshalb erscheinen beide Abenteuerbücher.</p>
-</details>
-<p class="key-takeaway"><strong>Merke:</strong> Eine <code>SELECT</code>-Abfrage liefert eine Ergebnistabelle. Die Ausgangstabelle wird dabei nicht verändert.</p>
+<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure>
+  <form class="task-form" data-quiz data-success="Das Ergebnis stimmt: Beide Abenteuerbücher werden ausgegeben. Ihre Verfügbarkeit wird in dieser Abfrage nicht geprüft." data-retry="Prüfe nur die Kategorie. Die Bedingung lautet Abenteuer; ob ein Buch verfügbar ist, spielt hier keine Rolle.">
+    <fieldset><legend>Welche Titel erscheinen im Ergebnis?</legend>
+    <label class="choice"><input type="checkbox" data-answer="ergebnis-101" data-correct="true">Die Insel hinter dem Nebel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-102" data-correct="false">Unser Sonnensystem</label><label class="choice"><input type="checkbox" data-answer="ergebnis-103" data-correct="true">Ein Sommer voller Rätsel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-104" data-correct="false">Wie Computer denken</label>
+    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
+  </form>
+  <details class="hint"><summary>Hinweis anzeigen</summary><p><code>WHERE</code> wählt passende Datensätze aus. <code>SELECT Titel</code> legt fest, welche Spalte angezeigt wird.</p></details>
 </section>
-<section id="sicherung" class="lesson-section" aria-labelledby="sicherung-titel">
-<h2 id="sicherung-titel">Sicherung</h2>
-<div class="answer-preview">
-  <h3>Aufgabe 1 · Tabellenbegriffe</h3>
-  <p id="sicherung-leer" class="empty-answer">Hier erscheint deine Antwort, sobald du sie oben übernimmst.</p>
-  <p id="sicherung-antwort" class="saved-answer" hidden></p>
-  <p id="sicherung-hinweis" class="field-hint" hidden>Dies ist die zuletzt übernommene Fassung deiner Antwort.</p>
-</div>
+<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
+  <h2 id="zusatzaufgaben-titel">Zusatzaufgaben</h2>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 1 · Gleicher Titel, anderes Buch</h3><p>Zwei Bücher tragen denselben Titel. Begründe, warum der Titel allein dann nicht genügt, um ein bestimmtes Buch eindeutig auszuwählen. Schlage eine geeignete zusätzliche Angabe vor.</p><details><summary>Lösung anzeigen</summary><p>Mit dem Titel könnten beide Bücher gemeint sein. Eine eindeutige BuchID unterscheidet die erfassten Bücher auch dann, wenn ihr Titel gleich ist. Auch der Autor allein würde die Eindeutigkeit nicht allgemein garantieren.</p></details></aside>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 2 · Ein Fenster wird geschlossen</h3><p>Alice schließt das Bibliotheksprogramm. Bob behauptet: „Damit ist auch die Datenbank weg.“ Beurteile seine Aussage.</p><details><summary>Lösung anzeigen</summary><p>Bobs Aussage ist falsch: Das Schließen des Programmfensters löscht die dauerhaft gespeicherten Daten nicht. Wenn Alice das Programm erneut öffnet, kann es wieder auf die Daten zugreifen. Ob das DBMS dabei weiterläuft, hängt vom Aufbau des Systems ab.</p></details></aside>
+  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Abfrage?</h3><p>Auf einer zweiten Tabelle stehen ausschließlich Abenteuerbücher. Eine Abfrage mit der Bedingung Kategorie = &#39;Abenteuer&#39; und eine Abfrage ohne WHERE liefern dort dieselben Titel. Begründe, warum die Abfragen trotzdem nicht allgemein dasselbe bewirken.</p><details><summary>Lösung anzeigen</summary><p>Sobald beispielsweise ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Die Abfrage ohne WHERE gibt auch dessen Titel aus. Die Abfrage mit der Bedingung berücksichtigt weiterhin nur Abenteuerbücher. Gleiche Ergebnisse auf einem einzelnen Datenbestand beweisen daher keine allgemeine Gleichwertigkeit.</p></details></aside>
 </section>
+<p class="storage-note" data-storage-note role="status"></p>
+<noscript><p class="prototype-noscript">Für die automatische Prüfung und das Speichern deiner Eingaben benötigst du JavaScript. Zusatzlösungen und Theorie sind auch ohne JavaScript zugänglich.</p></noscript>
 
-
-        <footer class="page-footer">
-          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
-          <a href="#inhalt">Zum Anfang</a>
-        </footer>
-      </main>
-    </div>
-  </body>
+      <footer class="page-footer"><a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a href="#inhalt">Zum Anfang</a></footer>
+    </main>
+  </div>
+</body>
 </html>

@@ -1,0 +1,61 @@
+# Unterrichtseinheiten vorbereiten
+
+Vereinbarter Arbeitsablauf, Stand 7. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
+
+## Didaktische Orientierung
+
+Die Cognitive Load Theory nach Sweller und Kollegen soll die Planung angemessen beeinflussen, ohne einzelne Methoden unabhängig von Inhalt und Vorwissen vorzuschreiben. Für die Gestaltung bedeutet dies insbesondere: ausgearbeitete Beispiele und Ergänzungsaufgaben vor selbstständigen Lösungen erwägen, Hilfen schrittweise reduzieren und zusammengehörige Informationen in der Darstellung verbinden. Animationen sollen steuerbare Schritte und erneut betrachtbare Zustände bieten. Erklärung, Eingabe und Vergleich so aufeinander abstimmen, dass keine unnötigen gleichzeitigen Anforderungen entstehen.
+
+Fachlicher Bezug: Sweller, van Merriënboer und Paas (2019), [Cognitive Architecture and Instructional Design: 20 Years Later](https://doi.org/10.1007/s10648-019-09465-5). Die konkrete Umsetzung bleibt eine didaktische Entscheidung für die jeweilige Einheit.
+
+## 1. Ideen, Ziele und Ausgangsproblem sammeln
+
+Als Richtlinie ungefähr drei Lernziele pro 45 Minuten festhalten, dazu benötigte Theorie, einen geeigneten Kontext und mögliche Aufgabenformate. Eine Website-Einheit kann mehrere Schulstunden umfassen; für sie gilt keine feste Obergrenze von drei Lernzielen. Vorhandene PULT-Planungen dienen als Grundlage und dürfen begründet angepasst werden. Nicht jede Aufgabe benötigt ein eigenes ausformuliertes Lernziel.
+
+## 2. Lernweg und Sicherung skizzieren
+
+Ausgangsfrage, Beispiele, wesentliche Schüleraktivitäten und Rückkehr zur Ausgangsfrage in eine sinnvolle Reihenfolge bringen. Daneben festlegen, welche Inhalte die Sicherung enthalten soll und welche Beiträge die Schüler dazu leisten. Stichpunkte genügen zunächst; Aufgaben und Sicherung müssen noch nicht fertig ausformuliert sein.
+
+## 3. Theorie inhaltlich vollständig ausarbeiten
+
+Texte, Überschriften, Tabellen, Beispiele und Erklärungen so ausarbeiten, dass sie ohne mündlichen Vortrag verständlich sind. Für Animationen und interaktive Darstellungen zunächst den Ablauf beschreiben: Was wird gezeigt, verändert oder hervorgehoben? Welche Schritte lassen sich einzeln anwählen? Aufwendige Medien noch nicht allein aufgrund eines ersten Textentwurfs produzieren.
+
+Der Theorieteil ist damit das erste vollständig ausgearbeitete Erklärmaterial. Er orientiert sich bereits am geplanten Lernweg.
+
+## 4. Präsentation und Erarbeitungsaufgaben gemeinsam ausarbeiten
+
+Aus Theorie und Lernweg die Folien sowie die Arbeitsaufträge im Bereich „Unterricht“ entwickeln. Erklärungen, Schüleraktivitäten, Vorhersagen, Rückmeldungen und Besprechungen aufeinander abstimmen. Die Präsentation erhält ihre eigene Dramaturgie mit Fragen, Pausen und zunächst offenen Problemen; sie ist keine bloße Aufteilung des Theorietexts auf Folien.
+
+Auch die Übernahme ausgewählter Ergebnisse in die Sicherung konkret gestalten. Vorgegebene Erläuterungen und persönliche Ergebnisse sollen eine übersichtliche gemeinsame Struktur ergeben.
+
+Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite und Präsentationsfolie: Die Schüler formulieren eigene Einträge, der Lehrer hält im Gespräch Vorschläge beziehungsweise eine abgestimmte Formulierung fest. Die Schüler vergleichen und korrigieren eigenverantwortlich. Die Eingaben bleiben getrennt; eine automatische Synchronisation ist dafür nicht erforderlich. Geeignete eigene Ergebnisse fließen in die Sicherung ein. Deren Reihenfolge kann von der Reihenfolge der Erarbeitung abweichen.
+
+## 5. Übungen und Zusatzaufgaben ergänzen
+
+Aufgaben zur Anwendung, Festigung und Vertiefung erstellen, einschließlich Lösungen und geeigneter Rückmeldungen. Zusatzaufgaben stehen gesammelt am Ende des jeweiligen Aufgabenteils und bieten frei zugängliche Lösungen. Die Auswahl für den Aufgabenexport festlegen; Zusatzaufgaben und deren Lösungen bleiben nach der bisherigen Vereinbarung ausgeschlossen.
+
+## 6. Medien fertigstellen und den Ablauf prüfen
+
+Geplante Animationen und Interaktionen umsetzen und an passenden Stellen wiederverwenden. Vorhandene geeignete Materialien können schon früher eingesetzt werden. Den Ablauf aus Schülersicht durchspielen: verständliche Arbeitsaufträge, nachvollziehbare Übergänge, Bedienung auf Tablet und PC, erhaltene Eingaben sowie vollständige Sicherung und Exporte.
+
+## Rollen der Bereiche
+
+| Bereich | Aufgabe |
+| --- | --- |
+| Unterricht | Gemeinsame Arbeitsseite der Einheit mit Einstieg, Erarbeitungsaufgaben, Übungen und Zusatzaufgaben. Alle Arbeitsaufträge und benötigten Materialien sind dort zugänglich. |
+| Theorie | Eigenständig verständliche Referenz zum Nachlesen, Nacharbeiten und Selbstlernen, auch für Vertretungsstunden. Enthält dieselben zentralen Probleme und Beispiele, einschließlich Animationen und interaktiver Demonstrationen. |
+| Präsentation | Begleitet das Unterrichtsgespräch und steuert den Wechsel zwischen Erklärung, eigener Tätigkeit und Besprechung. HTML-Präsentationen werden erprobt. |
+| Sicherung | Kompakte Ansicht ausgewählter Arbeitsergebnisse mit vorbereiteter Struktur und Erläuterungen. Entsteht während der Erarbeitung, ohne dass Ergebnisse erneut abgeschrieben werden müssen. |
+| Aufgabenexport | Separate Zusammenstellung der dafür vorgesehenen regulären Übungen; Zusatzaufgaben sind ausgeschlossen. Die konkrete Bedienung ist noch nicht umgesetzt. |
+
+Im geführten Unterricht ist der Theoriebereich keine Voraussetzung für die Bearbeitung. Für selbstständige Arbeit können Aufgaben auf passende Theorieabschnitte verweisen. Die Theorie bleibt zunächst frei zugänglich; mögliches vorzeitiges Nachsehen wird bei der Erprobung in Kauf genommen.
+
+Die Sicherung soll fachlich richtige Ergebnisse enthalten. Automatische Prüfung ist dort sinnvoll, wo sie effizient möglich ist. Freie Beiträge können nach gemeinsamer Besprechung eigenverantwortlich korrigiert werden; sie werden dadurch nicht zu automatisch geprüften Ergebnissen.
+
+Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätter sind kein Bestandteil des regulären Ablaufs. Ein Export kann die erarbeiteten Ergebnisse außerhalb der Website verfügbar machen.
+
+## Aktuelle Planung
+
+- [Einführung in Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
+
+Die bestehende Website ist weiterhin eine Designvorschau. Dieses Dokument erweitert weder den Generator noch die vorhandenen Lernwerkzeuge.

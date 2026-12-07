@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bücherdaten mit SQL untersuchen: Tabellenbegriffe, SELECT, FROM, WHERE, logische Verknüpfungen und der Aufbau eines Datenbanksystems.">
+  <title>Einführung in Datenbanken · Theorie · unterricht-web</title>
+  <link rel="stylesheet" href="../../../../css/site.css?v=7">
+  <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
+  <link rel="stylesheet" href="../../../../css/database-theory.css?v=8">
+  <script src="../../../../js/database-theory.js?v=8" defer></script>
+</head>
+<body class="preview-page reading-page theory-page">
+  <!-- Inhaltlicher Theorieentwurf. Die Übernahme in den Generator folgt. -->
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">unterricht<span class="brand-suffix">-web</span></a>
+      <nav class="site-navigation" aria-label="Hauptnavigation">
+        <ul class="site-links">
+          <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+          <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+          <li><a href="../">Theorieübersicht</a></li>
+        </ul>
+      </nav>
+      <nav class="section-navigation" aria-label="Auf dieser Seite">
+        <p class="nav-title">Auf dieser Seite</p>
+        <ol class="section-links">
+          <li><a href="#ausgangsfrage">Bücher gezielt finden</a></li>
+          <li><a href="#tabellen">Relationale Datenbanken</a></li>
+          <li><a href="#sql">Daten mit SQL auswählen</a></li>
+          <li><a href="#daten-verwalten">Das Datenbanksystem</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
+      <header class="page-header">
+        <p class="page-context">Theorie · Datenbanken</p>
+        <h1>Einführung in Datenbanken</h1>
+        <nav class="view-navigation" aria-label="Unterrichtseinheit">
+          <a href="../../datenbanken/einfuehrung/">Unterricht</a>
+          <a href="./" aria-current="page">Theorie</a>
+          <a href="../../datenbanken/einfuehrung/sicherung/" class="summary-link">Sicherung</a>
+        </nav>
+      </header>
+      <details class="mobile-contents">
+        <summary>In diesem Kapitel</summary>
+        <ol>
+          <li><a href="#ausgangsfrage">Bücher gezielt finden</a></li>
+          <li><a href="#tabellen">Relationale Datenbanken</a></li>
+          <li><a href="#sql">Daten mit SQL auswählen</a></li>
+          <li><a href="#daten-verwalten">Das Datenbanksystem</a></li>
+        </ol>
+      </details>
+
+      <section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
+        <p class="task-label">01 · Ausgangsfrage</p>
+        <h2 id="ausgangsfrage-titel">Bücher gezielt finden</h2>
+        <p>Eine Schulbibliothek speichert ihren Bestand in Tabellen. In <code>Buch</code> stehen die Angaben zu 240 Büchern. Die Tabelle <code>Zeitschrift</code> enthält unabhängig davon die vorhandenen Zeitschriften.</p>
+        <blockquote class="opening-question">Welche verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy sind nicht auf Englisch verfasst? Gib Titel und Autor an.</blockquote>
+        <div class="catalog-browser">
+          <div class="catalog-controls" role="group" aria-label="Tabelle im Bibliotheksbestand" hidden>
+            <button type="button" class="secondary-button" data-catalog="books" aria-pressed="true" aria-controls="catalog-books">Buch <span>240</span></button>
+            <button type="button" class="secondary-button" data-catalog="magazines" aria-pressed="false" aria-controls="catalog-magazines">Zeitschrift <span>6</span></button>
+          </div>
+          <div id="catalog-books" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Buch, 240 Datensätze, scrollbar" tabindex="0">
+<table data-books><caption>Tabelle Buch · 240 Datensätze</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>104</td><td>Wie Computer denken</td><td>Leon Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>105</td><td>The Glass Tower</td><td>Ella West</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>106</td><td>Der Mond im Brunnen</td><td>Jona Feld</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>107</td><td>Das Geheimnis am Fluss</td><td>Nora Wald</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>108</td><td>Das Geheimnis im alten Haus</td><td>Lara Berg</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>109</td><td>Das Geheimnis hinter den Bergen</td><td>Leon Keller</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>110</td><td>Das Geheimnis auf der Insel</td><td>Luisa Kern</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>111</td><td>Das Geheimnis unter den Sternen</td><td>Clara Bach</td><td>Krimi</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>112</td><td>Das Geheimnis im Nebel</td><td>Emil Brandt</td><td>Sachbuch</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>113</td><td>Das Geheimnis am Meer</td><td>Lina Brandt</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>114</td><td>Das Geheimnis im Winterwald</td><td>Mila Vogel</td><td>Krimi</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>115</td><td>Das Geheimnis im verborgenen Tal</td><td>Leon Wald</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>116</td><td>Das Geheimnis hinter der Mauer</td><td>Samuel Falk</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>117</td><td>Das Geheimnis am Hafen</td><td>Hanna Keller</td><td>Sachbuch</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>118</td><td>Das Geheimnis in der Wüste</td><td>Jona Kern</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>119</td><td>Das Geheimnis im Garten</td><td>Mara Berg</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>120</td><td>Das Geheimnis an der Grenze</td><td>Hanna Feld</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>121</td><td>Das Geheimnis unter dem Eis</td><td>Timo Vogel</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>122</td><td>Die Spuren am Fluss</td><td>Timo Reuter</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>123</td><td>Die Spuren im alten Haus</td><td>Felix Wald</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>124</td><td>Die Spuren hinter den Bergen</td><td>Emil Stein</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>125</td><td>Die Spuren auf der Insel</td><td>Emil Berger</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>126</td><td>Die Spuren unter den Sternen</td><td>Anton Bach</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>127</td><td>Die Spuren im Nebel</td><td>Lina Kern</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>128</td><td>Die Spuren am Meer</td><td>Leon Stein</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>129</td><td>Die Spuren im Winterwald</td><td>Hanna Reuter</td><td>Sachbuch</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>130</td><td>Die Spuren im verborgenen Tal</td><td>Clara Vogel</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>131</td><td>Die Spuren hinter der Mauer</td><td>Timo Berg</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>132</td><td>Die Spuren am Hafen</td><td>Samuel Berg</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>133</td><td>Die Spuren in der Wüste</td><td>Lara Fischer</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>134</td><td>Die Spuren im Garten</td><td>Samuel Winter</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>135</td><td>Die Spuren an der Grenze</td><td>Lina Bach</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>136</td><td>Die Spuren unter dem Eis</td><td>Samuel Sommer</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>137</td><td>Das Rätsel am Fluss</td><td>Felix Reuter</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>138</td><td>Das Rätsel im alten Haus</td><td>Leon Vogel</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>139</td><td>Das Rätsel hinter den Bergen</td><td>Leon Winter</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>140</td><td>Das Rätsel auf der Insel</td><td>Paul Kern</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>141</td><td>Das Rätsel unter den Sternen</td><td>Lara Winter</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>142</td><td>Das Rätsel im Nebel</td><td>Paul Stein</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>143</td><td>Das Rätsel am Meer</td><td>Felix Vogel</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>144</td><td>Das Rätsel im Winterwald</td><td>Clara Falk</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>145</td><td>Das Rätsel im verborgenen Tal</td><td>Lina Winter</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>146</td><td>Das Rätsel hinter der Mauer</td><td>Lara Kern</td><td>Abenteuer</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>147</td><td>Das Rätsel am Hafen</td><td>Leon Kern</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>148</td><td>Das Rätsel in der Wüste</td><td>Lara Vogel</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>149</td><td>Das Rätsel im Garten</td><td>Lara Feld</td><td>Fantasy</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>150</td><td>Das Rätsel an der Grenze</td><td>Felix Bach</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>151</td><td>Das Rätsel unter dem Eis</td><td>Emil Winter</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>152</td><td>Die Entdeckung am Fluss</td><td>Timo Winter</td><td>Fantasy</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>153</td><td>Die Entdeckung im alten Haus</td><td>Lara Kern</td><td>Sachbuch</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>154</td><td>Die Entdeckung hinter den Bergen</td><td>Emil Stein</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>155</td><td>Die Entdeckung auf der Insel</td><td>Emil Bach</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>156</td><td>Die Entdeckung unter den Sternen</td><td>Mila Reuter</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>157</td><td>Die Entdeckung im Nebel</td><td>Mara Stein</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>158</td><td>Die Entdeckung am Meer</td><td>Mila Falk</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>159</td><td>Die Entdeckung im Winterwald</td><td>Timo Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>160</td><td>Die Entdeckung im verborgenen Tal</td><td>Anton Kern</td><td>Fantasy</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>161</td><td>Die Entdeckung hinter der Mauer</td><td>Clara Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>162</td><td>Die Entdeckung am Hafen</td><td>Timo Berg</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>163</td><td>Die Entdeckung in der Wüste</td><td>Nora Berg</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>164</td><td>Die Entdeckung im Garten</td><td>Samuel Winter</td><td>Abenteuer</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>165</td><td>Die Entdeckung an der Grenze</td><td>Paul Lenz</td><td>Abenteuer</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>166</td><td>Die Entdeckung unter dem Eis</td><td>Paul Falk</td><td>Abenteuer</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>167</td><td>Die Reise am Fluss</td><td>Jona Keller</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>168</td><td>Die Reise im alten Haus</td><td>Lina Winter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>169</td><td>Die Reise hinter den Bergen</td><td>Lina Winter</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>170</td><td>Die Reise auf der Insel</td><td>Lara Stein</td><td>Abenteuer</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>171</td><td>Die Reise unter den Sternen</td><td>Mara Bach</td><td>Krimi</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>172</td><td>Die Reise im Nebel</td><td>Clara Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>173</td><td>Die Reise am Meer</td><td>Emil Vogel</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>174</td><td>Die Reise im Winterwald</td><td>Timo Brandt</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>175</td><td>Die Reise im verborgenen Tal</td><td>Samuel Feld</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>176</td><td>Die Reise hinter der Mauer</td><td>Felix Bach</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>177</td><td>Die Reise am Hafen</td><td>Emil Stein</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>178</td><td>Die Reise in der Wüste</td><td>Leon Stein</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>179</td><td>Die Reise im Garten</td><td>Nora Kern</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>180</td><td>Die Reise an der Grenze</td><td>Nora Wald</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>181</td><td>Die Reise unter dem Eis</td><td>Emil Feld</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>182</td><td>Die Geschichte am Fluss</td><td>Mila Stein</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>183</td><td>Die Geschichte im alten Haus</td><td>Luisa Stein</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>184</td><td>Die Geschichte hinter den Bergen</td><td>Nora Kern</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>185</td><td>Die Geschichte auf der Insel</td><td>Lina Bach</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>186</td><td>Die Geschichte unter den Sternen</td><td>Lara Bach</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>187</td><td>Die Geschichte im Nebel</td><td>Lara Lenz</td><td>Fantasy</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>188</td><td>Die Geschichte am Meer</td><td>Clara Sommer</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>189</td><td>Die Geschichte im Winterwald</td><td>Hanna Vogel</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>190</td><td>Die Geschichte im verborgenen Tal</td><td>Lara Fischer</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>191</td><td>Die Geschichte hinter der Mauer</td><td>Lara Keller</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>192</td><td>Die Geschichte am Hafen</td><td>Timo Falk</td><td>Abenteuer</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>193</td><td>Die Geschichte in der Wüste</td><td>Mila Keller</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>194</td><td>Die Geschichte im Garten</td><td>Timo Wald</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>195</td><td>Die Geschichte an der Grenze</td><td>Mara Keller</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>196</td><td>Die Geschichte unter dem Eis</td><td>Luisa Kern</td><td>Fantasy</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>197</td><td>Die Rückkehr am Fluss</td><td>Lina Lenz</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>198</td><td>Die Rückkehr im alten Haus</td><td>Mila Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>199</td><td>Die Rückkehr hinter den Bergen</td><td>Emil Keller</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>200</td><td>Die Rückkehr auf der Insel</td><td>Timo Feld</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>201</td><td>Die Rückkehr unter den Sternen</td><td>Mara Wald</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>202</td><td>Die Rückkehr im Nebel</td><td>Timo Reuter</td><td>Sachbuch</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>203</td><td>Die Rückkehr am Meer</td><td>Timo Kern</td><td>Sachbuch</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>204</td><td>Die Rückkehr im Winterwald</td><td>Leon Bach</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>205</td><td>Die Rückkehr im verborgenen Tal</td><td>Felix Feld</td><td>Krimi</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>206</td><td>Die Rückkehr hinter der Mauer</td><td>Mila Lenz</td><td>Abenteuer</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>207</td><td>Die Rückkehr am Hafen</td><td>Clara Wald</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>208</td><td>Die Rückkehr in der Wüste</td><td>Lara Feld</td><td>Abenteuer</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>209</td><td>Die Rückkehr im Garten</td><td>Emil Vogel</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>210</td><td>Die Rückkehr an der Grenze</td><td>Timo Bach</td><td>Sachbuch</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>211</td><td>Die Rückkehr unter dem Eis</td><td>Samuel Fischer</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>212</td><td>Die Suche am Fluss</td><td>Paul Lenz</td><td>Abenteuer</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>213</td><td>Die Suche im alten Haus</td><td>Hanna Kern</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>214</td><td>Die Suche hinter den Bergen</td><td>Lara Brandt</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>215</td><td>Die Suche auf der Insel</td><td>Lina Reuter</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>216</td><td>Die Suche unter den Sternen</td><td>Emil Berg</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>217</td><td>Die Suche im Nebel</td><td>Jona Kern</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>218</td><td>Die Suche am Meer</td><td>Clara Stein</td><td>Sachbuch</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>219</td><td>Die Suche im Winterwald</td><td>Samuel Berger</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>220</td><td>Die Suche im verborgenen Tal</td><td>Mila Reuter</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>221</td><td>Die Suche hinter der Mauer</td><td>Jona Wald</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>222</td><td>Die Suche am Hafen</td><td>Felix Berger</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>223</td><td>Die Suche in der Wüste</td><td>Felix Sommer</td><td>Krimi</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>224</td><td>Die Suche im Garten</td><td>Nora Falk</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>225</td><td>Die Suche an der Grenze</td><td>Lara Sommer</td><td>Sachbuch</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>226</td><td>Die Suche unter dem Eis</td><td>Samuel Feld</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>227</td><td>Die Karte am Fluss</td><td>Mila Berg</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>228</td><td>Die Karte im alten Haus</td><td>Mara Reuter</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>229</td><td>Die Karte hinter den Bergen</td><td>Lina Berg</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>230</td><td>Die Karte auf der Insel</td><td>Paul Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>231</td><td>Die Karte unter den Sternen</td><td>Mara Vogel</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>232</td><td>Die Karte im Nebel</td><td>Felix Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>233</td><td>Die Karte am Meer</td><td>Lina Reuter</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>234</td><td>Die Karte im Winterwald</td><td>Anton Stein</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>235</td><td>Die Karte im verborgenen Tal</td><td>Anton Brandt</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>236</td><td>Die Karte hinter der Mauer</td><td>Clara Wald</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>237</td><td>Die Karte am Hafen</td><td>Emil Winter</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>238</td><td>Die Karte in der Wüste</td><td>Paul Bach</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>239</td><td>Die Karte im Garten</td><td>Paul Vogel</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>240</td><td>Die Karte an der Grenze</td><td>Paul Kern</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>241</td><td>Die Karte unter dem Eis</td><td>Paul Berg</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>242</td><td>Das Wunder am Fluss</td><td>Lina Feld</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>243</td><td>Das Wunder im alten Haus</td><td>Clara Wald</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>244</td><td>Das Wunder hinter den Bergen</td><td>Leon Lenz</td><td>Sachbuch</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>245</td><td>Das Wunder auf der Insel</td><td>Emil Bach</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>246</td><td>Das Wunder unter den Sternen</td><td>Nora Bach</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>247</td><td>Das Wunder im Nebel</td><td>Felix Wald</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>248</td><td>Das Wunder am Meer</td><td>Lara Berger</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>249</td><td>Das Wunder im Winterwald</td><td>Clara Lenz</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>250</td><td>Das Wunder im verborgenen Tal</td><td>Samuel Wald</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>251</td><td>Das Wunder hinter der Mauer</td><td>Felix Bach</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>252</td><td>Das Wunder am Hafen</td><td>Hanna Keller</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>253</td><td>Das Wunder in der Wüste</td><td>Anton Reuter</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>254</td><td>Das Wunder im Garten</td><td>Jona Bach</td><td>Krimi</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>255</td><td>Das Wunder an der Grenze</td><td>Felix Stein</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>256</td><td>Das Wunder unter dem Eis</td><td>Nora Keller</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>257</td><td>Die Stimme am Fluss</td><td>Timo Winter</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>258</td><td>Die Stimme im alten Haus</td><td>Hanna Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>259</td><td>Die Stimme hinter den Bergen</td><td>Mila Berg</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>260</td><td>Die Stimme auf der Insel</td><td>Mara Bach</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>261</td><td>Die Stimme unter den Sternen</td><td>Emil Lenz</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>262</td><td>Die Stimme im Nebel</td><td>Nora Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>263</td><td>Die Stimme am Meer</td><td>Leon Sommer</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>264</td><td>Die Stimme im Winterwald</td><td>Timo Vogel</td><td>Krimi</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>265</td><td>Die Stimme im verborgenen Tal</td><td>Luisa Kern</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>266</td><td>Die Stimme hinter der Mauer</td><td>Clara Lenz</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>267</td><td>Die Stimme am Hafen</td><td>Felix Wald</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>268</td><td>Die Stimme in der Wüste</td><td>Leon Fischer</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>269</td><td>Die Stimme im Garten</td><td>Mila Kern</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>270</td><td>Die Stimme an der Grenze</td><td>Anton Stein</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>271</td><td>Die Stimme unter dem Eis</td><td>Paul Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>272</td><td>Die Tür am Fluss</td><td>Hanna Reuter</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>273</td><td>Die Tür im alten Haus</td><td>Paul Sommer</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>274</td><td>Die Tür hinter den Bergen</td><td>Anton Brandt</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>275</td><td>Die Tür auf der Insel</td><td>Mara Fischer</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>276</td><td>Die Tür unter den Sternen</td><td>Nora Bach</td><td>Krimi</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>277</td><td>Die Tür im Nebel</td><td>Mara Kern</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>278</td><td>Die Tür am Meer</td><td>Hanna Stein</td><td>Abenteuer</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>279</td><td>Die Tür im Winterwald</td><td>Mara Berg</td><td>Fantasy</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>280</td><td>Die Tür im verborgenen Tal</td><td>Leon Keller</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>281</td><td>Die Tür hinter der Mauer</td><td>Paul Lenz</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>282</td><td>Die Tür am Hafen</td><td>Hanna Vogel</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>283</td><td>Die Tür in der Wüste</td><td>Clara Vogel</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>284</td><td>Die Tür im Garten</td><td>Paul Wald</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>285</td><td>Die Tür an der Grenze</td><td>Mara Reuter</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>286</td><td>Die Tür unter dem Eis</td><td>Mila Wald</td><td>Abenteuer</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>287</td><td>Das Licht am Fluss</td><td>Emil Falk</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>288</td><td>Das Licht im alten Haus</td><td>Paul Bach</td><td>Sachbuch</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>289</td><td>Das Licht hinter den Bergen</td><td>Mara Wald</td><td>Abenteuer</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>290</td><td>Das Licht auf der Insel</td><td>Jona Feld</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>291</td><td>Das Licht unter den Sternen</td><td>Timo Sommer</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>292</td><td>Das Licht im Nebel</td><td>Lina Berger</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>293</td><td>Das Licht am Meer</td><td>Mila Brandt</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>294</td><td>Das Licht im Winterwald</td><td>Hanna Feld</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>295</td><td>Das Licht im verborgenen Tal</td><td>Lina Sommer</td><td>Fantasy</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>296</td><td>Das Licht hinter der Mauer</td><td>Leon Feld</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>297</td><td>Das Licht am Hafen</td><td>Paul Brandt</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>298</td><td>Das Licht in der Wüste</td><td>Nora Falk</td><td>Fantasy</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>299</td><td>Das Licht im Garten</td><td>Clara Wald</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>300</td><td>Das Licht an der Grenze</td><td>Clara Lenz</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>301</td><td>Das Licht unter dem Eis</td><td>Jona Berg</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>302</td><td>Der Weg am Fluss</td><td>Mila Winter</td><td>Sachbuch</td><td>Englisch</td><td>nein</td></tr>
+<tr><td>303</td><td>Der Weg im alten Haus</td><td>Hanna Berg</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>304</td><td>Der Weg hinter den Bergen</td><td>Samuel Vogel</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>305</td><td>Der Weg auf der Insel</td><td>Lara Kern</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>306</td><td>Der Weg unter den Sternen</td><td>Luisa Feld</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>307</td><td>Der Weg im Nebel</td><td>Jona Kern</td><td>Fantasy</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>308</td><td>Der Weg am Meer</td><td>Paul Kern</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>309</td><td>Der Weg im Winterwald</td><td>Felix Feld</td><td>Sachbuch</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>310</td><td>Der Weg im verborgenen Tal</td><td>Paul Winter</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>311</td><td>Der Weg hinter der Mauer</td><td>Paul Vogel</td><td>Fantasy</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>312</td><td>Der Weg am Hafen</td><td>Felix Sommer</td><td>Krimi</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>313</td><td>Der Weg in der Wüste</td><td>Jona Stein</td><td>Krimi</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>314</td><td>Der Weg im Garten</td><td>Felix Lenz</td><td>Sachbuch</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>315</td><td>Der Weg an der Grenze</td><td>Anton Lenz</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>316</td><td>Der Weg unter dem Eis</td><td>Samuel Vogel</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>317</td><td>Die Erinnerung am Fluss</td><td>Paul Vogel</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>318</td><td>Die Erinnerung im alten Haus</td><td>Mara Keller</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>319</td><td>Die Erinnerung hinter den Bergen</td><td>Jona Kern</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>320</td><td>Die Erinnerung auf der Insel</td><td>Felix Brandt</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>321</td><td>Die Erinnerung unter den Sternen</td><td>Jona Fischer</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>322</td><td>Die Erinnerung im Nebel</td><td>Nora Wald</td><td>Abenteuer</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>323</td><td>Die Erinnerung am Meer</td><td>Samuel Feld</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>324</td><td>Die Erinnerung im Winterwald</td><td>Mara Lenz</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>325</td><td>Die Erinnerung im verborgenen Tal</td><td>Emil Keller</td><td>Fantasy</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>326</td><td>Die Erinnerung hinter der Mauer</td><td>Emil Winter</td><td>Krimi</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>327</td><td>Die Erinnerung am Hafen</td><td>Nora Winter</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>328</td><td>Die Erinnerung in der Wüste</td><td>Timo Berg</td><td>Sachbuch</td><td>Französisch</td><td>nein</td></tr>
+<tr><td>329</td><td>Die Erinnerung im Garten</td><td>Felix Wald</td><td>Fantasy</td><td>Spanisch</td><td>nein</td></tr>
+<tr><td>330</td><td>Die Erinnerung an der Grenze</td><td>Lara Falk</td><td>Fantasy</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>331</td><td>Die Erinnerung unter dem Eis</td><td>Luisa Winter</td><td>Krimi</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>332</td><td>Das Abenteuer am Fluss</td><td>Clara Feld</td><td>Abenteuer</td><td>Englisch</td><td>ja</td></tr>
+<tr><td>333</td><td>Das Abenteuer im alten Haus</td><td>Lara Fischer</td><td>Krimi</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>334</td><td>Das Abenteuer hinter den Bergen</td><td>Leon Stein</td><td>Krimi</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>335</td><td>Das Abenteuer auf der Insel</td><td>Hanna Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>336</td><td>Das Abenteuer unter den Sternen</td><td>Samuel Falk</td><td>Sachbuch</td><td>Französisch</td><td>ja</td></tr>
+<tr><td>337</td><td>Das Abenteuer im Nebel</td><td>Anton Winter</td><td>Abenteuer</td><td>Spanisch</td><td>ja</td></tr>
+<tr><td>338</td><td>Das Abenteuer am Meer</td><td>Hanna Fischer</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>339</td><td>Das Abenteuer im Winterwald</td><td>Clara Sommer</td><td>Fantasy</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>340</td><td>Das Abenteuer im verborgenen Tal</td><td>Lara Kern</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
+</tbody></table>
+          </div>
+          <div id="catalog-magazines" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, 6 Datensätze, scrollbar" tabindex="0">
+<table data-magazines><caption>Tabelle Zeitschrift · 6 Datensätze</caption><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
+<tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
+<tr><td>202</td><td>Natur entdecken</td><td>Natur</td><td>11/2026</td></tr>
+<tr><td>203</td><td>Technik im Alltag</td><td>Technik</td><td>10/2026</td></tr>
+<tr><td>204</td><td>Sport im Blick</td><td>Sport</td><td>11/2026</td></tr>
+<tr><td>205</td><td>Kunst und Farbe</td><td>Kunst</td><td>10/2026</td></tr>
+<tr><td>206</td><td>Rund um die Welt</td><td>Geografie</td><td>11/2026</td></tr>
+</tbody></table>
+          </div>
+        </div>
+        <p>Die passenden Bücher einzeln herauszusuchen, ist aufwendig. Das muss auch besser gehen!</p>
+
+      </section>
+
+      <section id="tabellen" class="lesson-section" aria-labelledby="tabellen-titel">
+        <p class="task-label">02 · Relationale Datenbanken</p>
+        <h2 id="tabellen-titel">Relationale Datenbanken</h2>
+        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Die Tabellen <code>Buch</code> und <code>Zeitschrift</code> unserer Schulbibliothek gehören zu einer solchen Datenbank. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
+        <dl class="concept-list">
+          <div><dt>Datensatz</dt><dd>Die zusammengehörigen Angaben einer <strong>Zeile</strong>.</dd></div>
+          <div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine <strong>Spalte</strong>.</dd></div>
+          <div><dt>Attributwert</dt><dd>Der Wert eines Attributs in einem bestimmten Datensatz.</dd></div>
+        </dl>
+        <div class="term-controls" role="group" aria-label="Begriff in der Tabelle hervorheben" hidden>
+          <button type="button" class="secondary-button" data-term="record" aria-pressed="false">Datensatz</button>
+          <button type="button" class="secondary-button" data-term="attribute" aria-pressed="false">Attribut</button>
+          <button type="button" class="secondary-button" data-term="value" aria-pressed="false">Attributwert</button>
+        </div>
+        <div class="table-scroll book-table" role="region" aria-label="Ausschnitt aus Buch, horizontal scrollbar" tabindex="0">
+<table id="buechertabelle" data-term-table><caption>Buch · Ausschnitt</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+</tbody></table>
+        </div>
+        <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
+      </section>
+
+      <section id="sql" class="lesson-section" aria-labelledby="sql-titel">
+        <p class="task-label">03 · SQL</p>
+        <h2 id="sql-titel">Daten gezielt auswählen</h2>
+        <p>Aus der Tabellenkalkulation kennst du Funktionen: Sie verarbeiten eine Eingabe und liefern eine Ausgabe. Für unsere Suche brauchen wir eine Funktion, die aus einer Tabelle die gesuchten Angaben auswählt und als neue Tabelle zurückgibt. Diesen Vorgang nennen wir eine <strong>Abfrage</strong>, die Ausgabe eine <strong>Ergebnistabelle</strong>.</p>
+        <figure class="data-flow" aria-label="Ausgangstabelle, Abfrage als Funktion, Ergebnistabelle">
+          <div><strong>Ausgangstabelle</strong></div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-operation"><strong>Abfrage</strong><span>Funktion</span></div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div><strong>Ergebnistabelle</strong></div>
+        </figure>
+        <p>Mit <strong>SQL</strong> (<span lang="en">Structured Query Language</span>) formulieren wir solche Abfragen. Dabei legen wir fest, welche Tabelle, Zeilen und Spalten wir benötigen.</p>
+        <dl class="sql-meaning" aria-label="Bedeutung der SQL-Bestandteile">
+          <div><dt><code>SELECT</code></dt><dd>Welche <strong>Spalten</strong> sollen im Ergebnis stehen? <span class="sql-short-note"><code>SELECT *</code> wählt alle Spalten.</span></dd></div>
+          <div><dt><code>FROM</code></dt><dd>Aus welcher <strong>Tabelle</strong> stammen die Daten?</dd></div>
+          <div><dt><code>WHERE</code></dt><dd>Welche <strong>Zeilen</strong> erfüllen die Bedingung?</dd></div>
+        </dl>
+        <p>Geschrieben wird die Abfrage in der Reihenfolge <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>. Die <strong>logische Abarbeitung</strong> hat eine andere Reihenfolge: <code>FROM</code> → <code>WHERE</code> → <code>SELECT</code>.</p>
+        <div id="sql-demo" class="sql-demo" data-sql-demo>
+          <div class="demo-choice" hidden>
+            <label for="query-choice">Beispielabfrage</label>
+            <select id="query-choice" data-query-choice aria-describedby="query-preview-note">
+              <option value="all" selected>Alle Buchtitel</option>
+              <option value="adventure">Nur Abenteuerbücher</option>
+              <option value="magazines">Titel der Zeitschriften</option>
+              <option value="all-columns">Zeitschriften: alle Spalten (*)</option>
+              <option value="borrowed">Nicht verfügbare Bücher: Autor und Titel</option>
+              <option value="issues">Novemberhefte: Thema und Ausgabe</option>
+              <option value="combined">Die Ausgangsfrage</option>
+            </select>
+            <p class="demo-caption" id="query-preview-note">Die Beispiele zeigen nur Ausschnitte der Tabellen.</p>
+          </div>
+          <div class="demo-controls" hidden>
+            <div class="demo-steps" role="group" aria-label="Schritt der Veranschaulichung">
+              <button type="button" data-query-step="0" aria-pressed="false">1 · FROM</button>
+              <button type="button" data-query-step="1" aria-pressed="false">2 · WHERE</button>
+              <button type="button" data-query-step="2" aria-pressed="false">3 · SELECT</button>
+            </div>
+            <button type="button" data-query-next>Nächster Schritt →</button>
+          </div>
+          <p class="logic-note" id="bedingungen" data-logic-note hidden>Aus der Tabellenkalkulation bekannt: <code>AND</code> bedeutet UND, <code>OR</code> ODER und <code>NOT</code> NICHT.</p>
+          <div class="demo-instruction" data-instruction aria-live="polite" hidden><strong data-step-title>Abfrage nachvollziehen</strong><p data-query-note></p></div>
+          <figure class="query-flow" aria-label="Ausgangstabelle, SQL-Abfrage und Ergebnistabelle">
+            <div class="flow-panel flow-source">
+              <div class="source-tables" data-source-tables hidden><span data-table-name="Buch">Buch</span><span data-table-name="Zeitschrift">Zeitschrift</span></div>
+              <div class="table-scroll" data-demo-source role="region" aria-label="Ausgangstabelle der Beispielabfrage" tabindex="0">
+<table ><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th></tr></thead><tbody>
+<tr><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td></tr>
+<tr><td>Unser Sonnensystem</td><td>Sachbuch</td></tr>
+<tr><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td></tr>
+</tbody></table>
+              </div>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-panel flow-query"><p class="flow-label">SQL-Abfrage</p><pre><code data-demo-code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch;</code></pre></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-panel flow-result">
+              <p class="flow-label">Ergebnistabelle</p>
+              <div data-demo-result role="region" aria-label="Ergebnistabelle der Beispielabfrage, horizontal scrollbar" tabindex="0">
+<table ><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Die Insel hinter dem Nebel</td></tr>
+<tr><td>Unser Sonnensystem</td></tr>
+<tr><td>Ein Sommer voller Rätsel</td></tr>
+</tbody></table>
+              </div>
+              <p class="result-placeholder" data-result-placeholder hidden>Die Ergebnistabelle erscheint nach der Spaltenauswahl.</p>
+            </div>
+          </figure>
+          <details class="full-result" data-full-result hidden>
+            <summary>Ergebnis für den vollständigen Bücherbestand</summary>
+            <div class="table-scroll answer-scroll" role="region" aria-label="Vollständiges Ergebnis der Ausgangsfrage, scrollbar" tabindex="0">
+<table data-final-result><caption>Ergebnistabelle · vollständiger Bücherbestand</caption><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
+<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
+<tr><td>Der Mond im Brunnen</td><td>Jona Feld</td></tr>
+<tr><td>Die Spuren am Fluss</td><td>Timo Reuter</td></tr>
+<tr><td>Die Spuren im alten Haus</td><td>Felix Wald</td></tr>
+<tr><td>Die Spuren am Hafen</td><td>Samuel Berg</td></tr>
+<tr><td>Das Rätsel hinter den Bergen</td><td>Leon Winter</td></tr>
+<tr><td>Das Rätsel unter den Sternen</td><td>Lara Winter</td></tr>
+<tr><td>Das Rätsel im verborgenen Tal</td><td>Lina Winter</td></tr>
+<tr><td>Das Rätsel im Garten</td><td>Lara Feld</td></tr>
+<tr><td>Die Entdeckung auf der Insel</td><td>Emil Bach</td></tr>
+<tr><td>Die Entdeckung unter den Sternen</td><td>Mila Reuter</td></tr>
+<tr><td>Die Entdeckung im verborgenen Tal</td><td>Anton Kern</td></tr>
+<tr><td>Die Entdeckung am Hafen</td><td>Timo Berg</td></tr>
+<tr><td>Die Entdeckung unter dem Eis</td><td>Paul Falk</td></tr>
+<tr><td>Die Reise hinter den Bergen</td><td>Lina Winter</td></tr>
+<tr><td>Die Reise im verborgenen Tal</td><td>Samuel Feld</td></tr>
+<tr><td>Die Reise am Hafen</td><td>Emil Stein</td></tr>
+<tr><td>Die Reise an der Grenze</td><td>Nora Wald</td></tr>
+<tr><td>Die Geschichte unter den Sternen</td><td>Lara Bach</td></tr>
+<tr><td>Die Geschichte am Meer</td><td>Clara Sommer</td></tr>
+<tr><td>Die Geschichte im Winterwald</td><td>Hanna Vogel</td></tr>
+<tr><td>Die Geschichte im Garten</td><td>Timo Wald</td></tr>
+<tr><td>Die Rückkehr unter den Sternen</td><td>Mara Wald</td></tr>
+<tr><td>Die Rückkehr im Winterwald</td><td>Leon Bach</td></tr>
+<tr><td>Die Rückkehr hinter der Mauer</td><td>Mila Lenz</td></tr>
+<tr><td>Die Rückkehr in der Wüste</td><td>Lara Feld</td></tr>
+<tr><td>Die Suche unter den Sternen</td><td>Emil Berg</td></tr>
+<tr><td>Die Karte auf der Insel</td><td>Paul Lenz</td></tr>
+<tr><td>Die Karte unter den Sternen</td><td>Mara Vogel</td></tr>
+<tr><td>Die Karte hinter der Mauer</td><td>Clara Wald</td></tr>
+<tr><td>Die Karte unter dem Eis</td><td>Paul Berg</td></tr>
+<tr><td>Das Wunder auf der Insel</td><td>Emil Bach</td></tr>
+<tr><td>Das Wunder unter den Sternen</td><td>Nora Bach</td></tr>
+<tr><td>Das Wunder im verborgenen Tal</td><td>Samuel Wald</td></tr>
+<tr><td>Das Wunder am Hafen</td><td>Hanna Keller</td></tr>
+<tr><td>Das Wunder in der Wüste</td><td>Anton Reuter</td></tr>
+<tr><td>Die Stimme am Fluss</td><td>Timo Winter</td></tr>
+<tr><td>Die Stimme auf der Insel</td><td>Mara Bach</td></tr>
+<tr><td>Die Stimme unter den Sternen</td><td>Emil Lenz</td></tr>
+<tr><td>Die Tür hinter den Bergen</td><td>Anton Brandt</td></tr>
+<tr><td>Die Tür am Meer</td><td>Hanna Stein</td></tr>
+<tr><td>Die Tür in der Wüste</td><td>Clara Vogel</td></tr>
+<tr><td>Das Licht am Fluss</td><td>Emil Falk</td></tr>
+<tr><td>Das Licht auf der Insel</td><td>Jona Feld</td></tr>
+<tr><td>Das Licht im Nebel</td><td>Lina Berger</td></tr>
+<tr><td>Das Licht am Hafen</td><td>Paul Brandt</td></tr>
+<tr><td>Das Licht in der Wüste</td><td>Nora Falk</td></tr>
+<tr><td>Das Licht im Garten</td><td>Clara Wald</td></tr>
+<tr><td>Das Licht an der Grenze</td><td>Clara Lenz</td></tr>
+<tr><td>Der Weg am Meer</td><td>Paul Kern</td></tr>
+<tr><td>Der Weg hinter der Mauer</td><td>Paul Vogel</td></tr>
+<tr><td>Die Erinnerung hinter den Bergen</td><td>Jona Kern</td></tr>
+<tr><td>Die Erinnerung auf der Insel</td><td>Felix Brandt</td></tr>
+<tr><td>Die Erinnerung unter den Sternen</td><td>Jona Fischer</td></tr>
+<tr><td>Die Erinnerung im Nebel</td><td>Nora Wald</td></tr>
+<tr><td>Die Erinnerung an der Grenze</td><td>Lara Falk</td></tr>
+<tr><td>Das Abenteuer im Nebel</td><td>Anton Winter</td></tr>
+<tr><td>Das Abenteuer am Meer</td><td>Hanna Fischer</td></tr>
+<tr><td>Das Abenteuer im Winterwald</td><td>Clara Sommer</td></tr>
+</tbody></table>
+            </div>
+          </details>
+        </div>
+        <p>Mehrere Spalten trennen wir durch Kommas, etwa <code>SELECT Titel, Autor</code>. Textwerte stehen in einfachen Anführungszeichen: <code>WHERE Kategorie = 'Abenteuer'</code>. Das Semikolon (Strichpunkt: <code>;</code>) schließt die Abfrage ab. Die Ausgangstabelle bleibt unverändert.</p>
+      </section>
+
+      <section id="daten-verwalten" class="lesson-section" aria-labelledby="daten-verwalten-titel">
+        <p class="task-label">04 · Das Datenbanksystem</p>
+        <h2 id="daten-verwalten-titel">Daten und Software</h2>
+        <p>Die <strong>Datenbank</strong> ist <strong>nur</strong> die strukturierte Sammlung der gespeicherten Daten – in unserem Beispiel die Tabellen <code>Buch</code> und <code>Zeitschrift</code>. Um mit diesen Tabellen zu arbeiten, etwa SQL-Abfragen auszuführen oder Daten zu ändern, benötigen wir ein Programm. Diese Software heißt <strong>Datenbankmanagementsystem (DBMS)</strong>. Wie ein Tabellenkalkulationsprogramm Formeln auswertet, führt das DBMS unsere SQL-Abfragen aus.</p>
+        <figure class="database-system">
+          <div class="system-frame">
+            <p class="system-frame-label">Datenbanksystem</p>
+            <div class="system-diagram">
+              <div class="system-part"><strong>DBMS</strong><span>Software zum Verwalten der Daten und Ausführen der Abfragen</span></div>
+              <span class="system-arrow" aria-hidden="true">↔</span>
+              <div class="system-part"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
+            </div>
+          </div>
+          <figcaption>Datenbank und DBMS bilden zusammen das Datenbanksystem.</figcaption>
+        </figure>
+      </section>
+      <footer class="page-footer"><a href="../../datenbanken/einfuehrung/">Zum Unterricht</a><a href="#inhalt">Zum Anfang</a></footer>
+    </main>
+  </div>
+</body>
+</html>

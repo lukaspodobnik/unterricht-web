@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zusammenfassung zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.">
+  <title>Einführung in Datenbanken · unterricht-web</title>
+  <link rel="stylesheet" href="../../../../../css/site.css?v=7">
+  <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=1">
+  <script src="../../../../../js/lesson-preview.js?v=1" defer></script>
+</head>
+<body class="preview-page summary-sheet">
+  <!-- Designvorschau: direkt gepflegt, noch nicht Teil des Generators. -->
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite"><span>unterricht<span class="brand-suffix">-web</span></span></a>
+      <nav class="site-navigation" aria-label="Hauptnavigation"><ul class="site-links">
+        <li><a href="../../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+        <li><a href="../../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+        <li><a href="../../../theorie/">Theorieübersicht</a></li>
+      </ul></nav>
+      <nav class="section-navigation" aria-label="Auf dieser Seite"><p class="nav-title">Auf dieser Seite</p><ol class="section-links"><li><a href="#system">Datenbanksystem</a></li><li><a href="#begriffe">Tabellenbegriffe</a></li><li><a href="#abfrage">SQL-Abfrage</a></li></ol></nav>
+    </aside>
+    <main id="inhalt" class="page-content" data-unit-id="db-einfuehrung" tabindex="-1">
+      <header class="page-header"><p class="page-context">Sicherung · Datenbanken</p><h1>Einführung in Datenbanken</h1><nav class="view-navigation" aria-label="Unterrichtseinheit"><a href="../">Unterricht</a><a href="../../../theorie/datenbanken/">Theorie</a><a href="./" aria-current="page" class="summary-link">Sicherung</a></nav></header>
+
+<div class="summary-toolbar"><button type="button" data-print hidden>Drucken / als PDF speichern</button><p>Kompakte Zusammenfassung</p></div>
+<section id="system" class="lesson-section"><h2>Datenbanksystem</h2><p>Eine <strong>Datenbank</strong> enthält zusammengehörige, strukturiert gespeicherte Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, die diese Daten verwaltet. Beide bilden zusammen das <strong>Datenbanksystem</strong>.</p></section>
+<section id="begriffe" class="lesson-section"><h2>Tabellenbegriffe</h2><dl class="concept-list"><div><dt>Datensatz</dt><dd>Alle Angaben einer Tabellenzeile, etwa zu einem Buch.</dd></div><div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine Spalte, etwa <code>Titel</code>.</dd></div><div><dt>Attributwert</dt><dd>Ein konkreter Wert, etwa „Abenteuer“ für das Attribut <code>Kategorie</code>.</dd></div></dl></section>
+<section id="abfrage" class="lesson-section"><h2>Eine SQL-Abfrage</h2><figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
+<span class="sql-keyword">FROM</span> Buch
+<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure><p><code>FROM</code> bestimmt die Tabelle, <code>WHERE</code> die Bedingung für die Datensätze und <code>SELECT</code> die Attribute im Ergebnis.</p><div class="table-scroll"><table><caption>Ergebnistabelle zum Beispiel aus der Einheit</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody><tr><td>Die Insel hinter dem Nebel</td></tr><tr><td>Ein Sommer voller Rätsel</td></tr></tbody></table></div><p><strong>Die Ausgangstabelle bleibt unverändert.</strong> Auch das nicht verfügbare Abenteuerbuch erscheint im Ergebnis: Die Abfrage enthält keine Bedingung zur Verfügbarkeit.</p></section>
+<section id="notiz" class="lesson-section" data-personal-section hidden><h2>Deine Notiz</h2><p class="summary-source">Eigene Formulierung aus Aufgabe 1 · nicht automatisch geprüft</p><p class="personal-note" data-personal-note></p></section>
+<p class="summary-source">Einführung in Datenbanken · Informatik 9</p>
+
+      <footer class="page-footer"><a href="../../../#datenbanken">Zur Übersicht Informatik 9</a><a href="#inhalt">Zum Anfang</a></footer>
+    </main>
+  </div>
+</body>
+</html>
