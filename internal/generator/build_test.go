@@ -22,24 +22,24 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 16 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != 17 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
 	for _, expected := range []string{
 		`<h1>Einführung in Datenbanken</h1>`,
 		`data-unit-id="db-einfuehrung"`,
-		`data-quiz`,
-		`<code>Buch</code>`,
-		`data-task-id="db-tabellenbegriffe"`,
-		`data-correct="datensatz"`,
-		`id="db-tabellenbegriffe-antwort"`,
+		`data-result-task`,
+		`data-library-app`,
+		`data-task-id="db-abenteuer-auswahl"`,
+		`data-columns="Titel,Autor"`,
+		`id="meaning-select"`,
 		`href="sicherung/"`,
-		`src="../../../../js/lesson-preview.js"`,
-		`href="../../../../css/site.css?v=7"`,
+		`src="../../../../js/lesson-work.js?v=`,
+		`href="../../../../css/site.css?v=`,
 		`href="../../../../#jahrgang-9"`,
 		`href="../../#datenbanken"`,
-		`href="#aufgabe"`,
+		`href="#zeilen"`,
 		`href="../../theorie/datenbanken/"`,
 	} {
 		if !strings.Contains(output, expected) {
@@ -75,15 +75,15 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 17 {
-		t.Fatalf("17 Seiten erwartet, erhalten: %d", len(files))
+	if len(files) != 18 {
+		t.Fatalf("18 Seiten erwartet, erhalten: %d", len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{
 		`<h1>Alice &amp; &lt;Bob&gt;</h1>`,
 		`<h2>Ein Graph</h2>`,
 		`<strong>Knoten</strong>`,
-		`href="../../../../../css/site.css?v=7"`,
+		`href="../../../../../css/site.css?v=`,
 		`href="../../../../../#jahrgang-12"`,
 		`href="../../#graphen"`,
 	} {
@@ -121,10 +121,10 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 			writeTestFile(t, root, "content/falsch.md", strings.ReplaceAll(readTestFile(t, root, lessonSource), "db-einfuehrung", "zweite-einheit"))
 		}, "muss unter content/"},
 		{"fehlendes Skript", func(t *testing.T, root string) {
-			replaceTestText(t, root, lessonSource, "js/lesson-preview.js", "js/fehlt.js")
+			replaceTestText(t, root, lessonSource, "js/lesson-work.js", "js/fehlt.js")
 		}, "fehlt.js"},
 		{"Skript außerhalb von web", func(t *testing.T, root string) {
-			replaceTestText(t, root, lessonSource, "js/lesson-preview.js", "../geheim.js")
+			replaceTestText(t, root, lessonSource, "js/lesson-work.js", "../geheim.js")
 		}, "innerhalb von web/"},
 		{"unbekanntes YAML-Feld", func(t *testing.T, root string) {
 			replaceTestText(t, root, lessonSource, "scripts:", "scriptz:")

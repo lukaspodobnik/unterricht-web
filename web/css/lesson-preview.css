@@ -2,6 +2,7 @@
 .preview-page .page-header { padding-bottom: 0; }
 .page-context { margin-bottom: .75rem; color: var(--muted); font-size: .875rem; }
 .page-context a { color: inherit; }
+.lesson-contents { display: none; }
 .view-navigation { display: flex; align-items: center; gap: .25rem 1.75rem; margin-top: 2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .view-navigation a { padding: .8rem 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); text-decoration: none; font-size: .9375rem; }
 .view-navigation a:hover { color: var(--accent-hover); }
@@ -78,7 +79,19 @@
 .summary-source { font-size: .8125rem; color: var(--muted); }
 .prototype-noscript { padding: 1rem 0; color: var(--muted); font-size: .9375rem; }
 @media (min-width: 1500px) { .preview-page .page-content { max-width: 60rem; } }
+/* Unterricht und Theorie verwenden dieselbe Inhaltsbreite. */
+.lesson-page .page-content { max-width: 68rem; padding: 3.5rem 3rem 2rem; }
+.lesson-page .lesson-section { padding-block: 2.25rem; }
+.lesson-page .lesson-section > p, .lesson-page .lesson-section > h3 { max-width: none; }
+@media (max-width: 1050px) {
+  .lesson-page .page-content { padding: 2.5rem 2rem 1.5rem; }
+}
 @media (max-width: 760px) {
+  .lesson-page .page-content { padding: 1.75rem 1.25rem 1rem; }
+}
+@media (max-width: 760px) {
+  .lesson-contents { display: block; margin-top: 1.5rem; font-size: .9375rem; }
+  .lesson-contents ol { padding-left: 1.25rem; }
   .preview-page .section-navigation { display: none; }
   .preview-page .page-content { padding-top: 1.75rem; }
   .view-navigation { margin-top: 1.5rem; gap: 0 1.25rem; }
@@ -95,7 +108,8 @@
 @media (prefers-reduced-motion: reduce) { .animation * { transition: none; } }
 @media print {
   @page { margin: 18mm; }
-  .view-navigation, .summary-toolbar, .reader-next, .storage-note, .task-form, .task-note, .animation-controls, .animation-steps, .section-heading > a, .extra-section { display: none; }
+  .lesson-page .page-content { max-width: none; padding: 0; }
+  .view-navigation, .summary-toolbar, .reader-next, .storage-note, .task-form, .task-note, .animation-controls, .animation-steps, .section-heading > a, .extra-section, .lesson-contents { display: none; }
   .preview-page .page-context { margin: 0 0 .4rem; }
   .summary-sheet .lesson-section { padding: .8rem 0; }
   .summary-sheet .query-example { break-inside: avoid; margin: .75rem 0; }

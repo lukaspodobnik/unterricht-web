@@ -1,0 +1,29 @@
+{{ define "components/library-catalog" }}<div class="library-app" data-library-app>
+  <div class="library-app-header"><strong>Schulbibliothek</strong><span>Bücherkatalog</span></div>
+  <form class="library-filters" aria-label="Bibliotheksfilter">
+    <fieldset class="library-categories"><legend>Kategorie</legend>
+      <label><input type="checkbox" value="Abenteuer" data-library-category data-answer="db-bibliotheksfilter:abenteuer" checked disabled>Abenteuer</label>
+      <label><input type="checkbox" value="Fantasy" data-library-category data-answer="db-bibliotheksfilter:fantasy" checked disabled>Fantasy</label>
+      <label><input type="checkbox" value="Krimi" data-library-category data-answer="db-bibliotheksfilter:krimi" checked disabled>Krimi</label>
+      <label><input type="checkbox" value="Sachbuch" data-library-category data-answer="db-bibliotheksfilter:sachbuch" checked disabled>Sachbuch</label>
+    </fieldset>
+    <label class="library-filter-field">Sprache
+      <select data-library-language data-answer="db-bibliotheksfilter:sprache" disabled>
+        <option value="">Alle Sprachen</option>
+        <option>Deutsch</option><option>Englisch</option><option>Französisch</option><option>Spanisch</option>
+      </select>
+    </label>
+    <label class="library-available"><input type="checkbox" data-library-available data-answer="db-bibliotheksfilter:verfuegbar" disabled>Nur verfügbare Bücher</label>
+    <fieldset class="library-columns"><legend>Angezeigte Eigenschaften</legend>
+      {{ range .Data.Buch.Columns }}<label><input type="checkbox" value="{{ . }}" data-library-column data-answer="db-bibliotheksfilter:spalte:{{ . }}" checked disabled>{{ . }}</label>{{ end }}
+    </fieldset>
+    <button class="library-reset" type="button" data-library-reset disabled>Filter zurücksetzen</button>
+  </form>
+  <div class="library-result-bar"><span data-library-count role="status">{{ len .Data.Buch.Rows }} Bücher</span></div>
+  <div class="table-scroll library-results" role="region" aria-label="Bücherkatalog, scrollbar" tabindex="0">
+    <table data-library-table>{{ template "components/table-content" .Data.Buch }}</table>
+    <p class="library-empty" data-library-empty hidden>Keine Bücher passen zu diesen Filtern.</p>
+    <p class="library-empty" data-library-no-columns hidden>Wähle mindestens eine Spalte aus.</p>
+  </div>
+</div>
+{{ end }}

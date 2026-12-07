@@ -67,7 +67,7 @@ func collectDocuments(root string, courses map[string]course) ([]document, error
 			return fmt.Errorf("%s: die Einheit muss unter content/%s liegen", filename, expectedPrefix)
 		}
 		position := contentPosition{unit.Metadata.Course, unit.Metadata.Area, unit.Metadata.Type, unit.Metadata.Order}
-		if unit.Metadata.Type != "summary" {
+		if unit.Metadata.Type == "lesson" || unit.Metadata.Type == "theory" {
 			if previous, exists := seenOrders[position]; exists {
 				return fmt.Errorf("%s: doppeltes order %d für %s im Lernbereich %q von Kurs %q (auch in %s)", filename, position.Order, position.Type, position.Area, position.Course, previous)
 			}
@@ -109,9 +109,10 @@ func validateReferences(documents []document) error {
 		byID[doc.Metadata.ID] = doc
 	}
 	summaries := make(map[string]string)
+	presentations := make(map[string]string)
 	for _, doc := range documents {
 		id, kind := doc.Metadata.Theory, "theory"
-		if doc.Metadata.Type == "summary" {
+		if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" {
 			id, kind = doc.Metadata.Lesson, "lesson"
 		}
 		if id == "" {
@@ -131,6 +132,15 @@ func validateReferences(documents []document) error {
 			summaries[id] = doc.Source
 			if doc.OutputDir != target.OutputDir+"/sicherung" {
 				return fmt.Errorf("%s: Sicherung muss unter content/%s/sicherung.md oder .html liegen", doc.Source, target.OutputDir)
+			}
+		}
+		if doc.Metadata.Type == "presentation" {
+			if previous, exists := presentations[id]; exists {
+				return fmt.Errorf("%s: mehrere Präsentationen für %q (auch in %s)", doc.Source, id, previous)
+			}
+			presentations[id] = doc.Source
+			if doc.OutputDir != target.OutputDir+"/praesentation" {
+				return fmt.Errorf("%s: Präsentation muss unter content/%s/praesentation.md oder .html liegen", doc.Source, target.OutputDir)
 			}
 		}
 	}

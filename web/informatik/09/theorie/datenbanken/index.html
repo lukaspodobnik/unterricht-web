@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Bücherdaten mit SQL untersuchen: Tabellenbegriffe, SELECT, FROM, WHERE, logische Verknüpfungen und der Aufbau eines Datenbanksystems.">
     <title>Einführung in Datenbanken · Theorie · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../css/site.css?v=7">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=1">
-    <link rel="stylesheet" href="../../../../css/database-theory.css">
-    <script src="../../../../js/database-theory.js" defer></script>
+    <link rel="stylesheet" href="../../../../css/site.css?v=9adb4f60defc">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=d00f462169e0">
+    <link rel="stylesheet" href="../../../../css/database-theory.css?v=5d64b7295d85">
+    <link rel="stylesheet" href="../../../../css/library-catalog.css?v=1800c864bb19">
+    <link rel="stylesheet" href="../../../../css/database-system.css?v=f98afd9c69f6">
+    <script src="../../../../js/database-theory.js?v=765b25378faf" defer></script>
+    <script src="../../../../js/library-catalog.js?v=bba385808a51" defer></script>
   </head>
   <body class="preview-page reading-page theory-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -52,17 +55,33 @@
         </details>
 
         <section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
-        <p class="task-label">01 · Ausgangsfrage</p>
+        <p class="task-label">01 · Einstieg</p>
         <h2 id="ausgangsfrage-titel">Bücher gezielt finden</h2>
-        <p>Eine Schulbibliothek speichert ihren Bestand in Tabellen. In <code>Buch</code> stehen die Angaben zu 240 Büchern. Die Tabelle <code>Zeitschrift</code> enthält unabhängig davon die vorhandenen Zeitschriften.</p>
-        <blockquote class="opening-question">Welche verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy sind nicht auf Englisch verfasst? Gib Titel und Autor an.</blockquote>
-        <div class="catalog-browser">
-          <div class="catalog-controls" role="group" aria-label="Tabelle im Bibliotheksbestand" hidden>
-            <button type="button" class="secondary-button" data-catalog="books" aria-pressed="true" aria-controls="catalog-books">Buch <span>240</span></button>
-            <button type="button" class="secondary-button" data-catalog="magazines" aria-pressed="false" aria-controls="catalog-magazines">Zeitschrift <span>6</span></button>
-          </div>
-          <div id="catalog-books" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Buch, 240 Datensätze, scrollbar" tabindex="0">
-<table data-books><caption>Tabelle Buch · 240 Datensätze</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+        <p>Ein Schüler öffnet am Rechner der Schulbibliothek das Bibliotheksprogramm. Im Katalog kann er nach Büchern suchen und auswählen, welche Angaben angezeigt werden. Probiere den Filter aus:</p>
+        <div class="library-app" data-library-app>
+  <div class="library-app-header"><strong>Schulbibliothek</strong><span>Bücherkatalog</span></div>
+  <form class="library-filters" aria-label="Bibliotheksfilter">
+    <fieldset class="library-categories"><legend>Kategorie</legend>
+      <label><input type="checkbox" value="Abenteuer" data-library-category data-answer="db-bibliotheksfilter:abenteuer" checked disabled>Abenteuer</label>
+      <label><input type="checkbox" value="Fantasy" data-library-category data-answer="db-bibliotheksfilter:fantasy" checked disabled>Fantasy</label>
+      <label><input type="checkbox" value="Krimi" data-library-category data-answer="db-bibliotheksfilter:krimi" checked disabled>Krimi</label>
+      <label><input type="checkbox" value="Sachbuch" data-library-category data-answer="db-bibliotheksfilter:sachbuch" checked disabled>Sachbuch</label>
+    </fieldset>
+    <label class="library-filter-field">Sprache
+      <select data-library-language data-answer="db-bibliotheksfilter:sprache" disabled>
+        <option value="">Alle Sprachen</option>
+        <option>Deutsch</option><option>Englisch</option><option>Französisch</option><option>Spanisch</option>
+      </select>
+    </label>
+    <label class="library-available"><input type="checkbox" data-library-available data-answer="db-bibliotheksfilter:verfuegbar" disabled>Nur verfügbare Bücher</label>
+    <fieldset class="library-columns"><legend>Angezeigte Eigenschaften</legend>
+      <label><input type="checkbox" value="BuchID" data-library-column data-answer="db-bibliotheksfilter:spalte:BuchID" checked disabled>BuchID</label><label><input type="checkbox" value="Titel" data-library-column data-answer="db-bibliotheksfilter:spalte:Titel" checked disabled>Titel</label><label><input type="checkbox" value="Autor" data-library-column data-answer="db-bibliotheksfilter:spalte:Autor" checked disabled>Autor</label><label><input type="checkbox" value="Kategorie" data-library-column data-answer="db-bibliotheksfilter:spalte:Kategorie" checked disabled>Kategorie</label><label><input type="checkbox" value="Sprache" data-library-column data-answer="db-bibliotheksfilter:spalte:Sprache" checked disabled>Sprache</label><label><input type="checkbox" value="Verfügbar" data-library-column data-answer="db-bibliotheksfilter:spalte:Verfügbar" checked disabled>Verfügbar</label>
+    </fieldset>
+    <button class="library-reset" type="button" data-library-reset disabled>Filter zurücksetzen</button>
+  </form>
+  <div class="library-result-bar"><span data-library-count role="status">240 Bücher</span></div>
+  <div class="table-scroll library-results" role="region" aria-label="Bücherkatalog, scrollbar" tabindex="0">
+    <table data-library-table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
@@ -305,27 +324,20 @@
 <tr><td>340</td><td>Das Abenteuer im verborgenen Tal</td><td>Lara Kern</td><td>Abenteuer</td><td>Spanisch</td><td>nein</td></tr>
 </tbody>
 </table>
-          </div>
-          <div id="catalog-magazines" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, 6 Datensätze, scrollbar" tabindex="0">
-<table data-magazines><caption>Tabelle Zeitschrift · 6 Datensätze</caption><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
-<tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
-<tr><td>202</td><td>Natur entdecken</td><td>Natur</td><td>11/2026</td></tr>
-<tr><td>203</td><td>Technik im Alltag</td><td>Technik</td><td>10/2026</td></tr>
-<tr><td>204</td><td>Sport im Blick</td><td>Sport</td><td>11/2026</td></tr>
-<tr><td>205</td><td>Kunst und Farbe</td><td>Kunst</td><td>10/2026</td></tr>
-<tr><td>206</td><td>Rund um die Welt</td><td>Geografie</td><td>11/2026</td></tr>
-</tbody>
-</table>
-          </div>
-        </div>
-        <p>Die passenden Bücher einzeln herauszusuchen, ist aufwendig. Das muss auch besser gehen!</p>
+    <p class="library-empty" data-library-empty hidden>Keine Bücher passen zu diesen Filtern.</p>
+    <p class="library-empty" data-library-no-columns hidden>Wähle mindestens eine Spalte aus.</p>
+  </div>
+</div>
+
+        <p class="callout theory-goal"><strong>Ziel:</strong> Verstehen, wie der Filter im Bibliotheksprogramm funktioniert.</p>
+        <p>Um das zu verstehen, müssen wir zunächst wissen, wie die Daten gespeichert sind und wie man sie gezielt auswählt.</p>
 
       </section>
 
       <section id="tabellen" class="lesson-section" aria-labelledby="tabellen-titel">
         <p class="task-label">02 · Relationale Datenbanken</p>
         <h2 id="tabellen-titel">Relationale Datenbanken</h2>
-        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Die Tabellen <code>Buch</code> und <code>Zeitschrift</code> unserer Schulbibliothek gehören zu einer solchen Datenbank. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
+        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Hinter unserem Bibliotheksprogramm steht eine solche Datenbank: Die Tabelle <code>Buch</code> enthält die Angaben zu 240 Büchern. Die unabhängige Tabelle <code>Zeitschrift</code> enthält die vorhandenen Zeitschriften. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
         <dl class="concept-list">
           <div><dt>Datensatz</dt><dd>Die zusammengehörigen Angaben einer <strong>Zeile</strong>.</dd></div>
           <div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine <strong>Spalte</strong>.</dd></div>
@@ -345,6 +357,20 @@
 </table>
         </div>
         <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
+        <details class="other-catalog">
+          <summary>Tabelle Zeitschrift ansehen</summary>
+          <div class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, scrollbar" tabindex="0">
+<table data-magazines><caption>Tabelle Zeitschrift · 6 Datensätze</caption><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
+<tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
+<tr><td>202</td><td>Natur entdecken</td><td>Natur</td><td>11/2026</td></tr>
+<tr><td>203</td><td>Technik im Alltag</td><td>Technik</td><td>10/2026</td></tr>
+<tr><td>204</td><td>Sport im Blick</td><td>Sport</td><td>11/2026</td></tr>
+<tr><td>205</td><td>Kunst und Farbe</td><td>Kunst</td><td>10/2026</td></tr>
+<tr><td>206</td><td>Rund um die Welt</td><td>Geografie</td><td>11/2026</td></tr>
+</tbody>
+</table>
+          </div>
+        </details>
       </section>
 
       <section id="sql" class="lesson-section" aria-labelledby="sql-titel">
@@ -373,7 +399,7 @@
               <option value="all-columns">Zeitschriften: alle Spalten (*)</option>
               <option value="borrowed">Nicht verfügbare Bücher: Autor und Titel</option>
               <option value="issues">Novemberhefte: Thema und Ausgabe</option>
-              <option value="combined">Die Ausgangsfrage</option>
+              <option value="combined">Mehrere Filter kombinieren</option>
             </select>
             <p class="demo-caption" id="query-preview-note">Die Beispiele zeigen nur Ausschnitte der Tabellen.</p>
           </div>
@@ -416,151 +442,37 @@
               <p class="result-placeholder" data-result-placeholder hidden>Die Ergebnistabelle erscheint nach der Spaltenauswahl.</p>
             </div>
           </figure>
-          <details class="full-result" data-full-result hidden>
-            <summary>Ergebnis für den vollständigen Bücherbestand</summary>
-            <div class="table-scroll answer-scroll" role="region" aria-label="Vollständiges Ergebnis der Ausgangsfrage, scrollbar" tabindex="0">
-<table data-final-result><caption>Ergebnistabelle · vollständiger Bücherbestand</caption><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
-
-<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
-
-<tr><td>Der Mond im Brunnen</td><td>Jona Feld</td></tr>
-
-<tr><td>Die Spuren am Fluss</td><td>Timo Reuter</td></tr>
-
-<tr><td>Die Spuren im alten Haus</td><td>Felix Wald</td></tr>
-
-<tr><td>Die Spuren am Hafen</td><td>Samuel Berg</td></tr>
-
-<tr><td>Das Rätsel hinter den Bergen</td><td>Leon Winter</td></tr>
-
-<tr><td>Das Rätsel unter den Sternen</td><td>Lara Winter</td></tr>
-
-<tr><td>Das Rätsel im verborgenen Tal</td><td>Lina Winter</td></tr>
-
-<tr><td>Das Rätsel im Garten</td><td>Lara Feld</td></tr>
-
-<tr><td>Die Entdeckung auf der Insel</td><td>Emil Bach</td></tr>
-
-<tr><td>Die Entdeckung unter den Sternen</td><td>Mila Reuter</td></tr>
-
-<tr><td>Die Entdeckung im verborgenen Tal</td><td>Anton Kern</td></tr>
-
-<tr><td>Die Entdeckung am Hafen</td><td>Timo Berg</td></tr>
-
-<tr><td>Die Entdeckung unter dem Eis</td><td>Paul Falk</td></tr>
-
-<tr><td>Die Reise hinter den Bergen</td><td>Lina Winter</td></tr>
-
-<tr><td>Die Reise im verborgenen Tal</td><td>Samuel Feld</td></tr>
-
-<tr><td>Die Reise am Hafen</td><td>Emil Stein</td></tr>
-
-<tr><td>Die Reise an der Grenze</td><td>Nora Wald</td></tr>
-
-<tr><td>Die Geschichte unter den Sternen</td><td>Lara Bach</td></tr>
-
-<tr><td>Die Geschichte am Meer</td><td>Clara Sommer</td></tr>
-
-<tr><td>Die Geschichte im Winterwald</td><td>Hanna Vogel</td></tr>
-
-<tr><td>Die Geschichte im Garten</td><td>Timo Wald</td></tr>
-
-<tr><td>Die Rückkehr unter den Sternen</td><td>Mara Wald</td></tr>
-
-<tr><td>Die Rückkehr im Winterwald</td><td>Leon Bach</td></tr>
-
-<tr><td>Die Rückkehr hinter der Mauer</td><td>Mila Lenz</td></tr>
-
-<tr><td>Die Rückkehr in der Wüste</td><td>Lara Feld</td></tr>
-
-<tr><td>Die Suche unter den Sternen</td><td>Emil Berg</td></tr>
-
-<tr><td>Die Karte auf der Insel</td><td>Paul Lenz</td></tr>
-
-<tr><td>Die Karte unter den Sternen</td><td>Mara Vogel</td></tr>
-
-<tr><td>Die Karte hinter der Mauer</td><td>Clara Wald</td></tr>
-
-<tr><td>Die Karte unter dem Eis</td><td>Paul Berg</td></tr>
-
-<tr><td>Das Wunder auf der Insel</td><td>Emil Bach</td></tr>
-
-<tr><td>Das Wunder unter den Sternen</td><td>Nora Bach</td></tr>
-
-<tr><td>Das Wunder im verborgenen Tal</td><td>Samuel Wald</td></tr>
-
-<tr><td>Das Wunder am Hafen</td><td>Hanna Keller</td></tr>
-
-<tr><td>Das Wunder in der Wüste</td><td>Anton Reuter</td></tr>
-
-<tr><td>Die Stimme am Fluss</td><td>Timo Winter</td></tr>
-
-<tr><td>Die Stimme auf der Insel</td><td>Mara Bach</td></tr>
-
-<tr><td>Die Stimme unter den Sternen</td><td>Emil Lenz</td></tr>
-
-<tr><td>Die Tür hinter den Bergen</td><td>Anton Brandt</td></tr>
-
-<tr><td>Die Tür am Meer</td><td>Hanna Stein</td></tr>
-
-<tr><td>Die Tür in der Wüste</td><td>Clara Vogel</td></tr>
-
-<tr><td>Das Licht am Fluss</td><td>Emil Falk</td></tr>
-
-<tr><td>Das Licht auf der Insel</td><td>Jona Feld</td></tr>
-
-<tr><td>Das Licht im Nebel</td><td>Lina Berger</td></tr>
-
-<tr><td>Das Licht am Hafen</td><td>Paul Brandt</td></tr>
-
-<tr><td>Das Licht in der Wüste</td><td>Nora Falk</td></tr>
-
-<tr><td>Das Licht im Garten</td><td>Clara Wald</td></tr>
-
-<tr><td>Das Licht an der Grenze</td><td>Clara Lenz</td></tr>
-
-<tr><td>Der Weg am Meer</td><td>Paul Kern</td></tr>
-
-<tr><td>Der Weg hinter der Mauer</td><td>Paul Vogel</td></tr>
-
-<tr><td>Die Erinnerung hinter den Bergen</td><td>Jona Kern</td></tr>
-
-<tr><td>Die Erinnerung auf der Insel</td><td>Felix Brandt</td></tr>
-
-<tr><td>Die Erinnerung unter den Sternen</td><td>Jona Fischer</td></tr>
-
-<tr><td>Die Erinnerung im Nebel</td><td>Nora Wald</td></tr>
-
-<tr><td>Die Erinnerung an der Grenze</td><td>Lara Falk</td></tr>
-
-<tr><td>Das Abenteuer im Nebel</td><td>Anton Winter</td></tr>
-
-<tr><td>Das Abenteuer am Meer</td><td>Hanna Fischer</td></tr>
-
-<tr><td>Das Abenteuer im Winterwald</td><td>Clara Sommer</td></tr>
-
-</tbody></table>
-            </div>
-          </details>
         </div>
         <p>Mehrere Spalten trennen wir durch Kommas, etwa <code>SELECT Titel, Autor</code>. Textwerte stehen in einfachen Anführungszeichen: <code>WHERE Kategorie = 'Abenteuer'</code>. Das Semikolon (Strichpunkt: <code>;</code>) schließt die Abfrage ab. Die Ausgangstabelle bleibt unverändert.</p>
       </section>
 
       <section id="daten-verwalten" class="lesson-section" aria-labelledby="daten-verwalten-titel">
         <p class="task-label">04 · Das Datenbanksystem</p>
-        <h2 id="daten-verwalten-titel">Daten und Software</h2>
+        <h2 id="daten-verwalten-titel">Vom Filter zum Ergebnis</h2>
         <p>Die <strong>Datenbank</strong> ist <strong>nur</strong> die strukturierte Sammlung der gespeicherten Daten – in unserem Beispiel die Tabellen <code>Buch</code> und <code>Zeitschrift</code>. Um mit diesen Tabellen zu arbeiten, etwa SQL-Abfragen auszuführen oder Daten zu ändern, benötigen wir ein Programm. Diese Software heißt <strong>Datenbankmanagementsystem (DBMS)</strong>. Wie ein Tabellenkalkulationsprogramm Formeln auswertet, führt das DBMS unsere SQL-Abfragen aus.</p>
-        <figure class="database-system">
-          <div class="system-frame">
-            <p class="system-frame-label">Datenbanksystem</p>
-            <div class="system-diagram">
-              <div class="system-part"><strong>DBMS</strong><span>Software zum Verwalten der Daten und Ausführen der Abfragen</span></div>
-              <span class="system-arrow" aria-hidden="true">↔</span>
-              <div class="system-part"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
-            </div>
-          </div>
-          <figcaption>Datenbank und DBMS bilden zusammen das Datenbanksystem.</figcaption>
-        </figure>
+        <p>So setzt das <strong>Bibliotheksprogramm</strong> den Filter um: Es übersetzt die eingestellten Filter und die Spaltenauswahl in eine SQL-Abfrage und sendet sie an das DBMS. Dieses führt die Abfrage auf den gespeicherten Daten aus und schickt die Ergebnistabelle zurück. Das Bibliotheksprogramm zeigt sie dem Schüler an.</p>
+        <figure class="database-exchange">
+  <div class="database-exchange-layout">
+    <div class="database-application">
+      <strong>Bibliotheks&shy;programm</strong>
+      <span class="application-action">Filter → SQL</span>
+      <span class="application-action">Ergebnis anzeigen</span>
+    </div>
+    <div class="database-messages">
+      <div class="database-message query-message"><span>SQL-Abfrage</span><span class="message-arrow" aria-hidden="true"></span></div>
+      <div class="database-message result-message"><span>Ergebnistabelle</span><span class="message-arrow" aria-hidden="true"></span></div>
+    </div>
+    <div class="database-boundary">
+      <p class="database-boundary-label">Datenbanksystem</p>
+      <div class="database-engine">
+        <div class="database-node"><strong>DBMS</strong><span>Abfrage ausführen</span></div>
+        <span class="database-storage-arrow" aria-hidden="true">↔</span>
+        <div class="database-node"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>DBMS und Datenbank bilden zusammen das Datenbanksystem.</figcaption>
+</figure>
       </section>
 
         <footer class="page-footer">

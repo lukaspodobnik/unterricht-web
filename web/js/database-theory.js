@@ -8,23 +8,10 @@
     );
     return { columns, rows };
   }
-  const bookTable = document.querySelector("[data-books]");
+  const bookTable = document.querySelector("[data-library-table]");
   const magazineTable = document.querySelector("[data-magazines]");
   if (!bookTable || !magazineTable) return;
   const tables = { Buch: readTable(bookTable), Zeitschrift: readTable(magazineTable) };
-
-  // Beide Tabellen gehören zum selben Bestand, werden aber unabhängig betrachtet.
-  const catalogButtons = [...document.querySelectorAll("[data-catalog]")];
-  function showCatalog(name) {
-    for (const button of catalogButtons) {
-      const selected = button.dataset.catalog === name;
-      button.setAttribute("aria-pressed", String(selected));
-      document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
-    }
-  }
-  catalogButtons.forEach((button) => button.addEventListener("click", () => showCatalog(button.dataset.catalog)));
-  showCatalog("books");
-  document.querySelector(".catalog-controls").hidden = false;
 
   const termTable = document.querySelector("[data-term-table]");
   const termButtons = [...document.querySelectorAll("[data-term]")];
@@ -52,7 +39,7 @@
   document.querySelector(".term-controls").hidden = false;
 
   // Für jedes Beispiel bilden Filter und Spaltenauswahl genau die angezeigte Abfrage ab.
-  // Die ersten Beispiele verwenden drei Datensätze, die Ausgangsfrage sechs.
+  // Die ersten Beispiele verwenden drei Datensätze, das kombinierte Filterbeispiel sechs.
   const examples = [
     { id: "all", from: "Buch", count: 3, input: ["Titel", "Kategorie"], select: ["Titel"], check: [], where: "", matches: () => true },
     { id: "adventure", from: "Buch", count: 3, input: ["Titel", "Kategorie"], select: ["Titel"], check: ["Kategorie"], where: "Kategorie = 'Abenteuer'", matches: (row) => row.Kategorie === "Abenteuer" },
@@ -72,7 +59,6 @@
   const placeholder = demo.querySelector("[data-result-placeholder]");
   const steps = [...demo.querySelectorAll("[data-query-step]")];
   const next = demo.querySelector("[data-query-next]");
-  const fullResult = demo.querySelector("[data-full-result]");
   // -1 ist die Übersicht vor FROM; 0, 1 und 2 entsprechen FROM, WHERE, SELECT.
   let step = -1;
   let rowIndex = 0;
@@ -209,8 +195,6 @@
     result.hidden = !showResult;
     placeholder.hidden = showResult;
     demo.querySelector("[data-logic-note]").hidden = example.id !== "combined";
-    fullResult.hidden = example.id !== "combined" || !showResult;
-    if (fullResult.hidden) fullResult.open = false;
     const descriptions = [
       `FROM ${example.from} legt die Ausgangstabelle fest. Sieh dir die ausgewählte Tabelle an.`,
       example.where

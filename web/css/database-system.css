@@ -1,0 +1,28 @@
+/* Anwendung und Datenbanksystem bleiben klar getrennte Bereiche. */
+.database-exchange { margin: 1.75rem 0; container-type: inline-size; }
+.database-exchange-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(7rem, .85fr) minmax(0, 2fr); align-items: center; gap: 1rem; }
+.database-application, .database-node { display: grid; align-content: center; gap: .7rem; min-width: 0; padding: 1.2rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); text-align: center; background: var(--sidebar); }
+.database-application { min-height: 11rem; background: var(--lavender); border-color: #c6b5dd; }
+.database-application strong, .database-node strong { font-size: 1rem; overflow-wrap: anywhere; }
+.database-application .application-action, .database-node > span { color: var(--muted); font-size: .8125rem; }
+.database-messages { display: grid; gap: 2rem; }
+.database-message { display: grid; gap: .5rem; color: var(--accent-hover); text-align: center; font-size: .8125rem; }
+.message-arrow { position: relative; display: block; height: 2px; background: currentColor; }
+.message-arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.result-message { color: var(--teal); }
+.result-message .message-arrow::after { left: 0; right: auto; transform: rotate(-135deg); }
+.database-boundary { border: 2px solid #c6b5dd; border-radius: var(--radius); padding: 1rem; }
+.database-boundary-label { color: var(--accent-hover); font-size: .875rem; font-weight: 600; margin: 0 0 1rem; }
+.database-engine { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .65rem; }
+.database-node { min-height: 8rem; }
+.database-storage-arrow { font-size: 1.5rem; color: var(--accent); }
+.database-exchange figcaption { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+@container (max-width: 42rem) {
+  .database-exchange-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+  .database-application { min-height: 0; }
+  .database-messages { display: flex; justify-content: center; gap: 3rem; }
+  .database-message { grid-template-columns: auto auto; align-items: center; gap: 1rem; }
+  .message-arrow { width: 2px; height: 2.5rem; }
+  .message-arrow::after { top: auto; bottom: 0; right: -4px; transform: rotate(135deg); }
+  .result-message .message-arrow::after { left: -4px; right: auto; top: 0; bottom: auto; transform: rotate(-45deg); }
+}

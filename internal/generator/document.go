@@ -21,7 +21,7 @@ type navigationItem struct {
 // Die yaml-Tags ordnen die Namen im Dateikopf den Go-Feldern zu.
 type pageMetadata struct {
 	ID          string           `yaml:"id"`
-	Type        string           `yaml:"type"` // lesson (Standard), theory oder summary
+	Type        string           `yaml:"type"` // lesson (Standard), theory, summary oder presentation
 	Title       string           `yaml:"title"`
 	Description string           `yaml:"description"`
 	Summary     string           `yaml:"summary"`
@@ -30,7 +30,7 @@ type pageMetadata struct {
 	Order       int              `yaml:"order"`
 	Context     string           `yaml:"context"`
 	Theory      string           `yaml:"theory"` // stabile ID des zugehörigen Theoriekapitels
-	Lesson      string           `yaml:"lesson"` // stabile ID der Einheit einer Sicherung
+	Lesson      string           `yaml:"lesson"` // Einheit einer Sicherung oder Präsentation
 	Data        string           `yaml:"data"`   // JSON-Datei relativ zu data/
 	Styles      []string         `yaml:"styles"`
 	Scripts     []string         `yaml:"scripts"`
@@ -103,7 +103,7 @@ func (meta pageMetadata) validate() error {
 	switch meta.Type {
 	case "lesson":
 		if meta.Lesson != "" {
-			return errors.New("lesson ist nur bei einer Sicherung erlaubt")
+			return errors.New("lesson ist nur bei einer Sicherung oder Präsentation erlaubt")
 		}
 	case "theory":
 		if meta.Lesson != "" || meta.Theory != "" {
@@ -116,10 +116,17 @@ func (meta pageMetadata) validate() error {
 		if meta.Order != 0 {
 			return errors.New("Sicherungen benötigen kein order")
 		}
+	case "presentation":
+		if !idPattern.MatchString(meta.Lesson) || meta.Theory != "" {
+			return errors.New("Präsentation benötigt lesson als Einheiten-ID; theory wird aus dieser Einheit übernommen")
+		}
+		if meta.Order != 0 {
+			return errors.New("Präsentationen benötigen kein order")
+		}
 	default:
 		return fmt.Errorf("unbekannter Seitentyp %q", meta.Type)
 	}
-	if meta.Type != "summary" && meta.Order <= 0 {
+	if (meta.Type == "lesson" || meta.Type == "theory") && meta.Order <= 0 {
 		return errors.New("order muss eine positive ganze Zahl sein")
 	}
 	seen := make(map[string]bool)

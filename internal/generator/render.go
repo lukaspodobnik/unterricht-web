@@ -21,6 +21,8 @@ type contentPage struct {
 	TheoryOverviewURL string
 	UnitID            string
 	Views             []viewLink
+	PresentationURL   string
+	LessonURL         string
 }
 
 type courseLinks struct {
@@ -39,7 +41,7 @@ type viewLink struct {
 
 func loadTemplates(root string) (*template.Template, error) {
 	var files []string
-	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html"} {
+	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html", "presentation.html"} {
 		files = append(files, filepath.Join(root, "templates", name))
 	}
 	components, err := filepath.Glob(filepath.Join(root, "templates", "components", "*.html"))
@@ -47,7 +49,10 @@ func loadTemplates(root string) (*template.Template, error) {
 		return nil, err
 	}
 	files = append(files, components...)
-	return template.New("document.html").Funcs(template.FuncMap{"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) }}).Option("missingkey=error").ParseFiles(files...)
+	return template.New("document.html").Funcs(template.FuncMap{
+		"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) },
+		"asset":         assetVersions(filepath.Join(root, "web")),
+	}).Option("missingkey=error").ParseFiles(files...)
 }
 
 func renderSite(templates *template.Template, site site, webDir string) ([]outputPage, error) {
@@ -186,6 +191,25 @@ func renderDocument(tmpl *template.Template, doc document, contents courseConten
 	}
 	if contents.HasTheory {
 		page.TheoryOverviewURL = courseURL + "theorie/"
+	}
+	if doc.Metadata.Type == "lesson" {
+		for _, candidate := range contents.Documents {
+			if candidate.Metadata.Type == "presentation" && candidate.Metadata.Lesson == doc.Metadata.ID {
+				page.PresentationURL, err = relativeDirectoryURL(doc.OutputDir, candidate.OutputDir)
+				if err != nil {
+					return nil, err
+				}
+			}
+		}
+	}
+	if doc.Metadata.Type == "presentation" {
+		unit := site.ByID[doc.Metadata.Lesson]
+		page.UnitID = unit.Metadata.ID
+		page.LessonURL, err = relativeDirectoryURL(doc.OutputDir, unit.OutputDir)
+		if err != nil {
+			return nil, err
+		}
+		return executeTemplate(tmpl, "presentation.html", page)
 	}
 	return executeTemplate(tmpl, "document.html", page)
 }

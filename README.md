@@ -19,14 +19,16 @@ Der erste Befehl erzeugt die Website. Der zweite startet den vom Nutzer geschrie
 
 ## Aktueller Stand
 
-Der Generator erzeugt 16 Seiten: eine Startseite, elf Kursübersichten, eine Theorieübersicht, eine Unterrichtsseite, ein Theoriekapitel und eine Sicherung. Die sieben Jahrgangsstufen mit ihren Kursvarianten sind bereits sichtbar; außer Informatik 9 enthalten die Kurse bislang nur Lernbereiche und Lehrplanlinks. Kursübersichten zeigen die offiziellen Lernbereichstitel ohne zusätzliche Beschreibungen; die Themenvorschau steht auf der Startseite.
+Der Generator erzeugt 17 Seiten: eine Startseite, elf Kursübersichten, eine Theorieübersicht, eine Unterrichtsseite, ein Theoriekapitel, eine Sicherung und eine Präsentation. Die sieben Jahrgangsstufen mit ihren Kursvarianten sind bereits sichtbar; außer Informatik 9 enthalten die Kurse bislang nur Lernbereiche und Lehrplanlinks. Kursübersichten zeigen die offiziellen Lernbereichstitel ohne zusätzliche Beschreibungen; die Themenvorschau steht auf der Startseite.
 
 Informatik 9: `http://127.0.0.1:8080/informatik/09/`.
 
-- **Theorie:** Der bestätigte Theorieteil zur Datenbankeinführung beginnt mit einer Bibliotheksfrage. Er enthält 240 erfundene Bücher und sechs unabhängige Zeitschriften, hervorhebbare Tabellenbegriffe und sieben feste SQL-Beispiele. Ausgangstabelle, Abfrage und Ergebnis bleiben bei allen Beispielen auf breiten Bildschirmen nebeneinander; breite Tabellen scrollen innerhalb ihres Bereichs. „Nächster Schritt“ führt über FROM zur zeilenweisen WHERE-Prüfung und spaltenweisen SELECT-Prüfung; ein weiterer Klick zeigt das Ergebnis. SELECT * ist enthalten. Die Beispiele veranschaulichen die Bedeutung der Abfrage, keine technischen Verarbeitungsschritte eines konkreten DBMS.
-- **Unterricht und Sicherung:** Die bisherigen Funktionsentwürfe bleiben erhalten. Sie enthalten Auswahl- und Zuordnungsaufgaben mit Rückmeldung, Zusatzaufgaben mit frei aufklappbaren Lösungen und die Übernahme einer eigenen Notiz in die Sicherung. Ihre fachliche Ausarbeitung passend zum bestätigten Lernweg folgt zusammen mit der HTML-Präsentation.
-- **Arbeitsstände:** `web/js/lesson-preview.js` speichert Eingaben als versionierten Arbeitsstand lokal im Browser unter `unterricht-web:db-einfuehrung:v1`. Bei gesperrtem Speicher erscheint ein Hinweis. Geräteübergreifende Speicherung und ein vollständiger Import/Export fehlen. Eigene Notizen sind ausdrücklich ungeprüfte Schülertexte.
-- **SQL und Medien:** `web/js/database-theory.js` führt die festen Demonstrationen aus. Es gibt noch keinen SQL-Interpreter für eigene Abfragen, keine erzeugten Präsentationen und keine eingebundenen Manim-Animationen. Die bestehenden Skripte sind noch auf die Datenbankeinführung zugeschnitten.
+- **Theorie:** Der bestätigte Theorieteil zur Datenbankeinführung beginnt mit einem bedienbaren Bibliothekskatalog und einem Übergang zur Speicherung und gezielten Auswahl der Daten. Am Ende erklärt ein Schaubild die Übersetzung der Filter in SQL sowie Abfrage und Antwort zwischen Bibliotheksprogramm und DBMS. Er enthält 240 erfundene Bücher und sechs unabhängige Zeitschriften, hervorhebbare Tabellenbegriffe und sieben feste SQL-Beispiele. Ausgangstabelle, Abfrage und Ergebnis bleiben bei allen Beispielen auf breiten Bildschirmen nebeneinander; breite Tabellen scrollen innerhalb ihres Bereichs. „Nächster Schritt“ führt über FROM zur zeilenweisen WHERE-Prüfung und spaltenweisen SELECT-Prüfung; ein weiterer Klick zeigt das Ergebnis. SELECT * ist enthalten. Die Beispiele veranschaulichen die Bedeutung der Abfrage, keine technischen Verarbeitungsschritte eines konkreten DBMS.
+- **Unterricht:** Ein erster zusammenhängender Entwurf enthält eine Bibliothekssituation mit einem bedienbaren Katalog, vier Erarbeitungsaufgaben und drei Zusatzaufgaben mit frei zugänglichen Lösungen. Schüler wählen Ergebnisspalten und -zeilen, ordnen SELECT/FROM/WHERE in die logische Abarbeitungsreihenfolge und formulieren die Bedeutung von SELECT, FROM und WHERE. Anschließend ordnen sie fünf Aussagen zum Weg von den Filtereinstellungen bis zur Ergebnisanzeige. Auswahlaufgaben zeigen die eigene Ergebnistabelle und prüfen sie gegen die fest vorgegebene Auswahl. Freie Texte werden nicht automatisch bewertet. Übungen mit selbst geschriebenem SQL folgen nach der Erprobung.
+- **Präsentation:** Elf HTML-Probefolien einschließlich einer Titelfolie unter `informatik/09/datenbanken/einfuehrung/praesentation/`; der Link steht dezent im Fuß der Unterrichtsseite. Reihenfolge: Titel, Bibliothekssituation mit Filter und scrollbarem Bestand, eigene Fragefolie, relationale Datenbanken mit Tabellenbegriffen, Abfragen und SQL, ein gemeinsames SQL-Beispiel, die Besprechung der Auswahlaufgabe, logische Abarbeitung, eigene Erläuterungen, die Begriffsfolie „Wer führt die Abfrage aus?“ zu Datenbank und DBMS sowie das abschließende Schaubild zum Filterablauf als Besprechung von Aufgabe 4. Die Aufgabenfolien sind den Aufgaben auf der Unterrichtsseite über ihre Nummer zugeordnet; Abfragen und Tabellenausschnitte stimmen überein; die Lösung wird erst bei der Besprechung schrittweise gezeigt. Auf Folie 5 werden die allgemeinen Tabellenblöcke nacheinander durch Ausschnitte aus Buch und dem Ergebnis ersetzt. Ein 1,6 Sekunden langer Zoom in den Block „Abfrage“ führt zum Beispiel `SELECT Titel, Autor FROM Buch;`, das ausschließlich im Unterrichtsgespräch behandelt wird. Auf dieser Folie steht die SQL-Abfrage zunächst allein in der Mitte; ein Klick verschiebt sie nach oben und blendet darunter den Tabellenausschnitt mit BuchID, Titel, Autor und Kategorie ein. Ausgangstabelle und Ergebnis stehen wie auf der anschließenden Aufgabenfolie nebeneinander. Die Folien heißen „Eine SQL-Abfrage“ (Gemeinsames Beispiel) und „Zeilen und Spalten auswählen“ (Aufgabe 1). Auch Aufgaben 2 bis 4 sind im Kopf zugeordnet. Die Folie zur logischen Reihenfolge verrät keine Beschreibungen der SQL-Bestandteile. Das abschließende Schaubild zeigt Bibliotheksprogramm, DBMS, Datenbank und den gemeinsamen Rahmen „Datenbanksystem“ sofort. Sechs Schritte ergänzen die Übersetzung, die Übermittlung, die Verbindung zwischen DBMS und Datenbank, die Ausführung, die Rückgabe und die Anzeige. Der Zoom funktioniert auch rückwärts und entfällt bei reduzierter Bewegung; schnelle weitere Klicks brechen ihn sauber ab. Die übrigen Folien verwenden kurze Übergänge und sanfte Hervorhebungen. Folienpfeile und Pfeiltasten durchlaufen dieselbe Schrittfolge vorwärts und rückwärts: Einblendungen, Begriffsmarkierungen, SQL-Schritte und Folienwechsel. Es gibt keine zusätzlichen Schrittbuttons. Beim Rückwärtswechsel erscheint die vorherige Folie in ihrem letzten Schritt; Formularfelder bleiben unverändert. Vollbild nach Browserunterstützung. Zwei feste Abfragen werden über FROM, gegebenenfalls zeilenweise WHERE, spaltenweise SELECT und das Ergebnis nachvollzogen. Der Eingabebaustein für die Bedeutung der SQL-Bestandteile ist in Unterricht und Präsentation identisch. Die Folien sind über ihre URL öffentlich erreichbar; die unauffällige Verlinkung ist kein Zugriffsschutz.
+- **Bibliothekskatalog:** Derselbe Baustein steht in Unterricht, Theorie und Präsentation. Kategorien (Mehrfachauswahl), Sprache, Verfügbarkeit und jede angezeigte Spalte lassen sich unabhängig einstellen. Die Leitfrage lautet: Wie funktioniert dieser Filter? `library-catalog.js` filtert zurzeit die gemeinsamen Beispieldaten im Browser, ohne SQL-Engine. Filterwerte werden in Unterricht und Präsentation wie andere Eingaben getrennt für Lehrer und Schüler gespeichert; in der Theorie bleiben sie ungespeichert.
+- **Arbeitsstände:** `web/js/work-state.js` speichert die neuen Eingaben lokal unter `unterricht-web:<Einheiten-ID>:<student|teacher>:v2`. Die Rollen bleiben auch im selben Browser getrennt; es gibt keine Übertragung vom Lehrer zu den Schülern. Bei gesperrtem Speicher erscheint ein Hinweis. Die ältere Sicherung verwendet weiterhin `lesson-preview.js` und den bisherigen v1-Speicher; v1 wird weder gelöscht noch migriert. Die Verbindung der neuen Antworten mit der Sicherung, Gerätewechsel und ein vollständiger Import/Export stehen noch aus.
+- **SQL und Medien:** `web/js/database-theory.js` führt die festen Demonstrationen aus. Es gibt noch keinen SQL-Interpreter für eigene Abfragen und keine eingebundenen Manim-Animationen. `lesson-work.js` übernimmt die Auswahlaufgaben und festen Folienbeispiele; `order-task.js` übernimmt Reihenfolgeaufgaben mit Ziehen, Anklicken oder Pfeiltasten, Rückmeldung und lokaler Speicherung; `presentation.js` steuert Foliennavigation und schrittweise Einblendungen. Die Tabellen in allen drei Ansichten stammen aus derselben JSON-Quelle.
 
 Die Sicherung lässt sich über den Browser als PDF speichern. Ein vollständiger Aufgabenexport mit eigenen Antworten ist noch nicht umgesetzt; Zusatzaufgaben sind in der Druckdarstellung ausgeblendet. Die vorhandene Sicherung setzt das vereinbarte neue Konzept ausgewählter Erarbeitungsergebnisse noch nicht vollständig um.
 
@@ -36,9 +38,9 @@ Die Sicherung lässt sich über den Browser als PDF speichern. Ein vollständige
 
 1. `readCatalog` liest Kurse, Varianten, Lernbereiche, Reihenfolgen und Lehrplanlinks aus `content/courses.yaml`.
 2. `collectDocuments` findet Markdown- und HTML-Inhaltsdateien. Es liest ihre Metadaten, lädt benötigte Beispieldaten und prüft IDs, Ablageorte, Reihenfolgen, Seitentypen, Referenzen und angegebene CSS-/JavaScript-Dateien.
-3. `organizeSite` ordnet die Inhalte nach Jahrgang, Kurs, Lernbereich und Seitentyp. Unterrichtseinheiten und Theoriekapitel haben voneinander unabhängige Reihenfolgen; Sicherungen gehören zu ihrer Einheit.
+3. `organizeSite` ordnet die Inhalte nach Jahrgang, Kurs, Lernbereich und Seitentyp. Unterrichtseinheiten und Theoriekapitel haben voneinander unabhängige Reihenfolgen; Sicherungen und Präsentationen gehören zu ihrer Einheit.
 4. `renderSite` erzeugt Startseite, Kurs- und Theorieübersichten und die Inhaltsseiten. Markdown wird mit Goldmark in HTML umgewandelt; HTML-Fragmente können mit Go-Vorlagen Daten und gemeinsame Bausteine einsetzen. Die Seitenhülle ergänzt Navigation, Titel, Stylesheets und die benötigten Skripte. Die Theorieübersicht entsteht aus Kapitelmetadaten und deren Abschnittsnavigation.
-5. Relative Links verbinden Kurs, Theorie, Unterricht und Sicherung. Die Zuordnung erfolgt über stabile IDs und funktioniert auch bei mehreren Einheiten zu einem Kapitel. Die Ausgabe kann unter einem gemeinsamen Unterpfad gehostet werden.
+5. CSS- und JavaScript-Links erhalten eine Versionskennung aus dem Dateiinhalt; Änderungen werden dadurch auch bei vorhandenen Browsercaches geladen. Relative Links verbinden Kurs, Theorie, Unterricht, Sicherung und Präsentation. Die Zuordnung erfolgt über stabile IDs und funktioniert auch bei mehreren Einheiten zu einem Kapitel. Die Ausgabe kann unter einem gemeinsamen Unterpfad gehostet werden.
 6. Erst nachdem alle Quellen und Vorlagen verarbeitet und doppelte Ausgabepfade ausgeschlossen sind, schreibt `Build` die fertigen HTML-Dateien. Jede Datei wird atomar ersetzt. Fehler beim Lesen, Prüfen oder Rendern lassen die bisherige Ausgabe unverändert. Ein Schreibfehler kann dagegen einen teilweise aktualisierten Gesamtstand hinterlassen; der gesamte Build ist keine Transaktion.
 
 Der Generator läuft **vor** dem Aufruf der Website. Er beantwortet keine Browseranfragen und verarbeitet keine Schülerantworten. Der Vorschau-Server liefert die fertigen Dateien aus; JavaScript übernimmt anschließend Interaktion, Rückmeldung und lokale Speicherung im Browser.
@@ -67,19 +69,19 @@ Formuliere eine Abfrage, die …
 | Feld | Bedeutung |
 | --- | --- |
 | `id` | Stabile, websiteweit eindeutige Seiten-ID; unabhängig vom Titel. |
-| `type` | `lesson`, `theory` oder `summary`. Ohne Angabe gilt `lesson`. |
+| `type` | `lesson`, `theory`, `summary` oder `presentation`. Ohne Angabe gilt `lesson`. |
 | `title`, `description` | Seitentitel und Beschreibung im HTML-Kopf. |
 | `course`, `area` | Vorhandene Kurs-ID und Lernbereichs-ID aus dem Katalog. |
 | `order` | Positive Position innerhalb desselben Seitentyps, Kurses und Lernbereichs. Nur für Unterricht und Theorie. |
 | `summary` | Optionaler kurzer Text unter dem Seitentitel in einer Übersicht. |
 | `context` | Optionaler kurzer Kontext über der Seitenüberschrift. |
 | `theory` | Bei Unterricht: ID des zugehörigen Theoriekapitels. |
-| `lesson` | Bei Sicherungen: erforderliche ID der Unterrichtseinheit. |
+| `lesson` | Bei Sicherungen und Präsentationen: erforderliche ID der Unterrichtseinheit. |
 | `navigation` | Optionale Abschnittsliste mit `id` und `label`, zugleich Inhaltsverzeichnis eines Theoriekapitels. |
 | `scripts`, `styles` | Optionale Listen benötigter `.js`-/`.css`-Dateien relativ zu `web/`, ohne URL-Parameter. |
 | `data` | Optionaler Pfad einer JSON-Tabellendatei relativ zu `data/`. |
 
-Titel, Beschreibung, Kurs und Lernbereich sind für alle Seitentypen erforderlich. IDs, Datei- und Ordnernamen der Inhalte verwenden Kleinbuchstaben, Ziffern und Bindestriche. Unbekannte YAML-Felder werden abgewiesen, damit Tippfehler nicht stillschweigend übergangen werden. Pro Einheit ist höchstens eine Sicherung vorgesehen. Theorie und zugeordnete Einheiten gehören zum selben Kurs und Lernbereich.
+Titel, Beschreibung, Kurs und Lernbereich sind für alle Seitentypen erforderlich. IDs, Datei- und Ordnernamen der Inhalte verwenden Kleinbuchstaben, Ziffern und Bindestriche. Unbekannte YAML-Felder werden abgewiesen, damit Tippfehler nicht stillschweigend übergangen werden. Pro Einheit sind höchstens eine Sicherung und eine Präsentation vorgesehen. Theorie und zugeordnete Einheiten gehören zum selben Kurs und Lernbereich.
 
 Ablage und Ausgabe:
 
@@ -88,16 +90,17 @@ Ablage und Ausgabe:
 | `content/<Kurspfad>/<Lernbereich>/<Einheit>.md` | `web/<Kurspfad>/<Lernbereich>/<Einheit>/index.html` |
 | `content/<Kurspfad>/theorie/<Kapitel>.html` | `web/<Kurspfad>/theorie/<Kapitel>/index.html` |
 | `content/<Kurspfad>/<Lernbereich>/<Einheit>/sicherung.html` | `web/<Kurspfad>/<Lernbereich>/<Einheit>/sicherung/index.html` |
+| `content/<Kurspfad>/<Lernbereich>/<Einheit>/praesentation.html` | `web/<Kurspfad>/<Lernbereich>/<Einheit>/praesentation/index.html` |
 
-Ein Kurs erhält den Theorie-Link und seine Theorieübersicht, sobald mindestens ein Theoriekapitel vorhanden ist. Ein Kapitel kann auch ohne Unterrichtseinheit existieren. Nicht vorhandene Ansichten werden nicht verlinkt.
+Ein Kurs erhält den Theorie-Link und seine Theorieübersicht, sobald mindestens ein Theoriekapitel vorhanden ist. Ein Kapitel kann auch ohne Unterrichtseinheit existieren. Präsentationen erscheinen nur als Fußlink ihrer Einheit, nicht als eigener Kurs- oder Theorieeintrag. Nicht vorhandene Ansichten werden nicht verlinkt.
 
 ## HTML-Bausteine und Beispieldaten
 
-Die aufwendig gestalteten Beispielseiten verwenden `.html`-Quellen mit YAML-Dateikopf. Sie enthalten **nur den eigentlichen Inhalt**, nicht `<html>`, Seitenkopf, Seitenleiste oder Fußzeile. Diese stehen gemeinsam in `templates/document.html`, der Nachfolgerin von `lesson.html`. Für einfache Texte bleibt Markdown verfügbar; HTML kann auch darin eingebettet sein. Go-Vorlagenbefehle werden ausschließlich in `.html`-Quellen ausgeführt.
+Die aufwendig gestalteten Beispielseiten verwenden `.html`-Quellen mit YAML-Dateikopf. Sie enthalten **nur den eigentlichen Inhalt**, nicht `<html>`, Seitenkopf, Seitenleiste oder Fußzeile. Diese stehen gemeinsam in `templates/document.html`, der Nachfolgerin von `lesson.html`. Präsentationen verwenden stattdessen `templates/presentation.html` ohne Seitenleiste; ihre einzelnen Folien sind Abschnitte mit `class="slide"` und stabiler HTML-ID. Für einfache Texte bleibt Markdown verfügbar; HTML kann auch darin eingebettet sein. Go-Vorlagenbefehle werden ausschließlich in `.html`-Quellen ausgeführt.
 
 Für die weitere Inhaltserstellung bleibt das Ziel: Texte und Arbeitsaufträge in Markdown schreiben und interaktive Bausteine darin auswählen und konfigurieren. Diese Einbindung ist noch nicht umgesetzt. Die aktuellen HTML-Inhaltsdateien sind die Übernahme der bestätigten Vorschau, keine Festlegung darauf, künftige Unterrichtstexte grundsätzlich in HTML zu verfassen.
 
-`data/bibliothek.json` enthält benannte Tabellen mit einer geordneten Liste `columns` und einer Liste von Datensätzen `rows`. Die Werte sind Strings. Der Generator prüft eindeutige Spalten und vollständig passende Zeilen. Ganze Tabellen, Ausschnitte und das vollständige Ergebnis der festen Ausgangsfrage werden beim Build daraus erzeugt; eine laufende SQL-Datenbank ist dafür nicht nötig.
+`data/bibliothek.json` enthält benannte Tabellen mit einer geordneten Liste `columns` und einer Liste von Datensätzen `rows`. Die Werte sind Strings. Der Generator prüft eindeutige Spalten und vollständig passende Zeilen. Ganze Tabellen und Ausschnitte werden beim Build daraus erzeugt; eine laufende SQL-Datenbank ist dafür nicht nötig.
 
 Ein HTML-Inhalt mit `data: bibliothek.json` kann beispielsweise schreiben:
 
@@ -124,13 +127,15 @@ content/courses.yaml       Kurskatalog einschließlich Lernbereichen und Lehrpla
 content/informatik/09/
 ├── datenbanken/einfuehrung.html
 ├── datenbanken/einfuehrung/sicherung.html
+├── datenbanken/einfuehrung/praesentation.html
 └── theorie/datenbanken.html
 data/bibliothek.json       Gemeinsamer Beispieldatenbestand
 templates/
 ├── home.html              Startseite
 ├── course.html            Kursübersicht
 ├── theory-index.html      Theorieübersicht
-├── document.html          Gemeinsame Hülle der drei Inhaltsarten
+├── document.html          Hülle für Unterricht, Theorie und Sicherung
+├── presentation.html      Hülle der HTML-Präsentationen
 └── components/            Wiederverwendbare HTML-Bausteine
 web/                       Generierte HTML-Seiten sowie CSS, JavaScript und Materialien
 ```
@@ -140,7 +145,7 @@ go test ./...
 go vet ./...
 ```
 
-Die Tests bauen in temporären Verzeichnissen. Sie prüfen unter anderem Navigation und Reihenfolge, verschobene Kapitel, gemeinsame Theorie mehrerer Einheiten, Markdown, HTML-Bausteine, maskierte Tabellendaten, deterministische Builds und unveränderte Ausgaben bei fehlerhaften Quellen.
+Die Tests bauen in temporären Verzeichnissen. Sie prüfen unter anderem Navigation und Reihenfolge, verschobene Kapitel und Präsentationen, getrennte Foliennavigation, gemeinsame Theorie mehrerer Einheiten, Markdown, HTML-Bausteine, maskierte Tabellendaten, deterministische Builds und unveränderte Ausgaben bei fehlerhaften Quellen.
 
 Der Generator löscht keine alten Ausgabedateien automatisch. Nach dem Entfernen oder Verschieben einer Quelle aktualisieren sich die Übersichten; die veraltete HTML-Datei muss gezielt entfernt werden. Andere Dateien unter `web/` bleiben erhalten. Es gibt noch keinen Watch-Modus.
 

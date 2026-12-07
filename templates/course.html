@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ .Course.Description }}">
     <title>{{ .Course.Title }}{{ with .Course.Variant }} · {{ . }}{{ end }} · unterricht-web</title>
-    <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
     {{- if .HasTheory }}
-    <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/lesson-preview.css" }}">
     {{- end }}
   </head>
   <body{{ if .HasTheory }} class="preview-page"{{ end }}>

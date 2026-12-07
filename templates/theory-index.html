@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Theorie zu {{ .Course.Title }}: Erklärungen und Beispiele.">
   <title>{{ .Course.Title }} · Theorie · unterricht-web</title>
-  <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
-  <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/lesson-preview.css" }}">
 </head>
 <body class="preview-page">
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>

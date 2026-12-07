@@ -2,64 +2,118 @@
 id: db-einfuehrung
 type: lesson
 title: Einführung in Datenbanken
-description: Aufgaben zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.
+description: Eine Suche im Bibliotheksbestand. Tabellen lesen und die Ergebnisse einfacher SQL-Abfragen bestimmen.
 summary: Grundbegriffe, Tabellen und eine erste SQL-Abfrage.
 course: informatik-09-ntg
 area: datenbanken
 order: 10
 context: Datenbanken
 theory: db-grundlagen
+data: bibliothek.json
+styles:
+  - css/lesson-work.css
+  - css/sql-meaning.css
+  - css/order-task.css
+  - css/library-catalog.css
 scripts:
-  - js/lesson-preview.js
+  - js/work-state.js
+  - js/lesson-work.js
+  - js/order-task.js
+  - js/library-catalog.js
 navigation:
-  - {id: aufgabe, label: '1 · Tabellen lesen'}
-  - {id: verwalten, label: '2 · Daten und Software'}
-  - {id: abfragen, label: '3 · Abfragen'}
+  - {id: einstieg, label: Einstieg}
+  - {id: zeilen, label: Aufgabe 1}
+  - {id: reihenfolge, label: Aufgabe 2}
+  - {id: festhalten, label: Aufgabe 3}
+  - {id: filterablauf, label: Aufgabe 4}
   - {id: zusatzaufgaben, label: Zusatzaufgaben}
 ---
 
-<section id="aufgabe" class="lesson-section" data-task-id="db-tabellenbegriffe" aria-labelledby="aufgabe-titel">
-  <p class="task-label">Aufgabe 1</p><div class="section-heading"><h2 id="aufgabe-titel">Tabellen lesen</h2><a href="{{ pageURL "db-grundlagen" }}#tabellen">Theorie: Tabellen und Begriffe</a></div>
-  <p>Die Tabelle <code>Buch</code> enthält einen Ausschnitt aus dem Bestand einer Schulbibliothek. Ordne den drei Beispielen unter der Tabelle jeweils den passenden Fachbegriff zu.</p>
-  <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><caption>Tabelle Buch</caption><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Verfügbar</th></tr></thead><tbody><tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Abenteuer</td><td>ja</td></tr><tr><td>102</td><td>Unser Sonnensystem</td><td>Sachbuch</td><td>ja</td></tr><tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Abenteuer</td><td>nein</td></tr><tr><td>104</td><td>Wie Computer denken</td><td>Sachbuch</td><td>ja</td></tr></tbody></table></div>
-  <form class="task-form" data-quiz data-success="Die Zuordnung stimmt: Ein Datensatz umfasst eine ganze Zeile. Titel ist ein Attribut, Abenteuer ein konkreter Attributwert." data-retry="Prüfe die Zuordnung noch einmal: Unterscheide die ganze Zeile, die Eigenschaft einer Spalte und einen einzelnen Wert.">
-    <fieldset><legend>Ordne die Beispiele zu.</legend><div class="choice-grid">
-      <label for="begriff-zeile">Alle Angaben zum Buch mit BuchID 103<select id="begriff-zeile" data-answer="begriff-zeile" data-correct="datensatz" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
-      <label for="begriff-spalte">Die Eigenschaft Titel<select id="begriff-spalte" data-answer="begriff-spalte" data-correct="attribut" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
-      <label for="begriff-wert">Der Wert Abenteuer<select id="begriff-wert" data-answer="begriff-wert" data-correct="attributwert" required><option value="">Begriff auswählen</option><option value="datensatz">Datensatz</option><option value="attribut">Attribut</option><option value="attributwert">Attributwert</option></select></label>
-    </div></fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
-  </form>
-  <div class="task-note"><label for="db-tabellenbegriffe-antwort">Deine Notiz</label><textarea id="db-tabellenbegriffe-antwort" data-answer="db-tabellenbegriffe-antwort" rows="3" placeholder="Ein Beispiel oder eine offene Frage …"></textarea><p class="field-hint">Optional. Deine Notiz erscheint auch in der Sicherung.</p></div>
+<section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
+  <p class="task-label">Einstieg</p>
+  <h2 id="einstieg-titel">Eine Suche in der Schulbibliothek</h2>
+  <p>Ein Schüler öffnet am Rechner der Schulbibliothek das Bibliotheksprogramm. Im Katalog kann er nach Büchern suchen und auswählen, welche Angaben angezeigt werden.</p>
+  <p>Probiere verschiedene Filter und angezeigte Spalten aus. Beschreibe im Gespräch, wie sich die angezeigte Tabelle verändert.</p>
+  {{ template "components/library-catalog" . }}
 </section>
-<section id="verwalten" class="lesson-section" data-task-id="db-systembestandteile" aria-labelledby="verwalten-titel">
-  <p class="task-label">Aufgabe 2</p><div class="section-heading"><h2 id="verwalten-titel">Daten und Software unterscheiden</h2><a href="{{ pageURL "db-grundlagen" }}#daten-verwalten">Theorie: Datenbanksystem</a></div>
-  <p>Alice ergänzt im Bibliotheksprogramm ein neues Buch. Die Angaben werden dauerhaft gespeichert. Bob sucht anschließend nach dem Titel.</p>
-  <form class="task-form" data-quiz data-success="Richtig. Die Datenbank enthält die gespeicherten Daten. Das DBMS ist die Software, die diese Daten verwaltet. Das Bibliotheksprogramm greift darauf zu." data-retry="Achte auf den Unterschied zwischen den gespeicherten Daten und der Software, die sie verwaltet.">
-    <fieldset><legend>Wähle die zutreffende Aussage aus.</legend>
-      <label class="choice"><input type="radio" name="system" value="data" data-answer="system-data" data-correct="false" required>Das DBMS ist die Sammlung der gespeicherten Buchangaben.</label>
-      <label class="choice"><input type="radio" name="system" value="software" data-answer="system-software" data-correct="true">Das DBMS verwaltet die Daten und bearbeitet Anfragen an die Datenbank.</label>
-      <label class="choice"><input type="radio" name="system" value="window" data-answer="system-window" data-correct="false">Die Datenbank besteht nur aus den gerade sichtbaren Suchergebnissen.</label>
-    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
-  </form>
+
+<section id="zeilen" class="lesson-section" aria-labelledby="zeilen-titel">
+  <p class="task-label">Erarbeitung · Aufgabe 1</p>
+  <h2 id="zeilen-titel">Zeilen und Spalten auswählen</h2>
+  <p>Bestimme die Ergebnistabelle. Wähle links die passenden Zeilen und im Tabellenkopf die benötigten Spalten aus.</p>
+  <div class="result-task" data-result-task data-task-id="db-abenteuer-auswahl" data-columns="Titel,Autor" data-rows="101,103">
+    <pre class="work-query"><code><span>SELECT Titel, Autor</span><span>FROM Buch</span><span>WHERE Kategorie = 'Abenteuer';</span></code></pre>
+    <p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p>
+    <div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) }}</table></div>
+    <div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div>
+    <button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p>
+  </div>
 </section>
-<section id="abfragen" class="lesson-section" data-task-id="db-abfrageergebnis" aria-labelledby="abfragen-titel">
-  <p class="task-label">Aufgabe 3</p><div class="section-heading"><h2 id="abfragen-titel">Eine Abfrage nachvollziehen</h2><a href="{{ pageURL "db-grundlagen" }}#sql">Theorie: SQL Schritt für Schritt</a></div>
-  <p>Bestimme für die Tabelle <code>Buch</code> aus Aufgabe 1 die Ergebnistabelle dieser Abfrage. Wähle alle Titel aus, die im Ergebnis erscheinen.</p>
-  <figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
-<span class="sql-keyword">FROM</span> Buch
-<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure>
-  <form class="task-form" data-quiz data-success="Das Ergebnis stimmt: Beide Abenteuerbücher werden ausgegeben. Ihre Verfügbarkeit wird in dieser Abfrage nicht geprüft." data-retry="Prüfe nur die Kategorie. Die Bedingung lautet Abenteuer; ob ein Buch verfügbar ist, spielt hier keine Rolle.">
-    <fieldset><legend>Welche Titel erscheinen im Ergebnis?</legend>
-    <label class="choice"><input type="checkbox" data-answer="ergebnis-101" data-correct="true">Die Insel hinter dem Nebel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-102" data-correct="false">Unser Sonnensystem</label><label class="choice"><input type="checkbox" data-answer="ergebnis-103" data-correct="true">Ein Sommer voller Rätsel</label><label class="choice"><input type="checkbox" data-answer="ergebnis-104" data-correct="false">Wie Computer denken</label>
-    </fieldset><div class="form-actions"><button type="submit" disabled>Prüfen</button></div><p class="task-feedback" data-feedback role="status"></p>
-  </form>
-  <details class="hint"><summary>Hinweis anzeigen</summary><p><code>WHERE</code> wählt passende Datensätze aus. <code>SELECT Titel</code> legt fest, welche Spalte angezeigt wird.</p></details>
+
+<section id="reihenfolge" class="lesson-section" aria-labelledby="reihenfolge-titel">
+  <p class="task-label">Erarbeitung · Aufgabe 2</p>
+  <h2 id="reihenfolge-titel">Die logische Abarbeitung</h2>
+  <p>Ordne die drei Blöcke in der logischen Abarbeitungsreihenfolge an. Du kannst sie ziehen oder einen Block und anschließend seine Zielposition anklicken.</p>
+  <div class="order-task" data-order-task data-task-id="db-sql-reihenfolge" data-correct-order="FROM,WHERE,SELECT">
+    <p id="reihenfolge-tastatur" class="sr-only">Mit den Pfeiltasten verschiebst du den gewählten Block. Escape hebt die Auswahl auf.</p>
+    <ol class="order-list" data-order-list aria-label="Deine Reihenfolge">
+      <li><button type="button" class="order-block" data-order-item="SELECT" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>SELECT</code></button></li>
+      <li><button type="button" class="order-block" data-order-item="FROM" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>FROM</code></button></li>
+      <li><button type="button" class="order-block" data-order-item="WHERE" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>WHERE</code></button></li>
+    </ol>
+    <span class="sr-only" data-order-status role="status"></span>
+    <button type="button" data-order-check disabled>Prüfen</button>
+    <p class="work-feedback" data-order-feedback role="status"></p>
+  </div>
 </section>
+
+<section id="festhalten" class="lesson-section" data-task-id="db-sql-bedeutung" aria-labelledby="festhalten-titel">
+  <p class="task-label">Erarbeitung · Aufgabe 3</p>
+  <h2 id="festhalten-titel">Bedeutung von SELECT, FROM und WHERE</h2>
+  <p>Beschreibe die Aufgabe der drei Bestandteile jeweils in einem kurzen Satz. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
+  {{ template "components/sql-meaning" . }}
+</section>
+
+<section id="filterablauf" class="lesson-section" aria-labelledby="filterablauf-titel">
+  <p class="task-label">Erarbeitung · Aufgabe 4</p>
+  <h2 id="filterablauf-titel">Wie funktioniert also dieser Filter?</h2>
+  <p>Ein Schüler stellt im Bibliotheksprogramm den Filter ein. Ordne die Aussagen so, dass sie den Ablauf bis zur Anzeige des Ergebnisses beschreiben. Du kannst sie ziehen oder eine Aussage und anschließend ihre Zielposition anklicken.</p>
+  <div class="order-task" data-order-task data-task-id="db-filterablauf" data-correct-order="translate,send,execute,return,display">
+    <p id="filterablauf-tastatur" class="sr-only">Mit den Pfeiltasten verschiebst du die gewählte Aussage. Escape hebt die Auswahl auf.</p>
+    <ol class="order-list order-list-statements" data-order-list aria-label="Dein Ablauf im Bibliotheksprogramm">
+      <li><button type="button" class="order-block" data-order-item="execute" aria-describedby="filterablauf-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das DBMS führt die Abfrage auf den Daten der Datenbank aus.</span></button></li>
+      <li><button type="button" class="order-block" data-order-item="display" aria-describedby="filterablauf-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das Bibliotheksprogramm zeigt das Ergebnis an.</span></button></li>
+      <li><button type="button" class="order-block" data-order-item="send" aria-describedby="filterablauf-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das Bibliotheksprogramm sendet die Abfrage an das DBMS.</span></button></li>
+      <li><button type="button" class="order-block" data-order-item="return" aria-describedby="filterablauf-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das DBMS gibt die Ergebnistabelle an das Bibliotheksprogramm zurück.</span></button></li>
+      <li><button type="button" class="order-block" data-order-item="translate" aria-describedby="filterablauf-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das Bibliotheksprogramm übersetzt die Filtereinstellungen in eine SQL-Abfrage.</span></button></li>
+    </ol>
+    <span class="sr-only" data-order-status role="status"></span>
+    <button type="button" data-order-check disabled>Prüfen</button>
+    <p class="work-feedback" data-order-feedback role="status"></p>
+  </div>
+</section>
+
 <section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
+  <p class="task-label">Zur Erarbeitung</p>
   <h2 id="zusatzaufgaben-titel">Zusatzaufgaben</h2>
-  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 1 · Gleicher Titel, anderes Buch</h3><p>Zwei Bücher tragen denselben Titel. Begründe, warum der Titel allein dann nicht genügt, um ein bestimmtes Buch eindeutig auszuwählen. Schlage eine geeignete zusätzliche Angabe vor.</p><details><summary>Lösung anzeigen</summary><p>Mit dem Titel könnten beide Bücher gemeint sein. Eine eindeutige BuchID unterscheidet die erfassten Bücher auch dann, wenn ihr Titel gleich ist. Auch der Autor allein würde die Eindeutigkeit nicht allgemein garantieren.</p></details></aside>
-  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 2 · Ein Fenster wird geschlossen</h3><p>Alice schließt das Bibliotheksprogramm. Bob behauptet: „Damit ist auch die Datenbank weg.“ Beurteile seine Aussage.</p><details><summary>Lösung anzeigen</summary><p>Bobs Aussage ist falsch: Das Schließen des Programmfensters löscht die dauerhaft gespeicherten Daten nicht. Wenn Alice das Programm erneut öffnet, kann es wieder auf die Daten zugreifen. Ob das DBMS dabei weiterläuft, hängt vom Aufbau des Systems ab.</p></details></aside>
-  <aside class="extra-task" aria-label="Zusatzaufgabe"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Abfrage?</h3><p>Auf einer zweiten Tabelle stehen ausschließlich Abenteuerbücher. Eine Abfrage mit der Bedingung Kategorie = &#39;Abenteuer&#39; und eine Abfrage ohne WHERE liefern dort dieselben Titel. Begründe, warum die Abfragen trotzdem nicht allgemein dasselbe bewirken.</p><details><summary>Lösung anzeigen</summary><p>Sobald beispielsweise ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Die Abfrage ohne WHERE gibt auch dessen Titel aus. Die Abfrage mit der Bedingung berücksichtigt weiterhin nur Abenteuerbücher. Gleiche Ergebnisse auf einem einzelnen Datenbestand beweisen daher keine allgemeine Gleichwertigkeit.</p></details></aside>
+  <aside class="extra-task"><h3>Zusatzaufgabe 1 · Alle Spalten</h3>
+    <p><code>SELECT *</code> wählt alle Spalten. Ersetze in der Abfrage aus Aufgabe 1 <code>SELECT Titel, Autor</code> durch <code>SELECT *</code>. Beschreibe, was sich an der Ergebnistabelle ändert und was gleich bleibt.</p>
+    <textarea data-answer="extra-star-buch" rows="2" aria-label="Antwort zu Zusatzaufgabe 1"></textarea>
+    <details><summary>Lösung anzeigen</summary><p>Alle Spalten der Tabelle <code>Buch</code> erscheinen im Ergebnis. Im gezeigten Ausschnitt kommen <code>BuchID</code> und <code>Kategorie</code> hinzu. Dieselben beiden Abenteuerbücher bleiben ausgewählt, weil sich die Bedingung nicht geändert hat.</p></details>
+  </aside>
+  <aside class="extra-task"><h3>Zusatzaufgabe 2 · Eine passende Frage</h3>
+    <p>Formuliere eine Frage in Alltagssprache, die mit dieser Abfrage beantwortet wird.</p>
+    <pre class="work-query"><code>SELECT Titel, Autor
+FROM Buch
+WHERE Kategorie = 'Sachbuch';</code></pre>
+    <textarea data-answer="extra-question" rows="2" aria-label="Antwort zu Zusatzaufgabe 2"></textarea>
+    <details><summary>Lösung anzeigen</summary><p>Zum Beispiel: „Welche Sachbücher gibt es in der Bibliothek? Gib ihren Titel und Autor an.“ Die Verfügbarkeit spielt bei dieser Abfrage keine Rolle.</p></details>
+  </aside>
+  <aside class="extra-task"><h3>Zusatzaufgabe 3 · Gleiche Ausgabe, gleiche Bedeutung?</h3>
+    <p>Eine Tabelle enthält nur Abenteuerbücher. Alice lässt <code>WHERE Kategorie = 'Abenteuer'</code> weg und erhält trotzdem dieselben Titel. Begründe, warum die Bedingung nicht grundsätzlich überflüssig ist.</p>
+    <textarea data-answer="extra-condition" rows="2" aria-label="Antwort zu Zusatzaufgabe 3"></textarea>
+    <details><summary>Lösung anzeigen</summary><p>Sobald etwa ein Sachbuch hinzukommt, unterscheiden sich die Ergebnisse. Ohne Bedingung erscheint auch dessen Titel. Mit der Bedingung werden weiterhin nur Abenteuerbücher ausgewählt.</p></details>
+  </aside>
 </section>
-<p class="storage-note" data-storage-note role="status"></p>
-<noscript><p class="prototype-noscript">Für die automatische Prüfung und das Speichern deiner Eingaben benötigst du JavaScript. Zusatzlösungen und Theorie sind auch ohne JavaScript zugänglich.</p></noscript>
+<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
+<noscript><p>Für die Auswahl der Ergebnistabellen und die automatische Rückmeldung benötigst du JavaScript. Texte, Tabellen und Zusatzlösungen bleiben lesbar.</p></noscript>

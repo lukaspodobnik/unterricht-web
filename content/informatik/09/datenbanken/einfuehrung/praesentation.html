@@ -1,0 +1,148 @@
+---
+id: db-einfuehrung-praesentation
+type: presentation
+title: Einführung in Datenbanken
+description: Probefolien zur Suche im Bibliotheksbestand und zu einfachen SQL-Abfragen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-einfuehrung
+data: bibliothek.json
+styles:
+  - css/lesson-work.css
+  - css/sql-meaning.css
+  - css/library-catalog.css
+  - css/database-system.css
+  - css/presentation.css
+scripts:
+  - js/work-state.js
+  - js/lesson-work.js
+  - js/library-catalog.js
+  - js/presentation.js
+---
+
+<section class="slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
+  <h1 id="titel-heading">Einführung in <span>Datenbanken</span></h1>
+</section>
+
+<section class="slide" id="suche" aria-labelledby="suche-titel">
+  <h2 id="suche-titel">Eine Suche in der Schulbibliothek</h2>
+  <p class="library-scenario">Ein Schüler öffnet am Rechner der Schulbibliothek das Bibliotheksprogramm. Im Katalog kann er nach Büchern suchen und auswählen, welche Angaben angezeigt werden.</p>
+  {{ template "components/library-catalog" . }}
+</section>
+
+<section class="slide" id="filterfrage" aria-labelledby="filterfrage-titel" data-question-slide>
+  <h2 id="filterfrage-titel">Wie funktioniert dieser Filter?</h2>
+</section>
+
+<section class="slide" id="tabellenbegriffe" aria-labelledby="tabellenbegriffe-titel">
+  <h2 id="tabellenbegriffe-titel">Relationale Datenbanken</h2>
+  <p class="slide-statement">In einer relationalen Datenbank sind Daten in Tabellen organisiert.</p>
+  <div class="term-demonstration" data-term-demo>
+    <div class="database-tables">
+      <div>
+        <h3 class="table-name">Buch</h3>
+        <div class="table-scroll work-table" role="region" aria-label="Tabelle Buch mit hervorhebbaren Beispielen" tabindex="0"><table>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Kategorie" 3) }}</table></div>
+      </div>
+      <div>
+        <h3 class="table-name">Zeitschrift</h3>
+        <div class="table-scroll work-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table>{{ template "components/table-content" (table .Data.Zeitschrift "Titel,Thema" 3) }}</table></div>
+      </div>
+    </div>
+    <div class="term-labels"><span data-term="row">Datensatz</span><span data-term="column">Attribut</span><span data-term="cell">Attributwert</span></div>
+  </div>
+</section>
+
+<section class="slide" id="funktion" aria-labelledby="funktion-titel" data-zoom-to="spalten-beispiel">
+  <h2 id="funktion-titel">Daten mit SQL auswählen</h2>
+  <p class="slide-statement">Für die Filterung brauchen wir eine Funktion:</p>
+  <div class="function-path function-example" aria-label="Ausgangstabelle, Abfrage als Funktion, Ergebnistabelle">
+    <div class="function-table-card" data-reveal="1">
+      <span class="function-caption">Eingabe</span>
+      <div class="function-replacement">
+        <strong class="function-placeholder" data-reveal="1" data-hide-at="4">Ausgangstabelle</strong>
+        <div class="function-table" data-reveal="4">
+          <span class="function-table-name">Buch</span>
+          <table aria-label="Ausschnitt aus Buch">{{ template "components/table-content" (table .Data.Buch "Titel,Autor,Kategorie" 3) }}</table>
+        </div>
+      </div>
+    </div>
+    <span class="function-arrow" data-reveal="2" aria-hidden="true">→</span>
+    <div class="function-middle" data-reveal="2" data-zoom-origin><span class="function-caption">Funktion</span><strong>Abfrage</strong></div>
+    <span class="function-arrow" data-reveal="3" aria-hidden="true">→</span>
+    <div class="function-table-card" data-reveal="3">
+      <span class="function-caption">Ausgabe</span>
+      <div class="function-replacement">
+        <strong class="function-placeholder" data-reveal="3" data-hide-at="5">Ergebnistabelle</strong>
+        <div class="function-table" data-reveal="5">
+          <span class="function-table-name">Ergebnistabelle</span>
+          <table aria-label="Titel und Autor der drei Bücher">{{ template "components/table-content" (table .Data.Buch "Titel,Autor" 3) }}</table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="function-context">
+    <p data-reveal="4">In unserem Bibliotheksbeispiel</p>
+  </div>
+</section>
+
+<section class="slide" id="spalten-beispiel" aria-labelledby="spalten-beispiel-titel" data-query-slide>
+  <header class="slide-heading"><h2 id="spalten-beispiel-titel">Eine SQL-Abfrage</h2><p class="slide-task-reference">Gemeinsames Beispiel</p></header>
+  <div class="query-demonstration query-focus" data-query-demo data-query-intro data-source-visible="false" data-columns="Titel,Autor" data-select-rows="false">
+    <pre class="work-query"><code><span data-clause="SELECT">SELECT Titel, Autor</span><span data-clause="FROM">FROM Buch;</span></code></pre>
+    <div class="demo-tables" data-query-input>
+      <div><div class="table-scroll work-table" role="region" aria-label="Ausgangstabelle Buch" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 3) }}</table></div></div>
+      <span class="demo-arrow" aria-hidden="true">→</span>
+      <div class="demo-result"><div data-selection-output></div></div>
+    </div>
+    <span class="sr-only" data-demo-status role="status"></span>
+  </div>
+</section>
+
+<section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
+  <header class="slide-heading"><h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2><p class="slide-task-reference">Aufgabe 1</p></header>
+  <div class="query-demonstration" data-query-demo data-columns="Titel,Autor" data-rows="101,103">
+    <pre class="work-query"><code><span data-clause="SELECT">SELECT Titel, Autor</span><span data-clause="FROM">FROM Buch</span><span data-clause="WHERE">WHERE Kategorie = 'Abenteuer';</span></code></pre>
+    <div class="demo-tables">
+      <div><div class="table-scroll work-table" role="region" aria-label="Ausgangstabelle Buch" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) }}</table></div></div>
+      <span class="demo-arrow" aria-hidden="true">→</span>
+      <div class="demo-result"><div data-selection-output></div></div>
+    </div>
+    <span class="sr-only" data-demo-status role="status"></span>
+  </div>
+</section>
+
+<section class="slide" id="reihenfolge" aria-labelledby="reihenfolge-titel">
+  <header class="slide-heading"><h2 id="reihenfolge-titel">Die logische Abarbeitung</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#reihenfolge" aria-label="Aufgabe 2 · Die logische Abarbeitung">Aufgabe 2</a></p></header>
+  <div class="written-order"><span>Schreibweise</span><code>SELECT</code><span aria-hidden="true">→</span><code>FROM</code><span aria-hidden="true">→</span><code>WHERE</code></div>
+  <div class="logical-order" aria-label="Logische Abarbeitung">
+    <div data-reveal="1"><span class="step-number">1</span><code>FROM</code></div>
+    <span class="function-arrow" data-reveal="2" aria-hidden="true">→</span>
+    <div data-reveal="2"><span class="step-number">2</span><code>WHERE</code></div>
+    <span class="function-arrow" data-reveal="3" aria-hidden="true">→</span>
+    <div data-reveal="3"><span class="step-number">3</span><code>SELECT</code></div>
+  </div>
+</section>
+
+<section class="slide" id="bedeutung" aria-labelledby="bedeutung-titel">
+  <header class="slide-heading"><h2 id="bedeutung-titel">Bedeutung von SELECT, FROM und WHERE</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#festhalten" aria-label="Aufgabe 3 · Bedeutung von SELECT, FROM und WHERE">Aufgabe 3</a></p></header>
+  {{ template "components/sql-meaning" . }}
+</section>
+
+<section class="slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel">
+  <h2 id="datenbank-und-dbms-titel">Wer führt die Abfrage aus?</h2>
+  <div class="database-definitions">
+    <div data-reveal="1">
+      <header><h3>Datenbank</h3></header>
+      <p>Die gespeicherten, zusammengehörigen Daten.</p>
+    </div>
+    <div data-reveal="2">
+      <header><h3>DBMS</h3><p class="definition-expansion">Datenbankmanagementsystem</p></header>
+      <p>Das Programm, das die Datenbank verwaltet und SQL-Abfragen ausführt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="datenbanksystem" aria-labelledby="datenbanksystem-titel">
+  <header class="slide-heading"><h2 id="datenbanksystem-titel">Wie funktioniert also dieser Filter?</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#filterablauf" aria-label="Aufgabe 4 · Wie funktioniert also dieser Filter?">Aufgabe 4</a></p></header>
+  {{ template "components/database-system" true }}
+</section>

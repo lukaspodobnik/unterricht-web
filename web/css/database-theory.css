@@ -9,14 +9,10 @@
 .data-flow div > span { display: block; font-size: .8125rem; color: var(--muted); }
 .data-flow .flow-operation { border-color: #d3c4e6; background: var(--lavender); }
 .flow-arrow { color: var(--accent); text-align: center; }
-.catalog-browser { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.catalog-controls { display: flex; gap: .5rem; padding: .75rem; background: var(--sidebar); }
-.catalog-controls button { display: flex; align-items: center; gap: .75rem; }
-.catalog-controls button[aria-pressed="true"] { background: white; border-color: var(--accent); }
-.catalog-controls button span { color: var(--muted); font-size: .75rem; }
+.other-catalog { margin-top: 1.5rem; }
 .catalog-scroll { height: 20rem; overflow: auto; margin: 0; overscroll-behavior: contain; }
 .catalog-scroll caption { padding: .6rem .75rem; }
-.catalog-scroll th, .answer-scroll th { position: sticky; top: 0; z-index: 1; background: var(--sidebar); box-shadow: inset 0 -1px var(--line); }
+.catalog-scroll th { position: sticky; top: 0; z-index: 1; background: var(--sidebar); box-shadow: inset 0 -1px var(--line); }
 .catalog-scroll table, .book-table table { min-width: 44rem; }
 .catalog-scroll th, .catalog-scroll td, .book-table th, .book-table td { padding: .55rem .65rem; }
 .catalog-scroll td:nth-child(2) { min-width: 12rem; }
@@ -85,11 +81,7 @@
 .flow-source th.current-column { box-shadow: inset 1px 0 #bca7d6, inset -1px 0 #bca7d6, inset 0 3px var(--accent); }
 .flow-result [data-demo-result] { overflow: auto; }
 .result-placeholder { padding: .8rem; font-size: .8125rem; color: var(--muted); }
-.full-result { margin-top: 1.25rem; }
 .logic-note { padding-left: 1rem; border-left: 3px solid #bca7d6; font-size: .9375rem; }
-.answer-scroll { max-height: 17rem; margin-bottom: 0; overflow: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); }
-.answer-scroll table { min-width: 0; }
-.answer-scroll th, .answer-scroll td { padding: .55rem .75rem; }
 .database-system { margin: 1.5rem 0 0; }
 .system-frame { border: 2px solid #c6b5dd; border-radius: var(--radius); padding: 1rem 1.25rem; }
 .system-frame-label { color: var(--accent-hover); font-weight: 650; }
@@ -123,7 +115,7 @@
 @media print {
   .theory-page .page-content { max-width: none; padding: 0; }
   .term-controls, .table-selection-note, .demo-choice, .demo-controls, .mobile-contents { display: none; }
-  .catalog-browser, .answer-scroll { display: none; }
+  .catalog-browser { display: none; }
   .book-table table { min-width: 0; font-size: .75rem; }
   .database-system, .data-flow, .query-flow { break-inside: avoid; }
 }

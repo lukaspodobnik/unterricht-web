@@ -1,0 +1,28 @@
+.order-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; list-style: none; counter-reset: order; padding: 0; margin: 1.5rem 0 2rem; }
+.order-list > li { position: relative; min-width: 0; counter-increment: order; }
+.order-list > li::before { content: counter(order); display: block; margin-bottom: .6rem; color: var(--muted); font-size: .8125rem; }
+.order-list > li + li::after { content: "→"; position: absolute; left: -1.45rem; top: 3rem; color: var(--muted); }
+.order-block { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 5rem; padding: 1rem .5rem; border: 1px solid #d5cfdf; border-radius: var(--radius); background: var(--lavender); color: var(--accent-hover); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.order-block code { background: none; padding: 0; color: inherit; font-size: 1.15rem; pointer-events: none; }
+.order-grip { color: var(--muted); font-size: 1.3rem; pointer-events: none; }
+.order-block:hover { background: var(--lavender); color: var(--accent-hover); border-color: var(--accent); }
+.order-block[aria-pressed="true"], .order-block:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.order-block.is-dragging { z-index: 2; cursor: grabbing; box-shadow: 0 .4rem 1rem #30203c24; }
+.order-list > .order-target .order-block { box-shadow: 0 0 0 3px var(--teal); }
+.order-list-statements { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.order-list-statements > li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: .75rem; }
+.order-list-statements > li::before { margin: 0; text-align: center; }
+.order-list-statements > li + li::after { display: none; }
+.order-list-statements .order-block { justify-content: flex-start; min-height: 4rem; padding: 1rem; text-align: left; line-height: 1.5; }
+.order-block [data-order-label] { pointer-events: none; }
+@media (max-width: 520px) {
+  .order-list { gap: 1.2rem; }
+  .order-list > li + li::after { left: -.95rem; }
+  .order-block { gap: .25rem; }
+  .order-block code { font-size: .9rem; }
+  .order-grip { font-size: 1rem; }
+}
+@media print {
+  .order-task > button { display: none; }
+  .order-grip { display: none; }
+}

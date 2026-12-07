@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ .Description }}">
     <title>{{ .Title }}{{ if eq .Type "theory" }} · Theorie{{ end }} · unterricht-web</title>
-    <link rel="stylesheet" href="{{ .RootPath }}css/site.css?v=7">
-    <link rel="stylesheet" href="{{ .RootPath }}css/lesson-preview.css?v=1">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/lesson-preview.css" }}">
     {{- range .Styles }}
-    <link rel="stylesheet" href="{{ $.RootPath }}{{ . }}">
+    <link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">
     {{- end }}
     {{- range .Scripts }}
-    <script src="{{ $.RootPath }}{{ . }}" defer></script>
+    <script src="{{ $.RootPath }}{{ asset . }}" defer></script>
     {{- end }}
   </head>
-  <body class="preview-page{{ if eq .Type "theory" }} reading-page theory-page{{ else if eq .Type "summary" }} summary-sheet{{ end }}">
+  <body class="preview-page{{ if eq .Type "theory" }} reading-page theory-page{{ else if eq .Type "lesson" }} lesson-page{{ else if eq .Type "summary" }} summary-sheet{{ end }}">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
     <div class="page-layout">
@@ -65,10 +65,18 @@
         </details>
         {{- end }}
 
+        {{- if and (eq .Type "lesson") .Navigation }}
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol>{{ range .Navigation }}<li><a href="#{{ .ID }}">{{ .Label }}</a></li>{{ end }}</ol>
+        </details>
+        {{- end }}
+
         {{ .Content }}
 
         <footer class="page-footer">
           <a href="{{ .OverviewURL }}">Zur Übersicht {{ .Course.Title }}</a>
+          {{- with .PresentationURL }}<a class="presentation-link" href="{{ . }}">Präsentation</a>{{ end }}
           <a href="#inhalt">Zum Anfang</a>
         </footer>
       </main>

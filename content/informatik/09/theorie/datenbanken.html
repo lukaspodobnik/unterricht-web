@@ -11,8 +11,11 @@ context: Theorie · Datenbanken
 data: bibliothek.json
 styles:
   - css/database-theory.css
+  - css/library-catalog.css
+  - css/database-system.css
 scripts:
   - js/database-theory.js
+  - js/library-catalog.js
 navigation:
   - {id: ausgangsfrage, label: Bücher gezielt finden}
   - {id: tabellen, label: Relationale Datenbanken}
@@ -21,30 +24,19 @@ navigation:
 ---
 
 <section id="ausgangsfrage" class="lesson-section" aria-labelledby="ausgangsfrage-titel">
-        <p class="task-label">01 · Ausgangsfrage</p>
+        <p class="task-label">01 · Einstieg</p>
         <h2 id="ausgangsfrage-titel">Bücher gezielt finden</h2>
-        <p>Eine Schulbibliothek speichert ihren Bestand in Tabellen. In <code>Buch</code> stehen die Angaben zu {{ len .Data.Buch.Rows }} Büchern. Die Tabelle <code>Zeitschrift</code> enthält unabhängig davon die vorhandenen Zeitschriften.</p>
-        <blockquote class="opening-question">Welche verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy sind nicht auf Englisch verfasst? Gib Titel und Autor an.</blockquote>
-        <div class="catalog-browser">
-          <div class="catalog-controls" role="group" aria-label="Tabelle im Bibliotheksbestand" hidden>
-            <button type="button" class="secondary-button" data-catalog="books" aria-pressed="true" aria-controls="catalog-books">Buch <span>{{ len .Data.Buch.Rows }}</span></button>
-            <button type="button" class="secondary-button" data-catalog="magazines" aria-pressed="false" aria-controls="catalog-magazines">Zeitschrift <span>{{ len .Data.Zeitschrift.Rows }}</span></button>
-          </div>
-          <div id="catalog-books" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Buch, {{ len .Data.Buch.Rows }} Datensätze, scrollbar" tabindex="0">
-<table data-books><caption>Tabelle Buch · {{ len .Data.Buch.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Buch }}</table>
-          </div>
-          <div id="catalog-magazines" class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, {{ len .Data.Zeitschrift.Rows }} Datensätze, scrollbar" tabindex="0">
-<table data-magazines><caption>Tabelle Zeitschrift · {{ len .Data.Zeitschrift.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table>
-          </div>
-        </div>
-        <p>Die passenden Bücher einzeln herauszusuchen, ist aufwendig. Das muss auch besser gehen!</p>
+        <p>Ein Schüler öffnet am Rechner der Schulbibliothek das Bibliotheksprogramm. Im Katalog kann er nach Büchern suchen und auswählen, welche Angaben angezeigt werden. Probiere den Filter aus:</p>
+        {{ template "components/library-catalog" . }}
+        <p class="callout theory-goal"><strong>Ziel:</strong> Verstehen, wie der Filter im Bibliotheksprogramm funktioniert.</p>
+        <p>Um das zu verstehen, müssen wir zunächst wissen, wie die Daten gespeichert sind und wie man sie gezielt auswählt.</p>
 
       </section>
 
       <section id="tabellen" class="lesson-section" aria-labelledby="tabellen-titel">
         <p class="task-label">02 · Relationale Datenbanken</p>
         <h2 id="tabellen-titel">Relationale Datenbanken</h2>
-        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Die Tabellen <code>Buch</code> und <code>Zeitschrift</code> unserer Schulbibliothek gehören zu einer solchen Datenbank. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
+        <p>In einer <strong>relationalen Datenbank</strong> sind die Daten in Tabellen organisiert. Hinter unserem Bibliotheksprogramm steht eine solche Datenbank: Die Tabelle <code>Buch</code> enthält die Angaben zu {{ len .Data.Buch.Rows }} Büchern. Die unabhängige Tabelle <code>Zeitschrift</code> enthält die vorhandenen Zeitschriften. Am Ausschnitt aus <code>Buch</code> lassen sich drei Begriffe unterscheiden:</p>
         <dl class="concept-list">
           <div><dt>Datensatz</dt><dd>Die zusammengehörigen Angaben einer <strong>Zeile</strong>.</dd></div>
           <div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine <strong>Spalte</strong>.</dd></div>
@@ -59,6 +51,12 @@ navigation:
 <table id="buechertabelle" data-term-table><caption>Buch · Ausschnitt</caption>{{ template "components/table-content" (table .Data.Buch "" 3) }}</table>
         </div>
         <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
+        <details class="other-catalog">
+          <summary>Tabelle Zeitschrift ansehen</summary>
+          <div class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, scrollbar" tabindex="0">
+<table data-magazines><caption>Tabelle Zeitschrift · {{ len .Data.Zeitschrift.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table>
+          </div>
+        </details>
       </section>
 
       <section id="sql" class="lesson-section" aria-labelledby="sql-titel">
@@ -87,7 +85,7 @@ navigation:
               <option value="all-columns">Zeitschriften: alle Spalten (*)</option>
               <option value="borrowed">Nicht verfügbare Bücher: Autor und Titel</option>
               <option value="issues">Novemberhefte: Thema und Ausgabe</option>
-              <option value="combined">Die Ausgangsfrage</option>
+              <option value="combined">Mehrere Filter kombinieren</option>
             </select>
             <p class="demo-caption" id="query-preview-note">Die Beispiele zeigen nur Ausschnitte der Tabellen.</p>
           </div>
@@ -120,33 +118,14 @@ navigation:
               <p class="result-placeholder" data-result-placeholder hidden>Die Ergebnistabelle erscheint nach der Spaltenauswahl.</p>
             </div>
           </figure>
-          <details class="full-result" data-full-result hidden>
-            <summary>Ergebnis für den vollständigen Bücherbestand</summary>
-            <div class="table-scroll answer-scroll" role="region" aria-label="Vollständiges Ergebnis der Ausgangsfrage, scrollbar" tabindex="0">
-<table data-final-result><caption>Ergebnistabelle · vollständiger Bücherbestand</caption><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
-{{ range .Data.Buch.Rows }}{{ if and (eq (index . "Verfügbar") "ja") (or (eq .Kategorie "Abenteuer") (eq .Kategorie "Fantasy")) (ne .Sprache "Englisch") }}
-<tr><td>{{ .Titel }}</td><td>{{ .Autor }}</td></tr>
-{{ end }}{{ end }}
-</tbody></table>
-            </div>
-          </details>
         </div>
         <p>Mehrere Spalten trennen wir durch Kommas, etwa <code>SELECT Titel, Autor</code>. Textwerte stehen in einfachen Anführungszeichen: <code>WHERE Kategorie = 'Abenteuer'</code>. Das Semikolon (Strichpunkt: <code>;</code>) schließt die Abfrage ab. Die Ausgangstabelle bleibt unverändert.</p>
       </section>
 
       <section id="daten-verwalten" class="lesson-section" aria-labelledby="daten-verwalten-titel">
         <p class="task-label">04 · Das Datenbanksystem</p>
-        <h2 id="daten-verwalten-titel">Daten und Software</h2>
+        <h2 id="daten-verwalten-titel">Vom Filter zum Ergebnis</h2>
         <p>Die <strong>Datenbank</strong> ist <strong>nur</strong> die strukturierte Sammlung der gespeicherten Daten – in unserem Beispiel die Tabellen <code>Buch</code> und <code>Zeitschrift</code>. Um mit diesen Tabellen zu arbeiten, etwa SQL-Abfragen auszuführen oder Daten zu ändern, benötigen wir ein Programm. Diese Software heißt <strong>Datenbankmanagementsystem (DBMS)</strong>. Wie ein Tabellenkalkulationsprogramm Formeln auswertet, führt das DBMS unsere SQL-Abfragen aus.</p>
-        <figure class="database-system">
-          <div class="system-frame">
-            <p class="system-frame-label">Datenbanksystem</p>
-            <div class="system-diagram">
-              <div class="system-part"><strong>DBMS</strong><span>Software zum Verwalten der Daten und Ausführen der Abfragen</span></div>
-              <span class="system-arrow" aria-hidden="true">↔</span>
-              <div class="system-part"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
-            </div>
-          </div>
-          <figcaption>Datenbank und DBMS bilden zusammen das Datenbanksystem.</figcaption>
-        </figure>
+        <p>So setzt das <strong>Bibliotheksprogramm</strong> den Filter um: Es übersetzt die eingestellten Filter und die Spaltenauswahl in eine SQL-Abfrage und sendet sie an das DBMS. Dieses führt die Abfrage auf den gespeicherten Daten aus und schickt die Ergebnistabelle zurück. Das Bibliotheksprogramm zeigt sie dem Schüler an.</p>
+        {{ template "components/database-system" false }}
       </section>

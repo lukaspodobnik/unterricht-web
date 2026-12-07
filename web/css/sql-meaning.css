@@ -1,0 +1,12 @@
+/* Gemeinsame Schreibfläche für Schülerantworten und Folieneingaben. */
+.sql-meaning { display: grid; gap: 0; margin: 1.5rem 0 1rem; border: 1px solid #d5cfdf; border-radius: var(--radius); overflow: hidden; background: var(--page); }
+.sql-meaning label { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: stretch; gap: 0; margin: 0; }
+.sql-meaning label + label { border-top: 1px solid #d5cfdf; }
+.sql-meaning label > code { display: flex; align-items: center; justify-content: center; padding: 1rem .7rem; border-radius: 0; border-right: 1px solid #d5cfdf; background: var(--lavender); color: var(--accent-hover); font-size: 1rem; }
+.sql-meaning textarea { display: block; width: 100%; margin: 0; padding: 1rem 1.25rem; min-height: 5rem; border: 0; border-radius: 0; background: transparent; resize: vertical; font: inherit; font-weight: 400; line-height: 1.5; }
+.sql-meaning textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 760px) {
+  .sql-meaning label { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .sql-meaning label > code { padding: .6rem .4rem; font-size: .9rem; }
+  .sql-meaning textarea { padding: .8rem; }
+}

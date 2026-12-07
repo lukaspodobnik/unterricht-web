@@ -20,8 +20,8 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 	theory := readTestFile(t, root, theoryOutput)
 	for _, part := range []string{
 		`class="preview-page reading-page theory-page"`,
-		`href="../../../../css/database-theory.css"`,
-		`src="../../../../js/database-theory.js"`,
+		`href="../../../../css/database-theory.css?v=`,
+		`src="../../../../js/database-theory.js?v=`,
 		`href="../../datenbanken/einfuehrung/"`,
 		`href="../../datenbanken/einfuehrung/sicherung/"`,
 		`data-page-id="db-grundlagen"`, `data-query-next`, `data-term-table`,
@@ -35,9 +35,13 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 		marker string
 		rows   int
 	}{
-		{"data-books", 240}, {"data-magazines", 6}, {"data-final-result", 59},
+		{"data-library-table", 240}, {"data-magazines", 6},
 	} {
-		content := strings.SplitN(strings.SplitN(theory, "<table "+table.marker, 2)[1], "</table>", 2)[0]
+		_, rest, found := strings.Cut(theory, "<table "+table.marker)
+		if !found {
+			t.Fatalf("Tabelle %s fehlt", table.marker)
+		}
+		content, _, _ := strings.Cut(rest, "</table>")
 		if got := strings.Count(content, "<tr>") - 1; got != table.rows {
 			t.Errorf("%s: %d statt %d Datensätze", table.marker, got, table.rows)
 		}
@@ -64,6 +68,8 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 
 func TestTheoryReferencesSurviveMovingChapter(t *testing.T) {
 	root := exampleProject(t)
+	writeTestFile(t, root, lessonSource, readTestFile(t, root, lessonSource)+`
+<a href="{{ pageURL "db-grundlagen" }}#tabellen">Tabellen</a>`)
 	if err := os.Rename(filepath.Join(root, theorySource), filepath.Join(root, "content/informatik/09/theorie/sql.html")); err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +106,7 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	}
 	output := readTestFile(t, root, theoryOutput)
 	assertInOrder(t, output, []string{`>Unterricht · Einführung in Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
-	for _, file := range []string{lessonSource, summarySource, "content/informatik/09/datenbanken/uebung.md"} {
+	for _, file := range []string{lessonSource, summarySource, presentationSource, "content/informatik/09/datenbanken/uebung.md"} {
 		if err := os.Remove(filepath.Join(root, file)); err != nil {
 			t.Fatal(err)
 		}
@@ -132,7 +138,7 @@ func TestContentErrorsLeaveAllPagesUntouched(t *testing.T) {
 		{"leere Tabelle", "data/bibliothek.json", `"columns": [`, `"columns": [], "unused": [`, "unknown field"},
 		{"Inhaltsvorlage", theorySource, ".Data.Buch", ".Data.Unbekannt", "Unbekannt"},
 		{"Baustein", "templates/components/table-content.html", ".Columns", ".Unbekannt", "Unbekannt"},
-		{"Inhaltslink", lessonSource, `pageURL "db-grundlagen"`, `pageURL "fehlt"`, "unbekannte Seiten-ID"},
+		{"Inhaltslink", presentationSource, `pageURL "db-einfuehrung"`, `pageURL "fehlt"`, "unbekannte Seiten-ID"},
 		{"Ausschnitt", theorySource, `"Titel,Kategorie"`, `"Titel,Fehlt"`, "unbekannte Tabellenspalte"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -159,8 +165,8 @@ func TestSharedTableDataIsEscapedAndReused(t *testing.T) {
 		t.Fatal(err)
 	}
 	output := readTestFile(t, root, theoryOutput)
-	// Katalog, Begriffstabelle, Ausgangs- und Ergebnistabelle sowie Vollergebnis.
-	if strings.Count(output, "Alice &amp; &lt;Bob&gt;") != 5 || strings.Contains(output, "Alice & <Bob>") {
+	// Katalog, Begriffstabelle, Ausgangs- und Ergebnistabelle.
+	if strings.Count(output, "Alice &amp; &lt;Bob&gt;") != 4 || strings.Contains(output, "Alice & <Bob>") {
 		t.Fatal("Daten nicht überall wiederverwendet oder unmaskiertes HTML")
 	}
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Description }}">
+    <title>{{ .Title }} · Präsentation · unterricht-web</title>
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
+    {{- range .Scripts }}<script src="{{ $.RootPath }}{{ asset . }}" defer></script>{{ end }}
+  </head>
+  <body class="presentation-page" data-unit-id="{{ .UnitID }}" data-work-role="teacher">
+    <a class="skip-link" href="#folien">Zu den Folien</a>
+    <header class="deck-header">
+      <a href="{{ .LessonURL }}">← Unterricht</a>
+      <span class="deck-storage-status" data-storage-note data-storage-errors-only role="status" hidden></span>
+      <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
+    </header>
+    <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1">{{ .Content }}</main>
+    <nav class="deck-controls" aria-label="Foliennavigation" hidden>
+      <button type="button" class="quiet-button" data-slide-previous aria-label="Zurück">←</button>
+      <span data-slide-count role="status" aria-live="polite"></span>
+      <button type="button" class="quiet-button" data-slide-next aria-label="Weiter">→</button>
+    </nav>
+    <noscript><p>Ohne JavaScript werden alle Folien untereinander angezeigt. Die interaktiven Beispiele benötigen JavaScript.</p></noscript>
+  </body>
+</html>
