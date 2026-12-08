@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readAnswers, verifiedSQL, formatSQL } = require('../web/js/summary-content.js');
+const { readAnswers } = require('../web/js/summary-content.js');
+const { verifiedSQL, formatSQL } = require('../web/js/summary-sql.js');
 const { tokenize } = require('../web/js/sql-highlight.js');
 const { tokens } = require('../web/js/sql-worker.js');
 

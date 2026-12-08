@@ -7,6 +7,11 @@ course: informatik-09-ntg
 area: datenbanken
 lesson: db-einfuehrung
 data: bibliothek.json
+styles:
+  - css/database-summary.css
+scripts:
+  - js/sql-highlight.js
+  - js/summary-sql.js
 ---
 
 {{ $books := query .Data.Buch "Buch" "SELECT * FROM Buch WHERE BuchID IN ('101', '102', '103', '104', '122') ORDER BY BuchID;" }}
@@ -38,17 +43,17 @@ data: bibliothek.json
         <figure class="print-query"><figcaption>SQL-Abfrage</figcaption>
           <div class="query-body">
             <div class="query-clause">
-              <div class="query-annotation"><p data-print-answer="meaning-select">Wählt die Spalten der Ergebnistabelle.</p></div>
+              <div class="query-annotation"><p data-print-answer="meaning-select" data-print-label="SELECT in Aufgabe 3">Wählt die Spalten der Ergebnistabelle.</p></div>
               <span class="annotation-arrow" aria-hidden="true"></span>
               <code data-sql-code>{{ $select }}</code>
             </div>
             <div class="query-clause">
-              <div class="query-annotation"><p data-print-answer="meaning-from">Bestimmt die Ausgangstabelle.</p></div>
+              <div class="query-annotation"><p data-print-answer="meaning-from" data-print-label="FROM in Aufgabe 3">Bestimmt die Ausgangstabelle.</p></div>
               <span class="annotation-arrow" aria-hidden="true"></span>
               <code data-sql-code>{{ $from }}</code>
             </div>
             <div class="query-clause">
-              <div class="query-annotation"><p data-print-answer="meaning-where">Legt die Bedingung fest, die ausgewählte Zeilen erfüllen müssen.</p></div>
+              <div class="query-annotation"><p data-print-answer="meaning-where" data-print-label="WHERE in Aufgabe 3">Legt die Bedingung fest, die ausgewählte Zeilen erfüllen müssen.</p></div>
               <span class="annotation-arrow" aria-hidden="true"></span>
               <code data-sql-code>{{ $where }}</code>
             </div>

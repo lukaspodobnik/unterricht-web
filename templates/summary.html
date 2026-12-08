@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/summary-print.css" }}">
   {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
   <script src="{{ .RootPath }}{{ asset "js/work-state.js" }}" defer></script>
-  <script src="{{ .RootPath }}{{ asset "js/sql-highlight.js" }}" defer></script>
   <script src="{{ .RootPath }}{{ asset "js/summary-content.js" }}" defer></script>
+  {{- range .Scripts }}<script src="{{ $.RootPath }}{{ asset . }}" defer></script>{{ end }}
 </head>
 <body data-unit-id="{{ .UnitID }}" data-work-role="student">
   <main data-summary-document>{{ .Content }}</main>
