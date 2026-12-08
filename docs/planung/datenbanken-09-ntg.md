@@ -1,0 +1,125 @@
+# Informatik 9 (NTG): Datenbanken – Gesamtplanung
+
+Stand: 8. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Die erste Einheit ist ausgearbeitet. Die vier weiteren Theorieteile liegen als erster ausgearbeiteter Entwurf mit kurzen Texten und bedienbaren Beispielen vor. Die Unterrichtsseiten enthalten weiterhin nur eine Arbeitsgliederung, noch keine ausgearbeiteten Arbeitsaufträge.
+
+## Grundlage und Umfang
+
+Ausgangspunkt ist die beschlossene PULT-Sequenz unter `/Users/lukaspodobnik/Pult/sequences/9/informatik-ntg/grundlagen-der-datenmodellierung-und-relationaler-datenbanksysteme/`. Ihre zehn Stunden werden zunächst zu fünf Website-Einheiten zusammengefasst. Titel und Lernziele dienen als Grundlage; begründete Anpassungen bei der konkreten Vorbereitung bleiben möglich. Die PULT-Dateien bleiben unverändert.
+
+Die starke Gewichtung von SQL in den ersten drei Einheiten ist gewünscht. Eine Doppelstunde pro Einheit ist ein Planungsrahmen, keine feste Dauer. Es bleibt bei Abfragen über genau eine Tabelle in `FROM`; Beziehungen und Verbundabfragen werden nicht vorweggenommen.
+
+| Einheit | PULT-Stunden | Fachlicher Schwerpunkt |
+| --- | --- | --- |
+| 1. Grundlagen von Datenbanken | 01–02 | Tabellenbegriffe, Datenbank und DBMS, Abfragen als Funktionen, `SELECT`, `FROM`, `WHERE`, `AND`, `OR`, `NOT` und Klammern. |
+| 2. SQL-Abfragen verfeinern | 03–04 | `SELECT *`, `LIKE` mit `%` und `_`, `DISTINCT`, `ORDER BY`, `NULL`, `IS NULL`, `IS NOT NULL` und `AS`. |
+| 3. Daten mit SQL auswerten | 05–06 | `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `COUNT(*)` gegenüber `COUNT(Spalte)`, Abfragen erklären und Fehler korrigieren. |
+| 4. Datenbanken modellieren | 07–08 | Relevante Attribute, Objekte und Klassen, Klassendiagramm mit einer Klasse, Tabellenschema und Primärschlüssel. |
+| 5. Datenbanken umsetzen | 09–10 | Datentypen, Tabellen und Primärschlüssel in SQLite, `CREATE TABLE`, `INSERT INTO`, `UPDATE` sowie Abfragen und Partnerprüfung. |
+
+`SELECT *` gehört ab jetzt ausschließlich in die zweite Einheit. In der Grundlageneinheit entfällt das entsprechende Theoriebeispiel. Aufgabe 6 wählt stattdessen ausdrücklich `Titel` und `Thema` aus der Tabelle `Zeitschrift`; dieselbe Änderung gilt für die Übungsrückseite. Bestehende Seiten- und Aufgaben-IDs bleiben erhalten.
+
+LibreOffice Base wird nicht eingesetzt. Auch das Anlegen und Ändern von Tabellen erfolgt im Browser, voraussichtlich mit SQLite. Ein geeigneteres browserbasiertes Verfahren kann bei der konkreten Ausarbeitung noch geprüft werden. `DELETE` ist eine mögliche Ergänzung, kein festgelegter Pflichtinhalt.
+
+## Lernziele und Lernweg
+
+### 1. Grundlagen von Datenbanken
+
+Lernziele, Unterrichtsverlauf und Sicherung stehen in der [Einzelplanung](datenbanken-einfuehrung.md). Der Bibliotheksfilter bleibt der Anwendungskontext. Die erste Einheit vermittelt die Tabellenbegriffe, den funktionalen Blick auf Abfragen sowie das Lesen und Schreiben einfacher SQL-Abfragen, bevor die Erweiterungen folgen.
+
+### 2. SQL-Abfragen verfeinern
+
+Auf Grundlage von PULT 03–04, ergänzt um das verschobene `SELECT *`:
+
+- Alle Spalten mit `SELECT *` auswählen und die Schreibweise von einer ausdrücklichen Spaltenliste unterscheiden.
+- Mustersuchen mit `LIKE`, `%` und `_` formulieren.
+- Die Sortierung der Ergebnistabelle mit `ORDER BY` festlegen.
+- Mit `DISTINCT` identische Ergebniszeilen zusammenfassen.
+- Fehlende Werte (`NULL`) von 0 und einer leeren Zeichenkette unterscheiden.
+- Fehlende beziehungsweise vorhandene Werte mit `IS NULL` beziehungsweise `IS NOT NULL` auswählen.
+- Mit `AS` Spaltenüberschriften der Ergebnistabelle festlegen.
+
+Die vorhandene Bibliothek bietet einen Anschluss an die erste Einheit. Zunächst einzelne Erweiterungen an überschaubaren Beispielen untersuchen; anschließend bekannte Bedingungen und neue Bestandteile in einer abgestuften Übungsreihe verbinden. Der Theorieentwurf beginnt mit der Frage nach weiteren Filterfunktionen. Kleine Beispiele zeigen Mustersuche und Ausgabevarianten; fehlende Ausleihfristen führen echte NULL-Werte ein. Die Aufgaben werden später ausgearbeitet.
+
+### 3. Daten mit SQL auswerten
+
+Auf Grundlage von PULT 05–06:
+
+- Informationsfragen mit `COUNT`, `SUM`, `AVG`, `MIN` und `MAX` in SQL-Abfragen übersetzen.
+- Den Unterschied zwischen `COUNT(*)` und `COUNT(Spalte)` bei fehlenden Werten erklären.
+- In Worten beschreiben, welche Informationen eine gegebene SQL-Abfrage liefert.
+- Fehler in Tabellen- und Spaltennamen, Bedingungen und beabsichtigtem Ergebnis erkennen und korrigieren.
+
+Die Verdichtung mehrerer Datensätze zu einem Ergebnis muss sichtbar werden. Neben eigenen Abfragen sind passende Informationsfragen zu vorgegebenem SQL und das begründete Korrigieren fehlerhafter Abfragen vorgesehen. `GROUP BY` und `HAVING` gehören nicht zu dieser Planung.
+
+### 4. Datenbanken modellieren
+
+Auf Grundlage von PULT 07–08:
+
+- Für eine Informationsaufgabe relevante Attribute auswählen.
+- Aus gemeinsamen Attributen mehrerer Objekte ein Klassendiagramm mit einer Klasse entwickeln.
+- Dieses Klassendiagramm in ein vorläufiges Tabellenschema überführen.
+- Die Notwendigkeit eines Primärschlüssels zur eindeutigen Identifikation erklären.
+- Vorgeschlagene Primärschlüssel auf eindeutige und nicht fehlende Werte prüfen.
+- Das Tabellenschema um einen geeigneten Primärschlüssel ergänzen.
+
+Der bestätigte neue Kontext ist der Spielebestand einer Schul-AG. Jedes Exemplar wird als Objekt der Klasse Spiel modelliert; zwei Schachspiele machen die Inventarnummer als Primärschlüssel notwendig. Dasselbe Modell wird in Einheit 5 umgesetzt. Das Eingabewerkzeug für die späteren Modellierungsaufgaben ist noch festzulegen. Die bereits verwendeten Tabellen-ID-Spalten können einen Rückbezug bieten; der Begriff Primärschlüssel wird hier erarbeitet.
+
+### 5. Datenbanken umsetzen
+
+PULT 09 wird für die Browserumsetzung angepasst. PULT 10 enthält bislang keine Lernziele; die folgenden Ziele konkretisieren die beschlossene Umsetzung:
+
+- Den Zweck eines Datentyps als Festlegung zulässiger Werte erläutern und passende Datentypen wählen.
+- Das Tabellenschema aus Einheit 4 einschließlich Datentypen und Primärschlüssel mit `CREATE TABLE` umsetzen.
+- Mit `INSERT INTO` geeignete Beispieldatensätze einfügen.
+- Vorhandene Datensätze mit `UPDATE` und einer passenden Bedingung gezielt ändern.
+- Die Umsetzung mit SQL-Abfragen prüfen und im Partnervergleich beurteilen.
+
+Die Besonderheiten der SQLite-Typisierung bei der fachlichen Ausarbeitung berücksichtigen; eine Typangabe allein erzwingt dort nicht in jedem Fall den erwarteten Wertebereich. Die Übungsumgebung benötigt eine eigene veränderbare Datenbankkopie mit einem klaren Ausgangsstand. Das ist noch nicht implementiert.
+
+## Sicherungen
+
+Für jede Einheit ist eine DIN-A4-Seite Theorie mit einer Aufgabenrückseite vorgesehen, insgesamt höchstens zwei Seiten. Maßgeblich sind die [Darstellungsregeln](../sicherungsblaetter.md). Die Anordnung folgt den fachlichen Zusammenhängen und muss den Unterrichtsverlauf nicht nachbilden.
+
+| Einheit | Theorie-Vorderseite | Aufgabenrückseite |
+| --- | --- | --- |
+| Grundlagen | Bestehendes Datenbanksystem, Tabellenbegriffe und Ablauf Eingabetabelle → Abfrage → Ergebnistabelle. | Bestehende Auswahl bearbeiteter Abfragen; Aufgabe 6 ohne `SELECT *`. |
+| Verfeinern | Kompakte SQL-Referenz mit Syntax, Bedeutung und knappen Beispielen; fehlende Werte klar abgrenzen. | Repräsentative bearbeitete Aufgaben zu den Erweiterungen. |
+| Auswerten | Kompakte Übersicht der Aggregatfunktionen; zusätzlich ein Beispiel zur Verdichtung und zum Unterschied beim Zählen. Die genaue Darstellung wird später beurteilt. | Ausgewählte Abfragen und gegebenenfalls erklärte oder korrigierte Beispiele. |
+| Modellieren | Zusammenhang zwischen Objekten, Klasse und Tabellenschema sowie die Rolle des Primärschlüssels. | Ausgewählte bearbeitete Modellierungsaufgaben. |
+| Umsetzen | Zusammenhang von Schema, Datentypen und SQL-Befehlen anhand eines kleinen Beispiels. | Ausgewählte Schritte der Tabellenanlage, Datenänderung und Prüfung. |
+
+Bei SQL-Aufgaben nur aktuell erfolgreich geprüfte eigene Lösungen übernehmen, andernfalls Musterlösungen. Freie Beiträge können ungeprüft übernommen werden, wenn das fachlich sinnvoll ist und im festen Layout funktioniert. Die genaue Auswahl wird mit den Aufgaben ausgearbeitet. Noch keine leeren Drucksicherungen oder Präsentationen verlinken; diese entstehen bei der Ausarbeitung der jeweiligen Einheit.
+
+## Seitenstruktur und nächste Schritte
+
+Die Kursübersicht führt zu allen fünf Einheiten. Jede neue Einheit verweist über ihre stabile ID auf ein eigenes Theoriekapitel. Unterricht und Theorie sind gegenseitig verlinkt; die Theorieübersicht zeigt die Kapitel mit ihren Abschnitten.
+
+| Einheit | Unterrichtsquelle | Theoriequelle |
+| --- | --- | --- |
+| Grundlagen | `content/informatik/09/datenbanken/einfuehrung.html` | `content/informatik/09/theorie/datenbanken.html` |
+| Verfeinern | `content/informatik/09/datenbanken/sql-verfeinern.html` | `content/informatik/09/theorie/sql-verfeinern.html` |
+| Auswerten | `content/informatik/09/datenbanken/sql-auswerten.html` | `content/informatik/09/theorie/sql-auswerten.html` |
+| Modellieren | `content/informatik/09/datenbanken/modellieren.md` | `content/informatik/09/theorie/modellieren.html` |
+| Umsetzen | `content/informatik/09/datenbanken/umsetzen.md` | `content/informatik/09/theorie/umsetzen.html` |
+
+Die noch nicht ausgearbeiteten Unterrichtsgliederungen bleiben Markdown-Dateien. Die Unterrichtsentwürfe zu Verfeinern und Auswerten sowie die ausgearbeiteten Theorieteile verwenden HTML-Fragmente, weil sie gemeinsame Tabellen- und SQL-Bausteine einbetten. Die Beispieldaten stehen in `data/datenbanken-theorie.json`, unabhängig von den bisherigen Übungsdaten. SQL-Beispiele werden beim Build mit SQLite berechnet, auch fehlende Werte und die Folge CREATE → INSERT → UPDATE. Im Browser werden nur vorberechnete Ansichten umgeschaltet. Das ist noch keine veränderbare Schülerdatenbank.
+
+## Bestätigte Ausrichtung der Theorie
+
+- Block 2 und 3 knapp halten: kurze Erläuterungen direkt an Beispielen; keine erzwungene Motivation für jeden SQL-Bestandteil.
+- Block 2: weitere Funktionen des Bibliotheksfilters als Einstieg; Mustersuche, Ausgabevarianten und fehlende Werte.
+- Block 3: Räume mit Beamer für einen Projekttag auswerten. Der Projekttag motiviert Anzahl, Gesamtzahl der Plätze, größte Platzzahl und Durchschnitt. Den Begriff Aggregatfunktion ausdrücklich einführen. Ein fehlender Wert verdeutlicht Zählen, Zusammenfassen und die Grenzen der Aussage. Kein zusätzlicher Theorieabschnitt „Abfragen verstehen“; das Erklären und Korrigieren von Abfragen bleibt für Übungen vorgesehen. Kein GROUP BY oder HAVING.
+- Block 4: Spielebestand modellieren; Zusammenhang Objekt → Datensatz, Attribut → Spalte und Attributwert → Zelle sichtbar machen. Objekte, Attribute und Attributwerte von Grund auf wiederholen, unterstützt durch auswählbare Spieleexemplare und untersuchbare Objektkarten. Drei Objektkarten → Klassenkarte → Tabellenschema → Tabellenspalten → Datensätze in einer umkehrbaren Schrittfolge aufbauen. Beim Übergang zur Klasse bewegen sich die Objektkarten langsam zusammen; konkrete Werte werden ausgeblendet und die gemeinsamen Attribute bleiben. Bei reduzierter Bewegung erfolgt der Zustandswechsel ohne Bewegung. Schema und Primärschlüssel gehören weiterhin zu dieser Einheit und werden ausdrücklich erklärt. Pro Exemplar ein Datensatz, auch bei gleichem Spieltitel. Klassenkarten rechteckig, Objektkarten abgerundet darstellen. Den Primärschlüssel durch eigene Überschrift und hervorgehobene Definition mit den Anforderungen „eindeutig“ und „nicht fehlend“ betonen. Das dritte Spieleexemplar ist Kniffel; Spielerzahl (2–8) und ursprüngliche Dauer (20 Minuten) orientieren sich an [Schmidt Spiele](https://www.schmidtspiele.de/details/produkt/Kniffel.html). Die spätere Änderung auf 25 Minuten ist eine Planungsentscheidung der Spiele-AG im Beispiel.
+- Block 5: dasselbe Modell umsetzen, Spiele einfügen, eine Angabe gezielt ändern und die Ausgangsfrage mit SELECT prüfen. SQLite ist die interne Ausführungsumgebung und kein eigener Lerninhalt. STRICT gehört nicht in Schülererklärungen oder angezeigte Beispiele. Die Theoriebeispiele werden intern weiter mit STRICT ausgeführt; nur in der Anzeige entfällt der Zusatz. Für die spätere veränderbare Übungsdatenbank ist vorgesehen, CREATE-TABLE-Eingaben im Ausführungsschritt automatisch streng typisiert anzulegen. Diese Ergänzung ist noch nicht implementiert; dafür eine kontrollierte Verarbeitung der unterstützten CREATE-TABLE-Syntax vorsehen, keine pauschale Textersetzung in beliebigem SQL.
+
+## Unterrichtsentwürfe für die SQL-Erweiterungen
+
+Die Unterrichtsseiten für Einheit 2 und 3 sind als prüfbare Entwürfe ausgearbeitet:
+
+- **Verfeinern:** Gespräch über weitere Filterfunktionen; sechs Erarbeitungsaufgaben zu SELECT *, LIKE, DISTINCT, ORDER BY, NULL und AS. Ergebnistabellen auswählen, Zeilen sortieren, kurze Ergebnisvorhersagen prüfen und Zusammenhänge in eigenen Worten erklären. Danach 18 ausführbare SQL-Aufgaben (7–24), von einzelnen Erweiterungen bis zu Kombinationen.
+- **Auswerten:** Raumplanung für einen Projekttag; vier Erarbeitungsaufgaben mit einem ausgearbeiteten SUM-Beispiel, Ergebnisvorhersagen, COUNT(*) gegenüber COUNT(Spalte), Erklären und Korrigieren von Abfragen. Danach 18 ausführbare SQL-Aufgaben (5–22) zu den fünf Aggregatfunktionen, WHERE, fehlenden Werten und Kombinationen. COUNT(DISTINCT Spalte) ist eine erklärte Vertiefung am Ende der Reihe, kein neuer vorausgesetzter Theorieblock.
+- Alle Aufgaben bieten unmittelbar aufklappbare Lösungen. Kurze Zahlen- und Namenseingaben, Auswahl und Reihenfolge erhalten automatische Rückmeldung; freie Erklärungen und die schriftlichen Korrekturen in Erarbeitungsaufgabe 4 werden anhand der Musterlösung abgeglichen. Eigene ausführbare Abfragen stehen im gemeinsamen Aufgabenpicker mit Syntaxhervorhebung und gespeicherten Prüfhaken.
+- `data/datenbanken-sql-erweiterungen.json` enthält 16 Bücher, 8 Zeitschriften, 12 Räume und 18 AGs. Die ersten Datensätze von Buch, Raum und Zeitschrift stimmen mit den kleinen Theoriebeispielen überein. Erarbeitung verwendet ausdrücklich Ausschnitte; die SQL-Übungen den vollständigen Bestand. Die Datenbank der Einführung bleibt unverändert.
+- Aufgaben und Musterabfragen stehen in `data/datenbanken-sql-verfeinern.yaml` und `data/datenbanken-sql-auswerten.yaml`. `ordered: true` verlangt dieselbe Zeilenreihenfolge wie die Musterlösung. Sortieraufträge legen bei Gleichständen ein zweites Kriterium fest. Ohne Sortierauftrag bleibt die Reihenfolge unerheblich. Die Prüfkennung umfasst diese Anforderung über die versionierte Prüfdatei.
+
+Die Theorieteile von Block 2, 3 und 5 sind nach den letzten Textanpassungen bestätigt: Block 2 führt weitere Filterfunktionen ohne Gesprächsfrage ein; Block 3 verwendet „zusammenfassen“ und „aggregieren“ gemeinsam. In Block 5 entfällt der zusätzliche Satzteil über das Abweisen doppelter Schlüsselwerte. Die jüngsten Anpassungen an Block 4 sind umgesetzt; eine abschließende Bestätigung steht noch aus. Danach die Unterrichtsentwürfe abstimmen und die zugehörigen Präsentationen entwickeln; anschließend die Sicherungen gestalten. Für Einheit 2 und 3 sind noch keine Präsentationen oder Drucksicherungen angelegt. Später folgen Modellierungswerkzeug und veränderbare SQLite-Umgebung; dafür jetzt keine zusätzliche Infrastruktur anlegen.

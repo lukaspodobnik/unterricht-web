@@ -1,0 +1,14 @@
+{{ define "components/sql-example" }}
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle {{ .Name }}">
+    <table><caption>{{ .Name }} · Beispiel</caption>{{ template "components/table-content" .Source }}</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>{{ .SQL }}</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption>{{ template "components/table-content" .Result }}</table>
+    {{ if not .Result.Rows }}<p class="empty-table">Keine Datensätze.</p>{{ end }}
+  </div>
+</div>
+{{ end }}

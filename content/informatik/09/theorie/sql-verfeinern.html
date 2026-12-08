@@ -1,0 +1,124 @@
+---
+id: db-sql-verfeinern-theorie
+type: theory
+title: SQL-Abfragen verfeinern
+description: Mustersuche, Sortierung, fehlende Werte und die Gestaltung der Ergebnistabelle.
+course: informatik-09-ntg
+area: datenbanken
+order: 20
+context: Theorie · Datenbanken
+data: datenbanken-theorie.json
+styles:
+  - css/database-theory.css
+  - css/database-reference.css
+scripts:
+  - js/sql-highlight.js
+  - js/database-reference.js
+navigation:
+  - {id: einstieg, label: Weitere Filterfunktionen}
+  - {id: mustersuche, label: Nach Mustern suchen}
+  - {id: ausgabe, label: Die Ausgabe anpassen}
+  - {id: fehlende-werte, label: Fehlende Werte}
+---
+
+<section id="einstieg" class="lesson-section">
+<h2>Weitere Filterfunktionen</h2>
+<p>Der Bibliotheksfilter kann bereits Zeilen und Spalten auswählen. Ein solcher Filter bietet in der Regel auch eine Stichwortsuche oder eine Sortierung nach Titel. Auch dafür gibt es passende SQL-Bestandteile.</p>
+</section>
+<section id="mustersuche" class="lesson-section">
+<h2>Nach Mustern suchen</h2>
+<p>Mit <code>LIKE</code> prüfen wir, ob ein Text zu einem <strong>Muster</strong> passt. Dabei steht <code>%</code> für beliebig viele Zeichen, auch für keines; <code>_</code> steht für genau ein Zeichen.</p>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Suchmuster" data-example-choice>
+<option value="0">Beginnt mit „Nacht“</option>
+<option value="1">Enthält „Meer“</option>
+<option value="2">Zweites Zeichen „a“, danach beliebig viele Zeichen</option>
+</select></label>
+<div class="reference-panels">
+<div data-highlight-column="Titel" data-example-panel aria-label="Beginnt mit „Nacht“">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+FROM Buch
+WHERE Titel LIKE 'Nacht%';`) }}
+</div>
+<div data-highlight-column="Titel" data-example-panel hidden aria-label="Enthält „Meer“">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+FROM Buch
+WHERE Titel LIKE '%Meer%';`) }}
+</div>
+<div data-highlight-column="Titel" data-example-panel hidden aria-label="Zweites Zeichen „a“, danach beliebig viele Zeichen">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+FROM Buch
+WHERE Titel LIKE '_a%';`) }}
+</div>
+</div></div>
+</section>
+<section id="ausgabe" class="lesson-section">
+<h2>Die Ausgabe anpassen</h2>
+<dl class="reference-definitions">
+<div id="alle-spalten"><dt><code>SELECT *</code></dt><dd>Wählt <strong>alle Spalten</strong> aus.</dd></div>
+<div id="doppelte-ergebnisse"><dt><code>DISTINCT</code></dt><dd>Jede unterschiedliche <strong>Ergebniszeile</strong> erscheint nur einmal.</dd></div>
+<div id="sortieren"><dt><code>ORDER BY</code></dt><dd>Sortiert die Ergebniszeilen: <code>ASC</code> aufsteigend, <code>DESC</code> absteigend. Ohne Zusatz gilt <code>ASC</code>.</dd></div>
+<div id="spalten-benennen"><dt><code>AS</code></dt><dd>Gibt einer Ergebnisspalte einen anderen Namen. Die Ausgangstabelle bleibt unverändert.</dd></div>
+</dl>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Ausgabe der Abfrage" data-example-choice>
+<option value="0">Alle Spalten: SELECT *</option>
+<option value="1">Nur die Kategorien</option>
+<option value="2">Jede Kategorie einmal: DISTINCT</option>
+<option value="3">Titel aufsteigend sortieren</option>
+<option value="4">Seitenzahl absteigend sortieren</option>
+<option value="5">Spalte umbenennen: AS</option>
+</select></label>
+<div class="reference-panels">
+<div data-example-panel aria-label="Alle Spalten: SELECT *">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT *
+FROM Buch;`) }}
+</div>
+<div data-example-panel hidden aria-label="Nur die Kategorien">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Kategorie
+FROM Buch;`) }}
+</div>
+<div data-example-panel hidden aria-label="Jede Kategorie einmal: DISTINCT">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT DISTINCT Kategorie
+FROM Buch;`) }}
+</div>
+<div data-example-panel hidden aria-label="Titel aufsteigend sortieren">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+FROM Buch
+ORDER BY Titel ASC;`) }}
+</div>
+<div data-example-panel hidden aria-label="Seitenzahl absteigend sortieren">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
+FROM Buch
+ORDER BY Seiten DESC;`) }}
+</div>
+<div data-example-panel hidden aria-label="Spalte umbenennen: AS">
+{{ template "components/sql-example" (sqlExample .Data.Buch "Buch" `SELECT Titel AS Buchtitel
+FROM Buch;`) }}
+</div>
+</div></div>
+</section>
+<section id="fehlende-werte" class="lesson-section">
+<h2>Fehlende Werte</h2>
+<p>Manchmal sind noch nicht alle Angaben zu einem Datensatz bekannt. Zum Beispiel wurde eine neue Zeitschrift bereits erfasst, ihre Ausleihfrist aber noch nicht festgelegt. Für solche fehlenden Angaben gibt es <code>NULL</code>.</p>
+<p><code>NULL</code> bedeutet: Hier ist <strong>kein Wert gespeichert</strong>. Das ist weder die Zahl <code>0</code> noch der leere Text <code>''</code>.</p>
+<p>In diesem Beispiel wird die Ausleihfrist in Tagen angegeben: <code>0</code> bedeutet, dass die Zeitschrift nicht ausgeliehen wird. Bei <code>NULL</code> ist keine Frist eingetragen.</p>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Fehlende und vorhandene Werte" data-example-choice>
+<option value="0">Ohne eingetragene Frist</option>
+<option value="1">Mit eingetragener Frist</option>
+</select></label>
+<div class="reference-panels">
+<div data-example-panel aria-label="Ohne eingetragene Frist">
+{{ template "components/sql-example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL;`) }}
+</div>
+<div data-example-panel hidden aria-label="Mit eingetragener Frist">
+{{ template "components/sql-example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel, Ausleihfrist
+FROM Zeitschrift
+WHERE Ausleihfrist IS NOT NULL;`) }}
+</div>
+</div></div>
+<p>Auf fehlende Werte prüfen wir mit <code>IS NULL</code>, auf vorhandene mit <code>IS NOT NULL</code> – nicht mit <code>= NULL</code>.</p>
+</section>

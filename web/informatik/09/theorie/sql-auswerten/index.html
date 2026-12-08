@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Datensätze zählen und Werte mit COUNT, SUM, AVG, MIN und MAX zusammenfassen.">
+    <title>Daten mit SQL auswerten · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/database-theory.css?v=7ffbdb8c945f">
+    <link rel="stylesheet" href="../../../../css/database-reference.css?v=ddceba7789e4">
+    <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../js/database-reference.js?v=9c3d74c2ecc4" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Räume für einen Projekttag</a></li>
+            <li><a href="#zusammenfassen">Werte zusammenfassen</a></li>
+            <li><a href="#zaehlen">Mit fehlenden Werten rechnen</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-sql-auswerten-theorie" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Datenbanken</p>
+          <h1>Daten mit SQL auswerten</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../datenbanken/sql-auswerten/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#einstieg">Räume für einen Projekttag</a></li><li><a href="#zusammenfassen">Werte zusammenfassen</a></li><li><a href="#zaehlen">Mit fehlenden Werten rechnen</a></li></ol>
+        </details>
+
+        <section id="einstieg" class="lesson-section">
+<h2>Räume für einen Projekttag</h2>
+<p>Unsere Schule plant einen Projekttag. Die Projektgruppen brauchen Räume mit Beamer. In der Raumtabelle steht für jeden Raum unter anderem, wie viele Sitzplätze er hat und ob ein Beamer vorhanden ist.</p>
+<p>Für die Planung wollen wir wissen, wie viele geeignete Räume zur Verfügung stehen und wie viele Plätze dort insgesamt eingetragen sind. Auch die größte Platzzahl und die durchschnittliche Platzzahl können helfen, die Gruppengrößen zu planen.</p>
+<p>Dazu müssen wir beispielsweise die Platzzahlen mehrerer Räume addieren oder ihren Durchschnitt berechnen. Wir müssen also mehrere Datensätze <strong>zusammenfassen</strong> – man sagt auch <strong>aggregieren</strong>.</p>
+</section>
+<section id="zusammenfassen" class="lesson-section">
+<h2>Werte zusammenfassen</h2>
+<p>Funktionen, die mehrere Datensätze zu einem Ergebnis zusammenfassen, nennt man <strong>Aggregatfunktionen</strong>. In SQL verwenden wir dafür:</p>
+<dl class="reference-definitions aggregate-definitions">
+<div><dt><code>COUNT(*)</code></dt><dd>Anzahl der Datensätze</dd></div>
+<div><dt><code>SUM(Spalte)</code></dt><dd>Summe der Werte</dd></div>
+<div><dt><code>AVG(Spalte)</code></dt><dd>Arithmetischer Mittelwert</dd></div>
+<div><dt><code>MIN(Spalte)</code></dt><dd>Kleinster Wert</dd></div>
+<div><dt><code>MAX(Spalte)</code></dt><dd>Größter Wert</dd></div>
+</dl>
+<p>Mit <code>WHERE</code> wählen wir zunächst die Datensätze aus, auf die die Aggregatfunktion angewendet wird.</p>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Auswertung der Räume" data-example-choice>
+<option value="0">Wie viele Räume haben einen Beamer?</option>
+<option value="1">Wie viele Sitzplätze sind dort eingetragen?</option>
+<option value="2">Wie groß ist die durchschnittliche eingetragene Platzzahl?</option>
+<option value="3">Was ist die kleinste eingetragene Platzzahl?</option>
+<option value="4">Was ist die größte eingetragene Platzzahl?</option>
+</select></label>
+<div class="reference-panels">
+<div data-example-panel aria-label="Wie viele Räume haben einen Beamer?">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Anzahl</th></tr></thead><tbody>
+<tr><td>3</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+<div class="aggregate-path" aria-label="Rechenweg"><span><code>WHERE</code><br>Räume 101, 103 und 104</span><span aria-hidden="true">→</span><span><code>COUNT</code><br>3 Datensätze</span></div>
+</div>
+<div data-example-panel hidden aria-label="Wie viele Sitzplätze sind dort eingetragen?">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT SUM(Sitzplaetze) AS Gesamt
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Gesamt</th></tr></thead><tbody>
+<tr><td>48</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+<div class="aggregate-path" aria-label="Rechenweg"><span><code>WHERE</code><br>Räume 101, 103 und 104</span><span aria-hidden="true">→</span><span><code>SUM</code><br>30 + 18 = 48</span></div>
+</div>
+<div data-example-panel hidden aria-label="Wie groß ist die durchschnittliche eingetragene Platzzahl?">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT AVG(Sitzplaetze) AS Durchschnitt
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Durchschnitt</th></tr></thead><tbody>
+<tr><td>24</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+<div class="aggregate-path" aria-label="Rechenweg"><span><code>WHERE</code><br>Räume 101, 103 und 104</span><span aria-hidden="true">→</span><span><code>AVG</code><br>(30 + 18) / 2 = 24</span></div>
+</div>
+<div data-example-panel hidden aria-label="Was ist die kleinste eingetragene Platzzahl?">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT MIN(Sitzplaetze) AS Minimum
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Minimum</th></tr></thead><tbody>
+<tr><td>18</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+<div class="aggregate-path" aria-label="Rechenweg"><span><code>WHERE</code><br>Räume 101, 103 und 104</span><span aria-hidden="true">→</span><span><code>MIN</code><br>Kleinster Wert: 18</span></div>
+</div>
+<div data-example-panel hidden aria-label="Was ist die größte eingetragene Platzzahl?">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT MAX(Sitzplaetze) AS Maximum
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Maximum</th></tr></thead><tbody>
+<tr><td>30</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+<div class="aggregate-path" aria-label="Rechenweg"><span><code>WHERE</code><br>Räume 101, 103 und 104</span><span aria-hidden="true">→</span><span><code>MAX</code><br>Größter Wert: 30</span></div>
+</div>
+</div></div>
+</section>
+<section id="zaehlen" class="lesson-section">
+<h2>Mit fehlenden Werten rechnen</h2>
+<p><code>COUNT(*)</code> zählt alle ausgewählten Datensätze. <code>COUNT(Sitzplaetze)</code> zählt nur die Datensätze, in denen eine Platzzahl eingetragen ist.</p>
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Raum">
+    <table><caption>Raum · Beispiel</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+<tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT COUNT(*) AS Raeume,
+  COUNT(Sitzplaetze) AS MitAngabe
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Raeume</th><th scope="col">MitAngabe</th></tr></thead><tbody>
+<tr><td>3</td><td>2</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+<p>Auch <code>SUM</code>, <code>AVG</code>, <code>MIN</code> und <code>MAX</code> berücksichtigen nur vorhandene Werte. Der Durchschnitt beträgt hier <code>(30 + 18) / 2 = 24</code>. Der fehlende Wert ist keine zusätzliche <code>0</code>.</p>
+<p>Die 48 Sitzplätze sind deshalb nur die Summe der <em>bekannten</em> Platzzahlen. Die tatsächliche Gesamtkapazität kennen wir noch nicht.</p>
+</section>
+
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

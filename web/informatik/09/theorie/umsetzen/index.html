@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Das Modell des Spielebestands mit CREATE TABLE, INSERT INTO und UPDATE umsetzen.">
+    <title>Datenbanken umsetzen · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/database-theory.css?v=7ffbdb8c945f">
+    <link rel="stylesheet" href="../../../../css/database-reference.css?v=ddceba7789e4">
+    <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../js/database-reference.js?v=9c3d74c2ecc4" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Vom Modell zur Datenbank</a></li>
+            <li><a href="#datentypen">Datentypen festlegen</a></li>
+            <li><a href="#tabelle-anlegen">Anlegen und ändern</a></li>
+            <li><a href="#datenbank-pruefen">Die Datenbank prüfen</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-umsetzen-theorie" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Datenbanken</p>
+          <h1>Datenbanken umsetzen</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../datenbanken/umsetzen/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#einstieg">Vom Modell zur Datenbank</a></li><li><a href="#datentypen">Datentypen festlegen</a></li><li><a href="#tabelle-anlegen">Anlegen und ändern</a></li><li><a href="#datenbank-pruefen">Die Datenbank prüfen</a></li></ol>
+        </details>
+
+        <section id="einstieg" class="lesson-section">
+<h2>Vom Modell zur Datenbank</h2>
+<p>Das <a href="../modellieren/">Modell des Spielebestands</a> steht. Jetzt legen wir die Tabelle im DBMS an und tragen die Spiele ein.</p>
+<div class="model-schema key-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+</section>
+<section id="datentypen" class="lesson-section">
+<h2>Datentypen festlegen</h2>
+<p>Ein <strong>Datentyp</strong> legt fest, welche Art von Werten eine Spalte aufnimmt. Für unser Modell genügen zwei:</p>
+<dl class="reference-definitions"><div><dt><code>TEXT</code></dt><dd>Zeichenketten: Inventarnummer und Titel</dd></div><div><dt><code>INTEGER</code></dt><dd>Ganze Zahlen: SpielerMin, SpielerMax und Dauer in Minuten</dd></div></dl>
+<p>Mit <code>NOT NULL</code> verlangen wir einen Eintrag. Der Primärschlüssel erhält außerdem <code>PRIMARY KEY</code>.</p>
+</section>
+<section id="tabelle-anlegen" class="lesson-section">
+<h2>Anlegen und ändern</h2>
+<dl class="reference-definitions">
+<div><dt><code>CREATE TABLE</code></dt><dd>Legt eine zunächst leere Tabelle mit ihren Spalten, Datentypen und Regeln an.</dd></div>
+<div id="daten-einfuegen"><dt><code>INSERT INTO</code></dt><dd>Fügt Datensätze ein. Die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge wie die angegebene Spaltenliste.</dd></div>
+<div id="daten-aendern"><dt><code>UPDATE</code></dt><dd>Ändert vorhandene Datensätze. <code>SET</code> legt die neuen Werte fest; <code>WHERE</code> begrenzt die Änderung auf passende Zeilen.</dd></div>
+</dl>
+<p>Für Kniffel waren zunächst 20 Minuten eingetragen. Die Spiele-AG plant dafür künftig 25 Minuten ein und passt die gespeicherte Dauer an.</p>
+
+<div class="reference-demo database-sequence" data-example-switch data-sequence>
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-example-prev>← Zurück</button><span data-sequence-position aria-live="polite"></span><button type="button" class="secondary-button" data-example-next>Weiter →</button></div>
+<div class="reference-panels">
+
+<div data-example-panel >
+<h3>1 · Tabelle anlegen</h3>
+<pre><code data-sql-code>CREATE TABLE Spiel (
+  Inventarnummer TEXT PRIMARY KEY NOT NULL,
+  Titel TEXT NOT NULL,
+  SpielerMin INTEGER NOT NULL,
+  SpielerMax INTEGER NOT NULL,
+  Dauer INTEGER NOT NULL
+);</code></pre>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+</tbody>
+</table><p class="empty-table">Die Tabelle enthält noch keine Datensätze.</p></div>
+</div>
+
+<div data-example-panel hidden>
+<h3>2 · Spiele eintragen</h3>
+<pre><code data-sql-code>INSERT INTO &#34;Spiel&#34;
+  (&#34;Inventarnummer&#34;, &#34;Titel&#34;, &#34;SpielerMin&#34;, &#34;SpielerMax&#34;, &#34;Dauer&#34;)
+VALUES
+  (&#39;S01&#39;, &#39;Schach&#39;, 2, 2, 30),
+  (&#39;S02&#39;, &#39;Schach&#39;, 2, 2, 30),
+  (&#39;S03&#39;, &#39;Kniffel&#39;, 2, 8, 20);</code></pre>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<div data-example-panel hidden>
+<h3>3 · Eine Angabe berichtigen</h3>
+<pre><code data-sql-code>UPDATE Spiel
+SET Dauer = 25
+WHERE Inventarnummer = &#39;S03&#39;;</code></pre>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>25</td></tr>
+</tbody>
+</table></div>
+</div>
+
+</div></div>
+<p class="callout"><strong>Bei Änderungen auf die Bedingung achten:</strong> Ohne <code>WHERE</code> würde dieses <code>UPDATE</code> die Dauer <em>aller</em> Spiele ändern.</p>
+</section>
+<section id="datenbank-pruefen" class="lesson-section">
+<h2>Die Datenbank prüfen</h2>
+<p>Unsere Ausgangsfrage war: Welche Spiele eignen sich für vier Spieler und dauern höchstens 30 Minuten?</p>
+
+<div class="verification-example"><pre><code data-sql-code>SELECT Titel, Dauer
+FROM Spiel
+WHERE SpielerMin &lt;= 4 AND SpielerMax &gt;= 4
+  AND Dauer &lt;= 30;</code></pre><span class="reference-arrow" aria-hidden="true">→</span><div class="table-scroll reference-table"><table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Kniffel</td><td>25</td></tr>
+</tbody>
+</table></div></div>
+
+<p><code>SELECT</code> liest die gespeicherten Daten und liefert eine Ergebnistabelle. <code>CREATE TABLE</code>, <code>INSERT INTO</code> und <code>UPDATE</code> verändern dagegen die Datenbank.</p>
+</section>
+
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

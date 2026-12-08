@@ -10,13 +10,11 @@ groups:
           SELECT Titel
           FROM Buch;
       - id: db-sql-alle-zeitschriften
-        title: Alle Angaben zu Zeitschriften
-        requires: ["*"]
+        title: Titel und Themen
         table: Zeitschrift
-        prompt: Gib eine SQL-Abfrage an, die alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.
-        note: Das Sternchen in SELECT * steht für alle Spalten einer Tabelle.
+        prompt: Gib eine SQL-Abfrage an, die die Titel und Themen aller Zeitschriften ermittelt.
         solution: |-
-          SELECT *
+          SELECT Titel, Thema
           FROM Zeitschrift;
   - title: Logische Verknüpfungen
     tasks:

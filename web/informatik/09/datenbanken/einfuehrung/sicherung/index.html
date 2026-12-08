@@ -7,7 +7,7 @@
   <title>Grundlagen von Datenbanken · Sicherung</title>
   <link rel="stylesheet" href="../../../../../css/summary-print.css?v=8333e7e2df1e"><link rel="stylesheet" href="../../../../../css/database-summary.css?v=445338df6524">
   <script src="../../../../../js/work-state.js?v=33de839a0939" defer></script>
-  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script><script src="../../../../../js/sql-highlight.js?v=1317181b94b3" defer></script><script src="../../../../../js/summary-sql.js?v=d6326006b36f" defer></script>
+  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/summary-sql.js?v=d6326006b36f" defer></script>
 </head>
 <body data-unit-id="db-einfuehrung" data-work-role="student">
   <main data-summary-document><article class="print-page" aria-label="Sicherung, Seite 1">
@@ -91,7 +91,7 @@
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article>
 
-<article class="print-page practice-page" aria-label="SQL-Übungen, Seite 2" data-print-exercises data-database-key="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-key="../../../../data/db-einfuehrung-sql.json?v=10e500ee32b2">
+<article class="print-page practice-page" aria-label="SQL-Übungen, Seite 2" data-print-exercises data-database-key="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-key="../../../../data/db-einfuehrung-sql.json?v=d35656a82002">
   <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>SQL-Abfragen</h1></header>
   <div class="practice-tables">
     <figure class="practice-books"><figcaption><code>Buch</code> · Ausschnitt</figcaption><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
@@ -123,11 +123,11 @@
 FROM Buch;</code></pre>
 </article>
 
-    <article class="print-exercise" data-print-task="db-sql-alle-zeitschriften" data-requires="* ">
-  <h3>Aufgabe 6 · Alle Angaben zu Zeitschriften</h3>
-  <p>… alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.</p>
+    <article class="print-exercise" data-print-task="db-sql-alle-zeitschriften" data-requires="">
+  <h3>Aufgabe 6 · Titel und Themen</h3>
+  <p>… die Titel und Themen aller Zeitschriften ermittelt.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
-  <pre><code data-print-sql data-sql-code>SELECT *
+  <pre><code data-print-sql data-sql-code>SELECT Titel, Thema
 FROM Zeitschrift;</code></pre>
 </article>
 

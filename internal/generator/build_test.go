@@ -196,7 +196,7 @@ func exampleProject(t *testing.T) string {
 	root := t.TempDir()
 	// Die Tests verändern gezielt das Datenbankbeispiel und zählen dessen Seiten.
 	// Weitere echte Unterrichtsinhalte dürfen diesen Testbestand nicht verändern.
-	for _, dir := range []string{"content/courses.yaml", "content/informatik/09", "templates", "data", "web/css", "web/js", "web/vendor"} {
+	for _, dir := range []string{"content/courses.yaml", lessonSource, theorySource, summarySource, presentationSource, "templates", "data", "web/css", "web/js", "web/vendor"} {
 		err := filepath.WalkDir(filepath.Join("../..", dir), func(file string, entry fs.DirEntry, err error) error {
 			if err != nil {
 				return err

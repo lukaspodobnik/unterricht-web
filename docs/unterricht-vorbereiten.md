@@ -56,6 +56,7 @@ Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätte
 
 ## Aktuelle Planung
 
+- [Informatik 9 (NTG): Datenbanken – Gesamtplanung](planung/datenbanken-09-ntg.md)
 - [Grundlagen von Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
 - [Informatik 10 (NTG): OOP – Rahmenplanung und Wiederholung](planung/oop-10-ntg.md)
 
