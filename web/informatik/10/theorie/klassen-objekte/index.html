@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Klassen, Konstruktoren und Methoden wiederholen und die Zustände mehrerer Objekte nachvollziehen.">
+    <title>Klassen und Objekte · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/program-theory.css?v=b5cf6418a3bf">
+    <link rel="stylesheet" href="../../../../css/object-theory.css?v=c03f45c2de60">
+    <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
+    <script src="../../../../js/program-trace.js?v=e1dcfae45d82" defer></script>
+    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-10">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#klasse-objekt">Klassen und Objekte</a></li>
+            <li><a href="#klassendefinition">Eine Klasse definieren</a></li>
+            <li><a href="#objekte-verwenden">Objekte verwenden</a></li>
+            <li><a href="#lokale-variablen">Parameter und lokale Variablen</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="oop-wiederholung-klassen-objekte" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Wiederholung</p>
+          <h1>Klassen und Objekte</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../programmierung/klassen-objekte/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+            <button type="button" class="summary-link" data-print-summary="../../programmierung/klassen-objekte/sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#klasse-objekt">Klassen und Objekte</a></li><li><a href="#klassendefinition">Eine Klasse definieren</a></li><li><a href="#objekte-verwenden">Objekte verwenden</a></li><li><a href="#lokale-variablen">Parameter und lokale Variablen</a></li></ol>
+        </details>
+
+        <p class="program-intro">Für die Lichtshow auf der Klassenparty sollen mehrere Scheinwerfer unabhängig voneinander gesteuert werden. Jeder Scheinwerfer hat eine eigene Helligkeit, aber alle können auf dieselbe Weise bedient werden. Im Programm modellieren wir sie als Objekte der Klasse <code>Scheinwerfer</code>.</p>
+<noscript><p class="callout">Die Beispiele sind vollständig lesbar. Für die schrittweise Ausführung muss JavaScript eingeschaltet sein.</p></noscript>
+
+<section id="klasse-objekt" class="lesson-section" aria-labelledby="klasse-objekt-titel">
+  <p class="task-label">01 · Grundlagen</p>
+  <h2 id="klasse-objekt-titel">Klassen und Objekte</h2>
+  <p>Eine <strong>Klasse</strong> legt fest, welche Attribute und Methoden ihre <strong>Objekte</strong> besitzen.</p>
+  <ul class="program-points">
+    <li><strong>Attribute</strong> speichern die Eigenschaften eines Objekts, etwa seine Helligkeit. Ihre aktuellen Werte bilden den <strong>Zustand</strong> des Objekts.</li>
+    <li><strong>Methoden</strong> beschreiben, was ein Objekt tun kann: zum Beispiel seine Helligkeit erhöhen oder ihren Wert zurückgeben.</li>
+  </ul>
+  <div class="object-models">
+    <figure>
+      <figcaption>Klassendiagramm</figcaption>
+      <div class="class-diagram" role="group" aria-label="Klasse Scheinwerfer">
+        <div class="diagram-title">Scheinwerfer</div>
+        <div class="diagram-compartment"><code>helligkeit: int</code></div>
+        <div class="diagram-compartment"><code>heller(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
+      </div>
+    </figure>
+    <figure>
+      <figcaption>Zwei Objekte mit unterschiedlichen Zuständen</figcaption>
+      <div class="object-pair">
+        <div class="object-diagram" role="group" aria-label="Objekt links der Klasse Scheinwerfer">
+          <div class="diagram-title"><code>links : Scheinwerfer</code></div>
+          <div class="diagram-compartment"><code>helligkeit = 20</code></div>
+        </div>
+        <div class="object-diagram" role="group" aria-label="Objekt rechts der Klasse Scheinwerfer">
+          <div class="diagram-title"><code>rechts : Scheinwerfer</code></div>
+          <div class="diagram-compartment"><code>helligkeit = 80</code></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <p>Beide Objekte gehören zur selben Klasse. Jedes besitzt jedoch einen eigenen Wert für <code>helligkeit</code>.</p>
+</section>
+
+<section id="klassendefinition" class="lesson-section" aria-labelledby="klassendefinition-titel">
+  <p class="task-label">02 · Implementierung</p>
+  <h2 id="klassendefinition-titel">Eine Klasse definieren</h2>
+  <div class="object-explanation">
+    <figure><figcaption>Java · Klasse Scheinwerfer</figcaption><pre class="trace-code"><code data-java data-example="scheinwerfer-class"><span class="trace-line">class Scheinwerfer {</span><span class="trace-line">    private int helligkeit;</span><span class="trace-line"></span><span class="trace-line">    public Scheinwerfer(int startwert) {</span><span class="trace-line">        helligkeit = startwert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public void heller(int schritt) {</span><span class="trace-line">        int neuerWert = helligkeit + schritt;</span><span class="trace-line">        helligkeit = neuerWert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public int gibHelligkeit() {</span><span class="trace-line">        return helligkeit;</span><span class="trace-line">    }</span><span class="trace-line">}</span></code></pre></figure>
+    <div class="object-explanation-text">
+      <p><strong>Attribut:</strong> <code>helligkeit</code> gehört zum einzelnen Objekt. Es ist <code data-java>private</code>; von außen wird sein Wert über die öffentlichen Methoden (<code data-java>public</code>) abgefragt oder verändert.</p>
+      <p><strong>Konstruktor:</strong> <code>Scheinwerfer(int startwert)</code> wird beim Erzeugen eines Objekts ausgeführt. Er legt hier dessen Anfangshelligkeit fest. Ein Konstruktor trägt den Namen der Klasse und hat keinen Rückgabetyp.</p>
+      <p><strong>Methode mit Parameter:</strong> <code>heller(int schritt)</code> erhöht die Helligkeit um den übergebenen Wert. <code data-java>void</code> bedeutet, dass die Methode keinen Wert zurückgibt.</p>
+      <p><strong>Methode mit Rückgabewert:</strong> <code>gibHelligkeit()</code> liefert mit <code data-java>return</code> den aktuellen Wert des Attributs zurück. Der Rückgabetyp ist <code data-java>int</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="objekte-verwenden" class="lesson-section" aria-labelledby="objekte-verwenden-titel">
+  <p class="task-label">03 · Programmablauf</p>
+  <h2 id="objekte-verwenden-titel">Objekte erzeugen und verwenden</h2>
+  <p>Mit <code data-java>new Scheinwerfer(20)</code> entsteht ein neues Objekt; der Konstruktor erhält den Startwert <code>20</code>. Die Variable <code>links</code> speichert einen Verweis auf dieses Objekt. Über <code>links.heller(15)</code> wird dessen Methode aufgerufen.</p>
+  <div class="program-trace" id="ablauf-objekte" data-program-trace>
+    <div class="trace-views">
+      <figure><figcaption>Java · Hauptprogramm</figcaption><pre class="trace-code"><code data-java data-example="scheinwerfer-main"><span class="trace-line" data-trace-id="create-left">Scheinwerfer links = new Scheinwerfer(20);</span><span class="trace-line" data-trace-id="create-right">Scheinwerfer rechts = new Scheinwerfer(80);</span><span class="trace-line" data-trace-id="change-left">links.heller(15);</span><span class="trace-line" data-trace-id="change-right">rechts.heller(5);</span><span class="trace-line" data-trace-id="read">int aktuell = links.gibHelligkeit();</span><span class="trace-line" data-trace-id="output">System.out.println(aktuell);</span></code></pre></figure>
+      <figure><figcaption>Objektzustände</figcaption>
+        <div class="object-pair object-trace-pair">
+          <div class="object-slot">
+            <p class="object-pending" data-trace-absent="links.helligkeit"><code>links</code> · noch nicht erzeugt</p>
+            <div class="object-diagram" data-trace-present="links.helligkeit" role="group" aria-label="Zustand des Objekts links" hidden>
+              <div class="diagram-title"><code>links : Scheinwerfer</code></div>
+              <div class="diagram-compartment"><code>helligkeit = <span data-trace-value="links.helligkeit">—</span></code></div>
+            </div>
+          </div>
+          <div class="object-slot">
+            <p class="object-pending" data-trace-absent="rechts.helligkeit"><code>rechts</code> · noch nicht erzeugt</p>
+            <div class="object-diagram" data-trace-present="rechts.helligkeit" role="group" aria-label="Zustand des Objekts rechts" hidden>
+              <div class="diagram-title"><code>rechts : Scheinwerfer</code></div>
+              <div class="diagram-compartment"><code>helligkeit = <span data-trace-value="rechts.helligkeit">—</span></code></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="trace-controls" hidden>
+  <button type="button" class="secondary-button" data-trace-back>Zurück</button>
+  <button type="button" data-trace-next>Nächster Schritt</button>
+  <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
+</div>
+<div class="trace-feedback" hidden>
+  <div class="trace-state">
+    <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
+  </div>
+</div>
+
+    <script type="application/json" data-trace-program>{
+      "variables": ["aktuell"],
+      "steps": [
+        {"id": "create-left", "kind": "set", "name": "links.helligkeit", "value": 20},
+        {"id": "create-right", "kind": "set", "name": "rechts.helligkeit", "value": 80},
+        {"id": "change-left", "kind": "add", "name": "links.helligkeit", "value": 15},
+        {"id": "change-right", "kind": "add", "name": "rechts.helligkeit", "value": 5},
+        {"id": "read", "kind": "set", "name": "aktuell", "value": {"ref": "links.helligkeit"}},
+        {"id": "output", "kind": "print", "value": {"ref": "aktuell"}}
+      ]
+    }</script>
+  </div>
+  <ul class="program-points">
+    <li>Ein Methodenaufruf auf <code>links</code> verändert hier nur den linken Scheinwerfer. Der Zustand von <code>rechts</code> bleibt dabei erhalten.</li>
+    <li>Der Aufruf <code>links.gibHelligkeit()</code> liefert einen Wert zurück. Dieser wird in <code>aktuell</code> gespeichert und anschließend ausgegeben.</li>
+  </ul>
+</section>
+
+<section id="lokale-variablen" class="lesson-section" aria-labelledby="lokale-variablen-titel">
+  <p class="task-label">04 · Gültigkeitsbereiche</p>
+  <h2 id="lokale-variablen-titel">Parameter und lokale Variablen</h2>
+  <p>Nicht jede Variable in einer Klasse ist ein Attribut. Beim Aufruf <code>links.heller(15)</code> erhält der <strong>Parameter</strong> <code>schritt</code> den Wert <code>15</code>. Die Methode speichert das Ergebnis der Addition zunächst in der <strong>lokalen Variable</strong> <code>neuerWert</code> und weist es anschließend dem Attribut zu.</p>
+  <div class="table-scroll program-reference object-reference" role="region" aria-label="Attribute, Parameter und lokale Variablen" tabindex="0">
+    <table><thead><tr><th scope="col">Art</th><th scope="col">Beispiel</th><th scope="col">Wozu gehört der Wert?</th></tr></thead><tbody>
+      <tr><th scope="row">Attribut</th><td><code>helligkeit</code></td><td>Zum Objekt. Sein Wert bleibt auch nach dem Methodenaufruf erhalten.</td></tr>
+      <tr><th scope="row">Parameter</th><td><code>schritt</code></td><td>Zum Methodenaufruf. Er erhält seinen Anfangswert beim Aufruf.</td></tr>
+      <tr><th scope="row">Lokale Variable</th><td><code>neuerWert</code></td><td>Zum Methodenaufruf. Sie wird hier innerhalb der Methode angelegt.</td></tr>
+    </tbody></table>
+  </div>
+  <p>Nach dem Ende von <code>heller</code> sind <code>schritt</code> und <code>neuerWert</code> nicht mehr verfügbar. Bei einem weiteren Aufruf werden sie neu angelegt.</p>
+</section>
+
+        <footer class="page-footer">
+          <a href="../../#programmierung">Zur Übersicht Informatik 10</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

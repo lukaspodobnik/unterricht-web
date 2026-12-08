@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Java-Grundlagen wiederholen: Anweisungen, Variablen, Verzweigungen und Schleifen mit schrittweisen Abläufen und Struktogrammen.">
+    <meta name="description" content="Java-Grundlagen wiederholen: Variablen, bedingte Anweisungen und Schleifen mit kurzen Beispielen und Struktogrammen.">
     <title>Variablen und Kontrollstrukturen · Theorie · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
-    <link rel="stylesheet" href="../../../../css/program-theory.css?v=44ed6fab8801">
-    <script src="../../../../js/program-trace.js?v=06bbd542ff9e" defer></script>
+    <link rel="stylesheet" href="../../../../css/program-theory.css?v=b5cf6418a3bf">
+    <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
+    <script src="../../../../js/program-trace.js?v=e1dcfae45d82" defer></script>
+    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
   </head>
   <body class="preview-page reading-page theory-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -29,11 +31,10 @@
         <nav class="section-navigation" aria-label="Auf dieser Seite">
           <p class="nav-title">Auf dieser Seite</p>
           <ol class="section-links">
-            <li><a href="#anweisungen">Anweisungen ausführen</a></li>
-            <li><a href="#variablen">Variablen verwenden</a></li>
-            <li><a href="#verzweigungen">Entscheidungen treffen</a></li>
-            <li><a href="#while">Bedingt wiederholen</a></li>
-            <li><a href="#for">Mit einer Zählvariable wiederholen</a></li>
+            <li><a href="#anweisungen">Anweisungen und Variablen</a></li>
+            <li><a href="#verzweigungen">Bedingte Anweisungen</a></li>
+            <li><a href="#while">Bedingte Wiederholung</a></li>
+            <li><a href="#for">Zählwiederholung</a></li>
           </ol>
         </nav>
       </aside>
@@ -41,600 +42,427 @@
       <main id="inhalt" class="page-content" data-page-id="oop-wiederholung-variablen-kontrollstrukturen" tabindex="-1">
         <header class="page-header"><p class="page-context">Theorie · Wiederholung</p>
           <h1>Variablen und Kontrollstrukturen</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../programmierung/variablen-kontrollstrukturen/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+            <button type="button" class="summary-link" data-print-summary="../../programmierung/variablen-kontrollstrukturen/sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
         </header>
         <details class="mobile-contents">
           <summary>In diesem Kapitel</summary>
-          <ol><li><a href="#anweisungen">Anweisungen ausführen</a></li><li><a href="#variablen">Variablen verwenden</a></li><li><a href="#verzweigungen">Entscheidungen treffen</a></li><li><a href="#while">Bedingt wiederholen</a></li><li><a href="#for">Mit einer Zählvariable wiederholen</a></li></ol>
+          <ol><li><a href="#anweisungen">Anweisungen und Variablen</a></li><li><a href="#verzweigungen">Bedingte Anweisungen</a></li><li><a href="#while">Bedingte Wiederholung</a></li><li><a href="#for">Zählwiederholung</a></li></ol>
         </details>
 
-        <p class="program-intro">Alice hat 12 Euro und spart auf ein Ziel von 24 Euro. Jede Woche legt sie 3 Euro dazu. An diesem Beispiel wiederholst du, wie Java-Programme Werte verarbeiten, Entscheidungen treffen und Anweisungen wiederholen. Die Beträge betrachten wir in ganzen Euro.</p>
-<noscript><p class="callout">Code, Struktogramme und Erklärungen sind vollständig lesbar. Für die schrittweise Ausführung muss JavaScript eingeschaltet sein.</p></noscript>
+        <p class="program-intro">Für eine Lichtshow auf der Klassenparty muss die Helligkeit eines Scheinwerfers gesteuert werden. Ein Programm soll sie schrittweise erhöhen und prüfen, wann der gewünschte Wert erreicht ist. Die Helligkeit geben wir in Prozent an.</p>
+<noscript><p class="callout">Die Beispiele sind vollständig lesbar. Für die schrittweise Ausführung muss JavaScript eingeschaltet sein.</p></noscript>
 
 <section id="anweisungen" class="lesson-section" aria-labelledby="anweisungen-titel">
-  <p class="task-label">01 · Programmablauf</p>
-  <h2 id="anweisungen-titel">Anweisungen ausführen</h2>
-  <p>Ein Programm beschreibt einen Ablauf durch <strong>Anweisungen</strong>. Stehen mehrere Anweisungen hintereinander, werden sie der Reihe nach ausgeführt. Diese Abfolge heißt <strong>Sequenz</strong>.</p>
-  <p>Mit <code>System.out.println(…);</code> gibst du einen Wert aus. Danach beginnt eine neue Ausgabezeile. In den runden Klammern steht der Wert oder ein Ausdruck, dessen Ergebnis ausgegeben werden soll. Das <strong>Semikolon</strong> <code>;</code> schließt die Anweisung ab.</p>
-  <p>Im ersten Beispiel geben wir Alices bisheriges Guthaben und das Ergebnis einer Einzahlung aus. Bei <code>12 + 3</code> wird zuerst gerechnet und anschließend das Ergebnis ausgegeben.</p>
-  <p class="trace-legend">Mit „Nächster Schritt“ führst du jeweils einen Schritt aus. Die violette Markierung zeigt den gerade ausgeführten Schritt im Code. Darunter siehst du die Werte und Ausgaben <strong>nach</strong> diesem Schritt. „Zurück“ nimmt einen Schritt zurück.</p>
-  <div class="program-trace" id="ablauf-anweisungen" data-program-trace>
-  <div class="trace-heading"><h4>Zwei Ausgaben</h4></div>
+  <p class="task-label">01 · Grundlagen</p>
+  <h2 id="anweisungen-titel">Anweisungen und Variablen</h2>
+  <div class="program-basics">
+    <div class="program-trace" id="ablauf-variablen" data-program-trace>
   <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="first">System.out.println(12);</span><span class="trace-line" data-trace-id="second">System.out.println(12 + 3);</span></code></pre></figure>
+    <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line" data-trace-id="before">System.out.println(helligkeit);</span><span class="trace-line" data-trace-id="add">helligkeit = helligkeit + 15;</span><span class="trace-line" data-trace-id="output">System.out.println(helligkeit);</span></code></pre></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
-  </div>
-</div>
-
-  <script type="application/json" data-trace-program>{
-  "variables": [],
-  "steps": [
-    {
-      "id": "first",
-      "kind": "print",
-      "value": 12,
-      "note": "Die erste Anweisung gibt 12 aus. Danach beginnt eine neue Ausgabezeile."
-    },
-    {
-      "id": "second",
-      "kind": "print",
-      "value": 15,
-      "note": "Zuerst wird 12 + 3 berechnet. Das Ergebnis 15 erscheint in der zweiten Ausgabezeile."
-    }
-  ]
-}</script>
-</div>
-  <p>Eine Ausgabe verändert keinen Wert. Sie zeigt lediglich ein Ergebnis an. Text wird in doppelte Anführungszeichen gesetzt, zum Beispiel <code>System.out.println("Ziel erreicht.");</code>. Die Anführungszeichen selbst erscheinen nicht in der Ausgabe.</p>
-</section>
-
-<section id="variablen" class="lesson-section" aria-labelledby="variablen-titel">
-  <p class="task-label">02 · Variablen</p>
-  <h2 id="variablen-titel">Variablen verwenden</h2>
-  <p>Damit wir mit dem aktuellen Guthaben weiterrechnen können, speichern wir es in einer <strong>Variable</strong>. Eine Variable besitzt einen Namen, einen Datentyp und während der Verarbeitung einen Wert. Der Name bleibt gleich, auch wenn sich der Wert verändert.</p>
-  <figure class="program-example"><figcaption>Eine Variable anlegen und ihr einen Anfangswert geben</figcaption><pre><code>int guthaben = 12;</code></pre></figure>
-  <dl class="program-terms">
-    <div><dt><code>int</code></dt><dd>Der Datentyp: Die Variable speichert ganze Zahlen.</dd></div>
-    <div><dt><code>guthaben</code></dt><dd>Der Name: Über ihn greifen wir auf die Variable zu.</dd></div>
-    <div><dt><code>12</code></dt><dd>Der Anfangswert der Variable.</dd></div>
-  </dl>
-  <p>Das Anlegen einer Variable mit Typ und Namen heißt <strong>Deklaration</strong>. Die erste Zuweisung eines Werts heißt <strong>Initialisierung</strong>. Beides lässt sich wie oben in einer Anweisung verbinden. Du kannst es auch trennen:</p>
-  <figure class="program-example"><pre><code>int guthaben;
-guthaben = 12;</code></pre></figure>
-  <p>Eine so deklarierte lokale Variable muss einen Wert erhalten, bevor du ihren Wert verwendest. Java unterscheidet Groß- und Kleinschreibung: <code>guthaben</code> und <code>Guthaben</code> sind unterschiedliche Namen.</p>
-  <h3>Eine Zuweisung verändert den gespeicherten Wert</h3>
-  <p>Nach einer Einzahlung soll das Guthaben steigen. Das Zeichen <code>=</code> bedeutet in Java <strong>Zuweisung</strong>: Zuerst wird die rechte Seite ausgewertet. Das Ergebnis wird anschließend in der Variable auf der linken Seite gespeichert.</p>
-  <figure class="program-example"><pre><code>guthaben = guthaben + 3;</code></pre></figure>
-  <p>Wenn <code>guthaben</code> vorher den Wert <code>12</code> hat, ergibt die rechte Seite <code>12 + 3 = 15</code>. Danach enthält <code>guthaben</code> den Wert <code>15</code>. Die Anweisung ist also keine mathematische Gleichung. Den Typ <code>int</code> schreibst du bei dieser erneuten Zuweisung nicht noch einmal hin.</p>
-  <p>Auch die Einzahlung lässt sich in einer Variable speichern. Verfolge, wann die Werte angelegt, gelesen und verändert werden:</p>
-  <div class="program-trace" id="ablauf-variablen" data-program-trace>
-  <div class="trace-heading"><h4>Das Guthaben verändert sich</h4></div>
-  <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="start">int guthaben = 12;</span><span class="trace-line" data-trace-id="deposit">int einzahlung = 3;</span><span class="trace-line" data-trace-id="before">System.out.println(guthaben);</span><span class="trace-line" data-trace-id="add">guthaben = guthaben + einzahlung;</span><span class="trace-line" data-trace-id="output">System.out.println(guthaben);</span></code></pre></figure>
-  </div>
-  <div class="trace-controls" hidden>
-  <button type="button" class="secondary-button" data-trace-back>Zurück</button>
-  <button type="button" data-trace-next>Nächster Schritt</button>
-  <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
-</div>
-<div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
-  <div class="trace-state">
-    <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 
   <script type="application/json" data-trace-program>{
   "variables": [
-    "guthaben",
-    "einzahlung"
+    "helligkeit"
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "guthaben",
-      "value": 12,
-      "note": "Die Variable guthaben wird mit dem Anfangswert {guthaben} angelegt."
-    },
-    {
-      "id": "deposit",
-      "kind": "set",
-      "name": "einzahlung",
-      "value": 3,
-      "note": "einzahlung wird angelegt und erhält den Wert 3."
+      "name": "helligkeit",
+      "value": 20
     },
     {
       "id": "before",
       "kind": "print",
       "value": {
-        "ref": "guthaben"
-      },
-      "note": "Die Ausgabe liest den aktuellen Wert von guthaben: 12. Der Variablenwert bleibt unverändert."
+        "ref": "helligkeit"
+      }
     },
     {
       "id": "add",
       "kind": "add",
-      "name": "guthaben",
-      "value": {
-        "ref": "einzahlung"
-      },
-      "note": "Rechts wird {before:guthaben} + {einzahlung} = {guthaben} berechnet. Dieses Ergebnis ersetzt den bisherigen Wert von guthaben."
+      "name": "helligkeit",
+      "value": 15
     },
     {
       "id": "output",
       "kind": "print",
       "value": {
-        "ref": "guthaben"
-      },
-      "note": "Der aktuelle Wert von guthaben, also {guthaben}, wird ausgegeben."
+        "ref": "helligkeit"
+      }
     }
   ]
 }</script>
 </div>
-  <p>Die erste Ausgabe bleibt <code>12</code>, obwohl das Guthaben später verändert wird. Eine bereits erfolgte Ausgabe wird nicht nachträglich aktualisiert.</p>
-  <h3>Datentypen und einfache Ausdrücke</h3>
-  <p>Der Datentyp legt fest, welche Werte eine Variable speichern kann. Für unsere Rechnungen genügen ganze Zahlen. Diese weiteren Typen begegnen dir ebenfalls häufig:</p>
-  <div class="table-scroll program-reference" role="region" aria-label="Datentypen in Java" tabindex="0"><table><thead><tr><th scope="col">Typ</th><th scope="col">Werte</th><th scope="col">Beispiel</th></tr></thead><tbody>
-    <tr><td><code>int</code></td><td>Ganze Zahlen</td><td><code>int wochen = 4;</code></td></tr>
-    <tr><td><code>double</code></td><td>Gleitkommazahlen</td><td><code>double betrag = 3.5;</code></td></tr>
-    <tr><td><code>boolean</code></td><td>Wahrheitswerte: <code>true</code> oder <code>false</code></td><td><code>boolean zielErreicht = false;</code></td></tr>
-    <tr><td><code>String</code></td><td>Zeichenketten, also Text</td><td><code>String name = "Alice";</code></td></tr>
+    <div id="variablen">
+      <p>Eine <strong>Sequenz</strong> führt Anweisungen nacheinander aus. Eine <strong>Variable</strong> speichert einen Wert; sie hat einen Namen und einen Datentyp.</p>
+      <ul class="program-points">
+        <li><strong>Deklaration:</strong> Namen und Datentyp festlegen.</li>
+        <li><strong>Initialisierung:</strong> den Anfangswert zuweisen.</li>
+        <li><strong>Zuweisung:</strong> einen Wert in der Variable speichern; ein bisheriger Wert wird ersetzt.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="table-scroll program-reference" role="region" aria-label="Datentypen in Java" tabindex="0"><table><thead><tr><th scope="col">Datentyp</th><th scope="col">Werte</th><th scope="col">Beispiel</th></tr></thead><tbody>
+    <tr><td><code data-java>int</code></td><td>Ganze Zahlen</td><td><code data-java>int helligkeit = 20;</code></td></tr>
+    <tr><td><code data-java>double</code></td><td>Gleitkommazahlen</td><td><code data-java>double dauer = 0.5;</code></td></tr>
+    <tr><td><code data-java>boolean</code></td><td><code data-java>true</code> oder <code data-java>false</code></td><td><code data-java>boolean lichtAn = true;</code></td></tr>
+    <tr><td><code data-java>String</code></td><td>Zeichenketten</td><td><code data-java>String farbe = "Violett";</code></td></tr>
   </tbody></table></div>
-  <p>Bei Dezimalzahlen steht im Code ein Punkt, etwa <code>3.5</code>.</p>
-  <p>In Ausdrücken kannst du mit <code>+</code>, <code>-</code>, <code>*</code> und <code>/</code> rechnen. Punktrechnung geht vor Strichrechnung; Klammern legen eine andere Reihenfolge fest. Bei einer Division zweier ganzer Zahlen wird der Nachkommateil weggelassen: <code>7 / 2</code> ergibt <code>3</code>.</p>
 </section>
 
 <section id="verzweigungen" class="lesson-section" aria-labelledby="verzweigungen-titel">
-  <p class="task-label">03 · Verzweigungen</p>
-  <h2 id="verzweigungen-titel">Entscheidungen treffen</h2>
-  <p>Bisher wurden alle Anweisungen der Reihe nach ausgeführt. Jetzt soll eine Nachricht davon abhängen, ob Alice ihr Sparziel erreicht hat. Dazu brauchen wir eine <strong>Bedingung</strong>. Ihr Ergebnis ist entweder <code>true</code> (wahr) oder <code>false</code> (falsch).</p>
-  <figure class="program-example"><figcaption>Ist das Guthaben mindestens so groß wie das Sparziel?</figcaption><pre><code>guthaben &gt;= sparziel</code></pre></figure>
-  <p>Bei einem Guthaben von <code>12</code> und einem Sparziel von <code>24</code> ist dieser Vergleich falsch. Bei <code>24</code> oder mehr ist er wahr. Die Vergleichszeichen kannst du so lesen:</p>
-  <div class="table-scroll program-reference" role="region" aria-label="Vergleichsoperatoren" tabindex="0"><table><thead><tr><th scope="col">Operator</th><th scope="col">Bedeutung</th><th scope="col">Beispiel mit Ergebnis</th></tr></thead><tbody>
-    <tr><td><code>==</code></td><td>gleich</td><td><code>12 == 24</code> → <code>false</code></td></tr>
-    <tr><td><code>!=</code></td><td>ungleich</td><td><code>12 != 24</code> → <code>true</code></td></tr>
-    <tr><td><code>&lt;</code></td><td>kleiner</td><td><code>12 &lt; 24</code> → <code>true</code></td></tr>
-    <tr><td><code>&lt;=</code></td><td>kleiner oder gleich</td><td><code>24 &lt;= 24</code> → <code>true</code></td></tr>
-    <tr><td><code>&gt;</code></td><td>größer</td><td><code>24 &gt; 24</code> → <code>false</code></td></tr>
-    <tr><td><code>&gt;=</code></td><td>größer oder gleich</td><td><code>24 &gt;= 24</code> → <code>true</code></td></tr>
-  </tbody></table></div>
-  <p class="callout"><code>guthaben = 24;</code> <strong>weist</strong> der Variable den Wert 24 zu. <code>guthaben == 24</code> <strong>vergleicht</strong> ihren aktuellen Wert mit 24. Für Zahlen sind <code>=</code> und <code>==</code> nicht austauschbar.</p>
-  <p>Ein <strong>Struktogramm</strong> stellt den Aufbau eines Ablaufs mit zusammenhängenden Blöcken dar. Die Anordnung der Blöcke macht sichtbar, welche Anweisungen zu einer Verzweigung oder Schleife gehören. Die Beschriftungen beschreiben den Ablauf; sie müssen nicht wörtlich dem Java-Code entsprechen. In den folgenden Beispielen wird der gerade ausgeführte Schritt gleichzeitig im Code und im Struktogramm hervorgehoben.</p>
-  <h3>Einseitige Verzweigung: <code>if</code></h3>
-  <p>Bei einer <strong>einseitigen Verzweigung</strong> wird ein Anweisungsblock nur dann ausgeführt, wenn die Bedingung wahr ist. Hinter <code>if</code> steht die Bedingung in runden Klammern. Die geschweiften Klammern <code>{ }</code> umfassen den zugehörigen <strong>Block</strong>. Seine Anweisungen werden zur besseren Lesbarkeit eingerückt.</p>
-  <p>Ist die Bedingung falsch, wird der Block übersprungen. Danach geht es in beiden Fällen hinter der Verzweigung weiter. Im Struktogramm steht oben die Bedingung; darunter siehst du die beiden möglichen Wege. Bei der einseitigen Verzweigung enthält der falsche Zweig keine Anweisung.</p>
+  <p class="task-label">02 · Entscheidungen</p>
+  <h2 id="verzweigungen-titel">Bedingte Anweisungen</h2>
+  <p>Eine <strong>Bedingung</strong> ist wahr (<code data-java>true</code>) oder falsch (<code data-java>false</code>). Damit entscheidet das Programm, welche Anweisungen es ausführt.</p>
+  <div class="program-operators">
+    <table><caption>Vergleichsoperatoren</caption><thead><tr><th scope="col">Operator</th><th scope="col">Bedeutung</th></tr></thead><tbody>
+      <tr><th scope="row"><code>==</code></th><td>gleich</td></tr>
+      <tr><th scope="row"><code>!=</code></th><td>ungleich</td></tr>
+      <tr><th scope="row"><code>&lt;</code></th><td>kleiner</td></tr>
+      <tr><th scope="row"><code>&lt;=</code></th><td>kleiner oder gleich</td></tr>
+      <tr><th scope="row"><code>&gt;</code></th><td>größer</td></tr>
+      <tr><th scope="row"><code>&gt;=</code></th><td>größer oder gleich</td></tr>
+    </tbody></table>
+    <table><caption>Logische Operatoren</caption><thead><tr><th scope="col">Operator</th><th scope="col">Bedeutung</th></tr></thead><tbody>
+      <tr><th scope="row"><code>&amp;&amp;</code></th><td>UND: beide Bedingungen sind wahr</td></tr>
+      <tr><th scope="row"><code>||</code></th><td>ODER: mindestens eine Bedingung ist wahr</td></tr>
+      <tr><th scope="row"><code>!</code></th><td>NICHT: kehrt den Wahrheitswert um</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Einseitig bedingte Anweisung</h3>
+  <p>Ist die Bedingung wahr, läuft der <code>if</code>-Block. Sonst wird er übersprungen. Hinter dem Block geht es in beiden Fällen weiter.</p>
   <div class="program-trace" id="ablauf-if" data-program-trace>
-  <div class="trace-heading"><h4>Eine Ausgabe bei erreichtem Ziel</h4><label class="trace-choice" data-trace-choice hidden>Startguthaben <select aria-label="Startguthaben: Eine Ausgabe bei erreichtem Ziel"></select></label></div>
+  <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Einseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="start">int guthaben = <span data-trace-start>12</span>;</span><span class="trace-line" data-trace-id="goal">int sparziel = 24;</span><span class="trace-line" data-trace-id="check">if (guthaben &gt;= sparziel) {</span><span class="trace-line" data-trace-id="yes">    System.out.println(&quot;Ziel erreicht.&quot;);</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(guthaben);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Eine Ausgabe bei erreichtem Ziel"><div class="ns-statement" data-trace-id="start"><code>guthaben = <span data-trace-start>12</span></code></div><div class="ns-statement" data-trace-id="goal"><code>sparziel = 24</code></div><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>guthaben &gt;= sparziel</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Ziel erreicht.“ ausgeben</div><div class="ns-statement ns-empty">keine Anweisung</div></div></div><div class="ns-statement" data-trace-id="output">guthaben ausgeben</div></div></figure>
+    <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    System.out.println("Spot an!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println("Fertig.");</span></code></pre></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 
   <script type="application/json" data-trace-program>{
   "variables": [
-    "guthaben",
-    "sparziel"
+    "helligkeit"
   ],
   "starts": [
     {
-      "value": 12,
-      "label": "12 € · Ziel noch nicht erreicht"
+      "value": 20,
+      "label": "20 %"
     },
     {
-      "value": 24,
-      "label": "24 € · Ziel genau erreicht"
+      "value": 80,
+      "label": "80 %"
     },
     {
-      "value": 27,
-      "label": "27 € · Ziel überschritten"
+      "value": 90,
+      "label": "90 %"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "guthaben",
+      "name": "helligkeit",
       "value": {
         "start": true
-      },
-      "note": "Die Variable guthaben wird mit dem Anfangswert {guthaben} angelegt."
-    },
-    {
-      "id": "goal",
-      "kind": "set",
-      "name": "sparziel",
-      "value": 24,
-      "note": "Die Variable sparziel erhält den Wert 24."
+      }
     },
     {
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "guthaben"
+        "ref": "helligkeit"
       },
       "operator": ">=",
-      "right": {
-        "ref": "sparziel"
-      },
+      "right": 80,
       "yes": "yes",
-      "no": "output",
-      "trueNote": "{guthaben} >= {sparziel} ist true. Als Nächstes wird der if-Block ausgeführt.",
-      "falseNote": "{guthaben} >= {sparziel} ist false. Der if-Block wird übersprungen; es geht hinter der Verzweigung weiter."
+      "no": "output"
     },
     {
       "id": "yes",
       "kind": "print",
-      "value": "Ziel erreicht.",
-      "next": "output",
-      "note": "Die Ausgabe im if-Block erscheint. Danach geht es hinter der Verzweigung weiter."
+      "value": "Spot an!",
+      "next": "output"
     },
     {
       "id": "output",
       "kind": "print",
-      "value": {
-        "ref": "guthaben"
-      },
-      "note": "Der aktuelle Wert von guthaben, also {guthaben}, wird ausgegeben."
+      "value": "Fertig."
     }
   ]
 }</script>
 </div>
-  <p>Die letzte Ausgabe gehört nicht zum <code>if</code>-Block. Sie wird deshalb bei jedem der vorgegebenen Startwerte ausgeführt. Wechsle das Startguthaben, um die beiden Wege zu vergleichen.</p>
-  <h3>Zweiseitige Verzweigung: <code>if</code>–<code>else</code></h3>
-  <p>Soll auch bei einer falschen Bedingung etwas geschehen, ergänzen wir <code>else</code> mit einem zweiten Block. Bei dieser <strong>zweiseitigen Verzweigung</strong> wird genau einer der beiden Blöcke ausgeführt: der <code>if</code>-Block bei einer wahren Bedingung, sonst der <code>else</code>-Block.</p>
+  <h3>Zweiseitig bedingte Anweisung</h3>
+  <p>Bei wahrer Bedingung läuft der <code>if</code>-Block, sonst der <code>else</code>-Block: Es wird <strong>genau einer</strong> ausgeführt.</p>
   <div class="program-trace" id="ablauf-if-else" data-program-trace>
-  <div class="trace-heading"><h4>Zwei mögliche Ausgaben</h4><label class="trace-choice" data-trace-choice hidden>Startguthaben <select aria-label="Startguthaben: Zwei mögliche Ausgaben"></select></label></div>
+  <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Zweiseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="start">int guthaben = <span data-trace-start>12</span>;</span><span class="trace-line" data-trace-id="goal">int sparziel = 24;</span><span class="trace-line" data-trace-id="check">if (guthaben &gt;= sparziel) {</span><span class="trace-line" data-trace-id="yes">    System.out.println(&quot;Ziel erreicht.&quot;);</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    System.out.println(&quot;Noch sparen.&quot;);</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(guthaben);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zwei mögliche Ausgaben"><div class="ns-statement" data-trace-id="start"><code>guthaben = <span data-trace-start>12</span></code></div><div class="ns-statement" data-trace-id="goal"><code>sparziel = 24</code></div><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>guthaben &gt;= sparziel</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Ziel erreicht.“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Noch sparen.“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">guthaben ausgeben</div></div></figure>
+    <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    System.out.println("Spot an!");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    System.out.println("Mehr Licht!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println("Fertig.");</span></code></pre></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 
   <script type="application/json" data-trace-program>{
   "variables": [
-    "guthaben",
-    "sparziel"
+    "helligkeit"
   ],
   "starts": [
     {
-      "value": 12,
-      "label": "12 € · Ziel noch nicht erreicht"
+      "value": 20,
+      "label": "20 %"
     },
     {
-      "value": 24,
-      "label": "24 € · Ziel genau erreicht"
+      "value": 80,
+      "label": "80 %"
     },
     {
-      "value": 27,
-      "label": "27 € · Ziel überschritten"
+      "value": 90,
+      "label": "90 %"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "guthaben",
+      "name": "helligkeit",
       "value": {
         "start": true
-      },
-      "note": "Die Variable guthaben wird mit dem Anfangswert {guthaben} angelegt."
-    },
-    {
-      "id": "goal",
-      "kind": "set",
-      "name": "sparziel",
-      "value": 24,
-      "note": "Die Variable sparziel erhält den Wert 24."
+      }
     },
     {
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "guthaben"
+        "ref": "helligkeit"
       },
       "operator": ">=",
-      "right": {
-        "ref": "sparziel"
-      },
+      "right": 80,
       "yes": "yes",
-      "no": "no",
-      "trueNote": "{guthaben} >= {sparziel} ist true. Als Nächstes wird der if-Block ausgeführt.",
-      "falseNote": "{guthaben} >= {sparziel} ist false. Als Nächstes wird der else-Block ausgeführt."
+      "no": "no"
     },
     {
       "id": "yes",
       "kind": "print",
-      "value": "Ziel erreicht.",
-      "next": "output",
-      "note": "Die Ausgabe im if-Block erscheint. Der else-Block wird übersprungen."
+      "value": "Spot an!",
+      "next": "output"
     },
     {
       "id": "no",
       "kind": "print",
-      "value": "Noch sparen.",
-      "note": "Die Ausgabe im else-Block erscheint. Der if-Block wurde nicht ausgeführt."
+      "value": "Mehr Licht!"
     },
     {
       "id": "output",
       "kind": "print",
-      "value": {
-        "ref": "guthaben"
-      },
-      "note": "Der aktuelle Wert von guthaben, also {guthaben}, wird ausgegeben."
+      "value": "Fertig."
     }
   ]
 }</script>
 </div>
-  <p>Im Struktogramm stehen die Alternativen nebeneinander. Sie werden nicht nacheinander ausgeführt. Nach dem gewählten Zweig folgt wieder der gemeinsame Ablauf.</p>
-  <h3>Bedingungen verknüpfen</h3>
-  <p>Mit logischen Operatoren kannst du Bedingungen miteinander verbinden oder verneinen:</p>
-  <div class="table-scroll program-reference" role="region" aria-label="Logische Operatoren in Java" tabindex="0"><table><thead><tr><th scope="col">Operator</th><th scope="col">Bedeutung</th><th scope="col">Beispiel</th></tr></thead><tbody>
-    <tr><td><code>&amp;&amp;</code></td><td>UND: Beide Bedingungen müssen wahr sein.</td><td><code>guthaben &gt;= sparziel &amp;&amp; sparziel &gt; 0</code></td></tr>
-    <tr><td><code>||</code></td><td>ODER: Mindestens eine Bedingung muss wahr sein; beide dürfen wahr sein.</td><td><code>guthaben == 0 || guthaben &gt;= sparziel</code></td></tr>
-    <tr><td><code>!</code></td><td>NICHT: Kehrt den Wahrheitswert um.</td><td><code>!(guthaben &gt;= sparziel)</code></td></tr>
-  </tbody></table></div>
-  <p>Bei <code>guthaben = 12</code> und <code>sparziel = 24</code> ist <code>guthaben &gt;= sparziel</code> falsch. Die Verneinung <code>!(guthaben &gt;= sparziel)</code> ist deshalb wahr. Du könntest hier auch <code>guthaben &lt; sparziel</code> schreiben.</p>
 </section>
 
 <section id="while" class="lesson-section" aria-labelledby="while-titel">
-  <p class="task-label">04 · Bedingte Wiederholung</p>
-  <h2 id="while-titel">Bedingt wiederholen</h2>
-  <p>Alice zahlt jede Woche 3 Euro ein, bis sie mindestens 24 Euro hat. Wir könnten dieselbe Zuweisung mehrfach untereinander schreiben. Eine <strong>Schleife</strong> beschreibt diese Wiederholung kompakter.</p>
-  <p>Eine <code>while</code>-Schleife wiederholt ihren <strong>Schleifenrumpf</strong>, solange ihre Bedingung wahr ist. Die Bedingung steht in runden Klammern; der Rumpf ist der Block in geschweiften Klammern. Der Ablauf ist:</p>
-  <ol>
-    <li>Die Bedingung wird geprüft.</li>
-    <li>Ist sie wahr, werden die Anweisungen im Rumpf ausgeführt. Danach wird wieder die Bedingung geprüft.</li>
-    <li>Ist sie falsch, endet die Schleife. Das Programm setzt hinter dem Schleifenblock fort.</li>
-  </ol>
-  <p>Im Struktogramm bilden der Kopf und der linke Rand einen zusammenhängenden Schleifenrahmen. Der Rumpf liegt eingerückt darin. Die Bedingung steht über dem Rumpf, weil sie vor jedem Durchlauf geprüft wird. Die Ausgabe unterhalb des Rahmens gehört nicht mehr zur Schleife.</p>
+  <p class="task-label">03 · while</p>
+  <h2 id="while-titel">Bedingte Wiederholung</h2>
+  <p>Die <code>while</code>-Schleife prüft die Bedingung <strong>vor jedem Durchlauf</strong>. Solange sie wahr ist, wird der <strong>Schleifenrumpf</strong> ausgeführt. Hier erhöhen wir die Helligkeit, bis sie mindestens 80 Prozent beträgt.</p>
   <div class="program-trace" id="ablauf-while" data-program-trace>
-  <div class="trace-heading"><h4>Sparen bis zum Ziel</h4><label class="trace-choice" data-trace-choice hidden>Startguthaben <select aria-label="Startguthaben: Sparen bis zum Ziel"></select></label></div>
+  <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Bedingte Wiederholung"></select></label>
   <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="start">int guthaben = <span data-trace-start>12</span>;</span><span class="trace-line" data-trace-id="goal">int sparziel = 24;</span><span class="trace-line" data-trace-id="check">while (guthaben &lt; sparziel) {</span><span class="trace-line" data-trace-id="add">    guthaben = guthaben + 3;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(guthaben);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Sparen bis zum Ziel"><div class="ns-statement" data-trace-id="start"><code>guthaben = <span data-trace-start>12</span></code></div><div class="ns-statement" data-trace-id="goal"><code>sparziel = 24</code></div><div class="ns-loop"><div class="ns-loop-header" data-trace-id="check">Solange <code>guthaben &lt; sparziel</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add"><code>guthaben = guthaben + 3</code></div></div></div><div class="ns-statement" data-trace-id="output">guthaben ausgeben</div></div></figure>
+    <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">while (helligkeit &lt; 80) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(helligkeit);</span></code></pre></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 
   <script type="application/json" data-trace-program>{
   "variables": [
-    "guthaben",
-    "sparziel"
+    "helligkeit"
   ],
   "starts": [
     {
-      "value": 12,
-      "label": "12 € · Ziel noch nicht erreicht"
+      "value": 20,
+      "label": "20 %"
     },
     {
-      "value": 24,
-      "label": "24 € · Ziel genau erreicht"
+      "value": 80,
+      "label": "80 %"
     },
     {
-      "value": 23,
-      "label": "23 € · noch 1 € bis zum Ziel"
+      "value": 75,
+      "label": "75 %"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "guthaben",
+      "name": "helligkeit",
       "value": {
         "start": true
-      },
-      "note": "Die Variable guthaben wird mit dem Anfangswert {guthaben} angelegt."
-    },
-    {
-      "id": "goal",
-      "kind": "set",
-      "name": "sparziel",
-      "value": 24,
-      "note": "Die Variable sparziel erhält den Wert 24."
+      }
     },
     {
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "guthaben"
+        "ref": "helligkeit"
       },
       "operator": "<",
-      "right": {
-        "ref": "sparziel"
-      },
+      "right": 80,
       "yes": "add",
-      "no": "output",
-      "trueNote": "{guthaben} < {sparziel} ist true. Der Schleifenrumpf wird als Nächstes ausgeführt.",
-      "falseNote": "{guthaben} < {sparziel} ist false. Die Schleife endet; als Nächstes folgt die Ausgabe hinter der Schleife."
+      "no": "output"
     },
     {
       "id": "add",
       "kind": "add",
-      "name": "guthaben",
-      "value": 3,
-      "next": "check",
-      "note": "{before:guthaben} + 3 = {guthaben}. Anschließend wird die Bedingung erneut geprüft."
+      "name": "helligkeit",
+      "value": 15,
+      "next": "check"
     },
     {
       "id": "output",
       "kind": "print",
       "value": {
-        "ref": "guthaben"
-      },
-      "note": "Der aktuelle Wert von guthaben, also {guthaben}, wird ausgegeben."
+        "ref": "helligkeit"
+      }
     }
   ]
 }</script>
 </div>
-  <p>Mit 12 Euro Startguthaben entstehen nach den Einzahlungen die Werte <code>15</code>, <code>18</code>, <code>21</code> und <code>24</code>. Der Rumpf läuft viermal. Die Bedingung wird <strong>fünfmal</strong> geprüft: Vier Prüfungen ergeben <code>true</code>, die letzte ergibt <code>false</code>.</p>
-  <p class="callout">Eine <code>while</code>-Schleife kann <strong>null Durchläufe</strong> haben. Ist Alice schon bei 24 Euro, ist <code>guthaben &lt; sparziel</code> sofort falsch. Es erfolgt keine Einzahlung; nur die Ausgabe hinter der Schleife wird ausgeführt.</p>
-  <p>Beginnt Alice mit 23 Euro, führt eine Einzahlung zu 26 Euro. Das genügt zum Beenden: Die Bedingung prüft, ob sie noch <em>unter</em> dem Ziel liegt. Sie verlangt nicht, dass der Zielwert genau getroffen wird.</p>
-  <h3>Warum muss sich etwas verändern?</h3>
-  <p>Im Beispiel verändert jede Einzahlung die Variable aus der Bedingung. Würde <code>guthaben</code> immer bei 12 bleiben, wäre <code>guthaben &lt; sparziel</code> bei jeder Prüfung wahr. Die Schleife würde nicht enden. Eine solche <strong>Endlosschleife</strong> entsteht beispielsweise, wenn die nötige Änderung im Rumpf vergessen wird.</p>
 </section>
 
 <section id="for" class="lesson-section" aria-labelledby="for-titel">
-  <p class="task-label">05 · Zählwiederholung</p>
-  <h2 id="for-titel">Mit einer Zählvariable wiederholen</h2>
-  <p>Jetzt ändern wir die Vorgabe: Alice zahlt <strong>genau vier Wochen lang</strong> jeweils 3 Euro ein. Wenn die Anzahl der Wiederholungen feststeht, eignet sich häufig eine <code>for</code>-Schleife mit einer Zählvariable.</p>
-  <figure class="program-example"><figcaption>Der Schleifenkopf hat drei Teile, getrennt durch Semikolons.</figcaption><pre><code>for (int woche = 1; woche &lt;= 4; woche++) {
-    guthaben = guthaben + 3;
-}</code></pre></figure>
-  <dl class="concept-list">
-    <div><dt>Initialisierung</dt><dd><code>int woche = 1</code> legt die Zählvariable an. Dieser Teil wird <strong>einmal</strong> vor der ersten Prüfung ausgeführt.</dd></div>
-    <div><dt>Bedingung</dt><dd><code>woche &lt;= 4</code> wird vor jedem Durchlauf geprüft. Ist das Ergebnis falsch, endet die Schleife.</dd></div>
-    <div><dt>Fortschaltung</dt><dd><code>woche++</code> erhöht den Wert um 1. Hier entspricht das <code>woche = woche + 1</code>. Die Fortschaltung erfolgt jeweils <strong>nach dem Rumpf</strong>.</dd></div>
-  </dl>
-  <p>Die Reihenfolge lautet: Initialisierung, Bedingung, Rumpf, Fortschaltung, wieder Bedingung und so weiter. Die Anordnung der Teile im Schleifenkopf ist also keine einmalige Ausführung von links nach rechts.</p>
-  <p>Das Struktogramm zeigt die Zählwiederholung in diesen einzelnen Schritten: Die Initialisierung steht vor dem Schleifenrahmen, die Fortschaltung am Ende des Rumpfs. In der Java-Zeile wird jeweils der gerade ausgeführte Teil des Schleifenkopfs hervorgehoben.</p>
+  <p class="task-label">04 · for</p>
+  <h2 id="for-titel">Zählwiederholung</h2>
+  <p>Mit einer Zählvariable wiederholen wir eine Anweisung eine feste Anzahl von Malen. Hier erhöhen wir die Helligkeit genau viermal:</p>
   <div class="program-trace" id="ablauf-for" data-program-trace>
-  <div class="trace-heading"><h4>Vier Wochen lang sparen</h4></div>
   <div class="trace-views">
-    <figure><figcaption>Java</figcaption><pre class="trace-code"><code><span class="trace-line" data-trace-id="start">int guthaben = 12;</span><span class="trace-line">for (<span data-trace-id="init">int woche = 1</span>; <span data-trace-id="check">woche &lt;= 4</span>; <span data-trace-id="increment">woche++</span>) {</span><span class="trace-line" data-trace-id="add">    guthaben = guthaben + 3;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(guthaben);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Vier Wochen lang sparen"><div class="ns-statement" data-trace-id="start"><code>guthaben = 12</code></div><div class="ns-statement" data-trace-id="init"><code>woche = 1</code></div><div class="ns-loop"><div class="ns-loop-header" data-trace-id="check">Solange <code>woche &lt;= 4</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add"><code>guthaben = guthaben + 3</code></div><div class="ns-statement" data-trace-id="increment"><code>woche = woche + 1</code></div></div></div><div class="ns-statement" data-trace-id="output">guthaben ausgeben</div></div></figure>
+    <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line">for (<span data-trace-id="init">int i = 1</span>; <span data-trace-id="check">i &lt;= 4</span>; <span data-trace-id="increment">i++</span>) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">System.out.println(helligkeit);</span></code></pre></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 
   <script type="application/json" data-trace-program>{
   "variables": [
-    "guthaben",
-    "woche"
+    "helligkeit",
+    "i"
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "guthaben",
-      "value": 12,
-      "note": "Die Variable guthaben wird mit dem Anfangswert {guthaben} angelegt."
+      "name": "helligkeit",
+      "value": 20
     },
     {
       "id": "init",
       "kind": "set",
-      "name": "woche",
-      "value": 1,
-      "note": "Die Initialisierung wird einmal ausgeführt: woche wird angelegt und erhält den Wert 1."
+      "name": "i",
+      "value": 1
     },
     {
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "woche"
+        "ref": "i"
       },
       "operator": "<=",
       "right": 4,
       "yes": "add",
-      "no": "output",
-      "trueNote": "{woche} <= 4 ist true. Als Nächstes folgt die Einzahlung für Woche {woche}.",
-      "falseNote": "{woche} <= 4 ist false. Es gibt keinen fünften Durchlauf; die Schleife endet."
+      "no": "output"
     },
     {
       "id": "add",
       "kind": "add",
-      "name": "guthaben",
-      "value": 3,
-      "note": "Einzahlung in Woche {woche}: {before:guthaben} + 3 = {guthaben}. Danach folgt die Fortschaltung."
+      "name": "helligkeit",
+      "value": 15
     },
     {
       "id": "increment",
       "kind": "add",
-      "name": "woche",
+      "name": "i",
       "value": 1,
-      "next": "check",
-      "note": "woche++ erhöht woche von {before:woche} auf {woche}. Als Nächstes wird wieder die Bedingung geprüft."
+      "next": "check"
     },
     {
       "id": "output",
       "kind": "print",
       "value": {
-        "ref": "guthaben"
+        "ref": "helligkeit"
       },
-      "note": "guthaben hat den Wert {guthaben} und wird ausgegeben. Die im Schleifenkopf deklarierte Variable woche ist außerhalb der for-Schleife nicht mehr verfügbar.",
       "release": [
-        "woche"
+        "i"
       ]
     }
   ]
 }</script>
 </div>
-  <p>Der Rumpf wird mit den Zählwerten <code>1</code>, <code>2</code>, <code>3</code> und <code>4</code> ausgeführt. Nach dem vierten Durchlauf erhöht die Fortschaltung <code>woche</code> auf <code>5</code>. Erst die anschließende Prüfung beendet die Schleife. Das Guthaben beträgt dann <code>24</code>.</p>
-  <p>Die im Schleifenkopf deklarierte Variable <code>woche</code> gilt nur innerhalb der <code>for</code>-Schleife. Hinter der Schleife ist sie nicht mehr verfügbar. Das vorher deklarierte <code>guthaben</code> können wir weiterhin verwenden.</p>
-  <h3>Zusammenhang mit <code>while</code></h3>
-  <p>Auch mit einer <code>while</code>-Schleife kannst du zählen. Für unser Beispiel erhältst du dieselben Einzahlungen, wenn du die drei Teile ausdrücklich an die passenden Stellen schreibst:</p>
-  <figure class="program-example"><pre><code>int guthaben = 12;
-int woche = 1;
-while (woche &lt;= 4) {
-    guthaben = guthaben + 3;
-    woche++;
-}
-System.out.println(guthaben);</code></pre></figure>
-  <p>In dieser Variante wird <code>woche</code> vor der Schleife deklariert und bleibt daher auch hinter ihr verfügbar. Bei der gezeigten <code>for</code>-Schleife gehört die Deklaration dagegen zum Schleifenkopf.</p>
-  <div class="table-scroll program-reference" role="region" aria-label="Die beiden Wiederholungen im Vergleich" tabindex="0"><table><thead><tr><th scope="col">Vorgabe</th><th scope="col">Passende Form im Beispiel</th><th scope="col">Was beendet die Wiederholung?</th></tr></thead><tbody>
-    <tr><td>Sparen, solange das Ziel noch nicht erreicht ist.</td><td><code>while</code></td><td>Das Guthaben ist mindestens so groß wie das Sparziel.</td></tr>
-    <tr><td>Vier Wochen lang sparen.</td><td><code>for</code> mit Zählvariable</td><td>Die Zählvariable überschreitet den letzten vorgesehenen Wert.</td></tr>
-  </tbody></table></div>
-  <p>Beide Schleifen prüfen eine Bedingung. Die Zählwiederholung ist ein häufiger Einsatzfall von <code>for</code>; das Zählen ist nicht ausschließlich mit <code>for</code> möglich.</p>
-  <p class="program-conclusion">Variablen halten die aktuellen Werte fest. Eine Sequenz führt Anweisungen nacheinander aus. Eine Verzweigung wählt abhängig von einer Bedingung einen Weg. Eine Schleife wiederholt Anweisungen, solange ihre Bedingung erfüllt ist.</p>
+  <dl class="program-for-parts">
+    <div><dt><code data-java>int i = 1</code></dt><dd>einmal zu Beginn</dd></div>
+    <div><dt><code data-java>i &lt;= 4</code></dt><dd>vor jedem Durchlauf prüfen</dd></div>
+    <div><dt><code data-java>i++</code></dt><dd>nach jedem Durchlauf um 1 erhöhen</dd></div>
+  </dl>
 </section>
 
         <footer class="page-footer">

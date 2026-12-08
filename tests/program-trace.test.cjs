@@ -10,7 +10,7 @@ const examples = [...source.matchAll(/<div class="program-trace" id="([^"]+)"[\s
 const program = (id) => examples.find((example) => example.id === `ablauf-${id}`).program;
 
 test('Alle festen Beispiele besitzen endliche Abläufe und unabhängige Zustände', () => {
-  assert.equal(examples.length, 6);
+  assert.equal(examples.length, 5);
   for (const { program: example } of examples) {
     for (const start of example.starts || [{ value: undefined }]) {
       const trace = createTrace(example, start.value);
@@ -20,7 +20,6 @@ test('Alle festen Beispiele besitzen endliche Abläufe und unabhängige Zuständ
       for (let i = 1; i < trace.length; i++) {
         assert.notEqual(trace[i].values, trace[i - 1].values);
         assert.notEqual(trace[i].output, trace[i - 1].output);
-        assert.ok(trace[i].note && !trace[i].note.includes('undefined'));
       }
     }
   }
@@ -28,18 +27,18 @@ test('Alle festen Beispiele besitzen endliche Abläufe und unabhängige Zuständ
 
 test('Zuweisungen ändern weder frühere Zustände noch bereits erfolgte Ausgaben', () => {
   const trace = createTrace(program('variablen'));
-  assert.deepEqual(trace.at(-1).values, { guthaben: 15, einzahlung: 3 });
-  assert.deepEqual(trace.at(-1).output, ['12', '15']);
-  assert.equal(trace.find((state) => state.id === 'before').values.guthaben, 12);
-  assert.deepEqual(trace.find((state) => state.id === 'before').output, ['12']);
+  assert.deepEqual(trace.at(-1).values, { helligkeit: 35 });
+  assert.deepEqual(trace.at(-1).output, ['20', '35']);
+  assert.equal(trace.find((state) => state.id === 'before').values.helligkeit, 20);
+  assert.deepEqual(trace.find((state) => state.id === 'before').output, ['20']);
 });
 
-test('Verzweigungen wählen genau einen Weg; bei if darf er leer sein', () => {
-  for (const start of [12, 24, 27]) {
+test('Bedingte Anweisungen wählen einen Weg; hinter dem Block geht es weiter', () => {
+  for (const start of [20, 80, 90]) {
     const one = createTrace(program('if'), start);
     const two = createTrace(program('if-else'), start);
-    assert.deepEqual(one.at(-1).output, start >= 24 ? ['Ziel erreicht.', String(start)] : [String(start)]);
-    assert.deepEqual(two.at(-1).output, [start >= 24 ? 'Ziel erreicht.' : 'Noch sparen.', String(start)]);
+    assert.deepEqual(one.at(-1).output, start >= 80 ? ['Spot an!', 'Fertig.'] : ['Fertig.']);
+    assert.deepEqual(two.at(-1).output, [start >= 80 ? 'Spot an!' : 'Mehr Licht!', 'Fertig.']);
     assert.equal(two.filter((state) => state.id === 'yes' || state.id === 'no').length, 1);
     assert.equal(one.at(-1).id, 'output');
     assert.equal(two.at(-1).id, 'output');
@@ -47,7 +46,7 @@ test('Verzweigungen wählen genau einen Weg; bei if darf er leer sein', () => {
 });
 
 test('while prüft vor jedem Durchlauf und zeigt auch null Durchläufe und Überschreiten', () => {
-  for (const [start, count, final] of [[12, 4, 24], [24, 0, 24], [23, 1, 26]]) {
+  for (const [start, count, final] of [[20, 4, 80], [80, 0, 80], [75, 1, 90]]) {
     const trace = createTrace(program('while'), start);
     assert.equal(trace.filter((state) => state.id === 'add').length, count);
     assert.equal(trace.filter((state) => state.id === 'check').length, count + 1);
@@ -59,11 +58,11 @@ test('while prüft vor jedem Durchlauf und zeigt auch null Durchläufe und Über
 test('for führt die Initialisierung einmal und die Fortschaltung nach dem Rumpf aus', () => {
   const trace = createTrace(program('for'));
   assert.equal(trace.filter((state) => state.id === 'init').length, 1);
-  assert.deepEqual(trace.filter((state) => state.id === 'add').map((state) => state.values.woche), [1, 2, 3, 4]);
-  assert.deepEqual(trace.filter((state) => state.id === 'increment').map((state) => state.values.woche), [2, 3, 4, 5]);
+  assert.deepEqual(trace.filter((state) => state.id === 'add').map((state) => state.values.i), [1, 2, 3, 4]);
+  assert.deepEqual(trace.filter((state) => state.id === 'increment').map((state) => state.values.i), [2, 3, 4, 5]);
   const lastCheck = trace.filter((state) => state.id === 'check').at(-1);
-  assert.equal(lastCheck.values.woche, 5);
+  assert.equal(lastCheck.values.i, 5);
   assert.equal(lastCheck.result, false);
-  assert.deepEqual(trace.at(-1).values, { guthaben: 24 });
-  assert.deepEqual(trace.at(-1).output, ['24']);
+  assert.deepEqual(trace.at(-1).values, { helligkeit: 80 });
+  assert.deepEqual(trace.at(-1).output, ['80']);
 });

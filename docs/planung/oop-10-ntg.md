@@ -68,11 +68,20 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-Die bestätigte Theoriegliederung und die Einzelplanung für die erste Einheit stehen in der [Einheitenplanung: Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md). Ein erster Website-Entwurf mit festen Codebeispielen und synchronisierten Struktogrammen ist zur Durchsicht erstellt. Die Theorie bleibt eine eigenständig verständliche Referenz außerhalb des regulären Arbeitswegs im geführten Unterricht.
+Die Theoriebereiche beider Wiederholungsblöcke sind bestätigt. Ihre Gliederung und Einzelplanung stehen in den [Einheitenplanungen zu Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) sowie [Klassen und Objekten](oop-wiederholung-klassen-objekte.md). Als Nächstes den bereits angelegten Unterrichtsentwurf des ersten Blocks gemeinsam sichten. Die Theorie bleibt eine eigenständig verständliche Referenz außerhalb des regulären Arbeitswegs im geführten Unterricht.
+
+## Angelegte Seitenstruktur
+
+Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitzen die Ansichten Unterricht und Theorie sowie die Druckaktion Sicherung. Die Zuordnung erfolgt mit den vorhandenen Feldern `theory` und `lesson`; eine Generatoränderung war dafür nicht erforderlich.
+
+- **Variablen und Kontrollstrukturen:** Theorie als Grundlage bestätigt; erster Unterrichtsentwurf mit sechs regulären und zwei Zusatzaufgaben sowie prototypischer Online-IDE-Einbettung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen.html`. Sicherung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen/sicherung.html` weiterhin inhaltlich leer. Der Unterrichtsentwurf steht als Nächstes zur gemeinsamen Durchsicht an. Grenzen und offene Prüfungen der IDE-Einbettung stehen in der Einheitenplanung.
+- **Klassen und Objekte:** Theorie unter `content/informatik/10/theorie/klassen-objekte.html` ohne Änderungswünsche bestätigt; Unterricht und Sicherung bleiben inhaltlich leer, unter `content/informatik/10/programmierung/klassen-objekte.html` und `content/informatik/10/programmierung/klassen-objekte/sicherung.html`.
+
+Die Sicherungen enthalten nur den A4-Rahmen mit Titel, Kopf- und Fußzeile. Präsentationen sind noch nicht angelegt.
 
 ## Noch offene Planungsentscheidungen
 
-- Konkrete Beispiele, Lernziele und Aufgaben der beiden beschlossenen Wiederholungseinheiten.
+- Lernziele, Unterrichtsverlauf und Aufgaben der beiden Wiederholungseinheiten auf Grundlage der bestätigten Theorie abstimmen.
 - Der genaue Mindestumfang des Lerntrainers. Ein möglicher Kern ist: Frage anzeigen, Antwort aufdecken und den eigenen Wissensstand einschätzen. Kartenverwaltung und weitere Funktionen sind noch festzulegen.
 - Sinnvolle Anlässe für die neuen OOP-Inhalte. Insbesondere Vererbung und Polymorphismus ergeben sich nicht automatisch aus einer einfachen Vorderseite-Rückseite-Kartei. Unterschiedliche Fragetypen oder ein ergänzendes unabhängiges Beispiel erst didaktisch prüfen.
 - Konkrete IDE-Einbettung, Zugriff auf Quelltexte und Ausgaben sowie Speichern, Export und Import eigener Bearbeitungen.
