@@ -1,0 +1,75 @@
+name: Website prüfen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Prüfen und bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Quellcode laden
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Go einrichten
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - name: Node.js für die Tests einrichten
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - name: Go prüfen
+        run: |
+          go test ./...
+          go vet ./...
+
+      - name: Website erzeugen
+        run: go run ./cmd/build
+
+      - name: Lernwerkzeuge prüfen
+        run: node --test tests/*.test.cjs
+
+      - name: Website für Pages bereitstellen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+
+  deploy:
+    name: Auf GitHub Pages veröffentlichen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pages konfigurieren
+        uses: actions/configure-pages@v5
+
+      - name: Website veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

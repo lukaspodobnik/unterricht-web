@@ -17,6 +17,12 @@ Der erste Befehl erzeugt die Website. Der zweite startet den vom Nutzer geschrie
 
 **Alle HTML-Seiten unter `web/` sind jetzt generierte Ausgabe.** Die frühere Ausnahme für die Designvorschau ist aufgehoben; ein Build erhält den bestätigten Theorieteil und die Unterrichts- und Sicherungsvorschau. Inhalte unter `content/` ändern, gemeinsame Seitenhüllen unter `templates/`.
 
+## Veröffentlichung
+
+GitHub Pages veröffentlicht die Website unter <https://lukaspodobnik.github.io/unterricht-web/>. Jeder Push nach `main` startet die automatischen Prüfungen und den Build; nur bei Erfolg wird die neue Website veröffentlicht. Pull Requests werden geprüft, aber nicht veröffentlicht. Der Workflow lädt ausschließlich `web/` als Website hoch.
+
+Materialien können parallel in eigenen Worktrees entstehen. Sie gehen erst nach dem Zusammenführen in `main` und einem Push online. Einrichtung, Prüfungen und erneute Veröffentlichung sind unter [Veröffentlichung auf GitHub Pages](docs/veroeffentlichung.md) beschrieben.
+
 ## Aktueller Stand
 
 Der Generator erzeugt 17 HTML-Seiten sowie eine SQLite-Datei und die erwarteten SQL-Ergebnisse zur Prüfung: eine Startseite, elf Kursübersichten, eine Theorieübersicht, eine Unterrichtsseite, ein Theoriekapitel, eine Sicherung und eine Präsentation. Die sieben Jahrgangsstufen mit ihren Kursvarianten sind bereits sichtbar; außer Informatik 9 enthalten die Kurse bislang nur Lernbereiche. Kursübersichten zeigen die offiziellen Lernbereichstitel ohne zusätzliche Beschreibungen; die Themenvorschau steht auf der Startseite. Lehrplanlinks bleiben als interne Referenz im Kurskatalog. Startseite, Übersichten und Inhaltsseiten verwenden dieselbe Inhaltsbreite; die Kurs- und Einheitenauswahl ist kompakt gestaltet.
