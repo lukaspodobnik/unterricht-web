@@ -29,14 +29,14 @@ func TestNewLessonsAppearInTheirAreaAndOrder(t *testing.T) {
 		`id="programmierung"`,
 	})
 	// Eine Änderung an genau einer Quelle aktualisiert auch den Überblick.
-	replaceTestText(t, root, lessonSource, "title: Einführung in Datenbanken", "title: Neuer Titel")
+	replaceTestText(t, root, lessonSource, "title: Grundlagen von Datenbanken", "title: Neuer Titel")
 	replaceTestText(t, root, lessonSource, "summary: Grundbegriffe, Tabellen und eine erste SQL-Abfrage.", "summary: Neue Zusammenfassung.")
 	if _, err := Build(root); err != nil {
 		t.Fatal(err)
 	}
 	for _, file := range []string{lessonOutput, "web/informatik/09/index.html"} {
 		output := readTestFile(t, root, file)
-		if !strings.Contains(output, "Neuer Titel") || strings.Contains(output, "Einführung in Datenbanken") {
+		if !strings.Contains(output, "Neuer Titel") || strings.Contains(output, "Grundlagen von Datenbanken") {
 			t.Errorf("Titeländerung fehlt in %s", file)
 		}
 	}

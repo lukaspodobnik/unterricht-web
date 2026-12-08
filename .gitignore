@@ -5,6 +5,9 @@
 /dist/
 /bin/
 
+# Lokale PDF-Vorschauen
+/output/pdf/
+
 # Lokale Konfiguration mit möglichen Zugangsdaten
 .env
 .env.*

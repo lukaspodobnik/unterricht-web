@@ -8,6 +8,12 @@
 .view-navigation a:hover { color: var(--accent-hover); }
 .view-navigation a[aria-current="page"] { border-color: var(--accent); color: var(--accent-hover); font-weight: 650; }
 .view-navigation .summary-link { margin-left: auto; }
+.view-navigation button.summary-link { padding: .8rem 0; border: 0; border-radius: 0; background: transparent; color: var(--accent-hover); font-size: .9375rem; font-weight: 550; }
+.view-navigation button.summary-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+.view-navigation button.summary-link:disabled { opacity: .5; }
+.view-navigation button.summary-link svg { vertical-align: -.15em; margin-left: .3rem; }
+.print-feedback { margin-top: 1rem; color: #854627; font-size: .9375rem; }
+.summary-print-frame { position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; }
 .preview-page .lesson-section:first-of-type, .preview-page .catalog-section:first-of-type { border-top: 0; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .section-heading h2 { margin: 0; }

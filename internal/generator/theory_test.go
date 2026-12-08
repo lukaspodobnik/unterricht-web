@@ -23,7 +23,7 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 		`href="../../../../css/database-theory.css?v=`,
 		`src="../../../../js/database-theory.js?v=`,
 		`href="../../datenbanken/einfuehrung/"`,
-		`href="../../datenbanken/einfuehrung/sicherung/"`,
+		`data-print-summary="../../datenbanken/einfuehrung/sicherung/"`,
 		`data-page-id="db-grundlagen"`, `data-query-next`, `data-term-table`,
 		`<td>Die Insel hinter dem Nebel</td>`, `240 Büchern`,
 	} {
@@ -47,7 +47,7 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 		}
 	}
 	summary := readTestFile(t, root, summaryOutput)
-	for _, part := range []string{`data-unit-id="db-einfuehrung"`, `href="../"`, `href="../../../theorie/datenbanken/"`, `data-personal-note`} {
+	for _, part := range []string{`data-unit-id="db-einfuehrung"`, `class="print-page"`, `data-print-answer="meaning-select"`, `data-print-task="db-sql-buchtitel"`} {
 		if !strings.Contains(summary, part) {
 			t.Errorf("Sicherung enthält nicht %q", part)
 		}
@@ -76,7 +76,7 @@ func TestTheoryReferencesSurviveMovingChapter(t *testing.T) {
 	if _, err := Build(root); err != nil {
 		t.Fatal(err)
 	}
-	for _, file := range []string{lessonOutput, summaryOutput} {
+	for _, file := range []string{lessonOutput} {
 		output := readTestFile(t, root, file)
 		if strings.Contains(output, "theorie/datenbanken/") || !strings.Contains(output, "theorie/sql/") {
 			t.Errorf("ID-Verweis in %s wurde nicht aktualisiert", file)
@@ -105,7 +105,7 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 		t.Fatal(err)
 	}
 	output := readTestFile(t, root, theoryOutput)
-	assertInOrder(t, output, []string{`>Unterricht · Einführung in Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
+	assertInOrder(t, output, []string{`>Unterricht · Grundlagen von Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
 	for _, file := range []string{lessonSource, summarySource, presentationSource, "content/informatik/09/datenbanken/uebung.md"} {
 		if err := os.Remove(filepath.Join(root, file)); err != nil {
 			t.Fatal(err)

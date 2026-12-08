@@ -1,25 +1,85 @@
 ---
 id: db-einfuehrung-sicherung
 type: summary
-title: Einführung in Datenbanken
-description: Zusammenfassung zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.
+title: Grundlagen von Datenbanken
+description: Drucksicherung mit einem SQL-Beispiel und ausgewählten Übungen.
 course: informatik-09-ntg
 area: datenbanken
 lesson: db-einfuehrung
-context: Sicherung · Datenbanken
-scripts:
-  - js/lesson-preview.js
-navigation:
-  - {id: system, label: Datenbanksystem}
-  - {id: begriffe, label: Tabellenbegriffe}
-  - {id: abfrage, label: SQL-Abfrage}
+data: bibliothek.json
 ---
 
-<div class="summary-toolbar"><button type="button" data-print hidden>Drucken / als PDF speichern</button><p>Kompakte Zusammenfassung</p></div>
-<section id="system" class="lesson-section"><h2>Datenbanksystem</h2><p>Eine <strong>Datenbank</strong> enthält zusammengehörige, strukturiert gespeicherte Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, die diese Daten verwaltet. Beide bilden zusammen das <strong>Datenbanksystem</strong>.</p></section>
-<section id="begriffe" class="lesson-section"><h2>Tabellenbegriffe</h2><dl class="concept-list"><div><dt>Datensatz</dt><dd>Alle Angaben einer Tabellenzeile, etwa zu einem Buch.</dd></div><div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine Spalte, etwa <code>Titel</code>.</dd></div><div><dt>Attributwert</dt><dd>Ein konkreter Wert, etwa „Abenteuer“ für das Attribut <code>Kategorie</code>.</dd></div></dl></section>
-<section id="abfrage" class="lesson-section"><h2>Eine SQL-Abfrage</h2><figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
-<span class="sql-keyword">FROM</span> Buch
-<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure><p><code>FROM</code> bestimmt die Tabelle, <code>WHERE</code> die Bedingung für die Datensätze und <code>SELECT</code> die Attribute im Ergebnis.</p><div class="table-scroll"><table><caption>Ergebnistabelle zum Beispiel aus der Einheit</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody><tr><td>Die Insel hinter dem Nebel</td></tr><tr><td>Ein Sommer voller Rätsel</td></tr></tbody></table></div><p><strong>Die Ausgangstabelle bleibt unverändert.</strong> Auch das nicht verfügbare Abenteuerbuch erscheint im Ergebnis: Die Abfrage enthält keine Bedingung zur Verfügbarkeit.</p></section>
-<section id="notiz" class="lesson-section" data-personal-section hidden><h2>Deine Notiz</h2><p class="summary-source">Eigene Formulierung aus Aufgabe 1 · nicht automatisch geprüft</p><p class="personal-note" data-personal-note></p></section>
-<p class="summary-source">Einführung in Datenbanken · Informatik 9</p>
+{{ $books := query .Data.Buch "Buch" "SELECT * FROM Buch WHERE BuchID IN ('101', '102', '103', '104', '122') ORDER BY BuchID;" }}
+{{ $select := "SELECT Titel, Autor" }}
+{{ $from := "FROM Buch" }}
+{{ $where := "WHERE Kategorie = 'Abenteuer'\n  AND Verfügbar = 'ja';" }}
+{{ $example := printf "%s\n%s\n%s" $select $from $where }}
+<article class="print-page" aria-label="Sicherung, Seite 1">
+  <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>{{ .Metadata.Title }}</h1></header>
+  <section class="print-section">
+    <h2>Das Datenbanksystem</h2>
+    {{ template "components/database-system" false }}
+  </section>
+  <section class="database-detail">
+    <h2>Relationale Datenbanken</h2>
+    <p>In einer <strong>relationalen Datenbank</strong> sind Daten in <strong>Tabellen</strong> organisiert. Mit <strong>SQL-Abfragen</strong> wählen wir gezielt Daten aus. Eine solche Abfrage lässt sich als <strong>Funktion</strong> auffassen: Sie erhält eine Tabelle als <strong>Eingabe</strong> und liefert eine <strong>Ergebnistabelle</strong> als <strong>Ausgabe</strong>.</p>
+    <figure class="source-example"><figcaption>Ausgangstabelle <code>Buch</code> · Ausschnitt</figcaption>
+      <div class="annotated-table">
+        <span class="term-label term-label-row">Datensatz</span>
+        <span class="term-label term-label-column">Attribut</span>
+        <span class="term-label term-label-value">Attributwert</span>
+        <span class="input-label">Eingabe</span>
+        <table class="term-example"><colgroup><col style="width:14mm"><col style="width:44mm"><col style="width:26mm"><col style="width:25mm"><col style="width:21mm"><col style="width:24mm"></colgroup>{{ template "components/table-content" $books }}</table>
+      </div>
+    </figure>
+    <div class="print-query-flow">
+      <div class="query-column">
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <figure class="print-query"><figcaption>SQL-Abfrage</figcaption>
+          <div class="query-body">
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-select">Wählt die Spalten der Ergebnistabelle.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>{{ $select }}</code>
+            </div>
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-from">Bestimmt die Ausgangstabelle.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>{{ $from }}</code>
+            </div>
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-where">Legt die Bedingung fest, die ausgewählte Zeilen erfüllen müssen.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>{{ $where }}</code>
+            </div>
+          </div>
+        </figure>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <figure class="print-result"><figcaption>Ergebnistabelle</figcaption><span class="output-label">Ausgabe</span><span class="output-arrow" aria-hidden="true"></span><table>{{ template "components/table-content" (query $books "Buch" $example) }}</table></figure>
+      </div>
+    </div>
+  </section>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article>
+
+<article class="print-page practice-page" aria-label="SQL-Übungen, Seite 2" data-print-exercises data-database-key="{{ .SQL.DatabaseURL }}" data-checks-key="{{ .SQL.ChecksURL }}">
+  <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>SQL-Abfragen</h1></header>
+  <div class="practice-tables">
+    <figure class="practice-books"><figcaption><code>Buch</code> · Ausschnitt</figcaption><table>{{ template "components/table-content" (table .Data.Buch "" 2) }}</table></figure>
+    <div class="practice-table-pair">
+      <figure><figcaption><code>Zeitschrift</code> · Ausschnitt</figcaption><table>{{ template "components/table-content" (table .Data.Zeitschrift "" 2) }}</table></figure>
+      <figure><figcaption><code>Raum</code> · Ausschnitt</figcaption><table>{{ template "components/table-content" (table .Data.Raum "" 2) }}</table></figure>
+    </div>
+  </div>
+  <p class="practice-context">Die Aufgaben beziehen sich auf die vollständigen Tabellen der Website.</p>
+  <p class="practice-instruction">Gib jeweils eine SQL-Abfrage an, die …</p>
+  <div class="print-exercises">
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-buchtitel") }}
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-alle-zeitschriften") }}
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-raum-beamer") }}
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-abenteuer-verfuegbar") }}
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-buecher-klammern") }}
+    {{ template "components/print-exercise" (.SQL.Task "db-sql-raeume-klammern") }}
+  </div>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article>

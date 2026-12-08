@@ -13,6 +13,9 @@
     {{- range .Scripts }}
     <script src="{{ $.RootPath }}{{ asset . }}" defer></script>
     {{- end }}
+    {{- range .Views }}{{ if .Summary }}
+    <script src="{{ $.RootPath }}{{ asset "js/summary-print.js" }}" defer></script>
+    {{- break }}{{ end }}{{ end }}
   </head>
   <body class="preview-page{{ if eq .Type "theory" }} reading-page theory-page{{ else if eq .Type "lesson" }} lesson-page{{ else if eq .Type "summary" }} summary-sheet{{ end }}">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -52,9 +55,14 @@
           {{- if .Views }}
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
             {{- range .Views }}
-            <a href="{{ .URL }}"{{ if .Current }} aria-current="page"{{ end }}{{ if .Summary }} class="summary-link"{{ end }}>{{ .Label }}</a>
+            {{- if .Summary }}
+            <button type="button" class="summary-link" data-print-summary="{{ .URL }}" title="Sicherung drucken oder als PDF speichern" disabled>{{ .Label }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
+            {{- else }}
+            <a href="{{ .URL }}"{{ if .Current }} aria-current="page"{{ end }}>{{ .Label }}</a>
+            {{- end }}
             {{- end }}
           </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
           {{- end }}
         </header>
 

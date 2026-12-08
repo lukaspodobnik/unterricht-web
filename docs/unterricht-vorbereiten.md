@@ -1,6 +1,6 @@
 # Unterrichtseinheiten vorbereiten
 
-Vereinbarter Arbeitsablauf, Stand 7. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
+Vereinbarter Arbeitsablauf, Stand 8. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
 
 ## Didaktische Orientierung
 
@@ -45,17 +45,17 @@ Geplante Animationen und Interaktionen umsetzen und an passenden Stellen wiederv
 | Unterricht | Gemeinsame Arbeitsseite der Einheit mit Einstieg, Erarbeitungsaufgaben, Übungen und gegebenenfalls Zusatzaufgaben. Alle Arbeitsaufträge und benötigten Materialien sind dort zugänglich. |
 | Theorie | Eigenständig verständliche Referenz zum Nachlesen, Nacharbeiten und Selbstlernen, auch für Vertretungsstunden. Enthält dieselben zentralen Probleme und Beispiele, einschließlich Animationen und interaktiver Demonstrationen. |
 | Präsentation | Begleitet das Unterrichtsgespräch und steuert den Wechsel zwischen Erklärung, eigener Tätigkeit und Besprechung. HTML-Präsentationen werden erprobt. |
-| Sicherung | Kompakte Ansicht ausgewählter Arbeitsergebnisse mit vorbereiteter Struktur und Erläuterungen. Entsteht während der Erarbeitung, ohne dass Ergebnisse erneut abgeschrieben werden müssen. |
-| Aufgabenexport | Separate Zusammenstellung der dafür vorgesehenen regulären Übungen; Zusatzaufgaben sind ausgeschlossen. Die konkrete Bedienung ist noch nicht umgesetzt. |
+| Sicherung | Druckaktion, keine dritte Website-Ansicht. Wesentliche Theorie mit Beispielen auf möglichst einer, höchstens zwei A4-Seiten. Eigene Ergebnisse können bei didaktischem Nutzen aufgenommen werden. |
+| Aufgabenexport | Bewusste Auswahl bereits bearbeiteter Übungen, etwa als Rückseite der Sicherung. Korrekt geprüfte und seitdem unveränderte eigene SQL-Lösungen übernehmen; sonst Musterlösungen einsetzen. |
 
 Im geführten Unterricht ist der Theoriebereich keine Voraussetzung für die Bearbeitung. Für selbstständige Arbeit können Aufgaben auf passende Theorieabschnitte verweisen. Die Theorie bleibt zunächst frei zugänglich; mögliches vorzeitiges Nachsehen wird bei der Erprobung in Kauf genommen.
 
-Die Sicherung soll fachlich richtige Ergebnisse enthalten. Automatische Prüfung ist dort sinnvoll, wo sie effizient möglich ist. Freie Beiträge können nach gemeinsamer Besprechung eigenverantwortlich korrigiert werden; sie werden dadurch nicht zu automatisch geprüften Ergebnissen.
+Die Sicherung soll fachlich richtige Ergebnisse enthalten. Die Korrektur freier Erläuterungen liegt in der Verantwortung der Schüler; dafür ist keine automatische Prüfung nötig. Bei übernommenen SQL-Übungen ist dagegen eine erfolgreiche Prüfung erforderlich. Die Datenbankeinführung verwendet eine Theorie-Vorderseite und eine Übungsrückseite. Feste Textflächen und eine Prüfung auf Überlauf verhindern abgeschnittene Antworten oder zusätzliche Seiten.
 
 Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätter sind kein Bestandteil des regulären Ablaufs. Ein Export kann die erarbeiteten Ergebnisse außerhalb der Website verfügbar machen.
 
 ## Aktuelle Planung
 
-- [Einführung in Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
+- [Grundlagen von Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
 
 Die bestehende Website ist weiterhin eine Designvorschau. Dieses Dokument erweitert weder den Generator noch die vorhandenen Lernwerkzeuge.

@@ -1,64 +1,175 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Zusammenfassung zu Tabellen, Datenbanksystemen und einfachen SQL-Abfragen.">
-    <title>Einführung in Datenbanken · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1">
-    <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=79054bfe9ef1">
-    <script src="../../../../../js/lesson-preview.js?v=0f7fee1e2740" defer></script>
-  </head>
-  <body class="preview-page summary-sheet">
-    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-
-    <div class="page-layout">
-      <aside class="sidebar" aria-label="Seitennavigation">
-        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="../../../../../#jahrgang-9">Jahrgang wechseln</a></li>
-            <li><a href="../../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
-            <li><a href="../../../theorie/">Theorieübersicht</a></li>
-          </ul>
-        </nav>
-        <nav class="section-navigation" aria-label="Auf dieser Seite">
-          <p class="nav-title">Auf dieser Seite</p>
-          <ol class="section-links">
-            <li><a href="#system">Datenbanksystem</a></li>
-            <li><a href="#begriffe">Tabellenbegriffe</a></li>
-            <li><a href="#abfrage">SQL-Abfrage</a></li>
-          </ol>
-        </nav>
-      </aside>
-
-      <main id="inhalt" class="page-content" data-page-id="db-einfuehrung-sicherung" data-unit-id="db-einfuehrung" tabindex="-1">
-        <header class="page-header"><p class="page-context">Sicherung · Datenbanken</p>
-          <h1>Einführung in Datenbanken</h1>
-          <nav class="view-navigation" aria-label="Unterrichtseinheit">
-            <a href="../">Unterricht</a>
-            <a href="../../../theorie/datenbanken/">Theorie</a>
-            <a href="./" aria-current="page" class="summary-link">Sicherung</a>
-          </nav>
-        </header>
-
-        <div class="summary-toolbar"><button type="button" data-print hidden>Drucken / als PDF speichern</button><p>Kompakte Zusammenfassung</p></div>
-<section id="system" class="lesson-section"><h2>Datenbanksystem</h2><p>Eine <strong>Datenbank</strong> enthält zusammengehörige, strukturiert gespeicherte Daten. Das <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, die diese Daten verwaltet. Beide bilden zusammen das <strong>Datenbanksystem</strong>.</p></section>
-<section id="begriffe" class="lesson-section"><h2>Tabellenbegriffe</h2><dl class="concept-list"><div><dt>Datensatz</dt><dd>Alle Angaben einer Tabellenzeile, etwa zu einem Buch.</dd></div><div><dt>Attribut</dt><dd>Eine Eigenschaft, dargestellt durch eine Spalte, etwa <code>Titel</code>.</dd></div><div><dt>Attributwert</dt><dd>Ein konkreter Wert, etwa „Abenteuer“ für das Attribut <code>Kategorie</code>.</dd></div></dl></section>
-<section id="abfrage" class="lesson-section"><h2>Eine SQL-Abfrage</h2><figure class="query-example"><figcaption>SQL · Abenteuerbücher suchen</figcaption><pre><code><span class="sql-keyword">SELECT</span> Titel
-<span class="sql-keyword">FROM</span> Buch
-<span class="sql-keyword">WHERE</span> Kategorie = <span class="sql-string">'Abenteuer'</span>;</code></pre></figure><p><code>FROM</code> bestimmt die Tabelle, <code>WHERE</code> die Bedingung für die Datensätze und <code>SELECT</code> die Attribute im Ergebnis.</p><div class="table-scroll"><table><caption>Ergebnistabelle zum Beispiel aus der Einheit</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody><tr><td>Die Insel hinter dem Nebel</td></tr><tr><td>Ein Sommer voller Rätsel</td></tr></tbody></table></div><p><strong>Die Ausgangstabelle bleibt unverändert.</strong> Auch das nicht verfügbare Abenteuerbuch erscheint im Ergebnis: Die Abfrage enthält keine Bedingung zur Verfügbarkeit.</p></section>
-<section id="notiz" class="lesson-section" data-personal-section hidden><h2>Deine Notiz</h2><p class="summary-source">Eigene Formulierung aus Aufgabe 1 · nicht automatisch geprüft</p><p class="personal-note" data-personal-note></p></section>
-<p class="summary-source">Einführung in Datenbanken · Informatik 9</p>
-
-        <footer class="page-footer">
-          <a href="../../../#datenbanken">Zur Übersicht Informatik 9</a>
-          <a href="#inhalt">Zum Anfang</a>
-        </footer>
-      </main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Grundlagen von Datenbanken · Sicherung</title>
+  <link rel="stylesheet" href="../../../../../css/summary-print.css?v=d63c800a2947">
+  <script src="../../../../../js/work-state.js?v=33de839a0939" defer></script>
+  <script src="../../../../../js/sql-highlight.js?v=1317181b94b3" defer></script>
+  <script src="../../../../../js/summary-content.js?v=5fe40d3a1245" defer></script>
+</head>
+<body data-unit-id="db-einfuehrung" data-work-role="student">
+  <main data-summary-document><article class="print-page" aria-label="Sicherung, Seite 1">
+  <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>Grundlagen von Datenbanken</h1></header>
+  <section class="print-section">
+    <h2>Das Datenbanksystem</h2>
+    <figure class="database-exchange">
+  <div class="database-exchange-layout">
+    <div class="database-application">
+      <strong>Bibliotheks&shy;programm</strong>
+      <span class="application-action">Filter → SQL</span>
+      <span class="application-action">Ergebnis anzeigen</span>
     </div>
-  </body>
+    <div class="database-messages">
+      <div class="database-message query-message"><span>SQL-Abfrage</span><span class="message-arrow" aria-hidden="true"></span></div>
+      <div class="database-message result-message"><span>Ergebnistabelle</span><span class="message-arrow" aria-hidden="true"></span></div>
+    </div>
+    <div class="database-boundary">
+      <p class="database-boundary-label">Datenbanksystem</p>
+      <div class="database-engine">
+        <div class="database-node"><strong>DBMS</strong><span>Abfrage ausführen</span></div>
+        <span class="database-storage-arrow" aria-hidden="true">↔</span>
+        <div class="database-node"><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>DBMS und Datenbank bilden zusammen das Datenbanksystem.</figcaption>
+</figure>
+  </section>
+  <section class="database-detail">
+    <h2>Relationale Datenbanken</h2>
+    <p>In einer <strong>relationalen Datenbank</strong> sind Daten in <strong>Tabellen</strong> organisiert. Mit <strong>SQL-Abfragen</strong> wählen wir gezielt Daten aus. Eine solche Abfrage lässt sich als <strong>Funktion</strong> auffassen: Sie erhält eine Tabelle als <strong>Eingabe</strong> und liefert eine <strong>Ergebnistabelle</strong> als <strong>Ausgabe</strong>.</p>
+    <figure class="source-example"><figcaption>Ausgangstabelle <code>Buch</code> · Ausschnitt</figcaption>
+      <div class="annotated-table">
+        <span class="term-label term-label-row">Datensatz</span>
+        <span class="term-label term-label-column">Attribut</span>
+        <span class="term-label term-label-value">Attributwert</span>
+        <span class="input-label">Eingabe</span>
+        <table class="term-example"><colgroup><col style="width:14mm"><col style="width:44mm"><col style="width:26mm"><col style="width:25mm"><col style="width:21mm"><col style="width:24mm"></colgroup><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>104</td><td>Wie Computer denken</td><td>Leon Berger</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>122</td><td>Die Spuren am Fluss</td><td>Timo Reuter</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+</tbody>
+</table>
+      </div>
+    </figure>
+    <div class="print-query-flow">
+      <div class="query-column">
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <figure class="print-query"><figcaption>SQL-Abfrage</figcaption>
+          <div class="query-body">
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-select">Wählt die Spalten der Ergebnistabelle.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>SELECT Titel, Autor</code>
+            </div>
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-from">Bestimmt die Ausgangstabelle.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>FROM Buch</code>
+            </div>
+            <div class="query-clause">
+              <div class="query-annotation"><p data-print-answer="meaning-where">Legt die Bedingung fest, die ausgewählte Zeilen erfüllen müssen.</p></div>
+              <span class="annotation-arrow" aria-hidden="true"></span>
+              <code data-sql-code>WHERE Kategorie = &#39;Abenteuer&#39;
+  AND Verfügbar = &#39;ja&#39;;</code>
+            </div>
+          </div>
+        </figure>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <figure class="print-result"><figcaption>Ergebnistabelle</figcaption><span class="output-label">Ausgabe</span><span class="output-arrow" aria-hidden="true"></span><table><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
+<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
+<tr><td>Die Spuren am Fluss</td><td>Timo Reuter</td></tr>
+</tbody>
+</table></figure>
+      </div>
+    </div>
+  </section>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article>
+
+<article class="print-page practice-page" aria-label="SQL-Übungen, Seite 2" data-print-exercises data-database-key="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-key="../../../../data/db-einfuehrung-sql.json?v=10e500ee32b2">
+  <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>SQL-Abfragen</h1></header>
+  <div class="practice-tables">
+    <figure class="practice-books"><figcaption><code>Buch</code> · Ausschnitt</figcaption><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
+</tbody>
+</table></figure>
+    <div class="practice-table-pair">
+      <figure><figcaption><code>Zeitschrift</code> · Ausschnitt</figcaption><table><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
+<tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
+<tr><td>202</td><td>Natur entdecken</td><td>Natur</td><td>11/2026</td></tr>
+</tbody>
+</table></figure>
+      <figure><figcaption><code>Raum</code> · Ausschnitt</figcaption><table><thead><tr><th scope="col">Raumnummer</th><th scope="col">Gebaeude</th><th scope="col">Stockwerk</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>H001</td><td>Hauptbau</td><td>0</td><td>30</td><td>ja</td></tr>
+<tr><td>H002</td><td>Hauptbau</td><td>0</td><td>24</td><td>ja</td></tr>
+</tbody>
+</table></figure>
+    </div>
+  </div>
+  <p class="practice-context">Die Aufgaben beziehen sich auf die vollständigen Tabellen der Website.</p>
+  <p class="practice-instruction">Gib jeweils eine SQL-Abfrage an, die …</p>
+  <div class="print-exercises">
+    <article class="print-exercise" data-print-task="db-sql-buchtitel" data-requires="">
+  <h3>Aufgabe 5 · Buchtitel</h3>
+  <p>… die Titel aller Bücher ermittelt.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT Titel
+FROM Buch;</code></pre>
+</article>
+
+    <article class="print-exercise" data-print-task="db-sql-alle-zeitschriften" data-requires="* ">
+  <h3>Aufgabe 6 · Alle Angaben zu Zeitschriften</h3>
+  <p>… alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT *
+FROM Zeitschrift;</code></pre>
+</article>
+
+    <article class="print-exercise" data-print-task="db-sql-raum-beamer" data-requires="">
+  <h3>Aufgabe 7 · Räume für eine Klasse</h3>
+  <p>… Raumnummer und Sitzplaetze der Räume mit mindestens 28 Sitzplätzen und einem Beamer ermittelt.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT Raumnummer, Sitzplaetze
+FROM Raum
+WHERE Sitzplaetze &gt;= 28 AND Beamer = &#39;ja&#39;;</code></pre>
+</article>
+
+    <article class="print-exercise" data-print-task="db-sql-abenteuer-verfuegbar" data-requires="">
+  <h3>Aufgabe 10 · Abenteuer zum Ausleihen</h3>
+  <p>… Titel und Autor der verfügbaren Bücher aus der Kategorie Abenteuer ermittelt.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT Titel, Autor
+FROM Buch
+WHERE Kategorie = &#39;Abenteuer&#39; AND Verfügbar = &#39;ja&#39;;</code></pre>
+</article>
+
+    <article class="print-exercise" data-print-task="db-sql-buecher-klammern" data-requires="">
+  <h3>Aufgabe 13 · Abenteuer oder Fantasy</h3>
+  <p>… Titel und Autor der verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy ermittelt. Die Verfügbarkeit soll für beide Kategorien gelten.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT Titel, Autor
+FROM Buch
+WHERE (Kategorie = &#39;Abenteuer&#39; OR Kategorie = &#39;Fantasy&#39;) AND Verfügbar = &#39;ja&#39;;</code></pre>
+</article>
+
+    <article class="print-exercise" data-print-task="db-sql-raeume-klammern" data-requires="">
+  <h3>Aufgabe 14 · Räume in zwei Gebäuden</h3>
+  <p>… Raumnummer, Gebaeude und Sitzplaetze der Räume im Hauptbau oder im Neubau ermittelt. In beiden Gebäuden sollen die Räume mindestens 28 Sitzplätze und einen Beamer haben.</p>
+  <p class="solution-origin" data-solution-origin>Musterlösung</p>
+  <pre><code data-print-sql data-sql-code>SELECT Raumnummer, Gebaeude, Sitzplaetze
+FROM Raum
+WHERE (Gebaeude = &#39;Hauptbau&#39; OR Gebaeude = &#39;Neubau&#39;) AND Sitzplaetze &gt;= 28 AND Beamer = &#39;ja&#39;;</code></pre>
+</article>
+
+  </div>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article></main>
+</body>
 </html>

@@ -50,7 +50,7 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { tokenize };
   } else {
-    window.UWSQLHighlight = { paint, bind };
+    window.UWSQLHighlight = { paint, bind, tokenize };
     document.querySelectorAll("[data-sql-code]").forEach(code => paint(code, code.textContent));
   }
 })();

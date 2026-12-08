@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Eine Suche im Bibliotheksbestand. Tabellen lesen und die Ergebnisse einfacher SQL-Abfragen bestimmen.">
-    <title>Einführung in Datenbanken · unterricht-web</title>
+    <title>Grundlagen von Datenbanken · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=79054bfe9ef1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../css/sql-meaning.css?v=84af70745e43">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
@@ -16,8 +16,9 @@
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
     <script src="../../../../js/library-catalog.js?v=bba385808a51" defer></script>
-    <script src="../../../../js/sql-highlight.js?v=6e98b9b285c7" defer></script>
+    <script src="../../../../js/sql-highlight.js?v=1317181b94b3" defer></script>
     <script src="../../../../js/sql-workbench.js?v=0e0bc322deb8" defer></script>
+    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -50,12 +51,13 @@
 
       <main id="inhalt" class="page-content" data-page-id="db-einfuehrung" data-unit-id="db-einfuehrung" tabindex="-1">
         <header class="page-header"><p class="page-context">Datenbanken</p>
-          <h1>Einführung in Datenbanken</h1>
+          <h1>Grundlagen von Datenbanken</h1>
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
             <a href="./" aria-current="page">Unterricht</a>
             <a href="../../theorie/datenbanken/">Theorie</a>
-            <a href="sicherung/" class="summary-link">Sicherung</a>
+            <button type="button" class="summary-link" data-print-summary="sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
           </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
         </header>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
@@ -381,9 +383,9 @@
   <h2 id="festhalten-titel">Bedeutung von SELECT, FROM und WHERE</h2>
   <p>Beschreibe die Aufgabe der drei Bestandteile jeweils in einem kurzen Satz. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
   <div class="sql-meaning" data-meaning>
-  <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" rows="2" aria-label="Bedeutung von SELECT"></textarea></label>
-  <label for="meaning-from"><code>FROM</code><textarea id="meaning-from" data-answer="meaning-from" rows="2" aria-label="Bedeutung von FROM"></textarea></label>
-  <label for="meaning-where"><code>WHERE</code><textarea id="meaning-where" data-answer="meaning-where" rows="2" aria-label="Bedeutung von WHERE"></textarea></label>
+  <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" maxlength="100" rows="2" aria-label="Bedeutung von SELECT" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
+  <label for="meaning-from"><code>FROM</code><textarea id="meaning-from" data-answer="meaning-from" maxlength="100" rows="2" aria-label="Bedeutung von FROM" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
+  <label for="meaning-where"><code>WHERE</code><textarea id="meaning-where" data-answer="meaning-where" maxlength="100" rows="2" aria-label="Bedeutung von WHERE" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
 </div>
 
 </section>

@@ -41,7 +41,7 @@ type viewLink struct {
 
 func loadTemplates(root string) (*template.Template, error) {
 	var files []string
-	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html", "presentation.html"} {
+	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html", "presentation.html", "summary.html"} {
 		files = append(files, filepath.Join(root, "templates", name))
 	}
 	components, err := filepath.Glob(filepath.Join(root, "templates", "components", "*.html"))
@@ -154,6 +154,11 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 }
 
 func renderDocument(tmpl *template.Template, doc document, contents courseContents, site site) ([]byte, error) {
+	// Sicherungen wählen Aufgaben aus der zugehörigen Einheit. Musterlösungen
+	// und Prüfdaten werden nicht als zweite Quelle gepflegt.
+	if doc.Metadata.Type == "summary" {
+		doc.SQL = site.ByID[doc.Metadata.Lesson].SQL
+	}
 	rootURL, err := relativeDirectoryURL(doc.OutputDir, ".")
 	if err != nil {
 		return nil, err
@@ -204,6 +209,9 @@ func renderDocument(tmpl *template.Template, doc document, contents courseConten
 		}
 		return executeTemplate(tmpl, "presentation.html", page)
 	}
+	if doc.Metadata.Type == "summary" {
+		return executeTemplate(tmpl, "summary.html", page)
+	}
 	return executeTemplate(tmpl, "document.html", page)
 }
 
@@ -213,6 +221,7 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
 		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
 			"table": tableExcerpt,
+			"query": queryTable,
 			"pageURL": func(id string) (string, error) {
 				target, ok := byID[id]
 				if !ok {

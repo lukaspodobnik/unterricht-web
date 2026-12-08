@@ -1,6 +1,6 @@
-# Einführung in Datenbanken – Planungsentwurf
+# Grundlagen von Datenbanken – Planungsentwurf
 
-Stand: 7. Dezember 2026. Lernweg und Sicherungsinhalte sind abgestimmt; der ausgearbeitete Theorieteil mit seinen interaktiven Darstellungen ist bestätigt. Ein erster Unterrichtsentwurf und zehn HTML-Probefolien bilden nun den Anfang der Erarbeitung ab. Diese neuen Seiten sind zur Erprobung gedacht, noch nicht als vollständiger Ablauf der Doppelstunde. Die Sicherung ist weiterhin der ältere Funktionsentwurf. Alle Seiten werden durch den Generator erzeugt; gemeinsame Tabellendaten stehen in `data/bibliothek.json`.
+Stand: 8. Dezember 2026. Theorie, Unterricht mit vier Erarbeitungsaufgaben und zwölf SQL-Übungen sowie elf HTML-Probefolien sind umgesetzt. Die neue Drucksicherung besteht aus einer Theorie-Vorderseite und einer Übungsrückseite. Alle HTML-Ausgaben entstehen durch den Generator; gemeinsame Tabellen liegen in `data/bibliothek.json`.
 
 ## Grundlage und Umfang
 
@@ -62,21 +62,22 @@ Die Präsentation zeigt denselben Aufbau. Der Lehrer trägt dort live Vorschläg
 
 Die Eingaben in Präsentation und Schüleransicht sind getrennt. Der Baustein erfordert weder eine Synchronisation zwischen Geräten noch ein automatisches Überschreiben der Schülerantworten. Den Arbeitsauftrag, die Bearbeitungszeit und die gemeinsame Besprechung zeitlich klar strukturieren.
 
-## Sicherung: festgelegte Kerninhalte
+## Sicherung: vereinbarte Druckfassung
 
-Ausgewählte, nach Möglichkeit geprüfte beziehungsweise nach Besprechung korrigierte Ergebnisse werden mit vorgegebenen Überschriften, kurzen Einleitungen und Erläuterungen zu einer kompakten Sicherung verbunden. Die Auswahl und Gestaltung erfolgt bei der Vorbereitung, ohne zusätzliches Abschreiben durch die Schüler. Die Sicherung darf anders angeordnet sein als die Erarbeitung.
+„Sicherung“ bleibt an der bisherigen Stelle neben Unterricht und Theorie, öffnet aber unmittelbar den Druckdialog. Es gibt keine eigene Sicherungsansicht in der normalen Navigation. Die Theorie soll möglichst genau eine DIN-A4-Seite umfassen; insgesamt sind höchstens zwei Seiten erlaubt. Persönliche Ergebnisse sind optional und werden bei didaktischem Nutzen ergänzt. Die Reihenfolge folgt den fachlichen Zusammenhängen und darf vom Unterrichtsverlauf abweichen.
 
-Vom Nutzer vorgesehene Inhalte:
+Die Vorderseite enthält:
 
-1. **Abbildung zum Datenbanksystem:** vorgegebene Skizze mit drei zuzuordnenden Begriffen. DBMS und Datenbank sind die beiden Bestandteile innerhalb des Datenbanksystems; der dritte Beschriftungsplatz gehört deshalb zum gemeinsamen Außenrahmen und nicht zu einem dritten gleichrangigen Bestandteil. Drag-and-drop ist eine mögliche Bedienung; auf PC und Tablet soll alternativ eine einfache Auswahl und Zuordnung möglich sein.
-2. **Tabellarische Speicherung und Tabellenbegriffe:** Daten werden in relationalen Datenbanken in Tabellen gespeichert. In der kleinen Beispieltabelle werden eine Zeile, eine Spalte und ein einzelner Wert mit Datensatz, Attribut und Attributwert beschriftet. Wie diese Begriffe von den Schülern erarbeitet und in der Sicherung festgehalten werden, ist nach dem Wegfall der bisherigen Aufgabe 1 erneut abzustimmen. Ein eigener ausführlicher Begriffsabschnitt ist nicht erforderlich.
-3. **SQL-Abfragen als Funktionen:** für die hier untersuchten Abfragen über eine Tabelle die Darstellung „Ausgangstabelle → SQL-Abfrage → Ergebnistabelle“ verwenden. Die gewählte Abfrage bestimmt, welche Ergebnistabelle entsteht.
-4. **Bedeutung von SELECT, FROM und WHERE:** ein knappes Beispiel mit den im Gespräch abgeglichenen eigenen Erläuterungen aus dem oben beschriebenen Eingabebaustein. Eine kleine Ausgangstabelle und die von den Schülern bestimmte Ergebnistabelle können die Verarbeitung sichtbar machen.
-5. **Minimaler Verweis auf logische Verknüpfungen:** `AND`, `OR` und `NOT` sind Vorwissen. In der Beispielabfrage genügt ein kurzer Hinweis, beispielsweise ein Pfeil auf `AND` mit der Beschriftung „logische Verknüpfung“. Keine zusätzlichen Definitionen, Wahrheitstabellen oder separaten Logikabschnitte in die Sicherung aufnehmen. Der genaue Hinweis wird am ausgewählten Beispiel gestaltet.
+1. Das vollständige Schaubild Bibliotheksprogramm ↔ Datenbanksystem mit allen Pfeilen, ohne Filteroberfläche. Ein Verbindungspfeil zum Tabellenabschnitt entfällt ebenso wie zusätzliche Definitionstexte. Dieses Modell ist vorgegeben; die zuvor bearbeitete Reihenfolgeaufgabe wird nicht als persönliche Lösung exportiert.
+2. Einen Satz zur Speicherung in Tabellen und die Begriffe Datensatz, Attribut und Attributwert. Pfeile markieren unmittelbar eine ganze Zeile, eine Spalte und einen einzelnen Wert in der Buch-Tabelle; zusätzliche Begriffsdefinitionen entfallen.
+3. Ausgangstabelle → SQL-Abfrage → Ergebnistabelle als durchgehender vertikaler Ablauf. Das Beispiel wählt Titel und Autor verfügbarer Abenteuerbücher, enthält also AND. Der Ausschnitt umfasst fünf unveränderte Datensätze des vorhandenen Bestands (101–104 und 122) und liefert zwei Ergebniszeilen. Sein Ergebnis wird beim Build aus genau diesem Ausschnitt berechnet. Eingabe und Ausgabe erhalten Pfeilbeschriftungen. Der kurze Absatz zu relationalen Datenbanken erklärt SQL-Abfragen als Funktionen mit einer Tabelle als Eingabe und einer Ergebnistabelle als Ausgabe; der Zusatz „(Funktion)“ am Schaubild entfällt.
+4. Die eigenen Beschreibungen zu SELECT, FROM und WHERE aus Aufgabe 3 als dezent eingerahmte Randnotizen links neben der Abfrage, mit Pfeilen auf die jeweiligen SQL-Schlüsselwörter und festen Textflächen. Es findet keine fachliche Prüfung dieser Texte statt; die Schüler korrigieren eigenverantwortlich. Fehlende Einträge erhalten Musterformulierungen. Neue Eingaben sind auf 100 Zeichen je Feld begrenzt; alte längere Eingaben werden nicht still abgeschnitten.
 
-### Vorschlag zur Anordnung
+Die Hinweise auf Textwerte und Semikolon entfallen. Der zusätzliche SELECT-*-Hinweis auf der Vorderseite ist vorerst zurückgestellt; SELECT * bleibt in der Übung auf der Rückseite enthalten. Die logische Abarbeitungsreihenfolge bleibt im Unterricht und in der Theorie.
 
-Die Sicherung beginnt mit „Datenbanksystem“, anschließend folgt „Daten in Tabellen“ und danach „SQL-Abfragen“. Die Auswahlaufgabe zur Skizze findet im Unterricht später statt; ihr Ergebnis kann trotzdem am Anfang der Sicherung stehen. Tabellen-, Abfrage- und Ergebnisbeispiel nach Möglichkeit gemeinsam nutzen, damit keine unnötigen Wiederholungen entstehen.
+Die Rückseite zeigt sechs bereits bearbeitete SQL-Übungen: Aufgaben 5, 6, 7, 10, 13 und 14. Sie decken einfache Spaltenauswahl, SELECT *, AND und Klammern mit OR/AND ab. Aufträge und Musterlösungen stammen aus derselben YAML-Datei wie die Website. Aktuell erfolgreich geprüfte eigene Abfragen werden übernommen; ungeprüfte, falsche oder seit der Prüfung veränderte Abfragen werden durch Musterlösungen ersetzt. Der Prüfnachweis muss auch zur Datenversion und zu den Aufgabenanforderungen passen. Die Herkunft der jeweiligen Lösung ist knapp beschriftet.
+
+Oben stehen verkleinerte, ausdrücklich gekennzeichnete Ausschnitte aus Buch, Zeitschrift und Raum mit jeweils zwei Datensätzen. Zeitschrift und Raum stehen nebeneinander. Die Aufträge und Lösungen beziehen sich auf die vollständigen Tabellen der Website. Es wird keine neue Übungsdatenbank für den Export eingeführt. Die Druckfassung hat 17 mm Seitenrand und einen festen A4-Satz. Auf beiden Seiten steht rechts in der Kopfzeile „Informatik 9 · Datenbanken“. „Datenbanken“ ist die Kurzform des Lehrplan-Lernbereichs „Grundlagen der Datenmodellierung und relationaler Datenbanksysteme“, nicht der Titel der Einheit. Darunter bleibt jeweils der Blatttitel. In der Fußzeile steht nur „L. Podobnik“, ohne Seitenzahlen und mit dezenter Trennlinie. Die gemeinsamen Gestaltungsregeln stehen in [Sicherungsblätter](../sicherungsblaetter.md). Der Titel lautet auf Blatt, Website und Präsentation „Grundlagen von Datenbanken“; IDs und URLs bleiben stabil. Zu lange eigene Inhalte werden vor dem Drucken gemeldet und nicht abgeschnitten. Nur die Vorderseite lässt sich über die Seitenauswahl des Druckdialogs speichern oder drucken.
 
 ## Stand des Theorieentwurfs
 
@@ -101,11 +102,11 @@ Diese Darstellungen sind als Ausgangspunkt für die weitere Vorbereitung bestät
 ### Bei der weiteren Ausarbeitung konkretisieren
 
 - Den vorhandenen Bestand für die Unterrichtsseite übernehmen und passende Erarbeitungs- und Übungsaufgaben entwickeln.
-- Die kompakte Beispielabfrage der Sicherung mit einem knappen Hinweis auf eine verwendete logische Verknüpfung.
+- Die neue Drucksicherung nach Erprobung gestalterisch abstimmen.
 
 Weitere Animationen zunächst als Ablauf beschreiben und erst nach Abstimmung mit Präsentation und Erarbeitungsaufgaben fertig produzieren.
 
-Die große Ausgangstabelle und eine vollständige Sammlung aller bearbeiteten Abfragen sind für die kompakte Sicherung nicht erforderlich; dies ist eine Gestaltungsempfehlung. Die bestehende Sicherungsseite der Designvorschau legt das neue Konzept nicht fest.
+Die große Ausgangstabelle und eine vollständige Sammlung aller bearbeiteten Abfragen sind für die kompakte Sicherung nicht erforderlich; dies ist eine Gestaltungsempfehlung. Die frühere Sicherungsseite wurde durch die oben beschriebene Druckfassung ersetzt.
 
 ## Erprobungsstand: Unterricht und elf Probefolien
 

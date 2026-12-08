@@ -44,6 +44,53 @@ type sqlResult struct {
 	Values  [][]any  `json:"values"`
 }
 
+func (task sqlTask) PrintPrompt() string {
+	return strings.TrimPrefix(task.Prompt, "Gib eine SQL-Abfrage an, die ")
+}
+
+func (exercises *sqlExercises) Task(id string) (sqlTask, error) {
+	if exercises != nil {
+		for _, group := range exercises.Groups {
+			for _, task := range group.Tasks {
+				if task.ID == id {
+					return task, nil
+				}
+			}
+		}
+	}
+	return sqlTask{}, fmt.Errorf("unbekannte SQL-Aufgabe %q", id)
+}
+
+// Aus einem sichtbaren Tabellenausschnitt wird das passende Beispielergebnis
+// berechnet. Ausschließlich vertrauenswürdige Autorenabfragen laufen beim Build.
+func queryTable(source dataTable, name, query string) (dataTable, error) {
+	db, err := sql.Open("sqlite", ":memory:")
+	if err != nil {
+		return dataTable{}, err
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if err := fillSQLDatabase(db, map[string]dataTable{name: source}); err != nil {
+		return dataTable{}, err
+	}
+	if _, err := db.Exec("PRAGMA query_only=ON"); err != nil {
+		return dataTable{}, err
+	}
+	result, err := expectedSQLResult(db, query)
+	if err != nil {
+		return dataTable{}, err
+	}
+	table := dataTable{Columns: result.Columns}
+	for _, values := range result.Values {
+		row := make(map[string]string)
+		for i, value := range values {
+			row[result.Columns[i]] = fmt.Sprint(value)
+		}
+		table.Rows = append(table.Rows, row)
+	}
+	return table, nil
+}
+
 func prepareSQL(root string, doc *document) ([]outputFile, error) {
 	if doc.Metadata.SQLExercises == "" {
 		return nil, nil

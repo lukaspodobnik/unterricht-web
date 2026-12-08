@@ -1,7 +1,7 @@
 {{ define "components/sql-meaning" -}}
 <div class="sql-meaning" data-meaning>
-  <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" rows="2" aria-label="Bedeutung von SELECT"></textarea></label>
-  <label for="meaning-from"><code>FROM</code><textarea id="meaning-from" data-answer="meaning-from" rows="2" aria-label="Bedeutung von FROM"></textarea></label>
-  <label for="meaning-where"><code>WHERE</code><textarea id="meaning-where" data-answer="meaning-where" rows="2" aria-label="Bedeutung von WHERE"></textarea></label>
+  <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" maxlength="100" rows="2" aria-label="Bedeutung von SELECT" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
+  <label for="meaning-from"><code>FROM</code><textarea id="meaning-from" data-answer="meaning-from" maxlength="100" rows="2" aria-label="Bedeutung von FROM" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
+  <label for="meaning-where"><code>WHERE</code><textarea id="meaning-where" data-answer="meaning-where" maxlength="100" rows="2" aria-label="Bedeutung von WHERE" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
 </div>
 {{ end }}

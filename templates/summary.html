@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ .Title }} · Sicherung</title>
+  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/summary-print.css" }}">
+  {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
+  <script src="{{ .RootPath }}{{ asset "js/work-state.js" }}" defer></script>
+  <script src="{{ .RootPath }}{{ asset "js/sql-highlight.js" }}" defer></script>
+  <script src="{{ .RootPath }}{{ asset "js/summary-content.js" }}" defer></script>
+</head>
+<body data-unit-id="{{ .UnitID }}" data-work-role="student">
+  <main data-summary-document>{{ .Content }}</main>
+</body>
+</html>

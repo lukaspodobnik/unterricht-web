@@ -27,14 +27,14 @@ func TestBuildExistingLesson(t *testing.T) {
 	}
 	output := readTestFile(t, root, lessonOutput)
 	for _, expected := range []string{
-		`<h1>Einführung in Datenbanken</h1>`,
+		`<h1>Grundlagen von Datenbanken</h1>`,
 		`data-unit-id="db-einfuehrung"`,
 		`data-result-task`,
 		`data-library-app`,
 		`data-task-id="db-abenteuer-auswahl"`,
 		`data-columns="Titel,Autor"`,
 		`id="meaning-select"`,
-		`href="sicherung/"`,
+		`data-print-summary="sicherung/"`,
 		`src="../../../../js/lesson-work.js?v=`,
 		`href="../../../../css/site.css?v=`,
 		`href="../../../../#jahrgang-9"`,
@@ -180,7 +180,7 @@ func TestBuildErrorsLeavePreviousOutputIntact(t *testing.T) {
 			before := outputSnapshot(t, files)
 			// Eine gültige Änderung darf bei einem späteren Fehler ebenfalls
 			// noch nicht auf der Website landen.
-			replaceTestText(t, root, lessonSource, "title: Einführung in Datenbanken", "title: Neuer Titel")
+			replaceTestText(t, root, lessonSource, "title: Grundlagen von Datenbanken", "title: Neuer Titel")
 			test.change(t, root)
 			_, err = Build(root)
 			if err == nil || !strings.Contains(err.Error(), test.want) {
