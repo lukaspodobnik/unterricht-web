@@ -19,7 +19,7 @@ Der erste Befehl erzeugt die Website. Der zweite startet den vom Nutzer geschrie
 
 ## Aktueller Stand
 
-Der Generator erzeugt 17 HTML-Seiten sowie eine SQLite-Datei und die erwarteten SQL-Ergebnisse zur Prüfung: eine Startseite, elf Kursübersichten, eine Theorieübersicht, eine Unterrichtsseite, ein Theoriekapitel, eine Sicherung und eine Präsentation. Die sieben Jahrgangsstufen mit ihren Kursvarianten sind bereits sichtbar; außer Informatik 9 enthalten die Kurse bislang nur Lernbereiche und Lehrplanlinks. Kursübersichten zeigen die offiziellen Lernbereichstitel ohne zusätzliche Beschreibungen; die Themenvorschau steht auf der Startseite.
+Der Generator erzeugt 17 HTML-Seiten sowie eine SQLite-Datei und die erwarteten SQL-Ergebnisse zur Prüfung: eine Startseite, elf Kursübersichten, eine Theorieübersicht, eine Unterrichtsseite, ein Theoriekapitel, eine Sicherung und eine Präsentation. Die sieben Jahrgangsstufen mit ihren Kursvarianten sind bereits sichtbar; außer Informatik 9 enthalten die Kurse bislang nur Lernbereiche. Kursübersichten zeigen die offiziellen Lernbereichstitel ohne zusätzliche Beschreibungen; die Themenvorschau steht auf der Startseite. Lehrplanlinks bleiben als interne Referenz im Kurskatalog. Startseite, Übersichten und Inhaltsseiten verwenden dieselbe Inhaltsbreite; die Kurs- und Einheitenauswahl ist kompakt gestaltet.
 
 Informatik 9: `http://127.0.0.1:8080/informatik/09/`.
 
@@ -94,7 +94,7 @@ Ablage und Ausgabe:
 | `content/<Kurspfad>/<Lernbereich>/<Einheit>/sicherung.html` | `web/<Kurspfad>/<Lernbereich>/<Einheit>/sicherung/index.html` |
 | `content/<Kurspfad>/<Lernbereich>/<Einheit>/praesentation.html` | `web/<Kurspfad>/<Lernbereich>/<Einheit>/praesentation/index.html` |
 
-Ein Kurs erhält den Theorie-Link und seine Theorieübersicht, sobald mindestens ein Theoriekapitel vorhanden ist. Ein Kapitel kann auch ohne Unterrichtseinheit existieren. Präsentationen erscheinen nur als Fußlink ihrer Einheit, nicht als eigener Kurs- oder Theorieeintrag. Nicht vorhandene Ansichten werden nicht verlinkt.
+Ein Kurs erhält eine Theorieübersicht, sobald mindestens ein Theoriekapitel vorhanden ist. Sie ist von den Inhaltsseiten erreichbar. Die Kursübersicht enthält keine Reiter für Unterricht und Theorie; innerhalb einer Einheit bleibt die Navigation zwischen Unterricht, Theorie und Sicherung bestehen. Ein Kapitel kann auch ohne Unterrichtseinheit existieren. Präsentationen erscheinen nur als Fußlink ihrer Einheit, nicht als eigener Kurs- oder Theorieeintrag. Nicht vorhandene Ansichten werden nicht verlinkt.
 
 ## HTML-Bausteine und Beispieldaten
 

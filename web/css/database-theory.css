@@ -1,5 +1,4 @@
 /* Theorieentwurf: einheitliche Inhaltsbreite für Text, Tabellen und Abbildungen. */
-.theory-page .page-content { max-width: 68rem; padding: 3.5rem 3rem 2rem; }
 .theory-page .lesson-section > p, .theory-page .lesson-section > h3 { max-width: none; }
 .theory-page .lesson-section { padding-block: 2.25rem; }
 .opening-question { margin: 1.4rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--lavender); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.125rem; line-height: 1.65; }
@@ -94,13 +93,11 @@
   .query-flow > .flow-arrow { padding-top: 0; transform: rotate(90deg); }
   .query-flow pre { padding: 1rem; }
 }
-@media (max-width: 1050px) {
-  .theory-page .page-content { padding: 2.5rem 2rem 1.5rem; }
-}
-@media (max-width: 760px) {
-  .theory-page .page-content { padding: 1.75rem 1.25rem 1rem; }
+@media (max-width: 960px) {
   .mobile-contents { display: block; margin-top: 1.5rem; }
   .mobile-contents ol { padding-left: 1.25rem; font-size: .9375rem; }
+}
+@media (max-width: 760px) {
   .opening-question { padding: 1rem; font-size: 1.0625rem; }
   .data-flow { grid-template-columns: 1fr; gap: .4rem; }
   .data-flow .flow-arrow { transform: rotate(90deg); }
@@ -113,7 +110,6 @@
   .demo-instruction { min-height: 9rem; }
 }
 @media print {
-  .theory-page .page-content { max-width: none; padding: 0; }
   .term-controls, .table-selection-note, .demo-choice, .demo-controls, .mobile-contents { display: none; }
   .catalog-browser { display: none; }
   .book-table table { min-width: 0; font-size: .75rem; }

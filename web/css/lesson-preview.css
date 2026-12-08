@@ -1,4 +1,4 @@
-/* Exemplarische Aufgaben- und Theorieansicht; die übrigen Kurse bleiben unverändert. */
+/* Gemeinsame Bausteine für Unterricht, Theorie und Sicherung. */
 .preview-page .page-header { padding-bottom: 0; }
 .page-context { margin-bottom: .75rem; color: var(--muted); font-size: .875rem; }
 .page-context a { color: inherit; }
@@ -78,22 +78,14 @@
 .personal-note { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem 1.25rem; border-left: 3px solid var(--line); background: var(--sidebar); }
 .summary-source { font-size: .8125rem; color: var(--muted); }
 .prototype-noscript { padding: 1rem 0; color: var(--muted); font-size: .9375rem; }
-@media (min-width: 1500px) { .preview-page .page-content { max-width: 60rem; } }
-/* Unterricht und Theorie verwenden dieselbe Inhaltsbreite. */
-.lesson-page .page-content { max-width: 68rem; padding: 3.5rem 3rem 2rem; }
 .lesson-page .lesson-section { padding-block: 2.25rem; }
 .lesson-page .lesson-section > p, .lesson-page .lesson-section > h3 { max-width: none; }
-@media (max-width: 1050px) {
-  .lesson-page .page-content { padding: 2.5rem 2rem 1.5rem; }
-}
-@media (max-width: 760px) {
-  .lesson-page .page-content { padding: 1.75rem 1.25rem 1rem; }
-}
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .lesson-contents { display: block; margin-top: 1.5rem; font-size: .9375rem; }
   .lesson-contents ol { padding-left: 1.25rem; }
   .preview-page .section-navigation { display: none; }
-  .preview-page .page-content { padding-top: 1.75rem; }
+}
+@media (max-width: 760px) {
   .view-navigation { margin-top: 1.5rem; gap: 0 1.25rem; }
   .view-navigation a { font-size: .875rem; }
   .extra-task { padding: 1.1rem; }
@@ -108,7 +100,6 @@
 @media (prefers-reduced-motion: reduce) { .animation * { transition: none; } }
 @media print {
   @page { margin: 18mm; }
-  .lesson-page .page-content { max-width: none; padding: 0; }
   .view-navigation, .summary-toolbar, .reader-next, .storage-note, .task-form, .task-note, .animation-controls, .animation-steps, .section-heading > a, .extra-section, .lesson-contents { display: none; }
   .preview-page .page-context { margin: 0 0 .4rem; }
   .summary-sheet .lesson-section { padding: .8rem 0; }

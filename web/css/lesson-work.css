@@ -30,17 +30,6 @@
 .quiet-button:hover { background: var(--lavender); color: var(--accent-hover); }
 .quiet-button:disabled { background: transparent; color: var(--muted); }
 button:disabled { cursor: default; opacity: .45; }
-@media (min-width: 761px) and (max-width: 960px) {
-  .preview-page .page-layout { display: block; }
-  .preview-page .sidebar { position: static; height: auto; padding: 1.25rem 2rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
-  .preview-page .site-navigation { margin-top: .75rem; }
-  .preview-page .site-links { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .preview-page .site-links a { padding: .4rem .65rem; }
-  .preview-page .section-navigation { display: none; }
-  .preview-page .page-content { padding-top: 2rem; }
-  .lesson-contents { display: block; margin-top: 1.5rem; font-size: .9375rem; }
-  .lesson-contents ol { padding-left: 1.25rem; }
-}
 @media (max-width: 760px) {
   .library-question { padding: 1rem 1.1rem; font-size: 1.0625rem; }
   .work-table table { min-width: 30rem; }

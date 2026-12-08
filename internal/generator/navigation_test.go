@@ -72,7 +72,6 @@ func TestHomeUsesCatalogOrderAndIncludesEmptyCourses(t *testing.T) {
 	for _, expected := range []string{
 		"Lernbereich 2.1", "Noch keine Unterrichtseinheiten vorhanden.",
 		`href="../../#jahrgang-6"`,
-		`href="https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/nt_gym"`,
 	} {
 		if !strings.Contains(emptyCourse, expected) {
 			t.Errorf("Leerer Kurs enthält nicht %q", expected)

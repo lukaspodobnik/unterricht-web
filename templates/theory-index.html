@@ -26,7 +26,7 @@
       <header class="page-header">
         {{- with .Course.Subtitle }}<p class="page-context">{{ . }}</p>{{ end }}
         <h1>{{ .Course.Title }}</h1>
-        <nav class="view-navigation" aria-label="Kursansicht"><a href="{{ .CourseURL }}">Unterrichtseinheiten</a><a href="./" aria-current="page">Theorie</a></nav>
+        <p class="course-subtitle">Theorie</p>
       </header>
       {{- range .Areas }}
       <section id="{{ .Area.ID }}" class="catalog-section curriculum-section" aria-labelledby="{{ .Area.ID }}-titel">

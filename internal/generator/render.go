@@ -92,9 +92,7 @@ type coursePage struct {
 	RootPath   string
 	YearURL    string
 	CourseURL  string
-	TheoryURL  string
 	HasLessons bool
-	HasTheory  bool
 	Areas      []areaPage
 }
 
@@ -127,15 +125,10 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 	if err != nil {
 		return nil, err
 	}
-	theoryURL, err := relativeDirectoryURL(outputDir, contents.Course.Path+"/theorie")
-	if err != nil {
-		return nil, err
-	}
 	page := coursePage{
 		Course: contents.Course, RootPath: rootURL,
 		YearURL:   fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
-		CourseURL: courseURL, TheoryURL: theoryURL,
-		HasLessons: contents.HasLessons, HasTheory: contents.HasTheory,
+		CourseURL: courseURL, HasLessons: contents.HasLessons,
 	}
 	for _, section := range contents.Areas {
 		units := section.Lessons
