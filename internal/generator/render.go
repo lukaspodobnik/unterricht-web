@@ -238,8 +238,11 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 		// Jede HTML-Quelle bekommt einen eigenen Namensraum. Gemeinsame Bausteine
 		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
 		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
-			"table": tableExcerpt,
-			"query": queryTable,
+			"table":       tableExcerpt,
+			"query":       queryTable,
+			"sqlExample":  makeSQLExample,
+			"sqlSequence": makeSQLSequence,
+			"insertSQL":   insertSQL,
 			"pageURL": func(id string) (string, error) {
 				target, ok := byID[id]
 				if !ok {

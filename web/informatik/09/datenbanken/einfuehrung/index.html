@@ -16,7 +16,7 @@
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
     <script src="../../../../js/library-catalog.js?v=bba385808a51" defer></script>
-    <script src="../../../../js/sql-highlight.js?v=1317181b94b3" defer></script>
+    <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
     <script src="../../../../js/sql-workbench.js?v=0e0bc322deb8" defer></script>
     <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
   </head>
@@ -410,12 +410,12 @@
 </section>
 
 
-<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-url="../../../../data/db-einfuehrung-sql.json?v=10e500ee32b2" data-worker-url="../../../../js/sql-worker.js?v=88597516eb3e">
+<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-einfuehrung.sqlite?v=3bb6f725cad4" data-checks-url="../../../../data/db-einfuehrung-sql.json?v=d35656a82002" data-worker-url="../../../../js/sql-worker.js?v=81a6d8d4a292">
   <p class="task-label">Üben</p>
   <h2 id="sql-uebungen-titel">SQL-Abfragen schreiben</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
     <label for="sql-aufgabenauswahl">Aufgabe</label>
-    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl" data-sql-select><optgroup label="Einfache Abfragen"><option value="db-sql-buchtitel">5 · Buchtitel</option><option value="db-sql-alle-zeitschriften">6 · Alle Angaben zu Zeitschriften</option></optgroup><optgroup label="Logische Verknüpfungen"><option value="db-sql-raum-beamer">7 · Räume für eine Klasse</option><option value="db-sql-ag-tage">8 · AGs an zwei Tagen</option><option value="db-sql-geraete-pruefen">9 · Geräte überprüfen</option><option value="db-sql-abenteuer-verfuegbar">10 · Abenteuer zum Ausleihen</option><option value="db-sql-ag-neunte">11 · Eine AG für die 9. Klasse</option><option value="db-sql-geraete-ausleihbar">12 · Ausleihbare Geräte</option></optgroup><optgroup label="Bedingungen mit Klammern"><option value="db-sql-buecher-klammern">13 · Abenteuer oder Fantasy</option><option value="db-sql-raeume-klammern">14 · Räume in zwei Gebäuden</option><option value="db-sql-ag-ausschliessen">15 · Zwei Tage ausschließen</option><option value="db-sql-geraete-klammern">16 · Geräte für ein Projekt</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl" data-sql-select><optgroup label="Einfache Abfragen"><option value="db-sql-buchtitel">5 · Buchtitel</option><option value="db-sql-alle-zeitschriften">6 · Titel und Themen</option></optgroup><optgroup label="Logische Verknüpfungen"><option value="db-sql-raum-beamer">7 · Räume für eine Klasse</option><option value="db-sql-ag-tage">8 · AGs an zwei Tagen</option><option value="db-sql-geraete-pruefen">9 · Geräte überprüfen</option><option value="db-sql-abenteuer-verfuegbar">10 · Abenteuer zum Ausleihen</option><option value="db-sql-ag-neunte">11 · Eine AG für die 9. Klasse</option><option value="db-sql-geraete-ausleihbar">12 · Ausleihbare Geräte</option></optgroup><optgroup label="Bedingungen mit Klammern"><option value="db-sql-buecher-klammern">13 · Abenteuer oder Fantasy</option><option value="db-sql-raeume-klammern">14 · Räume in zwei Gebäuden</option><option value="db-sql-ag-ausschliessen">15 · Zwei Tage ausschließen</option><option value="db-sql-geraete-klammern">16 · Geräte für ein Projekt</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
   </div>
 
   <article class="sql-task" id="db-sql-buchtitel" data-sql-task data-task-id="db-sql-buchtitel" data-requires="" aria-labelledby="db-sql-buchtitel-titel">
@@ -443,11 +443,11 @@ FROM Buch;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-sql-alle-zeitschriften" data-sql-task data-task-id="db-sql-alle-zeitschriften" data-requires="* " aria-labelledby="db-sql-alle-zeitschriften-titel">
+  <article class="sql-task" id="db-sql-alle-zeitschriften" data-sql-task data-task-id="db-sql-alle-zeitschriften" data-requires="" aria-labelledby="db-sql-alle-zeitschriften-titel">
     <p class="sql-task-group">Einfache Abfragen · Aufgabe 6</p>
-    <h3 id="db-sql-alle-zeitschriften-titel">Alle Angaben zu Zeitschriften</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Zeitschriften ermittelt. Verwende SELECT *.</p>
-<p class="sql-note">Das Sternchen in SELECT * steht für alle Spalten einer Tabelle.</p>
+    <h3 id="db-sql-alle-zeitschriften-titel">Titel und Themen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel und Themen aller Zeitschriften ermittelt.</p>
+
     <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 6 Datensätzen</summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">ZeitschriftID</th><th scope="col">Titel</th><th scope="col">Thema</th><th scope="col">Ausgabe</th></tr></thead><tbody>
 <tr><td>201</td><td>Wissen heute</td><td>Wissenschaft</td><td>11/2026</td></tr>
@@ -463,7 +463,7 @@ FROM Buch;</code></pre></details>
     </div>
     <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
     <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
-    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT *
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Thema
 FROM Zeitschrift;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>

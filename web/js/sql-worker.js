@@ -52,11 +52,19 @@
       else extra++;
     });
     const missing = [...counts.values()].reduce((sum, n) => sum + n, 0);
-    if (!missing && !extra) return { correct: true, message: "Die Ergebnistabelle stimmt." };
+    if (!missing && !extra) {
+      // Sortieraufgaben geben eine eindeutige Reihenfolge vor, bei gleichen
+      // Werten nötigenfalls mit einem zweiten Sortierkriterium.
+      if (expected.ordered && expected.values.some((row, i) =>
+        JSON.stringify(row) !== JSON.stringify(indices.map(index => actual.values[i][index])))) {
+        return { correct: false, message: "Die Datensätze stimmen. Prüfe noch ihre Reihenfolge mit ORDER BY." };
+      }
+      return { correct: true, message: "Die Ergebnistabelle stimmt." };
+    }
     if (expected.values.length !== actual.values.length) {
       return { correct: false, message: `Dein Ergebnis enthält ${actual.values.length} statt ${expected.values.length} Datensätze. Prüfe die Bedingungen.` };
     }
-    return { correct: false, message: "Die Anzahl der Datensätze stimmt, aber ihre Inhalte unterscheiden sich. Prüfe die Bedingungen." };
+    return { correct: false, message: "Die Anzahl der Datensätze stimmt, aber ihre Inhalte unterscheiden sich. Prüfe die Bedingungen und gegebenenfalls die Berechnung." };
   }
   function errorMessage(error) {
     const message = error.message || String(error);

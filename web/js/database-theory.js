@@ -44,7 +44,6 @@
     { id: "all", from: "Buch", count: 3, input: ["Titel", "Kategorie"], select: ["Titel"], check: [], where: "", matches: () => true },
     { id: "adventure", from: "Buch", count: 3, input: ["Titel", "Kategorie"], select: ["Titel"], check: ["Kategorie"], where: "Kategorie = 'Abenteuer'", matches: (row) => row.Kategorie === "Abenteuer" },
     { id: "magazines", from: "Zeitschrift", count: 3, input: ["Titel", "Thema"], select: ["Titel"], check: [], where: "", matches: () => true },
-    { id: "all-columns", from: "Zeitschrift", count: 3, input: tables.Zeitschrift.columns, select: ["*"], check: [], where: "", matches: () => true },
     { id: "borrowed", from: "Buch", count: 3, input: ["Titel", "Autor", "Verfügbar"], select: ["Autor", "Titel"], check: ["Verfügbar"], where: "Verfügbar = 'nein'", matches: (row) => row.Verfügbar === "nein" },
     { id: "issues", from: "Zeitschrift", count: 3, input: ["Titel", "Thema", "Ausgabe"], select: ["Thema", "Ausgabe"], check: ["Ausgabe"], where: "Ausgabe = '11/2026'", matches: (row) => row.Ausgabe === "11/2026" },
     { id: "combined", from: "Buch", count: 6, input: ["Titel", "Autor", "Kategorie", "Sprache", "Verfügbar"], select: ["Titel", "Autor"], check: ["Verfügbar", "Kategorie", "Sprache"], where: "Verfügbar = 'ja'\n  AND (Kategorie = 'Abenteuer'\n       OR Kategorie = 'Fantasy')\n  AND NOT (Sprache = 'Englisch')", matches: (row) => row.Verfügbar === "ja" && (row.Kategorie === "Abenteuer" || row.Kategorie === "Fantasy") && row.Sprache !== "Englisch" }
@@ -117,9 +116,7 @@
     const example = selectedExample();
     const rows = tables[example.from].rows.slice(0, example.count);
     const matches = rows.filter(example.matches);
-    // SELECT * übernimmt das vollständige Tabellenschema, nicht nur sichtbare Beispielspalten.
-    const allColumns = example.select[0] === "*";
-    const outputColumns = allColumns ? tables[example.from].columns : example.select;
+    const outputColumns = example.select;
     const showResult = step === 2 && columnIndex === example.input.length;
     demo.dataset.step = String(step);
     demo.dataset.resultVisible = String(showResult);
@@ -201,12 +198,8 @@
         ? "Prüfe die markierte Zeile: Erfüllen ihre Werte die Bedingung hinter WHERE?"
         : "Diese Abfrage enthält kein WHERE. Alle Zeilen werden übernommen.",
       showResult
-        ? allColumns
-          ? "SELECT * übernimmt alle Spalten in die Ergebnistabelle."
-          : `SELECT ${example.select.join(", ")} bestimmt die Spalten der Ergebnistabelle. ${matches.length} ${matches.length === 1 ? "Datensatz bleibt" : "Datensätze bleiben"} im Ausschnitt übrig.`
-        : allColumns
-          ? "Der Stern (*) steht für alle Spalten. Auch die markierte Spalte wird übernommen."
-          : "Prüfe die markierte Spalte: Steht ihr Name hinter SELECT?"
+        ? `SELECT ${example.select.join(", ")} bestimmt die Spalten der Ergebnistabelle. ${matches.length} ${matches.length === 1 ? "Datensatz bleibt" : "Datensätze bleiben"} im Ausschnitt übrig.`
+        : "Prüfe die markierte Spalte: Steht ihr Name hinter SELECT?"
     ];
     note.textContent = step === -1
       ? "Beginne mit „Nächster Schritt“ oder wähle FROM, WHERE oder SELECT direkt aus."

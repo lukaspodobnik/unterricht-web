@@ -1,0 +1,150 @@
+start_number: 5
+groups:
+  - title: "Eine Aggregatfunktion anwenden"
+    tasks:
+      - id: "db-auswerten-anzahl"
+        title: "Bücher zählen"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Anzahl."
+        solution: |-
+          SELECT COUNT(*) AS Anzahl
+          FROM Buch;
+      - id: "db-auswerten-summe"
+        title: "Eingetragene Sitzplätze"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die die Summe aller eingetragenen Sitzplätze ermittelt. Nenne die Ergebnisspalte Gesamt."
+        solution: |-
+          SELECT SUM(Sitzplaetze) AS Gesamt
+          FROM Raum;
+      - id: "db-auswerten-durchschnitt"
+        title: "Durchschnittlicher Buchumfang"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die durchschnittliche Seitenzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Durchschnitt."
+        solution: |-
+          SELECT AVG(Seiten) AS Durchschnitt
+          FROM Buch;
+      - id: "db-auswerten-minimum"
+        title: "Das kürzeste Buch"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die kleinste Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Minimum."
+        solution: |-
+          SELECT MIN(Seiten) AS Minimum
+          FROM Buch;
+      - id: "db-auswerten-maximum"
+        title: "Das längste Buch"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die größte Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Maximum."
+        solution: |-
+          SELECT MAX(Seiten) AS Maximum
+          FROM Buch;
+  - title: "Zuerst auswählen, dann zusammenfassen"
+    tasks:
+      - id: "db-auswerten-beamer"
+        title: "Räume mit Beamer"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Anzahl."
+        solution: |-
+          SELECT COUNT(*) AS Anzahl
+          FROM Raum
+          WHERE Beamer = 'ja';
+      - id: "db-auswerten-dienstag"
+        title: "AG-Plätze am Dienstag"
+        table: "AG"
+        prompt: "Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs am Dienstag ermittelt. Nenne die Ergebnisspalte FreiePlaetze."
+        solution: |-
+          SELECT SUM(FreiePlaetze) AS FreiePlaetze
+          FROM AG
+          WHERE Wochentag = 'Dienstag';
+      - id: "db-auswerten-durchschnitt-beamer"
+        title: "Durchschnittliche Raumgröße"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die die durchschnittliche eingetragene Platzzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Durchschnitt."
+        solution: |-
+          SELECT AVG(Sitzplaetze) AS Durchschnitt
+          FROM Raum
+          WHERE Beamer = 'ja';
+      - id: "db-auswerten-abenteuer-fantasy"
+        title: "Abenteuer und Fantasy"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl der Bücher aus den Kategorien Abenteuer oder Fantasy mit mindestens 120 Seiten ermittelt. Die Seitenbedingung gilt für beide Kategorien. Nenne die Ergebnisspalte Anzahl."
+        solution: |-
+          SELECT COUNT(*) AS Anzahl
+          FROM Buch
+          WHERE (Kategorie = 'Abenteuer' OR Kategorie = 'Fantasy')
+            AND Seiten >= 120;
+      - id: "db-auswerten-spanne"
+        title: "Umfang der Sachbücher"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die kleinste und die größte Seitenzahl der Sachbücher ermittelt. Nenne die Ergebnisspalten Minimum und Maximum."
+        solution: |-
+          SELECT MIN(Seiten) AS Minimum, MAX(Seiten) AS Maximum
+          FROM Buch
+          WHERE Kategorie = 'Sachbuch';
+  - title: "Fehlende Angaben berücksichtigen"
+    tasks:
+      - id: "db-auswerten-vollstaendigkeit"
+        title: "Räume und bekannte Platzzahlen"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl aller Räume und die Anzahl der Räume mit eingetragener Platzzahl ermittelt. Nenne die Ergebnisspalten Raeume und MitAngabe."
+        solution: |-
+          SELECT COUNT(*) AS Raeume, COUNT(Sitzplaetze) AS MitAngabe
+          FROM Raum;
+      - id: "db-auswerten-fehlende-frist"
+        title: "Wie viele Fristen fehlen?"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl der Zeitschriften ohne eingetragene Ausleihfrist ermittelt. Nenne die Ergebnisspalte Anzahl."
+        solution: |-
+          SELECT COUNT(*) AS Anzahl
+          FROM Zeitschrift
+          WHERE Ausleihfrist IS NULL;
+      - id: "db-auswerten-frist-durchschnitt"
+        title: "Mittlere eingetragene Frist"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die den Durchschnitt der eingetragenen Ausleihfristen ermittelt. Eingetragene Nullen sollen mitgezählt werden, fehlende Angaben nicht. Nenne die Ergebnisspalte Durchschnitt."
+        solution: |-
+          SELECT AVG(Ausleihfrist) AS Durchschnitt
+          FROM Zeitschrift;
+      - id: "db-auswerten-frist-positiv"
+        title: "Mittlere positive Frist"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die die durchschnittliche Ausleihfrist der Zeitschriften mit einer Frist größer als 0 ermittelt. Nenne die Ergebnisspalte Durchschnitt."
+        solution: |-
+          SELECT AVG(Ausleihfrist) AS Durchschnitt
+          FROM Zeitschrift
+          WHERE Ausleihfrist > 0;
+  - title: "Mehrere Erweiterungen verbinden"
+    tasks:
+      - id: "db-auswerten-suche"
+        title: "Bücher mit „Meer“ im Titel"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl und die durchschnittliche Seitenzahl der Bücher mit „Meer“ im Titel ermittelt. Nenne die Ergebnisspalten Anzahl und Durchschnitt."
+        solution: |-
+          SELECT COUNT(*) AS Anzahl, AVG(Seiten) AS Durchschnitt
+          FROM Buch
+          WHERE Titel LIKE '%Meer%';
+      - id: "db-auswerten-ag-mitte"
+        title: "AG-Plätze an drei Tagen"
+        table: "AG"
+        prompt: "Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs ermittelt, die weder am Montag noch am Freitag stattfinden. Verwende NOT und OR. Nenne die Ergebnisspalte Gesamt."
+        requires: ["NOT", "OR"]
+        solution: |-
+          SELECT SUM(FreiePlaetze) AS Gesamt
+          FROM AG
+          WHERE NOT (Wochentag = 'Montag' OR Wochentag = 'Freitag');
+      - id: "db-auswerten-kategorien"
+        title: "Unterschiedliche Kategorien zählen"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Anzahl unterschiedlicher Buchkategorien ermittelt. Nenne die Ergebnisspalte Kategorien."
+        note: "Mit COUNT(DISTINCT Spalte) kannst du unterschiedliche vorhandene Werte zählen."
+        solution: |-
+          SELECT COUNT(DISTINCT Kategorie) AS Kategorien
+          FROM Buch;
+      - id: "db-auswerten-planung"
+        title: "Eine Übersicht für die Raumplanung"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die für Räume mit Beamer vier Werte ermittelt: die Anzahl der Räume, die Anzahl bekannter Platzzahlen, die Summe und den Durchschnitt der bekannten Platzzahlen. Nenne die Ergebnisspalten Raeume, MitAngabe, Gesamt und Durchschnitt."
+        solution: |-
+          SELECT COUNT(*) AS Raeume, COUNT(Sitzplaetze) AS MitAngabe,
+            SUM(Sitzplaetze) AS Gesamt, AVG(Sitzplaetze) AS Durchschnitt
+          FROM Raum
+          WHERE Beamer = 'ja';

@@ -1,0 +1,152 @@
+/* Gemeinsame, kompakte Darstellungen für die weiterführende Datenbanktheorie. */
+.reference-demo { margin: 1.5rem 0; container-type: inline-size; }
+.reference-picker { margin-bottom: 1rem; color: var(--muted); font-weight: 400; }
+.reference-picker select { display: block; width: 100%; max-width: 100%; margin-top: .35rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: white; color: var(--text); font: inherit; }
+.reference-panels { display: grid; min-width: 0; }
+.reference-panels > [data-example-panel] { grid-area: 1 / 1; min-width: 0; }
+[data-example-switch].is-enhanced [data-example-panel]:not(.is-active) { visibility: hidden; pointer-events: none; }
+.reference-flow { display: grid; grid-template-columns: minmax(0, 1fr) 1rem minmax(0, .95fr) 1rem minmax(0, .85fr); gap: .6rem; align-items: center; margin: 1.5rem 0; }
+.reference-demo .reference-flow { margin: 0; }
+.reference-table { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: .45rem; }
+.reference-table table { min-width: 0; font-size: .8125rem; }
+.reference-table th, .reference-table td { padding: .55rem .65rem; line-height: 1.5; }
+.reference-table caption { padding: .6rem .65rem; font-size: .75rem; background: #fafafd; }
+.reference-table th { font-weight: 600; }
+.reference-table tr:last-child td { border-bottom: 0; }
+.reference-query, .database-sequence pre, .verification-example pre { min-width: 0; padding: 1rem; border-radius: .5rem; background: var(--lavender); line-height: 1.7; }
+.reference-query code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+.reference-arrow { color: var(--accent); text-align: center; font-size: 1.25rem; }
+.sql-null { color: var(--muted); font-style: italic; font-family: monospace; }
+.sql-token-keyword { color: var(--accent-hover); font-weight: 600; }
+.sql-token-string { color: var(--teal); }
+.sql-token-number { color: #885128; }
+.sql-token-comment { color: var(--muted); }
+.reference-definitions { margin: 1.25rem 0 1.5rem; }
+.reference-definitions > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.reference-definitions dd { margin: 0; }
+.reference-definitions dt { font-weight: 500; }
+.reference-definitions > div:last-child { border-bottom: 0; }
+.aggregate-path { display: flex; justify-content: center; gap: 2rem; align-items: center; margin: 1.5rem 0; padding: .9rem; background: var(--mint); border-radius: .5rem; text-align: center; font-size: .9375rem; }
+.reference-detail { margin-top: 1.5rem; }
+.class-diagram { border: 1px solid #a9a0b7; border-radius: 0; overflow: hidden; }
+.class-diagram > strong { display: block; padding: .6rem 1rem; border-bottom: 1px solid #a9a0b7; background: var(--lavender); text-align: center; font-size: .95rem; }
+.model-overview { display: grid; grid-template-columns: 11rem 1.5rem minmax(0, 1fr); align-items: center; gap: 1rem; margin: 1.5rem 0; }
+.class-diagram ul { list-style: none; padding: .7rem 1rem; margin: 0; font-size: .9375rem; }
+.model-schema { min-width: 0; }
+.model-schema > span { display: block; margin-bottom: .35rem; font-size: .8125rem; color: var(--muted); }
+.model-schema > code { display: block; padding: .75rem 1rem; background: var(--lavender); }
+.model-schema p { margin: .7rem 0 0; font-size: .9375rem; }
+.key-schema { margin: 1.5rem 0; }
+.primary-key-table th:first-child { text-decoration: underline; text-underline-offset: .2em; }
+.primary-key-table td:first-child { background: var(--mint); }
+.mapping-note { min-height: 3.5em; margin: .65rem 0 0; color: var(--teal); font-size: .875rem; }
+.sequence-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1rem 0; }
+.sequence-controls span { color: var(--muted); font-size: .875rem; }
+.sequence-controls button:disabled { opacity: .45; cursor: default; }
+.database-sequence pre { margin-bottom: 1rem; }
+.database-sequence pre code { font-size: .875rem; }
+.database-sequence .reference-panels h3 { margin: 0 0 1rem; }
+.database-sequence .reference-table { margin-top: auto; }
+.database-sequence [data-example-panel] { display: flex; flex-direction: column; }
+.empty-table { padding: .75rem; color: var(--muted); font-size: .875rem; }
+.verification-example { display: grid; grid-template-columns: minmax(0, 1.5fr) 1rem minmax(0, 1fr); gap: 1rem; align-items: center; margin: 1.5rem 0; }
+.verification-example pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@container (max-width: 40rem) {
+  .reference-flow { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .reference-arrow { transform: rotate(90deg); }
+  .reference-query code { font-size: .875rem; }
+}
+@media (max-width: 760px) {
+  .reference-flow { grid-template-columns: minmax(0, 1fr); }
+  .reference-arrow { transform: rotate(90deg); }
+  .reference-definitions > div { grid-template-columns: 1fr; gap: .25rem; }
+  .model-overview { grid-template-columns: 1fr; gap: 1rem; }
+ .class-diagram { max-width: 14rem; width: 100%; }
+  .aggregate-path { gap: .75rem; }
+  .verification-example { grid-template-columns: minmax(0, 1fr); }
+  .database-sequence pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reference-panels > .is-active { animation: reference-reveal 160ms ease-out; }
+  @keyframes reference-reveal { from { opacity: .4; } to { opacity: 1; } }
+}
+
+.reference-table .matching-value { background: var(--mint); color: var(--teal); box-shadow: inset 3px 0 #8bb9ac; }
+.theory-page .lesson-section { container-type: inline-size; }
+.reference-table + p { margin-top: 1rem; }
+
+/* Ein Exemplar untersuchen: reale Spielschachtel und zugehörige Objektkarte. */
+.object-inspector { margin: 1.5rem 0; }
+.object-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.object-choice { display: grid; justify-items: center; gap: .75rem; min-width: 0; padding: .75rem; background: transparent; color: var(--muted); border: 2px solid transparent; }
+.object-choice:hover { background: var(--sidebar); }
+.object-choice[aria-pressed="true"] { background: var(--lavender); border-color: #b6a4d1; color: var(--accent-hover); }
+.game-box { display: grid; justify-items: center; align-content: center; gap: .5rem; width: min(100%, 10rem); min-height: 8.5rem; padding: .8rem; color: #4c4658; background: #eeeadf; border: 1px solid #c9c1b2; box-shadow: 3px 4px 0 #d9d3c5; }
+.game-box strong { font-size: .95rem; font-weight: 600; }
+.second-copy { background: #ede5d7; box-shadow: 3px 4px 0 #cfc5b2; }
+.mini-chessboard { display: block; width: 3.75rem; height: 3.75rem; background: conic-gradient(#565261 25%, #f5f2ea 0 50%, #565261 0 75%, #f5f2ea 0) 0 0 / 25% 25%; border: 1px solid #565261; }
+.game-box-dice { background: #e5eee9; border-color: #b1c9be; box-shadow: 3px 4px 0 #c5d8ce; }
+.dice-face { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; color: #34685a; font-size: 4rem; line-height: 1; }
+.object-inspection { display: grid; grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; margin: 1.5rem 0; }
+.object-inspector-cards { display: grid; min-width: 0; }
+.object-card { grid-area: 1 / 1; min-width: 0; border: 1px solid #a9a0b7; border-radius: .75rem; overflow: hidden; background: white; }
+.object-inspector.is-enhanced .object-card:not(.is-active) { visibility: hidden; pointer-events: none; }
+.object-card h3 { margin: 0; padding: .65rem 1rem; border-bottom: 1px solid #a9a0b7; background: var(--lavender); text-align: center; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+.object-card-labels, .object-property { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; padding: .55rem 1rem; text-align: left; }
+.object-card-labels { color: var(--muted); font-size: .75rem; padding-block: .6rem .25rem; }
+.object-property { min-height: 44px; border: 0; border-radius: 0; color: var(--text); background: white; font-size: .9375rem; font-weight: 400; }
+.object-property:hover { background: var(--sidebar); }
+.object-property[aria-pressed="true"] { color: var(--teal); background: var(--mint); box-shadow: inset 3px 0 #75a797; }
+.object-explanation { min-height: 9rem; }
+.object-explanation p { font-size: 1rem; }
+.object-explanation p + p { color: var(--muted); font-size: .9375rem; }
+.model-build { margin-block: 1.5rem; }
+.model-stage { display: grid; margin: 1.5rem 0; }
+.model-objects, .model-stage > .model-overview { grid-area: 1 / 1; align-self: start; }
+.model-stage > .model-overview { margin: 0; }
+.model-objects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.model-object { grid-area: auto; transform-origin: top left; }
+.model-object ul { list-style: none; margin: 0; padding: .7rem 1rem; font-size: .9375rem; }
+.model-object li { display: flex; padding: .2rem 0; }
+.model-object [data-model-object-value] { white-space: pre; }
+.model-build:not(.is-enhanced) .model-stage { display: block; }
+.model-build:not(.is-enhanced) .model-overview { margin-top: 1.5rem; }
+.model-step-note { min-height: 3.5em; font-size: .9375rem; color: var(--teal); }
+.model-build .is-unrevealed { visibility: hidden; pointer-events: none; }
+.model-conversion-arrow { text-align: center; color: var(--accent); font-size: 1.5rem; }
+.model-build[data-phase="2"] [data-class-name], .model-build[data-phase="2"] [data-schema-name],
+.model-build[data-phase="3"] [data-class-attribute], .model-build[data-phase="3"] [data-schema-attributes], .model-build[data-phase="3"] th,
+.model-build[data-phase="4"] tbody tr:first-child td { background: #dceee7; color: #20584f; }
+.primary-key-definition { margin: 1.5rem 0; padding: 1.25rem 1.5rem; border-left: 3px solid #75a797; background: var(--mint); border-radius: 0 .5rem .5rem 0; }
+.primary-key-definition > p { margin: 0 0 1rem; font-size: 1.0625rem; }
+.primary-key-definition dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 0; }
+.primary-key-definition dt { font-weight: 600; }
+.primary-key-definition dd { margin: .25rem 0 0; }
+.key-comparison { margin-block: 1.5rem; }
+.key-comparison .primary-key-table td:first-child { background: transparent; }
+.key-comparison .primary-key-table tr.is-marked td { background: #dceee7; color: #20584f; }
+@container (max-width: 40rem) {
+  .object-inspection { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .object-explanation { min-height: 10rem; }
+  .model-step-note { min-height: 7em; }
+  .model-overview { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .model-conversion-arrow { transform: rotate(90deg); }
+  .model-objects { gap: .5rem; }
+  .model-object h3 { padding-inline: .5rem; font-size: .875rem; }
+  .model-object ul { padding: .5rem; font-size: .8125rem; }
+  .model-object li { display: block; }
+  .model-object li > span { display: block; }
+  .primary-key-definition dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .object-shelf { gap: .3rem; }
+  .object-choice { padding: .5rem .3rem; gap: .5rem; }
+  .game-box { min-height: 7rem; padding: .6rem .2rem; }
+  .game-box strong { font-size: .75rem; }
+  .mini-chessboard, .dice-face { width: 2.75rem; height: 2.75rem; }
+  .dice-face { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .object-card.is-active { animation: reference-reveal 160ms ease-out; }
+  .model-build [data-model-reveal]:not([data-model-overview]):not(.is-unrevealed) { animation: reference-reveal 220ms ease-out; }
+}

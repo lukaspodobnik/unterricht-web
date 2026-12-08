@@ -1,0 +1,171 @@
+start_number: 7
+groups:
+  - title: "Spalten und Suchmuster"
+    tasks:
+      - id: "db-verfeinern-alle"
+        title: "Der gesamte Bücherbestand"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt. Verwende SELECT *."
+        note: "Der Stern in SELECT * wählt alle Spalten aus."
+        requires: ["*"]
+        solution: |-
+          SELECT *
+          FROM Buch;
+      - id: "db-verfeinern-anfang"
+        title: "Titel mit „Nacht“ am Anfang"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel mit „Nacht“ beginnt. Verwende LIKE."
+        requires: ["LIKE"]
+        solution: |-
+          SELECT Titel
+          FROM Buch
+          WHERE Titel LIKE 'Nacht%';
+      - id: "db-verfeinern-enthalten"
+        title: "Bücher über das Meer"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält. Verwende LIKE."
+        requires: ["LIKE"]
+        solution: |-
+          SELECT Titel, Kategorie
+          FROM Buch
+          WHERE Titel LIKE '%Meer%';
+      - id: "db-verfeinern-zeichen"
+        title: "Das zweite Zeichen"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren zweites Zeichen ein „a“ ist. Danach dürfen beliebig viele weitere Zeichen folgen. Verwende LIKE."
+        requires: ["LIKE"]
+        solution: |-
+          SELECT Titel
+          FROM Buch
+          WHERE Titel LIKE '_a%';
+      - id: "db-verfeinern-vier"
+        title: "Vier Zeichen"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel aus genau vier Zeichen besteht. Verwende LIKE."
+        requires: ["LIKE"]
+        solution: |-
+          SELECT Titel
+          FROM Buch
+          WHERE Titel LIKE '____';
+  - title: "Ausgabe und fehlende Werte"
+    tasks:
+      - id: "db-verfeinern-kategorien"
+        title: "Kategorien im Bestand"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die alle vorkommenden Kategorien ermittelt. Jede Kategorie soll nur einmal erscheinen."
+        solution: |-
+          SELECT DISTINCT Kategorie
+          FROM Buch;
+      - id: "db-verfeinern-kombinationen"
+        title: "Wochentage und Jahrgangsstufen"
+        table: "AG"
+        prompt: "Gib eine SQL-Abfrage an, die die Kombinationen aus Wochentag und Mindestjahrgang der AGs ermittelt. Jede Kombination soll nur einmal erscheinen."
+        solution: |-
+          SELECT DISTINCT Wochentag, Mindestjahrgang
+          FROM AG;
+      - id: "db-verfeinern-titel-sortieren"
+        title: "Alphabetische Bücherliste"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Titel aller Bücher ermittelt und alphabetisch aufsteigend sortiert."
+        ordered: true
+        solution: |-
+          SELECT Titel
+          FROM Buch
+          ORDER BY Titel ASC;
+      - id: "db-verfeinern-umfang"
+        title: "Die umfangreichsten Bücher zuerst"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Sortiere absteigend nach Seitenzahl, bei gleicher Seitenzahl alphabetisch aufsteigend nach Titel."
+        note: "Mehrere Sortierkriterien stehen hinter ORDER BY, durch Kommas getrennt. Das zweite entscheidet bei Gleichstand im ersten."
+        ordered: true
+        solution: |-
+          SELECT Titel, Seiten
+          FROM Buch
+          ORDER BY Seiten DESC, Titel ASC;
+      - id: "db-verfeinern-fehlende-frist"
+        title: "Frist noch offen"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die die Titel der Zeitschriften ohne eingetragene Ausleihfrist ermittelt."
+        solution: |-
+          SELECT Titel
+          FROM Zeitschrift
+          WHERE Ausleihfrist IS NULL;
+      - id: "db-verfeinern-bekannte-frist"
+        title: "Frist eingetragen"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt. Auch 0 ist eine eingetragene Frist."
+        solution: |-
+          SELECT Titel, Ausleihfrist
+          FROM Zeitschrift
+          WHERE Ausleihfrist IS NOT NULL;
+      - id: "db-verfeinern-namen"
+        title: "Passende Spaltennamen"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Die Ergebnisspalten sollen Buchtitel und Umfang heißen."
+        solution: |-
+          SELECT Titel AS Buchtitel, Seiten AS Umfang
+          FROM Buch;
+      - id: "db-verfeinern-praesenz"
+        title: "Nur in der Bibliothek lesen"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit der Ausleihfrist 0 ermittelt. Verwende SELECT *."
+        note: "Eine Ausleihfrist von 0 Tagen bedeutet: Diese Zeitschrift wird nicht ausgeliehen. NULL bedeutet dagegen, dass noch keine Frist eingetragen wurde."
+        requires: ["*"]
+        solution: |-
+          SELECT *
+          FROM Zeitschrift
+          WHERE Ausleihfrist = 0;
+  - title: "Erweiterungen kombinieren"
+    tasks:
+      - id: "db-verfeinern-kategorien-sortieren"
+        title: "Kategorien längerer Bücher"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die die Kategorien von Büchern mit mindestens 120 Seiten ermittelt. Jede Kategorie soll nur einmal erscheinen; sortiere alphabetisch aufsteigend."
+        ordered: true
+        solution: |-
+          SELECT DISTINCT Kategorie
+          FROM Buch
+          WHERE Seiten >= 120
+          ORDER BY Kategorie ASC;
+      - id: "db-verfeinern-suche-sortieren"
+        title: "Eine kombinierte Suche"
+        table: "Buch"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Seitenzahl der Bücher ermittelt, deren Titel „Nacht“ oder „Meer“ enthält und die höchstens 160 Seiten haben. Sortiere alphabetisch aufsteigend nach Titel."
+        ordered: true
+        solution: |-
+          SELECT Titel, Seiten
+          FROM Buch
+          WHERE (Titel LIKE '%Nacht%' OR Titel LIKE '%Meer%')
+            AND Seiten <= 160
+          ORDER BY Titel ASC;
+      - id: "db-verfeinern-raeume"
+        title: "Geeignete Projekträume"
+        table: "Raum"
+        prompt: "Gib eine SQL-Abfrage an, die Raumnummer und Sitzplätze der Räume mit Beamer und mindestens 24 Sitzplätzen ermittelt. Die Ergebnisspalten sollen Raum und Plaetze heißen. Sortiere absteigend nach Platzzahl, bei Gleichstand aufsteigend nach Raumnummer."
+        ordered: true
+        solution: |-
+          SELECT RaumNr AS Raum, Sitzplaetze AS Plaetze
+          FROM Raum
+          WHERE Beamer = 'ja' AND Sitzplaetze >= 24
+          ORDER BY Sitzplaetze DESC, RaumNr ASC;
+      - id: "db-verfeinern-ag"
+        title: "Freie Plätze am Dienstag oder Donnerstag"
+        table: "AG"
+        prompt: "Gib eine SQL-Abfrage an, die Name, Wochentag und FreiePlaetze der AGs am Dienstag oder Donnerstag mit mindestens einem freien Platz ermittelt. Sortiere absteigend nach freien Plätzen, bei Gleichstand alphabetisch aufsteigend nach Name."
+        ordered: true
+        solution: |-
+          SELECT Name, Wochentag, FreiePlaetze
+          FROM AG
+          WHERE (Wochentag = 'Dienstag' OR Wochentag = 'Donnerstag')
+            AND FreiePlaetze > 0
+          ORDER BY FreiePlaetze DESC, Name ASC;
+      - id: "db-verfeinern-null-oder-null"
+        title: "Keine bekannte positive Frist"
+        table: "Zeitschrift"
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Ausleihfrist der Zeitschriften ermittelt, deren Frist fehlt oder 0 beträgt. Sortiere alphabetisch aufsteigend nach Titel."
+        ordered: true
+        solution: |-
+          SELECT Titel, Ausleihfrist
+          FROM Zeitschrift
+          WHERE Ausleihfrist IS NULL OR Ausleihfrist = 0
+          ORDER BY Titel ASC;

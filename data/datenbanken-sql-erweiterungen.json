@@ -1,0 +1,351 @@
+{
+  "Buch": {
+    "columns": [
+      "Titel",
+      "Kategorie",
+      "Seiten"
+    ],
+    "rows": [
+      {
+        "Titel": "Der Mond",
+        "Kategorie": "Sachbuch",
+        "Seiten": "48"
+      },
+      {
+        "Titel": "Nacht im Wald",
+        "Kategorie": "Abenteuer",
+        "Seiten": "120"
+      },
+      {
+        "Titel": "Nacht am See",
+        "Kategorie": "Abenteuer",
+        "Seiten": "96"
+      },
+      {
+        "Titel": "Das Meer",
+        "Kategorie": "Sachbuch",
+        "Seiten": "80"
+      },
+      {
+        "Titel": "Nacht",
+        "Kategorie": "Abenteuer",
+        "Seiten": "80"
+      },
+      {
+        "Titel": "Die Nacht am Meer",
+        "Kategorie": "Abenteuer",
+        "Seiten": "160"
+      },
+      {
+        "Titel": "Ein Tag am Meer",
+        "Kategorie": "Sachbuch",
+        "Seiten": "64"
+      },
+      {
+        "Titel": "Meer",
+        "Kategorie": "Sachbuch",
+        "Seiten": "32"
+      },
+      {
+        "Titel": "Wind",
+        "Kategorie": "Gedichte",
+        "Seiten": "48"
+      },
+      {
+        "Titel": "Code",
+        "Kategorie": "Sachbuch",
+        "Seiten": "120"
+      },
+      {
+        "Titel": "Die verborgene Stadt",
+        "Kategorie": "Fantasy",
+        "Seiten": "240"
+      },
+      {
+        "Titel": "Der letzte Drache",
+        "Kategorie": "Fantasy",
+        "Seiten": "320"
+      },
+      {
+        "Titel": "Nachts im Museum",
+        "Kategorie": "Abenteuer",
+        "Seiten": "128"
+      },
+      {
+        "Titel": "Waldgeschichten",
+        "Kategorie": "Gedichte",
+        "Seiten": "96"
+      },
+      {
+        "Titel": "Sterne und Planeten",
+        "Kategorie": "Sachbuch",
+        "Seiten": "160"
+      },
+      {
+        "Titel": "Das Tor zur Nacht",
+        "Kategorie": "Fantasy",
+        "Seiten": "200"
+      }
+    ],
+    "types": {
+      "Seiten": "INTEGER"
+    }
+  },
+  "Raum": {
+    "columns": [
+      "RaumNr",
+      "Sitzplaetze",
+      "Beamer"
+    ],
+    "rows": [
+      {
+        "RaumNr": "101",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "102",
+        "Sitzplaetze": "24",
+        "Beamer": "nein"
+      },
+      {
+        "RaumNr": "103",
+        "Sitzplaetze": "18",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "104",
+        "Sitzplaetze": null,
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "201",
+        "Sitzplaetze": "32",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "202",
+        "Sitzplaetze": "24",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "203",
+        "Sitzplaetze": "30",
+        "Beamer": "nein"
+      },
+      {
+        "RaumNr": "204",
+        "Sitzplaetze": null,
+        "Beamer": "nein"
+      },
+      {
+        "RaumNr": "301",
+        "Sitzplaetze": "18",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "302",
+        "Sitzplaetze": "36",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "303",
+        "Sitzplaetze": "24",
+        "Beamer": "nein"
+      },
+      {
+        "RaumNr": "304",
+        "Sitzplaetze": "28",
+        "Beamer": "ja"
+      }
+    ],
+    "types": {
+      "Sitzplaetze": "INTEGER"
+    }
+  },
+  "Zeitschrift": {
+    "columns": [
+      "Titel",
+      "Ausleihfrist"
+    ],
+    "rows": [
+      {
+        "Titel": "Schulblick",
+        "Ausleihfrist": "0"
+      },
+      {
+        "Titel": "Wissen heute",
+        "Ausleihfrist": "14"
+      },
+      {
+        "Titel": "Forscherzeit",
+        "Ausleihfrist": null
+      },
+      {
+        "Titel": "Natur im Blick",
+        "Ausleihfrist": "7"
+      },
+      {
+        "Titel": "Technik heute",
+        "Ausleihfrist": "14"
+      },
+      {
+        "Titel": "Kulturfenster",
+        "Ausleihfrist": null
+      },
+      {
+        "Titel": "Schulzeit",
+        "Ausleihfrist": "0"
+      },
+      {
+        "Titel": "Sport und Spiel",
+        "Ausleihfrist": "7"
+      }
+    ],
+    "types": {
+      "Ausleihfrist": "INTEGER"
+    }
+  },
+  "AG": {
+    "columns": [
+      "Name",
+      "Wochentag",
+      "Mindestjahrgang",
+      "Hoechstjahrgang",
+      "FreiePlaetze"
+    ],
+    "types": {
+      "Mindestjahrgang": "INTEGER",
+      "Hoechstjahrgang": "INTEGER",
+      "FreiePlaetze": "INTEGER"
+    },
+    "rows": [
+      {
+        "Name": "Robotik",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "12",
+        "FreiePlaetze": "4"
+      },
+      {
+        "Name": "Schulchor",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "12"
+      },
+      {
+        "Name": "Theater",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "7",
+        "Hoechstjahrgang": "10",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Schach",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "6"
+      },
+      {
+        "Name": "Schulgarten",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "8",
+        "FreiePlaetze": "5"
+      },
+      {
+        "Name": "Schülerzeitung",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "3"
+      },
+      {
+        "Name": "Fußball",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "7",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Basketball",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "2"
+      },
+      {
+        "Name": "Fotografie",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "12",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Orchester",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "4"
+      },
+      {
+        "Name": "Umweltgruppe",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "6",
+        "Hoechstjahrgang": "10",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Programmieren",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "9",
+        "Hoechstjahrgang": "11",
+        "FreiePlaetze": "7"
+      },
+      {
+        "Name": "Töpfern",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "6",
+        "FreiePlaetze": "8"
+      },
+      {
+        "Name": "Debattieren",
+        "Wochentag": "Freitag",
+        "Mindestjahrgang": "10",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "6"
+      },
+      {
+        "Name": "Technikteam",
+        "Wochentag": "Dienstag",
+        "Mindestjahrgang": "8",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "2"
+      },
+      {
+        "Name": "Brettspiele",
+        "Wochentag": "Montag",
+        "Mindestjahrgang": "5",
+        "Hoechstjahrgang": "9",
+        "FreiePlaetze": "0"
+      },
+      {
+        "Name": "Spanisch",
+        "Wochentag": "Mittwoch",
+        "Mindestjahrgang": "10",
+        "Hoechstjahrgang": "13",
+        "FreiePlaetze": "5"
+      },
+      {
+        "Name": "Laufgruppe",
+        "Wochentag": "Donnerstag",
+        "Mindestjahrgang": "7",
+        "Hoechstjahrgang": "9",
+        "FreiePlaetze": "1"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
 {{ define "components/table-content" }}<thead><tr>{{ range .Columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead><tbody>
-{{ range .Rows }}<tr>{{ $row := . }}{{ range $.Columns }}<td>{{ index $row . }}</td>{{ end }}</tr>
+{{ range .Rows }}<tr>{{ $row := . }}{{ range $.Columns }}<td>{{ if eq (index $row .) nil }}<span class="sql-null">NULL</span>{{ else }}{{ index $row . }}{{ end }}</td>{{ end }}</tr>
 {{ end }}</tbody>
 {{ end }}

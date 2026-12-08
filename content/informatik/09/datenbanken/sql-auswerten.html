@@ -1,0 +1,79 @@
+---
+id: db-sql-auswerten
+type: lesson
+title: Daten mit SQL auswerten
+description: Datensätze zählen, Werte zusammenfassen und SQL-Abfragen erklären.
+summary: Datensätze zählen, Werte zusammenfassen und SQL-Abfragen erklären.
+course: informatik-09-ntg
+area: datenbanken
+order: 30
+context: Datenbanken
+theory: db-sql-auswerten-theorie
+data: datenbanken-sql-erweiterungen.json
+sql_exercises: datenbanken-sql-auswerten.yaml
+styles:
+  - css/lesson-work.css
+  - css/sql-workbench.css
+  - css/sql-discovery.css
+scripts:
+  - js/work-state.js
+  - js/lesson-work.js
+  - js/answer-check.js
+  - js/sql-highlight.js
+  - js/sql-workbench.js
+navigation:
+  - {id: einstieg, label: Einstieg}
+  - {id: zusammenfassen, label: Aufgabe 1}
+  - {id: zaehlen, label: Aufgabe 2}
+  - {id: abfragen-erklaeren, label: Aufgabe 3}
+  - {id: fehler-korrigieren, label: Aufgabe 4}
+  - {id: sql-uebungen, label: SQL-Übungen}
+---
+
+<section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
+<p class="task-label">Einstieg</p><h2 id="einstieg-titel">Räume für einen Projekttag</h2>
+<p>Für einen Projekttag braucht die Schule Räume mit Beamer. In der Raumtabelle ist erfasst, welche Räume einen Beamer haben und wie viele Sitzplätze dort vorhanden sind. Bei einem Raum fehlt die Platzzahl noch.</p>
+<p>Betrachte den Ausschnitt: Wie viele Räume mit Beamer gibt es, und wie viele Sitzplätze sind für sie insgesamt eingetragen? Beschreibe, welche Rechenschritte dafür nötig sind.</p>
+<p class="table-caption">Tabelle <code>Raum</code> · Ausschnitt</p>
+<div class="table-scroll work-table" role="region" aria-label="Tabelle Raum" tabindex="0"><table>{{ template "components/table-content" (table .Data.Raum "" 4) }}</table></div></section>
+<section id="zusammenfassen" class="lesson-section" aria-labelledby="zusammenfassen-titel">
+<p class="task-label">Erarbeitung · Aufgabe 1</p>
+<h2 id="zusammenfassen-titel">Daten zusammenfassen</h2>
+<p>Eine <strong>Aggregatfunktion</strong> fasst mehrere Datensätze zu einem Ergebnis zusammen. Dieses Beispiel berechnet die Summe der eingetragenen Sitzplätze in den Räumen mit Beamer:</p><div class="aggregate-example"><div><p class="table-caption">Tabelle <code>Raum</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ausgangstabelle Raum" tabindex="0"><table>{{ template "components/table-content" (table .Data.Raum "" 4) }}</table></div></div><div><pre class="work-query"><code data-sql-code>SELECT SUM(Sitzplaetze) AS Gesamt
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27;;</code></pre><div class="worked-result"><span><code>30 + 18 = 48</code></span><span aria-hidden="true">→</span><table><thead><tr><th scope="col">Gesamt</th></tr></thead><tbody><tr><td>48</td></tr></tbody></table></div></div></div>
+<p>Ersetze im Beispiel <code>SUM(Sitzplaetze)</code> durch die folgenden Ausdrücke. Bestimme das Ergebnis jeweils für die vier Räume im Ausschnitt. Fehlende Werte werden bei <code>MIN</code>, <code>MAX</code> und <code>AVG</code> ausgelassen.</p><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-a-count"><span>COUNT(*) · Anzahl der Datensätze</span><input id="db-a-count" data-answer="db-a-count" data-expected="3" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-a-min"><span>MIN(Sitzplaetze) · Kleinster Wert</span><input id="db-a-min" data-answer="db-a-min" data-expected="18" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-a-max"><span>MAX(Sitzplaetze) · Größter Wert</span><input id="db-a-max" data-answer="db-a-max" data-expected="30" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-a-avg"><span>AVG(Sitzplaetze) · Durchschnitt</span><input id="db-a-avg" data-answer="db-a-avg" data-expected="24" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><details class="sql-solution"><summary>Lösung anzeigen</summary><p><code>COUNT(*)</code> ergibt 3; <code>MIN</code> ergibt 18; <code>MAX</code> ergibt 30. Für <code>AVG</code> gilt: (30 + 18) / 2 = 24. Der Raum ohne Platzzahl wird beim Durchschnitt nicht als Raum mit 0 Plätzen mitgerechnet.</p></details>
+</section>
+<section id="zaehlen" class="lesson-section" aria-labelledby="zaehlen-titel">
+<p class="task-label">Erarbeitung · Aufgabe 2</p>
+<h2 id="zaehlen-titel">Datensätze und vorhandene Werte zählen</h2>
+<p>Bestimme die beiden Ergebniswerte der Abfrage für den Ausschnitt aus dem Einstieg. <code>COUNT(*)</code> zählt Datensätze; <code>COUNT(Sitzplaetze)</code> zählt vorhandene Werte dieser Spalte.</p><pre class="work-query"><code data-sql-code>SELECT COUNT(*) AS Raeume,
+  COUNT(Sitzplaetze) AS MitAngabe
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27;;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-a-raeume"><span>Raeume</span><input id="db-a-raeume" data-answer="db-a-raeume" data-expected="3" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-a-mitangabe"><span>MitAngabe</span><input id="db-a-mitangabe" data-answer="db-a-mitangabe" data-expected="2" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-a-planung">Für den Projekttag werden 50 Sitzplätze benötigt. Kannst du mit dem Ausschnitt sicher entscheiden, ob sie in den Räumen mit Beamer vorhanden sind? Begründe kurz.</label><textarea id="db-a-planung" data-answer="db-a-planung" rows="3"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p><code>Raeume</code> ergibt 3, <code>MitAngabe</code> ergibt 2. Die bekannte Summe beträgt 48 Plätze. Weil die Platzzahl von Raum 104 fehlt, kennen wir die tatsächliche Gesamtkapazität noch nicht. Ob mindestens 50 Plätze vorhanden sind, lässt sich deshalb noch nicht sicher entscheiden.</p></details>
+</section>
+<section id="abfragen-erklaeren" class="lesson-section" aria-labelledby="abfragen-erklaeren-titel">
+<p class="task-label">Erarbeitung · Aufgabe 3</p>
+<h2 id="abfragen-erklaeren-titel">Abfragen erklären</h2>
+<p>Formuliere zu jeder Abfrage eine passende Frage in Alltagssprache. Nenne dabei, welche Räume berücksichtigt werden und welcher Wert ermittelt wird.</p><pre class="work-query"><code data-sql-code>SELECT MAX(Sitzplaetze) AS Maximum
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27;;</code></pre><label for="db-a-frage-max">Frage zur ersten Abfrage</label><textarea id="db-a-frage-max" data-answer="db-a-frage-max" rows="2"></textarea><pre class="work-query"><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27; AND Sitzplaetze &gt;= 24;</code></pre><label for="db-a-frage-count">Frage zur zweiten Abfrage</label><textarea id="db-a-frage-count" data-answer="db-a-frage-count" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p><strong>Erste Abfrage:</strong> Was ist die größte eingetragene Platzzahl eines Raums mit Beamer?</p><p><strong>Zweite Abfrage:</strong> Wie viele Räume haben einen Beamer und mindestens 24 Sitzplätze?</p></details>
+</section>
+<section id="fehler-korrigieren" class="lesson-section" aria-labelledby="fehler-korrigieren-titel">
+<p class="task-label">Erarbeitung · Aufgabe 4</p>
+<h2 id="fehler-korrigieren-titel">Fehler in Abfragen korrigieren</h2>
+<p>Für den Projekttag soll die Anzahl der Räume mit Beamer ermittelt werden. Alice schlägt diese Abfrage vor. Erkläre, weshalb sie die Frage nicht zuverlässig beantwortet, und korrigiere die Abfrage.</p><pre class="work-query"><code data-sql-code>SELECT COUNT(Sitzplaetze) AS Anzahl
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27;;</code></pre><label for="db-a-fehler-count">Deine Erklärung und korrigierte Abfrage</label><textarea id="db-a-fehler-count" data-answer="db-a-fehler-count" rows="4"></textarea><p>Bob möchte wissen, wie viele Räume keine eingetragene Platzzahl haben. Erkläre den Fehler in seiner Abfrage und korrigiere ihn.</p><pre class="work-query"><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Sitzplaetze = NULL;</code></pre><label for="db-a-fehler-null">Deine Erklärung und korrigierte Abfrage</label><textarea id="db-a-fehler-null" data-answer="db-a-fehler-null" rows="4"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Alice zählt nur Räume mit eingetragener Platzzahl. Für alle Räume mit Beamer braucht sie <code>COUNT(*)</code>.</p><pre class="work-query"><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Beamer = &#x27;ja&#x27;;</code></pre><p>Bob muss mit <code>IS NULL</code> auf fehlende Werte prüfen.</p><pre class="work-query"><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Sitzplaetze IS NULL;</code></pre></details>
+</section>
+{{ template "components/sql-exercises" . }}
+<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
+<noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>

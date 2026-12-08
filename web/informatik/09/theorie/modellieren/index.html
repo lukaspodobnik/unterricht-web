@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Vom Spielebestand über Objekte und eine Klasse zum Tabellenschema mit Primärschlüssel.">
+    <title>Datenbanken modellieren · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/database-theory.css?v=7ffbdb8c945f">
+    <link rel="stylesheet" href="../../../../css/database-reference.css?v=ddceba7789e4">
+    <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../js/database-reference.js?v=9c3d74c2ecc4" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Den Spielebestand erfassen</a></li>
+            <li><a href="#attribute">Objekte und Attribute</a></li>
+            <li><a href="#klassendiagramm">Klasse und Tabellenstruktur</a></li>
+            <li><a href="#primaerschluessel">Primärschlüssel</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-modellieren-theorie" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Datenbanken</p>
+          <h1>Datenbanken modellieren</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../datenbanken/modellieren/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#einstieg">Den Spielebestand erfassen</a></li><li><a href="#attribute">Objekte und Attribute</a></li><li><a href="#klassendiagramm">Klasse und Tabellenstruktur</a></li><li><a href="#primaerschluessel">Primärschlüssel</a></li></ol>
+        </details>
+
+        <section id="einstieg" class="lesson-section">
+<h2>Den Spielebestand erfassen</h2>
+<p>Die Spiele-AG bewahrt ihre Spiele in einem Schrank auf. Bisher gibt es keine digitale Bestandsliste. Nun soll eine Datenbank entstehen. Bevor wir eine Tabelle anlegen, müssen wir festlegen, welche Angaben darin gespeichert werden sollen.</p>
+<p>Später soll sich beispielsweise herausfinden lassen, welche Spiele für vier Spieler geeignet sind und höchstens 30 Minuten dauern. Dafür entwickeln wir ein <strong>Datenmodell</strong>: eine Beschreibung der Dinge und Eigenschaften, die wir in der Datenbank erfassen wollen.</p>
+</section>
+<section id="attribute" class="lesson-section">
+<h2>Objekte und Attribute</h2>
+<p>In der Informatik betrachten wir einzelne, unterscheidbare Dinge als <strong>Objekte</strong>. Hier ist jedes Spieleexemplar ein Objekt: Das Schachspiel links im Schrank ist ein anderes Objekt als das Schachspiel daneben, auch wenn beide gleich aussehen.</p>
+<p>Wir beschreiben ein Objekt durch seine Eigenschaften, die <strong>Attribute</strong>. Jedes Attribut hat für dieses Objekt einen <strong>Attributwert</strong>. Beim ersten Schachspiel hat beispielsweise das Attribut <code>Titel</code> den Wert <code>Schach</code>.</p>
+<p>Wähle ein Exemplar aus und untersuche seine Attribute:</p>
+<div class="object-inspector" data-object-inspector>
+<div class="object-shelf" role="group" aria-label="Spieleexemplar auswählen" hidden>
+<button type="button" class="object-choice" data-object-choice="0" aria-pressed="true" aria-label="spiel1: erstes Schachspiel">
+<span class="game-box game-box-chess" aria-hidden="true"><span class="mini-chessboard"></span><strong>Schach</strong></span><span>spiel1</span></button>
+<button type="button" class="object-choice" data-object-choice="1" aria-pressed="false" aria-label="spiel2: zweites Schachspiel">
+<span class="game-box game-box-chess second-copy" aria-hidden="true"><span class="mini-chessboard"></span><strong>Schach</strong></span><span>spiel2</span></button>
+<button type="button" class="object-choice" data-object-choice="2" aria-pressed="false" aria-label="spiel3: Kniffel">
+<span class="game-box game-box-dice" aria-hidden="true"><span class="dice-face">⚄</span><strong>Kniffel</strong></span><span>spiel3</span></button>
+</div>
+<div class="object-inspection">
+<div class="object-inspector-cards">
+
+<article class="object-card" data-object-card="0"><h3>spiel1</h3>
+<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
+<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>Schach</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>2</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>2</span></button>
+<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>30</span></button>
+</article>
+
+
+<article class="object-card" data-object-card="1" hidden><h3>spiel2</h3>
+<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
+<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>Schach</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>2</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>2</span></button>
+<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>30</span></button>
+</article>
+
+
+<article class="object-card" data-object-card="2" hidden><h3>spiel3</h3>
+<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
+<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>Kniffel</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>2</span></button>
+<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>8</span></button>
+<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>20</span></button>
+</article>
+
+</div>
+<div class="object-explanation" aria-live="polite" data-object-explanation><p>Die Objektkarte hält die Attribute und ihre Werte für <strong>spiel1</strong> fest.</p><p><code>SpielerMin</code> und <code>SpielerMax</code> geben die kleinste und größte mögliche Spielerzahl an; <code>Dauer</code> die Spieldauer in Minuten.</p></div>
+</div></div>
+<p>Die beiden Schachspiele haben dieselben Attributwerte. Trotzdem sind es zwei verschiedene Objekte. Die Namen <code>spiel1</code> und <code>spiel2</code> unterscheiden sie in unserer Darstellung.</p>
+<p>Welche Attribute wir erfassen, hängt vom Zweck des Modells ab. Für unsere Suche brauchen wir Titel, Spielerzahlen und Dauer. Die Farbe der Schachtel spielt dafür keine Rolle.</p>
+</section>
+<section id="klassendiagramm" class="lesson-section">
+<h2>Klasse und Tabellenstruktur</h2>
+<p>Alle drei Objekte lassen sich durch dieselben Attribute beschreiben. Wir fassen sie deshalb in der <strong>Klasse</strong> <code>Spiel</code> zusammen. Eine Klasse legt die gemeinsamen Attribute ihrer Objekte fest; jedes Objekt besitzt dafür seine eigenen Werte.</p>
+<p>Die <strong>Klassenkarte</strong> zeigt den Klassennamen und die Attribute. Konkrete Werte wie <code>Schach</code> oder <code>30</code> gehören in die Objektkarten.</p>
+<p>Aus dieser Klasse leiten wir die Struktur einer Tabelle ab. Diese Struktur heißt <strong>Tabellenschema</strong>: Wir schreiben den Tabellennamen und dahinter die Attributnamen in Klammern. Das Schema legt fest, welche Angaben jeder Datensatz enthält.</p>
+<div class="model-build" data-model-build>
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
+<p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
+<div class="model-stage">
+<div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
+
+
+<article class="object-card model-object"><h3 data-model-object-value>spiel1</h3>
+<ul><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="object-card model-object"><h3 data-model-object-value>spiel2</h3>
+<ul><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="object-card model-object"><h3 data-model-object-value>spiel3</h3>
+<ul><li><span>Titel</span><span data-model-object-value> = Kniffel</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 8</span></li><li><span>Dauer</span><span data-model-object-value> = 20</span></li></ul>
+</article>
+
+</div>
+<div class="model-overview" data-model-overview data-model-reveal="1">
+<div class="class-diagram" data-model-class><strong data-class-name>Spiel</strong><ul><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul></div>
+<span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
+<div class="model-schema" id="tabellenschema" data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
+</div>
+</div>
+<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Das <strong>Schema</strong> beschreibt die Struktur; die <strong>Datensätze</strong> bilden den Inhalt. Ein neues Spieleexemplar ergibt eine weitere Zeile, während das Schema gleich bleibt.</p>
+</section>
+<section id="primaerschluessel" class="lesson-section">
+<h2>Der Primärschlüssel</h2>
+<p>Geht das zweite Schachspiel verloren, müssen wir den zugehörigen Datensatz eindeutig finden können. Über den Titel <code>Schach</code> finden wir zwei Datensätze mit genau denselben Werten. Die Objektnamen aus unserer Darstellung haben wir bisher nicht in die Tabelle aufgenommen.</p>
+<p>Deshalb bekommt jedes Spieleexemplar eine dauerhafte <strong>Inventarnummer</strong>, die auch auf seiner Schachtel steht. Wir nehmen sie als zusätzliches Attribut in die Tabelle auf.</p>
+<div class="primary-key-definition">
+<p>Ein <strong>Primärschlüssel</strong> identifiziert jeden Datensatz einer Tabelle eindeutig. In unserer Tabelle übernimmt die <code>Inventarnummer</code> diese Aufgabe.</p>
+<dl><div><dt>Eindeutig</dt><dd>Jeder Schlüsselwert kommt nur einmal vor.</dd></div><div><dt>Nicht fehlend</dt><dd>Jeder Datensatz besitzt einen Schlüsselwert.</dd></div></dl>
+</div>
+<div class="key-comparison" data-key-comparison>
+<div class="term-controls" role="group" aria-label="Datensätze identifizieren" hidden><button type="button" class="secondary-button" data-key-column="Titel" data-key-value="Schach" aria-pressed="false">Titel: Schach</button><button type="button" class="secondary-button" data-key-column="Inventarnummer" data-key-value="S02" aria-pressed="false">Inventarnummer: S02</button></div>
+<div class="table-scroll reference-table" role="region" aria-label="Spiel mit Primärschlüssel" tabindex="0"><table class="primary-key-table"><caption>Spiel</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div>
+<p class="mapping-note" data-key-note aria-live="polite">Die Inventarnummer bleibt bei ihrem Exemplar, auch wenn die Tabelle anders sortiert wird.</p>
+</div>
+<p>Im Tabellenschema <strong>unterstreichen</strong> wir den Primärschlüssel. Die Klassenkarte erhält ebenfalls das zusätzliche Attribut:</p>
+<div class="model-overview final-model">
+<div class="class-diagram"><strong>Spiel</strong><ul><li>Inventarnummer</li><li>Titel</li><li>SpielerMin</li><li>SpielerMax</li><li>Dauer</li></ul></div>
+<span class="model-conversion-arrow" aria-hidden="true">→</span>
+<div class="model-schema key-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+</div>
+<p>Mit diesem Modell können wir nun die Datenbank <a href="../umsetzen/">umsetzen</a>.</p>
+</section>
+
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "Buch": {
+    "columns": [
+      "Titel",
+      "Kategorie",
+      "Seiten"
+    ],
+    "rows": [
+      {
+        "Titel": "Der Mond",
+        "Kategorie": "Sachbuch",
+        "Seiten": "48"
+      },
+      {
+        "Titel": "Nacht im Wald",
+        "Kategorie": "Abenteuer",
+        "Seiten": "120"
+      },
+      {
+        "Titel": "Nacht am See",
+        "Kategorie": "Abenteuer",
+        "Seiten": "96"
+      },
+      {
+        "Titel": "Das Meer",
+        "Kategorie": "Sachbuch",
+        "Seiten": "80"
+      }
+    ],
+    "types": {
+      "Seiten": "INTEGER"
+    }
+  },
+  "Raum": {
+    "columns": [
+      "RaumNr",
+      "Sitzplaetze",
+      "Beamer"
+    ],
+    "rows": [
+      {
+        "RaumNr": "101",
+        "Sitzplaetze": "30",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "102",
+        "Sitzplaetze": "24",
+        "Beamer": "nein"
+      },
+      {
+        "RaumNr": "103",
+        "Sitzplaetze": "18",
+        "Beamer": "ja"
+      },
+      {
+        "RaumNr": "104",
+        "Sitzplaetze": null,
+        "Beamer": "ja"
+      }
+    ],
+    "types": {
+      "Sitzplaetze": "INTEGER"
+    }
+  },
+  "Zeitschrift": {
+    "columns": [
+      "Titel",
+      "Ausleihfrist"
+    ],
+    "rows": [
+      {
+        "Titel": "Schulblick",
+        "Ausleihfrist": "0"
+      },
+      {
+        "Titel": "Wissen heute",
+        "Ausleihfrist": "14"
+      },
+      {
+        "Titel": "Forscherzeit",
+        "Ausleihfrist": null
+      }
+    ],
+    "types": {
+      "Ausleihfrist": "INTEGER"
+    }
+  },
+  "Spiel": {
+    "columns": [
+      "Inventarnummer",
+      "Titel",
+      "SpielerMin",
+      "SpielerMax",
+      "Dauer"
+    ],
+    "rows": [
+      {
+        "Inventarnummer": "S01",
+        "Titel": "Schach",
+        "SpielerMin": "2",
+        "SpielerMax": "2",
+        "Dauer": "30"
+      },
+      {
+        "Inventarnummer": "S02",
+        "Titel": "Schach",
+        "SpielerMin": "2",
+        "SpielerMax": "2",
+        "Dauer": "30"
+      },
+      {
+        "Inventarnummer": "S03",
+        "Titel": "Kniffel",
+        "SpielerMin": "2",
+        "SpielerMax": "8",
+        "Dauer": "20"
+      }
+    ],
+    "types": {
+      "SpielerMin": "INTEGER",
+      "SpielerMax": "INTEGER",
+      "Dauer": "INTEGER"
+    }
+  }
+}

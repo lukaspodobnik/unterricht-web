@@ -1,0 +1,80 @@
+---
+id: db-umsetzen-theorie
+type: theory
+title: Datenbanken umsetzen
+description: Das Modell des Spielebestands mit CREATE TABLE, INSERT INTO und UPDATE umsetzen.
+course: informatik-09-ntg
+area: datenbanken
+order: 50
+context: Theorie · Datenbanken
+data: datenbanken-theorie.json
+styles:
+  - css/database-theory.css
+  - css/database-reference.css
+scripts:
+  - js/sql-highlight.js
+  - js/database-reference.js
+navigation:
+  - {id: einstieg, label: Vom Modell zur Datenbank}
+  - {id: datentypen, label: Datentypen festlegen}
+  - {id: tabelle-anlegen, label: Anlegen und ändern}
+  - {id: datenbank-pruefen, label: Die Datenbank prüfen}
+---
+
+<section id="einstieg" class="lesson-section">
+<h2>Vom Modell zur Datenbank</h2>
+<p>Das <a href="{{ pageURL "db-modellieren-theorie" }}">Modell des Spielebestands</a> steht. Jetzt legen wir die Tabelle im DBMS an und tragen die Spiele ein.</p>
+<div class="model-schema key-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+</section>
+<section id="datentypen" class="lesson-section">
+<h2>Datentypen festlegen</h2>
+<p>Ein <strong>Datentyp</strong> legt fest, welche Art von Werten eine Spalte aufnimmt. Für unser Modell genügen zwei:</p>
+<dl class="reference-definitions"><div><dt><code>TEXT</code></dt><dd>Zeichenketten: Inventarnummer und Titel</dd></div><div><dt><code>INTEGER</code></dt><dd>Ganze Zahlen: SpielerMin, SpielerMax und Dauer in Minuten</dd></div></dl>
+<p>Mit <code>NOT NULL</code> verlangen wir einen Eintrag. Der Primärschlüssel erhält außerdem <code>PRIMARY KEY</code>.</p>
+</section>
+<section id="tabelle-anlegen" class="lesson-section">
+<h2>Anlegen und ändern</h2>
+<dl class="reference-definitions">
+<div><dt><code>CREATE TABLE</code></dt><dd>Legt eine zunächst leere Tabelle mit ihren Spalten, Datentypen und Regeln an.</dd></div>
+<div id="daten-einfuegen"><dt><code>INSERT INTO</code></dt><dd>Fügt Datensätze ein. Die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge wie die angegebene Spaltenliste.</dd></div>
+<div id="daten-aendern"><dt><code>UPDATE</code></dt><dd>Ändert vorhandene Datensätze. <code>SET</code> legt die neuen Werte fest; <code>WHERE</code> begrenzt die Änderung auf passende Zeilen.</dd></div>
+</dl>
+<p>Für Kniffel waren zunächst 20 Minuten eingetragen. Die Spiele-AG plant dafür künftig 25 Minuten ein und passt die gespeicherte Dauer an.</p>
+{{ $steps := sqlSequence "Spiel"
+`CREATE TABLE Spiel (
+  Inventarnummer TEXT PRIMARY KEY NOT NULL,
+  Titel TEXT NOT NULL,
+  SpielerMin INTEGER NOT NULL,
+  SpielerMax INTEGER NOT NULL,
+  Dauer INTEGER NOT NULL
+) STRICT;`
+(insertSQL .Data.Spiel "Spiel")
+`UPDATE Spiel
+SET Dauer = 25
+WHERE Inventarnummer = 'S03';`
+`SELECT Titel, Dauer
+FROM Spiel
+WHERE SpielerMin <= 4 AND SpielerMax >= 4
+  AND Dauer <= 30;`
+}}
+<div class="reference-demo database-sequence" data-example-switch data-sequence>
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-example-prev>← Zurück</button><span data-sequence-position aria-live="polite"></span><button type="button" class="secondary-button" data-example-next>Weiter →</button></div>
+<div class="reference-panels">
+{{ range $i, $step := slice $steps 0 3 }}
+<div data-example-panel {{ if $i }}hidden{{ end }}>
+<h3>{{ if eq $i 0 }}1 · Tabelle anlegen{{ else if eq $i 1 }}2 · Spiele eintragen{{ else }}3 · Eine Angabe berichtigen{{ end }}</h3>
+<pre><code data-sql-code>{{ $step.SQLForTeaching }}</code></pre>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption>{{ template "components/table-content" $step.Result }}</table>{{ if not $step.Result.Rows }}<p class="empty-table">Die Tabelle enthält noch keine Datensätze.</p>{{ end }}</div>
+</div>
+{{ end }}
+</div></div>
+<p class="callout"><strong>Bei Änderungen auf die Bedingung achten:</strong> Ohne <code>WHERE</code> würde dieses <code>UPDATE</code> die Dauer <em>aller</em> Spiele ändern.</p>
+</section>
+<section id="datenbank-pruefen" class="lesson-section">
+<h2>Die Datenbank prüfen</h2>
+<p>Unsere Ausgangsfrage war: Welche Spiele eignen sich für vier Spieler und dauern höchstens 30 Minuten?</p>
+{{ with index $steps 3 }}
+<div class="verification-example"><pre><code data-sql-code>{{ .SQL }}</code></pre><span class="reference-arrow" aria-hidden="true">→</span><div class="table-scroll reference-table"><table><caption>Ergebnistabelle</caption>{{ template "components/table-content" .Result }}</table></div></div>
+{{ end }}
+<p><code>SELECT</code> liest die gespeicherten Daten und liefert eine Ergebnistabelle. <code>CREATE TABLE</code>, <code>INSERT INTO</code> und <code>UPDATE</code> verändern dagegen die Datenbank.</p>
+</section>

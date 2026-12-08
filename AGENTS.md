@@ -3,6 +3,7 @@
 - Sachlich und ehrlich antworten; falsche Annahmen ausdrücklich korrigieren.
 - Der Nutzer hat Informatik studiert und unterrichtet Informatik und Mathematik am bayerischen Gymnasium. Programmierkenntnisse voraussetzen; Webarchitektur bei Bedarf erklären.
 - Die Website beschränkt sich zunächst auf Informatik. Mathematik erst auf ausdrücklichen Wunsch ergänzen; bis dahin auch keine Platzhalter dafür anzeigen.
+- Klassenkarten mit rechteckigen Ecken darstellen; keine deutlich abgerundeten Karten verwenden. Objektkarten erhalten dagegen abgerundete Ecken.
 - Keine CSS-Erklärungen oder CSS-Lernaufgaben anbieten. Der Nutzer beschreibt die Gestaltung; der Agent setzt sie um.
 - Die Gestaltung soll einfach, dezent und gut lesbar sein. Zunächst ein helles Layout entwickeln; Darkmode folgt später. AnuPpuccin ist eine mögliche lose Anregung, keine verbindliche Designvorlage.
 - Die verbindlichen Darstellungsregeln für Sicherungsblätter stehen in [docs/sicherungsblaetter.md](docs/sicherungsblaetter.md): DIN A4 mit 17 mm Rand, Fachbegriffe in Medium (500), Überschriften in Halbfett (600), rechtsbündige Kopfzeile mit Fach, Jahrgangsstufe und gekürztem Lehrplan-Lernbereich; Fußzeile mit „L. Podobnik“, feiner Trennlinie und ohne Seitenzahlen.
@@ -20,6 +21,7 @@
 
 # Didaktische Leitlinien
 
+- Die bestätigte Gesamtplanung für Datenbanken in Informatik 9 steht in [docs/planung/datenbanken-09-ntg.md](docs/planung/datenbanken-09-ntg.md). PULT bildet die beschlossene Ausgangslage für fünf Einheiten. `SELECT *` gehört in die zweite Einheit, nicht in die Grundlagen. Die Umsetzung bleibt browserbasiert; LibreOffice Base wird nicht eingesetzt. Pro Einheit eine Theorie-Vorderseite und eine Aufgabenrückseite als Sicherung vorsehen.
 - Der vereinbarte Vorbereitungsablauf steht in [docs/unterricht-vorbereiten.md](docs/unterricht-vorbereiten.md). Ihn als Ausgangspunkt verwenden und die konkreten Planungsentscheidungen pro Einheit getrennt dokumentieren. Unbestätigte Vorschläge als Entwurf kennzeichnen.
 - Für die Vorbereitung ungefähr drei Lernziele pro 45 Minuten als Richtlinie verwenden; Website-Einheiten können mehrere Schulstunden umfassen und sind nicht auf drei Lernziele beschränkt. Nicht für jede Aufgabe ein eigenes Lernziel verlangen. Vorhandene PULT-Stundentitel und Lernziele dienen als anpassbare Grundlage.
 - Die Cognitive Load Theory nach Sweller und Kollegen ist eine ausdrücklich gewünschte Grundlage für die Planung. Ihre Erkenntnisse passend zu Inhalt und Vorwissen berücksichtigen, ohne Methoden schematisch zu erzwingen. Insbesondere ausgearbeitete Beispiele und schrittweise reduzierte Hilfen erwägen, zusammengehörige Informationen räumlich verbinden und unnötige gleichzeitige Anforderungen vermeiden.

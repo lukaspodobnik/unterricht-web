@@ -16,7 +16,7 @@ after(() => db?.close());
 
 test('WASM liest die erzeugte SQLite-Datei; gleichwertige Abfragen werden akzeptiert', () => {
   for (const [id, query] of [
-    ['db-sql-alle-zeitschriften', 'select * from Zeitschrift order by Titel desc;'],
+    ['db-sql-alle-zeitschriften', 'select Thema, Titel from Zeitschrift order by Titel desc;'],
     ['db-sql-raum-beamer', "SELECT Sitzplaetze, Raumnummer FROM Raum WHERE Beamer = 'ja' AND 28 <= Sitzplaetze ORDER BY Raumnummer DESC"],
     ['db-sql-geraete-pruefen', "SELECT Geraetenummer, Geraeteart, Zustand FROM Geraet WHERE Zustand <> 'einsatzbereit'"],
     ['db-sql-ag-ausschliessen', "SELECT Name, Wochentag, FreiePlaetze FROM AG WHERE Wochentag <> 'Montag' AND Wochentag <> 'Freitag' AND FreiePlaetze > 0"],

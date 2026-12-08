@@ -13,11 +13,12 @@ import (
 )
 
 // Tabellen sind Autorenmaterial, unabhängig von HTML und Schülerantworten.
-// Die Spaltenliste legt die Reihenfolge fest; jede Zeile enthält ihre Werte.
+// Die Spaltenliste legt die Reihenfolge fest; Quellen enthalten Zeichenketten
+// oder JSON-null. Fehlende Werte bleiben von leerem Text und 0 unterscheidbar.
 type dataTable struct {
-	Columns []string            `json:"columns"`
-	Rows    []map[string]string `json:"rows"`
-	Types   map[string]string   `json:"types,omitempty"` // Ohne Angabe: TEXT; Zahlen explizit als INTEGER.
+	Columns []string          `json:"columns"`
+	Rows    []map[string]any  `json:"rows"`
+	Types   map[string]string `json:"types,omitempty"` // Ohne Angabe: TEXT; Zahlen explizit als INTEGER.
 }
 
 func readData(dataDir, filename string) (map[string]dataTable, error) {
@@ -63,8 +64,14 @@ func readData(dataDir, filename string) (map[string]dataTable, error) {
 				return nil, fmt.Errorf("%s, %s, Zeile %d: Werte passen nicht zu den Spalten", filename, name, i+1)
 			}
 			for _, column := range table.Columns {
-				if _, ok := row[column]; !ok {
+				value, ok := row[column]
+				if !ok {
 					return nil, fmt.Errorf("%s, %s, Zeile %d: Spalte %q fehlt", filename, name, i+1, column)
+				}
+				if value != nil {
+					if _, ok := value.(string); !ok {
+						return nil, fmt.Errorf("%s, %s, Zeile %d: Text oder null für %q erwartet", filename, name, i+1, column)
+					}
 				}
 			}
 		}

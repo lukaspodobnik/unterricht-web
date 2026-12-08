@@ -89,7 +89,7 @@ lesson: variablen
 }
 
 func TestPrintedQueryResultMatchesVisibleExcerpt(t *testing.T) {
-	source := dataTable{Columns: []string{"Titel", "Kategorie", "Verfügbar"}, Rows: []map[string]string{
+	source := dataTable{Columns: []string{"Titel", "Kategorie", "Verfügbar"}, Rows: []map[string]any{
 		{"Titel": "Alice", "Kategorie": "Abenteuer", "Verfügbar": "ja"},
 		{"Titel": "Bob", "Kategorie": "Abenteuer", "Verfügbar": "nein"},
 		{"Titel": "Charlie", "Kategorie": "Fantasy", "Verfügbar": "ja"},

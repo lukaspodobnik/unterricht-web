@@ -24,6 +24,7 @@ type sqlTask struct {
 	Note     string    `yaml:"note"`
 	Solution string    `yaml:"solution"`
 	Requires []string  `yaml:"requires"`
+	Ordered  bool      `yaml:"ordered"`
 	Number   int       `yaml:"-"`
 	Source   dataTable `yaml:"-"`
 	Preview  dataTable `yaml:"-"`
@@ -42,6 +43,7 @@ type sqlExercises struct {
 type sqlResult struct {
 	Columns []string `json:"columns"`
 	Values  [][]any  `json:"values"`
+	Ordered bool     `json:"ordered,omitempty"`
 }
 
 func (task sqlTask) PrintPrompt() string {
@@ -82,9 +84,13 @@ func queryTable(source dataTable, name, query string) (dataTable, error) {
 	}
 	table := dataTable{Columns: result.Columns}
 	for _, values := range result.Values {
-		row := make(map[string]string)
+		row := make(map[string]any)
 		for i, value := range values {
-			row[result.Columns[i]] = fmt.Sprint(value)
+			if value == nil {
+				row[result.Columns[i]] = nil
+			} else {
+				row[result.Columns[i]] = fmt.Sprint(value)
+			}
 		}
 		table.Rows = append(table.Rows, row)
 	}
@@ -130,7 +136,7 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 				return nil, fmt.Errorf("%s: Musterlösung für %s muss eine SELECT-Abfrage sein", filename, task.ID)
 			}
 			for _, requirement := range task.Requires {
-				if !slices.Contains([]string{"NOT", "AND", "OR", "*", "("}, requirement) {
+				if !slices.Contains([]string{"NOT", "AND", "OR", "*", "(", "LIKE", "DISTINCT", "ORDER", "BY", "AS", "IS", "NULL", "COUNT", "SUM", "AVG", "MIN", "MAX"}, requirement) {
 					return nil, fmt.Errorf("%s: unbekannte SQL-Anforderung %q", filename, requirement)
 				}
 			}
@@ -170,6 +176,7 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 			if len(result.Values) == 0 {
 				return nil, fmt.Errorf("%s: Musterlösung für %s liefert keine Datensätze", filename, task.ID)
 			}
+			result.Ordered = task.Ordered
 			checks[task.ID] = result
 		}
 	}
@@ -238,7 +245,14 @@ func fillSQLDatabase(db *sql.DB, tables map[string]dataTable) error {
 			if kind == "" {
 				kind = "TEXT"
 			}
-			columns[i] = quoteIdentifier(column) + " " + kind + " NOT NULL"
+			constraint := " NOT NULL"
+			for _, row := range table.Rows {
+				if row[column] == nil {
+					constraint = ""
+					break
+				}
+			}
+			columns[i] = quoteIdentifier(column) + " " + kind + constraint
 			placeholders[i] = "?"
 		}
 		if _, err = tx.Exec("CREATE TABLE " + quoteIdentifier(name) + " (" + strings.Join(columns, ",") + ") STRICT"); err != nil {
@@ -252,8 +266,8 @@ func fillSQLDatabase(db *sql.DB, tables map[string]dataTable) error {
 			values := make([]any, len(table.Columns))
 			for i, column := range table.Columns {
 				values[i] = row[column]
-				if table.Types[column] == "INTEGER" {
-					number, err := strconv.ParseInt(row[column], 10, 64)
+				if table.Types[column] == "INTEGER" && row[column] != nil {
+					number, err := strconv.ParseInt(fmt.Sprint(row[column]), 10, 64)
 					if err != nil {
 						insert.Close()
 						return fmt.Errorf("%s, Zeile %d, %s: ganze Zahl erwartet", name, rowIndex+1, column)

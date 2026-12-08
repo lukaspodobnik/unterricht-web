@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mustersuche, Sortierung, fehlende Werte und die Gestaltung der Ergebnistabelle.">
+    <title>SQL-Abfragen verfeinern · Theorie · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/database-theory.css?v=7ffbdb8c945f">
+    <link rel="stylesheet" href="../../../../css/database-reference.css?v=ddceba7789e4">
+    <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../js/database-reference.js?v=9c3d74c2ecc4" defer></script>
+  </head>
+  <body class="preview-page reading-page theory-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Weitere Filterfunktionen</a></li>
+            <li><a href="#mustersuche">Nach Mustern suchen</a></li>
+            <li><a href="#ausgabe">Die Ausgabe anpassen</a></li>
+            <li><a href="#fehlende-werte">Fehlende Werte</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-sql-verfeinern-theorie" tabindex="-1">
+        <header class="page-header"><p class="page-context">Theorie · Datenbanken</p>
+          <h1>SQL-Abfragen verfeinern</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="../../datenbanken/sql-verfeinern/">Unterricht</a>
+            <a href="./" aria-current="page">Theorie</a>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="mobile-contents">
+          <summary>In diesem Kapitel</summary>
+          <ol><li><a href="#einstieg">Weitere Filterfunktionen</a></li><li><a href="#mustersuche">Nach Mustern suchen</a></li><li><a href="#ausgabe">Die Ausgabe anpassen</a></li><li><a href="#fehlende-werte">Fehlende Werte</a></li></ol>
+        </details>
+
+        <section id="einstieg" class="lesson-section">
+<h2>Weitere Filterfunktionen</h2>
+<p>Der Bibliotheksfilter kann bereits Zeilen und Spalten auswählen. Ein solcher Filter bietet in der Regel auch eine Stichwortsuche oder eine Sortierung nach Titel. Auch dafür gibt es passende SQL-Bestandteile.</p>
+</section>
+<section id="mustersuche" class="lesson-section">
+<h2>Nach Mustern suchen</h2>
+<p>Mit <code>LIKE</code> prüfen wir, ob ein Text zu einem <strong>Muster</strong> passt. Dabei steht <code>%</code> für beliebig viele Zeichen, auch für keines; <code>_</code> steht für genau ein Zeichen.</p>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Suchmuster" data-example-choice>
+<option value="0">Beginnt mit „Nacht“</option>
+<option value="1">Enthält „Meer“</option>
+<option value="2">Zweites Zeichen „a“, danach beliebig viele Zeichen</option>
+</select></label>
+<div class="reference-panels">
+<div data-highlight-column="Titel" data-example-panel aria-label="Beginnt mit „Nacht“">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Nacht im Wald</td></tr>
+<tr><td>Nacht am See</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-highlight-column="Titel" data-example-panel hidden aria-label="Enthält „Meer“">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Das Meer</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-highlight-column="Titel" data-example-panel hidden aria-label="Zweites Zeichen „a“, danach beliebig viele Zeichen">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;_a%&#39;;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Nacht im Wald</td></tr>
+<tr><td>Nacht am See</td></tr>
+<tr><td>Das Meer</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+</div></div>
+</section>
+<section id="ausgabe" class="lesson-section">
+<h2>Die Ausgabe anpassen</h2>
+<dl class="reference-definitions">
+<div id="alle-spalten"><dt><code>SELECT *</code></dt><dd>Wählt <strong>alle Spalten</strong> aus.</dd></div>
+<div id="doppelte-ergebnisse"><dt><code>DISTINCT</code></dt><dd>Jede unterschiedliche <strong>Ergebniszeile</strong> erscheint nur einmal.</dd></div>
+<div id="sortieren"><dt><code>ORDER BY</code></dt><dd>Sortiert die Ergebniszeilen: <code>ASC</code> aufsteigend, <code>DESC</code> absteigend. Ohne Zusatz gilt <code>ASC</code>.</dd></div>
+<div id="spalten-benennen"><dt><code>AS</code></dt><dd>Gibt einer Ergebnisspalte einen anderen Namen. Die Ausgangstabelle bleibt unverändert.</dd></div>
+</dl>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Ausgabe der Abfrage" data-example-choice>
+<option value="0">Alle Spalten: SELECT *</option>
+<option value="1">Nur die Kategorien</option>
+<option value="2">Jede Kategorie einmal: DISTINCT</option>
+<option value="3">Titel aufsteigend sortieren</option>
+<option value="4">Seitenzahl absteigend sortieren</option>
+<option value="5">Spalte umbenennen: AS</option>
+</select></label>
+<div class="reference-panels">
+<div data-example-panel aria-label="Alle Spalten: SELECT *">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT *
+FROM Buch;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Nur die Kategorien">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Kategorie
+FROM Buch;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Kategorie</th></tr></thead><tbody>
+<tr><td>Sachbuch</td></tr>
+<tr><td>Abenteuer</td></tr>
+<tr><td>Abenteuer</td></tr>
+<tr><td>Sachbuch</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Jede Kategorie einmal: DISTINCT">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT DISTINCT Kategorie
+FROM Buch;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Kategorie</th></tr></thead><tbody>
+<tr><td>Sachbuch</td></tr>
+<tr><td>Abenteuer</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Titel aufsteigend sortieren">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel
+FROM Buch
+ORDER BY Titel ASC;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Das Meer</td></tr>
+<tr><td>Der Mond</td></tr>
+<tr><td>Nacht am See</td></tr>
+<tr><td>Nacht im Wald</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Seitenzahl absteigend sortieren">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel, Seiten
+FROM Buch
+ORDER BY Seiten DESC;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Nacht im Wald</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>80</td></tr>
+<tr><td>Der Mond</td><td>48</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Spalte umbenennen: AS">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Buch">
+    <table><caption>Buch · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel AS Buchtitel
+FROM Buch;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Buchtitel</th></tr></thead><tbody>
+<tr><td>Der Mond</td></tr>
+<tr><td>Nacht im Wald</td></tr>
+<tr><td>Nacht am See</td></tr>
+<tr><td>Das Meer</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+</div></div>
+</section>
+<section id="fehlende-werte" class="lesson-section">
+<h2>Fehlende Werte</h2>
+<p>Manchmal sind noch nicht alle Angaben zu einem Datensatz bekannt. Zum Beispiel wurde eine neue Zeitschrift bereits erfasst, ihre Ausleihfrist aber noch nicht festgelegt. Für solche fehlenden Angaben gibt es <code>NULL</code>.</p>
+<p><code>NULL</code> bedeutet: Hier ist <strong>kein Wert gespeichert</strong>. Das ist weder die Zahl <code>0</code> noch der leere Text <code>''</code>.</p>
+<p>In diesem Beispiel wird die Ausleihfrist in Tagen angegeben: <code>0</code> bedeutet, dass die Zeitschrift nicht ausgeliehen wird. Bei <code>NULL</code> ist keine Frist eingetragen.</p>
+<div class="reference-demo" data-example-switch>
+<label class="reference-picker" hidden>Beispiel <select aria-label="Fehlende und vorhandene Werte" data-example-choice>
+<option value="0">Ohne eingetragene Frist</option>
+<option value="1">Mit eingetragener Frist</option>
+</select></label>
+<div class="reference-panels">
+<div data-example-panel aria-label="Ohne eingetragene Frist">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Zeitschrift">
+    <table><caption>Zeitschrift · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>Forscherzeit</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+<div data-example-panel hidden aria-label="Mit eingetragener Frist">
+
+<div class="reference-flow">
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ausgangstabelle Zeitschrift">
+    <table><caption>Zeitschrift · Beispiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table>
+  </div>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <pre class="reference-query"><code data-sql-code>SELECT Titel, Ausleihfrist
+FROM Zeitschrift
+WHERE Ausleihfrist IS NOT NULL;</code></pre>
+  <span class="reference-arrow" aria-hidden="true">→</span>
+  <div class="reference-table table-scroll" tabindex="0" role="region" aria-label="Ergebnistabelle">
+    <table><caption>Ergebnistabelle</caption><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+</tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+</div></div>
+<p>Auf fehlende Werte prüfen wir mit <code>IS NULL</code>, auf vorhandene mit <code>IS NOT NULL</code> – nicht mit <code>= NULL</code>.</p>
+</section>
+
+        <footer class="page-footer">
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
