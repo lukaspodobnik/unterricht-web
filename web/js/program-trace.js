@@ -15,14 +15,13 @@
   function createTrace(program, start = program.starts?.[0]?.value) {
     const values = {};
     const output = [];
-    const trace = [{ id: null, values: {}, output: [], note: "Noch keine Anweisung ausgeführt. Mit „Nächster Schritt“ beginnst du den Ablauf." }];
+    const trace = [{ id: null, values: {}, output: [] }];
     const indices = new Map(program.steps.map((step, index) => [step.id, index]));
     if (indices.size !== program.steps.length) throw new Error("Doppelte Schritt-ID");
     let position = 0;
     while (position < program.steps.length) {
       if (trace.length > 200) throw new Error("Beispiel endet nicht innerhalb von 200 Schritten");
       const step = program.steps[position];
-      const before = { ...values };
       for (const name of step.release || []) delete values[name];
       let next = step.next;
       let result;
@@ -44,13 +43,7 @@
         }
         default: throw new Error(`Unbekannter Schritt: ${step.kind}`);
       }
-      const message = result === undefined ? step.note : (result ? step.trueNote : step.falseNote);
-      const note = message.replace(/\{(before:)?(\w+)\}/g, (_, old, name) => {
-        const source = old ? before : values;
-        if (!Object.hasOwn(source, name)) throw new Error(`Erklärwert fehlt: ${name}`);
-        return String(source[name]);
-      });
-      trace.push({ id: step.id, values: { ...values }, output: [...output], note, result });
+      trace.push({ id: step.id, values: { ...values }, output: [...output], result });
       if (next === "end") break;
       if (next && !indices.has(next)) throw new Error(`Sprungziel fehlt: ${next}`);
       position = next ? indices.get(next) : position + 1;
@@ -68,7 +61,6 @@
     const back = root.querySelector("[data-trace-back]");
     const reset = root.querySelector("[data-trace-reset]");
     const counter = root.querySelector("[data-trace-counter]");
-    const explanation = root.querySelector("[data-trace-explanation]");
     const variableList = root.querySelector("[data-trace-variables]");
     const output = root.querySelector("[data-trace-output]");
     let start = program.starts?.[0]?.value;
@@ -88,6 +80,10 @@
       cells.set(name, value);
     }
     if (!program.variables.length) variableList.textContent = "Dieses Beispiel verwendet noch keine Variablen.";
+    // Attributwerte können zusätzlich direkt in Objektdiagrammen stehen.
+    for (const cell of root.querySelectorAll("[data-trace-value]")) {
+      cells.set(cell.dataset.traceValue, cell);
+    }
 
     function render() {
       const current = steps[index];
@@ -108,8 +104,13 @@
         cell.classList.toggle("trace-value-changed", present && current.values[name] !== previous.values[name]);
         cell.title = present ? "Aktueller Wert" : "Variable an dieser Stelle nicht verfügbar";
       }
-      output.textContent = current.output.length ? current.output.join("\n") : "Noch keine Ausgabe.";
-      explanation.textContent = current.note + (index === steps.length - 1 ? " Das Programm ist beendet." : "");
+      for (const item of root.querySelectorAll("[data-trace-present]")) {
+        item.hidden = !Object.hasOwn(current.values, item.dataset.tracePresent);
+      }
+      for (const item of root.querySelectorAll("[data-trace-absent]")) {
+        item.hidden = Object.hasOwn(current.values, item.dataset.traceAbsent);
+      }
+      output.textContent = current.output.length ? current.output.join("\n") : "—";
       counter.textContent = `Schritt ${index} von ${steps.length - 1}`;
       next.disabled = index === steps.length - 1;
       back.disabled = index === 0;

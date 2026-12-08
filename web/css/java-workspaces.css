@@ -1,0 +1,19 @@
+/* Arbeitsbereiche der OOP-Wiederholung, ohne Änderungen an der Seitenhülle. */
+.program-orders { padding-left: 1.4rem; margin-block: 1rem; }
+.program-orders li + li { margin-top: .55rem; }
+.program-answer { display: block; margin-block: 1rem; font-size: .9375rem; }
+.program-answer textarea { margin-top: .4rem; min-height: 5rem; padding: .65rem .8rem; }
+.java-example { margin: 1rem 0 .65rem; padding: .75rem 1rem; background: var(--code); border-radius: .25rem; overflow-x: auto; font-size: .875rem; line-height: 1.8; }
+.java-example code { padding: 0; background: transparent; font-size: inherit; }
+.java-task { margin-block: 1.25rem; }
+.java-task [data-java-open] { margin-bottom: .65rem; min-height: 44px; }
+.java-task .work-feedback:empty { display: none; }
+.java-workspace { display: block; width: 100%; height: 30rem; border: 1px solid var(--line); border-radius: .25rem; }
+.program-solution, .program-help { margin-top: 1rem; }
+.program-solution summary, .program-help summary { min-height: 44px; align-content: center; }
+.program-solution > :last-child { margin-bottom: 0; }
+.program-diagram { max-width: 29rem; margin-block: 1.25rem; }
+.program-extra + .program-extra { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+@media print {
+  .java-workspace, [data-java-open], .program-help { display: none; }
+}

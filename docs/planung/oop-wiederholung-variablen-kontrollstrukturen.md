@@ -9,12 +9,15 @@ Stand: 8. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für In
 - Beide Einheiten zusammen dürfen bis zu sechs Schulstunden beanspruchen. Eine schnellere Bearbeitung, beispielsweise in vier Schulstunden, ermöglicht den unmittelbaren Übergang zum folgenden Stoff.
 - Keine zusätzliche Diagnosephase planen. Kleine Einstiegsaufgaben dienen der Wiederholung selbst.
 - Die Wiederholung ist unabhängig vom späteren Lerntrainer. Die Speicherfunktionen der vorhandenen Online-IDE-Konten werden erst für das Karteikartenprojekt untersucht.
-- Die Reihenfolge der fünf Theorieabschnitte ist bestätigt: Anweisungen, Variablen, Verzweigungen, bedingte Wiederholung, Zählwiederholung.
+- Anweisungen, Variablen und Datentypen gemeinsam in einem Grundlagenabschnitt wiederholen. Danach folgen bedingte Anweisungen, bedingte Wiederholung und Zählwiederholung. Die Begriffe lauten „einseitig bedingte Anweisung“ und „zweiseitig bedingte Anweisung“.
 - Ein gemeinsamer einfacher Beispielzusammenhang wird im Kapitel schrittweise ausgebaut, ohne daraus eine Anwendung zu entwickeln.
-- Struktogramme erst bei Verzweigungen und Schleifen einsetzen, nicht bei den einfachen Sequenzen der ersten beiden Abschnitte. Die Theorie erhält feste, nicht editierbare Codebeispiele mit manuell gesteuerter Ausführung und, sofern vorhanden, synchroner Hervorhebung im Struktogramm. Die Online-IDE wird dafür nicht eingebunden.
+- Struktogramme erst bei bedingten Anweisungen und Schleifen einsetzen, nicht bei einfachen Sequenzen im Grundlagenabschnitt. Die Theorie erhält feste, nicht editierbare Codebeispiele mit manuell gesteuerter Ausführung und, sofern vorhanden, synchroner Hervorhebung im Struktogramm. Die Online-IDE wird dafür nicht eingebunden.
+- Java-Syntaxfarben ergänzen. Ausgabevorwegnahmen und zusätzliche Erklärungstexte bei jedem Ausführungsschritt entfallen; Variablenwerte und Ausgabe bleiben sichtbar. Syntaxerklärungen und erläuternde Bedienhinweise entfallen vollständig; die Schreibweise ergibt sich aus den Beispielen. Vergleichsoperatoren und logische Operatoren in zwei kompakten Tabellen darstellen, mit einer eigenen Zeile je Operator; keine paarweise Schreibweise mit Schrägstrich verwenden. Beispiele bei ausreichender Breite nebeneinander anordnen; bei weniger Platz untereinander.
+- Den bisherigen Umfang und Aufbau weitgehend beibehalten. Auch das Variablenbeispiel bleibt schrittweise bedienbar; Code durchgängig links anordnen. Stichpunkte gezielt bei Aufzählungen einsetzen, kurze zusammenhängende Erklärungen als Fließtext belassen.
 - Die aufklappbaren Elemente „Zum Nachvollziehen“ entfallen. Datentypen einschließlich `String` werden ohne Unterscheidung zwischen primitiven Typen und Klassen wiederholt.
-- Schleifen im Struktogramm mit zusammenhängendem Kopf und linkem Steg darstellen; die obere Innenkante beginnt erst am eingerückten Rumpf. Aufbau nach dem `while-do`-Baustein von [strukto.io](https://strukto.io/), weiterhin im eigenen dezenten Design. Die Zählwiederholung zeigt ihre Schritte als entsprechende bedingte Wiederholung.
+- Schleifen im Struktogramm mit zusammenhängendem Kopf und linkem Steg darstellen; die obere Innenkante beginnt erst am eingerückten Rumpf. Aufbau nach dem `while-do`-Baustein von [strukto.io](https://strukto.io/), weiterhin im eigenen dezenten Design. Die Zählwiederholung erhält einen Kopf wie „Wiederhole 4-mal“; „Solange“ bleibt der bedingten Wiederholung vorbehalten. Schlichte Struktogramme ohne zusätzliche Rahmung verwenden.
 - Die Theorie dient dem eigenständigen Nachlesen und Erarbeiten ohne mündlichen Vortrag. Sie ist nicht als Arbeitsseite für den geführten Unterricht vorgesehen; dort werden Unterrichtsseite und Präsentation verwendet.
+- Den Umfang auf eine Wiederholung ausrichten: knappe Erklärungen wie in der Theorie „Grundlagen von Datenbanken“, ohne deren Länge als Obergrenze zu setzen. Wiederholte Erläuterungen zum selben Beispiel vermeiden; wesentliche Begriffe und Abläufe müssen weiterhin ohne Vortrag verständlich sein.
 
 ## Vorschlag für Lernziele und Umfang
 
@@ -25,7 +28,7 @@ Die Schüler können am Ende der Einheit:
 - den Ablauf eines kurzen Programms schrittweise nachvollziehen und seine Ausgabe bestimmen;
 - einfache Variablen deklarieren, initialisieren und ihre Werte durch Zuweisungen verändern;
 - einfache Bedingungen formulieren und ihren Wahrheitswert für konkrete Variablenwerte bestimmen;
-- einseitige und zweiseitige Verzweigungen lesen, verändern und selbst schreiben;
+- einseitig und zweiseitig bedingte Anweisungen lesen, verändern und selbst schreiben;
 - eine bedingte Wiederholung mit `while` und eine Zählwiederholung mit `for` nachvollziehen und für einfache Abläufe verwenden;
 - bei Schleifen die Anzahl der Durchläufe und die abschließenden Variablenwerte bestimmen sowie eine fehlende Zustandsänderung als mögliche Ursache einer Endlosschleife erkennen;
 - einen kurzen Ablauf mit passenden Variablen und Kontrollstrukturen selbstständig umsetzen und an konkreten Fällen überprüfen.
@@ -34,25 +37,26 @@ Die Schüler können am Ende der Einheit:
 
 Die Theorie ist das erste vollständig ausgearbeitete Erklärmaterial. Ein erster Website-Entwurf liegt unter [content/informatik/10/theorie/variablen-kontrollstrukturen.html](../../content/informatik/10/theorie/variablen-kontrollstrukturen.html). Er ist zur gemeinsamen Durchsicht erstellt; die konkreten Formulierungen und Beispiele sind noch nicht abschließend abgestimmt.
 
-Im ersten Entwurf spart Alice mit 12 Euro Startguthaben, 3 Euro regelmäßiger Einzahlung und einem Sparziel von 24 Euro. Der Betrag verändert sich, das Erreichen des Ziels wird geprüft, Einzahlungen werden wiederholt. Vorgegebene weitere Startwerte verdeutlichen alternative Zweige, null Schleifendurchläufe und das Überschreiten des Zielwerts. Das Beispiel verlangt weder Benutzereingaben noch eine eigene Klasse, Datenbank oder komplexe Mathematik.
+**Erneut vereinfachter Entwurf zur Durchsicht:** Vier Abschnitte statt fünf. Das Variablenbeispiel steht wie die übrigen Codebeispiele links, die Erklärung rechts. Die Erklärung beginnt auf Höhe des eigentlichen Codeblocks, unterhalb der Beschriftung „Java“. Die Begriffe Deklaration, Initialisierung und Zuweisung sind als kurze Stichpunkte formuliert. Die beiden zusätzlichen Hinweise zur while-Schleife sind auf Wunsch entfernt. Die fünf Ablaufbeispiele bleiben erhalten, aber ohne äußeren Rahmen, zusätzliche Beispieltitel und Schritterklärungen. Variablen und Ausgaben sind kompakter. Syntax- und Bedienhinweise sind entfernt. Vergleichsoperatoren und logische Operatoren stehen in zwei Tabellen nebeneinander; jeder Operator hat eine eigene Zeile. Die fachlichen Erklärungen zu Variablen und zum Ablauf der Kontrollstrukturen bleiben erhalten. Die Struktogramme zeigen nur die jeweilige Kontrollstruktur, nicht die Initialisierung und abschließende Ausgabe des gesamten Programms. Die neue Darstellung ist noch nicht abschließend abgestimmt.
+
+**Beispielkontext, grundsätzlich positiv aufgenommen; noch anpassbar:** Helligkeit eines Scheinwerfers für eine Klassenparty. Ausgangswert 20 Prozent, Erhöhung um jeweils 15 Prozentpunkte, Schwelle 80 Prozent. Die Beispiele berechnen zunächst nur Werte und geben Meldungen aus; eine sichtbare Lichtsimulation ist nicht umgesetzt. Gegenüber dem bisherigen Sparbeispiel wurden nur Namen, Werte und kurze Abläufe geändert, keine neuen Java-Sprachkonstrukte eingeführt.
 
 | Abschnitt | Fachlicher Kern | Beispiel und Darstellung |
 | --- | --- | --- |
-| 1. Anweisungen und Programmablauf | Anweisungen werden der Reihe nach ausgeführt; eine Ausgabe zeigt den Wert zum Zeitpunkt des Aufrufs. | Zwei Ausgaben: `12` und `12 + 3`. Ausgeführte Zeile und bisherige Ausgabe gemeinsam zeigen, zunächst ohne Variable und ohne Struktogramm. Die Ausgabefunktion wird als vorgegebener Aufruf verwendet. |
-| 2. Variablen und Zuweisungen | Typ, Name und Wert; Deklaration und Initialisierung; rechte Seite auswerten, danach den Wert zuweisen. | `int guthaben = 12;` und `guthaben = guthaben + 3;`. Den Wechsel von 12 auf 15 zeigen. `=` ausdrücklich als Zuweisung erklären. Mit `int` beginnen; weitere Typen nur knapp und bei Bedarf aufgreifen. |
-| 3. Bedingungen und Verzweigungen | Vergleiche ergeben `true` oder `false`; `if` führt einen Block abhängig von einer Bedingung aus; `else` ergänzt die Alternative. | `guthaben >= sparziel`. Beide Fälle und den Grenzfall `guthaben == sparziel` mit konkreten Werten durchgehen. `=` und `==` unterscheiden. Einfache Verknüpfungen mit `&&`, `||` und `!` anschließend an kleinen Beispielen wiederholen. |
-| 4. Bedingte Wiederholung | `while`: Bedingung vor jedem Durchlauf prüfen, Rumpf ausführen, erneut prüfen; null Durchläufe sind möglich. | Regelmäßig drei Euro einzahlen, solange das Sparziel noch nicht erreicht ist. Guthaben und Bedingungswert pro Prüfung verfolgen. Zeigen, warum sich der relevante Zustand ändern muss. |
-| 5. Zählwiederholung | `for`: Initialisierung einmal, Bedingung vor jedem Durchlauf, Fortschaltung nach dem Rumpf. Für eine bekannte Anzahl von Wiederholungen verwenden. | Vier Einzahlungen durchführen. Den Ablauf mit einer entsprechenden `while`-Schleife verbinden und die vier Durchläufe einzeln verfolgen. Die Kurzschreibweise `woche++` unmittelbar erklären. |
+| 1. Anweisungen und Variablen | Sequenz, Typ, Name, Anfangswert, Zuweisung und Ausgabe; vier Datentypen. | Ein vierzeiliges Beispiel: Helligkeit ausgeben, erhöhen und erneut ausgeben. Ohne Struktogramm und ohne zusätzliche Syntaxerklärungen. |
+| 2. Bedingte Anweisungen | Wahrheitswerte, Vergleiche, logische Operatoren, `if` und `if`–`else`. | Meldungen abhängig von `helligkeit >= 80`; „Fertig.“ wird anschließend auf jedem Weg ausgegeben. Startwerte 20, 80 und 90. Struktogramme beschränken sich auf Bedingung und Zweige. |
+| 3. Bedingte Wiederholung | `while`: vor jedem Durchlauf prüfen; abhängig vom Startwert unterschiedlich viele Durchläufe. | Helligkeit bis mindestens 80 erhöhen. Startwerte 20, 80 und 75 zeigen mehrere Durchläufe, null Durchläufe und ein Überschreiten der Schwelle. |
+| 4. Zählwiederholung | `for`: einmal initialisieren, vor jedem Durchlauf prüfen, nach dem Rumpf fortschalten. | Helligkeit viermal erhöhen. Schlichtes Struktogramm „Wiederhole 4-mal“. Die drei Teile des Schleifenkopfs werden einzeln hervorgehoben und knapp erklärt. |
 
 Die beiden letzten Abschnitte verwenden möglichst dieselbe einfache Aktion. So liegt die neue Anforderung auf der Steuerung der Wiederholung. Die Begriffe „bedingte Wiederholung“ und „Zählwiederholung“ beschreiben hier die betrachteten Einsatzfälle; auch eine `for`-Schleife besitzt eine Bedingung.
 
 ## Vorschlag für Darstellung und Übung
 
 - Zu jedem neuen Konstrukt zunächst ein vollständig erklärtes, kurzes Beispiel zeigen. Code, Variablenwerte und Ausgabe räumlich zusammenhalten.
-- Die interaktive Darstellung zeigt jeweils den gerade ausgeführten Schritt und den Zustand danach. Code, Variablenwerte, Ausgabe und ab Abschnitt 3 auch das Struktogramm werden gemeinsam aktualisiert. „Zurück“ nimmt genau einen Schritt zurück; „Von vorn“ stellt den Ausgangszustand wieder her. Ein Wechsel zwischen vorgegebenen Startwerten beginnt den betreffenden Ablauf neu.
+- Die interaktive Darstellung zeigt jeweils den gerade ausgeführten Schritt und den Zustand danach. Code, Variablenwerte, Ausgabe und ab Abschnitt 2 auch das Struktogramm werden gemeinsam aktualisiert. „Zurück“ nimmt genau einen Schritt zurück; „Von vorn“ stellt den Ausgangszustand wieder her. Ein Wechsel zwischen vorgegebenen Startwerten beginnt den betreffenden Ablauf neu.
 - Kurze Vorhersagen zu Ausgabe, Zweig oder Anzahl der Durchläufe direkt mit dem jeweiligen Beispiel verbinden. Diese Aufgaben gehören zur Erarbeitung, nicht zu einem separaten Diagnoseblock.
 - Anschließend Beispiele gezielt verändern, danach kleine ähnliche Abläufe selbst schreiben. Funktionierende Beispiele und Musterlösungen zugänglich machen.
-- Besonders `=` gegenüber `==`, das Lesen und Verändern von Variablenwerten, Schleifengrenzen und die Reihenfolge der Schleifenschritte erklären. Keine umfangreiche Fehlerliste voranstellen.
+- Das Lesen und Verändern von Variablenwerten, Schleifengrenzen und die Reihenfolge der Schleifenschritte erklären. Keine zusätzlichen Syntaxerklärungen in die Theorie aufnehmen; bei tatsächlichen Schwierigkeiten in der Aufgabenbearbeitung gezielt unterstützen.
 - Einen ausführbaren Programmrahmen vorgeben. Klassenaufbau, Methodendefinitionen und Eingabeverarbeitung sind hier keine zusätzliche Anforderung.
 
 ## Vorschlag für die Sicherung
@@ -61,10 +65,40 @@ Eine kompakte Referenz mit Zuweisung, Bedingungen, `if`/`else`, `while` und `for
 
 ## Prüfung der Online-IDE-Kompatibilität
 
-Am 8. Dezember 2026 wurden alle sechs ausführbaren Beispiele mit sämtlichen vorgegebenen Startwerten (zwölf Varianten) im öffentlichen [Online-IDE-Programmfenster auf learnj.de](https://learnj.de/doku.php?id=leere_ide:start) ausgeführt. Ergänzend wurden die verwendeten Datentypen, ganzzahlige Division und logische Operatoren geprüft. Der Editor meldete keine Fehler; die Ausgaben entsprachen den erwarteten Ergebnissen. Die Prüfung umfasst die Beispiele dieser Theorieseite, nicht die spätere Einbettung oder Datenbankanbindung.
+Am 8. Dezember 2026 wurden die ursprünglich sechs ausführbaren Beispiele des Spar-Kontexts mit sämtlichen vorgegebenen Startwerten (zwölf Varianten) im öffentlichen [Online-IDE-Programmfenster auf learnj.de](https://learnj.de/doku.php?id=leere_ide:start) ausgeführt. Ergänzend wurden die verwendeten Datentypen, ganzzahlige Division und logische Operatoren geprüft. Der Editor meldete keine Fehler; die Ausgaben entsprachen den erwarteten Ergebnissen. Diese Prüfung bezieht sich auf den damaligen Stand, nicht auf die spätere Einbettung oder Datenbankanbindung. Die überarbeiteten Beispiele zur Helligkeit verwenden dieselben bereits geprüften Sprachkonstrukte; ein erneuter Lauf dieser Fassung in der Online-IDE wurde noch nicht durchgeführt. Die fest hinterlegten Abläufe werden mit automatisierten Tests geprüft. Browserprüfungen decken Startwertwechsel, Vor-/Rückwärtsschritte, Zurücksetzen, Syntaxfarben und die responsive Darstellung ab.
 
 `System.out.println` und Anweisungen außerhalb einer Klasse sind in dieser IDE zulässig; dies bestätigt auch die [offizielle Übersicht der Unterschiede zu Java](https://learnj.de/doku.php?id=unterschiede_zu_java:start). Bei neuen Konstrukten zusätzlich in der Online-IDE prüfen: Ein erfolgreicher Lauf mit gewöhnlichem Java allein belegt ihre Kompatibilität nicht.
 
+## Unterrichtsentwurf
+
+**Erster Unterrichtsentwurf, noch nicht didaktisch abgestimmt.** Die Theorie beider Wiederholungsblöcke ist inzwischen bestätigt. Der bereits ausgearbeitete Unterrichtsteil des ersten Blocks steht damit als Nächstes zur gemeinsamen Durchsicht an.
+
+Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen.html`. Die Unterrichtsseite enthält sämtliche Aufträge, Programmvorlagen, Eingabefelder für Vorhersagen sowie unmittelbar aufklappbare Hilfen und Musterlösungen. Sie setzt kein vorheriges Lesen der Theorie voraus. Der Lichtshow-Kontext bleibt bestehen.
+
+| Aufgabe | Tätigkeit und neue Anforderung |
+| --- | --- |
+| 1 · Ein Programm verändern | Zwei Ausgaben vorhersagen, Programm ausführen, Anfangswert und Erhöhung ändern, weitere Zuweisung und Ausgabe ergänzen. |
+| 2 · Eigene Variablen anlegen | Vier vorgegebene Werte passenden Datentypen zuordnen und deklarieren; Werte ausgeben und einen Wert verändern. |
+| 3 · Auf Bedingungen reagieren | Einseitig bedingte Anweisung an Grenzfällen untersuchen; `else` ergänzen; anschließend zwei Bedingungen mit `&&` verbinden. |
+| 4 · Bis zum Ziel wiederholen | `while` mit drei Startwerten nachvollziehen, Zwischenwerte ausgeben, null Durchläufe und Überschreiten des Zielwerts erklären. |
+| 5 · Eine feste Anzahl wiederholen | Vorgegebene `for`-Schleife verändern; eine Ausgabe im Schleifenrumpf von einer abschließenden Ausgabe unterscheiden. |
+| 6 · Einen Ablauf selbst schreiben | Aus einer Beschreibung eine Zählwiederholung mit bedingter Anweisung selbst schreiben. |
+
+Zwei Zusatzaufgaben am Ende: mit `while` dimmen sowie eine Helligkeitszunahme auf den Zielwert begrenzen. Beide besitzen eigene Vorlagen und direkt abrufbare Lösungen. Sie gehören nicht in einen späteren Aufgabenexport. Struktogramme stehen bei den vorgegebenen bedingten Anweisungen und Schleifen; einfache Sequenzen erhalten keines.
+
+Als erste zeitliche Orientierung: Aufgaben 1–2, Aufgaben 3–4 und Aufgaben 5–6 jeweils in ungefähr einer Schulstunde einschließlich Besprechung. Diese Aufteilung ist kein festgelegter Unterrichtsverlauf. Insbesondere die letzte Teilaufgabe von Aufgabe 3 lässt sich erst nach der Durchsicht hinsichtlich Schwierigkeit und Zeitbedarf beurteilen.
+
+### Einbettung der Online-IDE – Prototyp
+
+- Ein kleiner OOP-Baustein unter `web/js/java-workspaces.js` öffnet bei Bedarf einen Editor pro Aufgabe. Die unveränderliche Programmvorlage dient zugleich als Startcode; sie wird nicht doppelt gepflegt. Der Generator und die gemeinsame Seitenhülle wurden nicht verändert.
+- Die aktuelle Embedded-Version wird von `https://learnj.de/javaonline/` geladen. Beim Test meldete sie Version 2.3.1 vom 8. Dezember 2026. Grundlage sind die [offizielle Einbettungsanleitung](https://learnj.de/doku.php?id=onlineide:integration:start) und die dort dokumentierte Konfiguration.
+- Jede Aufgabe besitzt eine eigene stabile Workspace-ID. Browserinterne Wiederherstellung ist aktiviert. Die Einstellungen müssen im von der IDE erwarteten Format mit einfachen Anführungszeichen übergeben werden; reines JSON wird von der aktuell getesteten Version hier nicht übernommen.
+- Persönliche Textnotizen verwenden die vorhandene `UWWorkState`-Speicherung. Java-Quelltexte liegen getrennt im Browserspeicher der IDE. Keine Kontenanbindung oder zentrale Speicherung eingerichtet.
+- **Geprüft:** Programmvorlage in der eingebetteten IDE ausgeführt und geändert; nach erneutem Öffnen der Seite waren geänderter Quelltext und die Notiz wieder vorhanden. Alle acht vollständigen Musterlösungen wurden zusammen in der Online-IDE kompiliert und ausgeführt; die Ausgaben entsprachen den Lösungen. Testeingaben danach wieder entfernt beziehungsweise auf die Vorlage zurückgesetzt.
+- **Noch offen:** Datei-Export und Wiederimport für den Gerätewechsel vollständig prüfen. Der Export öffnete den Dialog zur Dateibenennung; anschließend hing die Browserautomatisierung. Ein erfolgreicher Dateiexport wird daraus ausdrücklich nicht abgeleitet.
+- **Technische Grenze des Prototyps:** Beim direkten Laden der fremdgehosteten Laufzeit kann Monaco seinen Editor-Worker wegen der anderen Herkunft nicht starten und weicht auf den Hauptthread aus. Die kurzen Programme liefen im Test; Performance und mehrere gleichzeitig geöffnete Editoren sind damit noch nicht belastbar geprüft. Vor dem Unterrichtseinsatz eine festgehaltene, lokal ausgelieferte Runtime-Version mit korrekten Worker-Pfaden einrichten oder eine geeignete offizielle iframe-Bereitstellung verwenden. Dabei auch Tabletbedienung und erneuten Datei-Export/Import prüfen.
+- Das ursprünglich verlinkte Paket unter `embed1.learnj.de` hatte beim Abruf einen Zertifikatsfehler. Es wurde keine Zertifikatsprüfung umgangen. Unter `www.embed.learnj.de` war das Paket erreichbar, umfasste aber etwa 105 MiB; es wurde für diesen Entwurf nicht in das Projekt übernommen.
+
 ## Nächster Vorbereitungsschritt
 
-Den ersten Theorieentwurf gemeinsam durchsehen und insbesondere Umfang, Sprache, Struktogramme und Schrittfolge abstimmen. Präsentation und vollständige Aufgabenreihe werden anschließend daraus nach dem [allgemeinen Vorbereitungsablauf](../unterricht-vorbereiten.md) entwickelt. Eine Sicherung ist noch nicht umgesetzt.
+Den Unterrichtsentwurf des ersten Blocks hinsichtlich Einstieg, Hilfen, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt. Präsentation und Sicherung sind weiterhin nicht ausgearbeitet; die Sicherung enthält nur den gemeinsamen A4-Rahmen. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.

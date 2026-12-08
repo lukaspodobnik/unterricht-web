@@ -3,13 +3,12 @@
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
   <button type="button" data-trace-next>Nächster Schritt</button>
   <button type="button" class="secondary-button trace-reset" data-trace-reset>Von vorn</button>
-  <span class="trace-counter" data-trace-counter></span>
+  <span class="trace-counter" data-trace-counter role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="trace-feedback" hidden>
-  <p class="trace-explanation" data-trace-explanation role="status" aria-live="polite"></p>
   <div class="trace-state">
     <div><h4>Variablen</h4><dl data-trace-variables></dl></div>
-    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">Noch keine Ausgabe.</pre></div>
+    <div><h4>Ausgabe</h4><pre class="trace-output" data-trace-output aria-label="Bisherige Ausgabe">—</pre></div>
   </div>
 </div>
 {{ end }}

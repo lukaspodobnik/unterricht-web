@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Java-Grundlagen an kleinen Programmen zur Lichtshow wiederholen.">
+    <title>Variablen und Kontrollstrukturen · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
+    <link rel="stylesheet" href="../../../../css/program-theory.css?v=b5cf6418a3bf">
+    <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=af5fbb7b7535">
+    <script src="../../../../js/work-state.js?v=33de839a0939" defer></script>
+    <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
+    <script src="../../../../js/java-workspaces.js?v=264509733406" defer></script>
+    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
+  </head>
+  <body class="preview-page lesson-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../#jahrgang-10">Jahrgang wechseln</a></li>
+            <li><a href="../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#einstieg">Einstieg</a></li>
+            <li><a href="#werte-veraendern">Aufgabe 1</a></li>
+            <li><a href="#variablen-anlegen">Aufgabe 2</a></li>
+            <li><a href="#entscheiden">Aufgabe 3</a></li>
+            <li><a href="#wiederholen">Aufgabe 4</a></li>
+            <li><a href="#zaehlen">Aufgabe 5</a></li>
+            <li><a href="#kombinieren">Aufgabe 6</a></li>
+            <li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="oop-variablen-kontrollstrukturen" data-unit-id="oop-variablen-kontrollstrukturen" tabindex="-1">
+        <header class="page-header"><p class="page-context">Wiederholung</p>
+          <h1>Variablen und Kontrollstrukturen</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <a href="./" aria-current="page">Unterricht</a>
+            <a href="../../theorie/variablen-kontrollstrukturen/">Theorie</a>
+            <button type="button" class="summary-link" data-print-summary="sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#werte-veraendern">Aufgabe 1</a></li><li><a href="#variablen-anlegen">Aufgabe 2</a></li><li><a href="#entscheiden">Aufgabe 3</a></li><li><a href="#wiederholen">Aufgabe 4</a></li><li><a href="#zaehlen">Aufgabe 5</a></li><li><a href="#kombinieren">Aufgabe 6</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol>
+        </details>
+
+        <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
+  <p class="task-label">Einstieg</p><h2 id="einstieg-titel">Eine Lichtshow steuern</h2>
+  <p>Für die Klassenparty soll ein Scheinwerfer schrittweise heller werden und passende Meldungen ausgeben. Wir steuern zunächst seine Helligkeit als Zahl von 0 bis 100.</p>
+  <p>Bearbeite die Programme direkt auf dieser Seite. Überlege bei vorgegebenem Code zuerst, was ausgegeben wird. Starte ihn dann mit dem grünen Dreieck im Editor und vergleiche.</p>
+  <details class="program-help"><summary>Programme speichern und mitnehmen</summary>
+    <p>Jede Aufgabe beginnt mit einer eigenen Vorlage. Deine Änderungen werden im selben Browser wiederhergestellt. Für einen Gerätewechsel speicherst du im Editor über das Diskettensymbol den Workspace als Datei und lädst ihn am anderen Gerät über „Workspace aus Datei laden“ wieder. Das Löschen der Browserdaten entfernt die lokal gespeicherten Programme.</p>
+    <p data-storage-note></p>
+  </details>
+</section>
+
+<section id="werte-veraendern" class="lesson-section" data-task-id="oop-vk-werte-veraendern" aria-labelledby="werte-veraendern-titel">
+<p class="task-label">Aufgabe 1</p><h2 id="werte-veraendern-titel">Ein Programm verändern</h2>
+<ol class="program-orders"><li>Notiere die beiden Ausgaben, ohne das Programm zu starten. Prüfe anschließend deine Vermutung.</li><li>Ändere das Programm: Die Helligkeit beginnt bei 10 und wird um 5 erhöht. Gib weiterhin den Anfangs- und den Endwert aus.</li><li>Erhöhe die Helligkeit danach noch einmal um 5 und gib auch diesen Wert aus.</li></ol><label class="program-answer">Deine vermuteten Ausgaben<textarea rows="2" data-answer="oop-vk-werte:vorhersage" placeholder="Erste Ausgabe: …; zweite Ausgabe: …"></textarea></label><div class="java-task" data-java-task="oop-vk-werte-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 15;
+System.out.println(helligkeit);</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Das ursprüngliche Programm gibt <code>20</code> und <code>35</code> aus. Eine Lösung für die veränderte Fassung:</p><pre class="java-example"><code data-java >int helligkeit = 10;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 5;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 5;
+System.out.println(helligkeit);</code></pre></details>
+</section>
+
+<section id="variablen-anlegen" class="lesson-section" data-task-id="oop-vk-variablen-anlegen" aria-labelledby="variablen-anlegen-titel">
+<p class="task-label">Aufgabe 2</p><h2 id="variablen-anlegen-titel">Eigene Variablen anlegen</h2>
+<ol class="program-orders"><li>Lege vier Variablen mit passenden Datentypen an: <code>helligkeit</code> mit dem Wert 30, <code>dauer</code> mit dem Wert 0.5, <code>farbe</code> mit dem Text „Violett“ und <code>lichtAn</code> mit dem Wahrheitswert <code>true</code>.</li><li>Gib die vier Werte jeweils in einer eigenen Zeile aus.</li><li>Erhöhe den Wert von <code>helligkeit</code> um 20. Gib den neuen Wert aus.</li></ol>
+<details class="program-help"><summary>Tipp</summary><p>Verwende <code>int</code>, <code>double</code>, <code>String</code> und <code>boolean</code>. Für die Ausgabe kannst du das Beispiel aus Aufgabe 1 verwenden.</p></details><div class="java-task" data-java-task="oop-vk-typen-v1"><pre class="java-example"><code data-java data-java-initial>// Lege hier die vier Variablen an.
+
+// Gib ihre Werte aus.
+
+// Erhöhe die Helligkeit und gib den neuen Wert aus.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java >int helligkeit = 30;
+double dauer = 0.5;
+String farbe = &quot;Violett&quot;;
+boolean lichtAn = true;
+System.out.println(helligkeit);
+System.out.println(dauer);
+System.out.println(farbe);
+System.out.println(lichtAn);
+helligkeit = helligkeit + 20;
+System.out.println(helligkeit);</code></pre></details>
+</section>
+
+<section id="entscheiden" class="lesson-section" data-task-id="oop-vk-entscheiden" aria-labelledby="entscheiden-titel">
+<p class="task-label">Aufgabe 3</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
+<ol class="program-orders"><li>Führe das vorgegebene Programm mit den Startwerten 79, 80 und 81 aus. Vergleiche die Ausgaben. Welche Meldung erscheint jedes Mal?</li><li>Ergänze einen <code>else</code>-Zweig: Bei einer Helligkeit unter 80 soll „Mehr Licht!“ ausgegeben werden. Prüfe alle drei Startwerte erneut.</li><li>Lege zusätzlich <code>boolean lichtAn = true;</code> an. „Spot an!“ soll jetzt nur erscheinen, wenn das Licht eingeschaltet <em>und</em> die Helligkeit mindestens 80 ist. Andernfalls soll „Noch nicht bereit.“ erscheinen. Prüfe auch <code>lichtAn = false</code>.</li></ol><div class="program-diagram"><p class="table-caption">Einseitig bedingte Anweisung</p><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty">—</div></div></div></div></div><div class="java-task" data-java-task="oop-vk-bedingungen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 79;
+if (helligkeit &gt;= 80) {
+    System.out.println(&quot;Spot an!&quot;);
+}
+System.out.println(&quot;Fertig.&quot;);</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-help"><summary>Tipp zur letzten Teilaufgabe</summary><p>Verbinde die beiden Bedingungen mit <code>&amp;&amp;</code>. Die Ausgabe „Fertig.“ bleibt hinter der gesamten bedingten Anweisung stehen.</p></details><details class="program-solution"><summary>Musterlösung</summary><p>„Fertig.“ erscheint immer. Im ursprünglichen Programm kommt ab 80 zusätzlich „Spot an!“ davor. Für Teilaufgabe 2 lautet der neue Zweig:</p><pre class="java-example"><code data-java >else {
+    System.out.println(&quot;Mehr Licht!&quot;);
+}</code></pre><p>Vollständige Lösung für Teilaufgabe 3: Bei 80 und eingeschaltetem Licht erscheint „Spot an!“. Bei 79 oder ausgeschaltetem Licht erscheint „Noch nicht bereit.“.</p><pre class="java-example"><code data-java >int helligkeit = 80;
+boolean lichtAn = true;
+if (lichtAn &amp;&amp; helligkeit &gt;= 80) {
+    System.out.println(&quot;Spot an!&quot;);
+} else {
+    System.out.println(&quot;Noch nicht bereit.&quot;);
+}
+System.out.println(&quot;Fertig.&quot;);</code></pre></details>
+</section>
+
+<section id="wiederholen" class="lesson-section" data-task-id="oop-vk-wiederholen" aria-labelledby="wiederholen-titel">
+<p class="task-label">Aufgabe 4</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
+<ol class="program-orders"><li>Bestimme für die Startwerte 20, 80 und 75 die Anzahl der Schleifendurchläufe und die abschließende Helligkeit. Notiere deine Ergebnisse vor dem Ausführen und prüfe sie dann im Editor.</li><li>Ergänze eine Ausgabe <em>innerhalb</em> der Schleife, direkt nach der Erhöhung. So wird jeder neue Helligkeitswert sichtbar.</li><li>Erkläre, weshalb die Helligkeit bei Startwert 75 am Ende über 80 liegt.</li></ol><label class="program-answer">Startwert – Anzahl der Durchläufe – Endwert<textarea rows="2" data-answer="oop-vk-while:vorhersage" placeholder="20 – … – …
+80 – … – …
+75 – … – …"></textarea></label><div class="program-diagram"><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div></div></div></div></div><div class="java-task" data-java-task="oop-vk-while-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+}
+System.out.println(helligkeit);</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><div class="table-scroll program-reference"><table><thead><tr><th>Startwert</th><th>Durchläufe</th><th>Endwert</th></tr></thead><tbody><tr><td>20</td><td>4</td><td>80</td></tr><tr><td>80</td><td>0</td><td>80</td></tr><tr><td>75</td><td>1</td><td>90</td></tr></tbody></table></div><p>Die Bedingung wird vor jedem Durchlauf geprüft. Bei 75 ist sie wahr; die anschließende Erhöhung führt zu 90. Erst vor einem weiteren Durchlauf wird die Bedingung erneut geprüft. Mit der ergänzten Ausgabe erscheint der letzte Wert zweimal: im letzten Durchlauf und nach der Schleife.</p><pre class="java-example"><code data-java >int helligkeit = 20;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    System.out.println(helligkeit);
+}
+System.out.println(helligkeit);</code></pre></details>
+</section>
+
+<section id="zaehlen" class="lesson-section" data-task-id="oop-vk-zaehlen" aria-labelledby="zaehlen-titel">
+<p class="task-label">Aufgabe 5</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
+<ol class="program-orders"><li>Bestimme die Ausgabe des vorgegebenen Programms und prüfe sie im Editor.</li><li>Ändere das Programm: Die Helligkeit soll bei 0 beginnen und fünfmal um jeweils 10 erhöht werden. Gib nach jeder Erhöhung den neuen Wert aus.</li><li>Ergänze nach der Schleife die Ausgabe „Lichtwechsel beendet.“. Sie soll genau einmal erscheinen.</li></ol><div class="program-diagram"><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen<br>Helligkeit ausgeben</div></div></div></div></div><div class="java-task" data-java-task="oop-vk-for-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    helligkeit = helligkeit + 15;
+    System.out.println(helligkeit);
+}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Das ursprüngliche Programm gibt <code>15, 30, 45, 60</code> in vier Zeilen aus. Die veränderte Fassung gibt fünf Helligkeitswerte und danach einmal die Abschlussmeldung aus.</p><pre class="java-example"><code data-java >int helligkeit = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 10;
+    System.out.println(helligkeit);
+}
+System.out.println(&quot;Lichtwechsel beendet.&quot;);</code></pre></details>
+</section>
+
+<section id="kombinieren" class="lesson-section" data-task-id="oop-vk-kombinieren" aria-labelledby="kombinieren-titel">
+<p class="task-label">Aufgabe 6</p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2>
+<p>Schreibe ein Programm für diesen Ablauf:</p><ul class="program-points"><li>Die Helligkeit beginnt bei 0.</li><li>Erhöhe sie fünfmal um jeweils 20. Gib nach jeder Erhöhung die neue Helligkeit aus.</li><li>Gib im selben Durchlauf außerdem „Spot an!“ aus, wenn die Helligkeit mindestens 60 beträgt; sonst „Mehr Licht!“.</li></ul><p>Prüfe dein Programm: Es muss die Helligkeitswerte 20, 40, 60, 80 und 100 ausgeben, jeweils gefolgt von der passenden Meldung.</p><div class="java-task" data-java-task="oop-vk-kombination-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 0;
+
+// Ergänze den Ablauf.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-help"><summary>Tipp</summary><p>Verwende eine Zählwiederholung wie in Aufgabe 5. Die bedingte Anweisung aus Aufgabe 3 gehört in den Schleifenrumpf, hinter die Erhöhung und die Ausgabe.</p></details><details class="program-solution"><summary>Musterlösung</summary><p>Zu 20 und 40 gehört „Mehr Licht!“, zu 60, 80 und 100 „Spot an!“.</p><pre class="java-example"><code data-java >int helligkeit = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 20;
+    System.out.println(helligkeit);
+    if (helligkeit &gt;= 60) {
+        System.out.println(&quot;Spot an!&quot;);
+    } else {
+        System.out.println(&quot;Mehr Licht!&quot;);
+    }
+}</code></pre></details>
+</section>
+
+<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel"><p class="task-label">Zusatzaufgaben</p><h2 id="zusatzaufgaben-titel">Weiterüben</h2>
+<article class="program-extra" data-task-id="oop-vk-dimmen"><h3>1 · Das Licht dimmen</h3><p>Die Helligkeit beginnt bei 90. Verringere sie mit einer <code>while</code>-Schleife jeweils um 20, bis sie höchstens 30 beträgt. Gib nach jeder Änderung den neuen Wert aus. Prüfe anschließend auch den Startwert 25.</p><div class="java-task" data-java-task="oop-vk-dimmen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 90;
+
+// Ergänze die bedingte Wiederholung.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 90;
+while (helligkeit &gt; 30) {
+    helligkeit = helligkeit - 20;
+    System.out.println(helligkeit);
+}</code></pre></details></article>
+<article class="program-extra" data-task-id="oop-vk-begrenzen"><h3>2 · Den Zielwert genau treffen</h3><p>Erhöhe die Helligkeit wie in Aufgabe 4 um jeweils 15, bis sie 80 erreicht. Sorge dafür, dass ein Wert über 80 sofort auf 80 gesetzt wird. Gib nach jedem Durchlauf den begrenzten Wert aus. Prüfe die Startwerte 20, 75 und 80.</p><div class="java-task" data-java-task="oop-vk-begrenzen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    // Begrenze den Wert auf höchstens 80.
+    System.out.println(helligkeit);
+}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    if (helligkeit &gt; 80) {
+        helligkeit = 80;
+    }
+    System.out.println(helligkeit);
+}</code></pre></details></article></section>
+<noscript><p>Zum Bearbeiten und Ausführen der Programme benötigst du JavaScript. Aufgaben, Vorlagen und Musterlösungen bleiben lesbar.</p></noscript>
+
+        <footer class="page-footer">
+          <a href="../../#programmierung">Zur Übersicht Informatik 10</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

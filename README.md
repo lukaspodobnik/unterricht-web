@@ -15,6 +15,8 @@ go run ./cmd/preview
 
 Der erste Befehl erzeugt die Website. Der zweite startet den vom Nutzer geschriebenen lokalen Dateiserver unter `http://127.0.0.1:8080/`. Nach Inhalts- oder Vorlagenänderungen erneut bauen und die Browserseite neu laden. Der Vorschau-Server kann dabei weiterlaufen.
 
+Für parallele Worktrees jeden Server im jeweiligen Arbeitsverzeichnis mit einem eigenen Port starten, beispielsweise `go run ./cmd/preview -port 8081`. Er zeigt dann die Dateien dieses Worktrees unter `http://127.0.0.1:8081/`. Der Standardport bleibt `8080`.
+
 **Alle HTML-Seiten unter `web/` sind jetzt generierte Ausgabe.** Die frühere Ausnahme für die Designvorschau ist aufgehoben; ein Build erhält den bestätigten Theorieteil und die Unterrichts- und Sicherungsvorschau. Inhalte unter `content/` ändern, gemeinsame Seitenhüllen unter `templates/`.
 
 ## Aktueller Stand
