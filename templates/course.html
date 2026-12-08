@@ -33,13 +33,13 @@
         </nav>
       </aside>
 
-      <main id="inhalt" class="page-content{{ if not .HasLessons }} course-outline{{ end }}" tabindex="-1">
+      <main id="inhalt" class="page-content{{ if not .HasContent }} course-outline{{ end }}" tabindex="-1">
         <header class="page-header">
           <h1>{{ .Course.Title }}</h1>
           {{- with .Course.Subtitle }}
           <p class="course-subtitle">{{ . }}</p>
           {{- end }}
-          {{- if not .HasLessons }}
+          {{- if not .HasContent }}
           <p class="course-status">Noch keine Unterrichtseinheiten vorhanden.</p>
           {{- end }}
         </header>
@@ -55,15 +55,19 @@
               <a class="unit-link" href="{{ .URL }}">
                 <div class="unit-copy">
                   <h3>{{ .Title }}</h3>
+                  {{- if .IsTheory }}
+                  <p>Theorie</p>
+                  {{- else }}
                   {{- with .Summary }}
                   <p>{{ . }}</p>
+                  {{- end }}
                   {{- end }}
                 </div>
               </a>
             </li>
             {{- end }}
           </ol>
-          {{- else if $.HasLessons }}
+          {{- else if $.HasContent }}
           <p class="empty-subject">Noch keine Unterrichtseinheiten.</p>
           {{- end }}
         </section>

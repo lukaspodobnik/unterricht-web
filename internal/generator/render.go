@@ -2,9 +2,11 @@ package generator
 
 import (
 	"bytes"
+	"cmp"
 	"fmt"
 	"html/template"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/yuin/goldmark/v2/parser"
@@ -92,7 +94,7 @@ type coursePage struct {
 	RootPath   string
 	YearURL    string
 	CourseURL  string
-	HasLessons bool
+	HasContent bool
 	Areas      []areaPage
 }
 
@@ -106,6 +108,7 @@ type lessonLink struct {
 	Summary    string
 	URL        string
 	Navigation []navigationItem
+	IsTheory   bool
 }
 
 // Beide Übersichten verwenden dieselben Kursdaten. In der Theorieübersicht
@@ -128,7 +131,7 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 	page := coursePage{
 		Course: contents.Course, RootPath: rootURL,
 		YearURL:   fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
-		CourseURL: courseURL, HasLessons: contents.HasLessons,
+		CourseURL: courseURL, HasContent: contents.HasLessons || contents.HasTheory,
 	}
 	for _, section := range contents.Areas {
 		units := section.Lessons
@@ -137,6 +140,20 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 			if len(units) == 0 {
 				continue
 			}
+		} else {
+			// Theorie entsteht mitunter vor der Unterrichtsseite. Bis diese
+			// darauf verweist, muss das Kapitel direkt erreichbar bleiben.
+			units = slices.Clone(units)
+			for _, chapter := range section.Theories {
+				if !slices.ContainsFunc(section.Lessons, func(unit document) bool {
+					return unit.Metadata.Theory == chapter.Metadata.ID
+				}) {
+					units = append(units, chapter)
+				}
+			}
+			slices.SortStableFunc(units, func(a, b document) int {
+				return cmp.Compare(a.Metadata.Order, b.Metadata.Order)
+			})
 		}
 		area := areaPage{Area: section.Area}
 		for _, unit := range units {
@@ -146,6 +163,7 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 			}
 			area.Lessons = append(area.Lessons, lessonLink{
 				Title: unit.Metadata.Title, Summary: unit.Metadata.Summary, URL: url, Navigation: unit.Metadata.Navigation,
+				IsTheory: unit.Metadata.Type == "theory",
 			})
 		}
 		page.Areas = append(page.Areas, area)

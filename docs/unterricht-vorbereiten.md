@@ -48,7 +48,7 @@ Geplante Animationen und Interaktionen umsetzen und an passenden Stellen wiederv
 | Sicherung | Druckaktion, keine dritte Website-Ansicht. Wesentliche Theorie mit Beispielen auf möglichst einer, höchstens zwei A4-Seiten. Eigene Ergebnisse können bei didaktischem Nutzen aufgenommen werden. |
 | Aufgabenexport | Bewusste Auswahl bereits bearbeiteter Übungen, etwa als Rückseite der Sicherung. Korrekt geprüfte und seitdem unveränderte eigene SQL-Lösungen übernehmen; sonst Musterlösungen einsetzen. |
 
-Im geführten Unterricht ist der Theoriebereich keine Voraussetzung für die Bearbeitung. Für selbstständige Arbeit können Aufgaben auf passende Theorieabschnitte verweisen. Die Theorie bleibt zunächst frei zugänglich; mögliches vorzeitiges Nachsehen wird bei der Erprobung in Kauf genommen.
+Im geführten Unterricht werden die Unterrichtsseite und die Präsentation verwendet; der Theoriebereich ist für diesen regulären Ablauf nicht vorgesehen. Er dient dem eigenständigen Nachlesen, Nacharbeiten und Erarbeiten ohne mündlichen Vortrag. Für selbstständige Arbeit können Aufgaben auf passende Theorieabschnitte verweisen. Die Theorie bleibt zunächst frei zugänglich; mögliches vorzeitiges Nachsehen wird bei der Erprobung in Kauf genommen.
 
 Die Sicherung soll fachlich richtige Ergebnisse enthalten. Die Korrektur freier Erläuterungen liegt in der Verantwortung der Schüler; dafür ist keine automatische Prüfung nötig. Bei übernommenen SQL-Übungen ist dagegen eine erfolgreiche Prüfung erforderlich. Die Datenbankeinführung verwendet eine Theorie-Vorderseite und eine Übungsrückseite. Feste Textflächen und eine Prüfung auf Überlauf verhindern abgeschnittene Antworten oder zusätzliche Seiten.
 
@@ -57,5 +57,6 @@ Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätte
 ## Aktuelle Planung
 
 - [Grundlagen von Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
+- [Informatik 10 (NTG): OOP – Rahmenplanung und Wiederholung](planung/oop-10-ntg.md)
 
 Die bestehende Website ist weiterhin eine Designvorschau. Dieses Dokument erweitert weder den Generator noch die vorhandenen Lernwerkzeuge.

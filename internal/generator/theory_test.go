@@ -106,6 +106,9 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	}
 	output := readTestFile(t, root, theoryOutput)
 	assertInOrder(t, output, []string{`>Unterricht · Grundlagen von Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
+	if strings.Contains(readTestFile(t, root, "web/informatik/09/index.html"), `href="theorie/datenbanken/"`) {
+		t.Fatal("Mit Unterrichtseinheiten verknüpfte Theorie soll keinen zusätzlichen Kurseintrag erhalten")
+	}
 	for _, file := range []string{lessonSource, summarySource, presentationSource, "content/informatik/09/datenbanken/uebung.md"} {
 		if err := os.Remove(filepath.Join(root, file)); err != nil {
 			t.Fatal(err)
@@ -120,6 +123,13 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	}
 	if strings.Contains(readTestFile(t, root, theoryOutput), `aria-label="Unterrichtseinheit"`) {
 		t.Fatal("Ein alleinstehendes Theoriekapitel soll keine leere Einheiten-Navigation haben")
+	}
+	course := readTestFile(t, root, "web/informatik/09/index.html")
+	if !strings.Contains(course, `href="theorie/datenbanken/"`) || !strings.Contains(course, `<p>Theorie</p>`) {
+		t.Fatal("Alleinstehende Theorie muss von der Kursübersicht aus erreichbar sein")
+	}
+	if strings.Contains(course, `class="course-status"`) || strings.Contains(course, "course-outline") {
+		t.Fatal("Ein Kurs mit Theorie darf nicht als leer dargestellt werden")
 	}
 }
 
