@@ -116,7 +116,7 @@
   <p class="practice-instruction">Gib jeweils eine SQL-Abfrage an, die …</p>
   <div class="print-exercises">
     <article class="print-exercise" data-print-task="db-sql-buchtitel" data-requires="">
-  <h3>Aufgabe 5 · Buchtitel</h3>
+  <h3>Aufgabe 1 · Buchtitel</h3>
   <p>… die Titel aller Bücher ermittelt.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Titel
@@ -124,7 +124,7 @@ FROM Buch;</code></pre>
 </article>
 
     <article class="print-exercise" data-print-task="db-sql-alle-zeitschriften" data-requires="">
-  <h3>Aufgabe 6 · Titel und Themen</h3>
+  <h3>Aufgabe 2 · Titel und Themen</h3>
   <p>… die Titel und Themen aller Zeitschriften ermittelt.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Titel, Thema
@@ -132,7 +132,7 @@ FROM Zeitschrift;</code></pre>
 </article>
 
     <article class="print-exercise" data-print-task="db-sql-raum-beamer" data-requires="">
-  <h3>Aufgabe 7 · Räume für eine Klasse</h3>
+  <h3>Aufgabe 3 · Räume für eine Klasse</h3>
   <p>… Raumnummer und Sitzplaetze der Räume mit mindestens 28 Sitzplätzen und einem Beamer ermittelt.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Raumnummer, Sitzplaetze
@@ -141,7 +141,7 @@ WHERE Sitzplaetze &gt;= 28 AND Beamer = &#39;ja&#39;;</code></pre>
 </article>
 
     <article class="print-exercise" data-print-task="db-sql-abenteuer-verfuegbar" data-requires="">
-  <h3>Aufgabe 10 · Abenteuer zum Ausleihen</h3>
+  <h3>Aufgabe 6 · Abenteuer zum Ausleihen</h3>
   <p>… Titel und Autor der verfügbaren Bücher aus der Kategorie Abenteuer ermittelt.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Titel, Autor
@@ -150,7 +150,7 @@ WHERE Kategorie = &#39;Abenteuer&#39; AND Verfügbar = &#39;ja&#39;;</code></pre
 </article>
 
     <article class="print-exercise" data-print-task="db-sql-buecher-klammern" data-requires="">
-  <h3>Aufgabe 13 · Abenteuer oder Fantasy</h3>
+  <h3>Aufgabe 9 · Abenteuer oder Fantasy</h3>
   <p>… Titel und Autor der verfügbaren Bücher aus den Kategorien Abenteuer oder Fantasy ermittelt. Die Verfügbarkeit soll für beide Kategorien gelten.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Titel, Autor
@@ -159,7 +159,7 @@ WHERE (Kategorie = &#39;Abenteuer&#39; OR Kategorie = &#39;Fantasy&#39;) AND Ver
 </article>
 
     <article class="print-exercise" data-print-task="db-sql-raeume-klammern" data-requires="">
-  <h3>Aufgabe 14 · Räume in zwei Gebäuden</h3>
+  <h3>Aufgabe 10 · Räume in zwei Gebäuden</h3>
   <p>… Raumnummer, Gebaeude und Sitzplaetze der Räume im Hauptbau oder im Neubau ermittelt. In beiden Gebäuden sollen die Räume mindestens 28 Sitzplätze und einen Beamer haben.</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>SELECT Raumnummer, Gebaeude, Sitzplaetze

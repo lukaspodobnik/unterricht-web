@@ -32,7 +32,7 @@
       <section id="{{ .Area.ID }}" class="catalog-section curriculum-section" aria-labelledby="{{ .Area.ID }}-titel">
         <p class="area-label">Lernbereich {{ .Area.Number }}</p><h2 id="{{ .Area.ID }}-titel">{{ .Area.Title }}</h2>
         {{- range .Lessons }}
-        <a class="unit-link" href="{{ .URL }}"><div class="unit-copy"><h3>{{ .Title }}</h3>{{ with .Summary }}<p>{{ . }}</p>{{ end }}</div></a>
+        {{ template "components/unit-card" . }}
         {{- if .Navigation }}
         <ol class="chapter-list">
           {{ $url := .URL }}{{ range $index, $item := .Navigation }}<li><a href="{{ $url }}#{{ .ID }}"><span class="chapter-number">{{ chapterNumber $index }}</span><strong>{{ .Label }}</strong><span aria-hidden="true">→</span></a></li>{{ end }}

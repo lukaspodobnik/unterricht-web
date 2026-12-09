@@ -52,18 +52,7 @@
           <ol class="unit-list">
             {{- range .Lessons }}
             <li>
-              <a class="unit-link" href="{{ .URL }}">
-                <div class="unit-copy">
-                  <h3>{{ .Title }}</h3>
-                  {{- if .IsTheory }}
-                  <p>Theorie</p>
-                  {{- else }}
-                  {{- with .Summary }}
-                  <p>{{ . }}</p>
-                  {{- end }}
-                  {{- end }}
-                </div>
-              </a>
+              {{ template "components/unit-card" . }}
             </li>
             {{- end }}
           </ol>

@@ -1,0 +1,9 @@
+{{ define "components/unit-card" -}}
+<a class="unit-link" href="{{ .URL }}">
+  <div class="unit-copy">
+    <h3>{{ .Title }}</h3>
+    {{- if .StandaloneTheory }}<p>Theorie</p>{{ end }}
+    <p>{{ .Summary }}</p>
+  </div>
+</a>
+{{- end }}

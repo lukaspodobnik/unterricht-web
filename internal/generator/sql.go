@@ -36,14 +36,14 @@ type sqlGroup struct {
 	Tasks      []sqlTask `yaml:"tasks"`
 }
 type sqlExercises struct {
-	StartNumber int        `yaml:"start_number"`
-	Guided      []sqlTask  `yaml:"guided"`
-	Groups      []sqlGroup `yaml:"groups"`
-	DatabaseURL string     `yaml:"-"`
-	ChecksURL   string     `yaml:"-"`
-	WorkerURL   string     `yaml:"-"`
-	DatabaseKey string     `yaml:"-"`
-	ChecksKey   string     `yaml:"-"`
+	PracticeCount int        `yaml:"-"`
+	Guided        []sqlTask  `yaml:"guided"`
+	Groups        []sqlGroup `yaml:"groups"`
+	DatabaseURL   string     `yaml:"-"`
+	ChecksURL     string     `yaml:"-"`
+	WorkerURL     string     `yaml:"-"`
+	DatabaseKey   string     `yaml:"-"`
+	ChecksKey     string     `yaml:"-"`
 }
 
 type sqlLevel struct {
@@ -166,27 +166,30 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 		return nil, fmt.Errorf("%s: %w", filename, err)
 	}
 	seen := make(map[string]bool)
-	number := exercises.StartNumber
-	if number < 1 || len(exercises.Groups) == 0 {
-		return nil, fmt.Errorf("%s: SQL-Aufgaben oder start_number fehlen", filename)
+	if len(exercises.Groups) == 0 {
+		return nil, fmt.Errorf("%s: SQL-Aufgabengruppen fehlen", filename)
 	}
 	var tasks []*sqlTask
 	for i := range exercises.Guided {
 		tasks = append(tasks, &exercises.Guided[i])
 	}
-	for gi := range exercises.Groups {
-		group := &exercises.Groups[gi]
+	for _, group := range exercises.Groups {
 		if group.Title == "" || len(group.Tasks) == 0 {
 			return nil, fmt.Errorf("%s: leere Aufgabengruppe", filename)
 		}
 		if !slices.Contains([]string{"", "basis", "standard", "vertiefung"}, group.Difficulty) {
 			return nil, fmt.Errorf("%s: unbekannte Schwierigkeitsstufe %q", filename, group.Difficulty)
 		}
-		for ti := range group.Tasks {
-			task := &group.Tasks[ti]
-			task.Number = number
-			number++
-			tasks = append(tasks, task)
+	}
+	// In derselben Reihenfolge nummerieren, in der die Übungsseite die Gruppen zeigt.
+	for _, level := range exercises.Levels() {
+		for _, group := range level.Groups {
+			for i := range group.Tasks {
+				task := &group.Tasks[i]
+				exercises.PracticeCount++
+				task.Number = exercises.PracticeCount
+				tasks = append(tasks, task)
+			}
 		}
 	}
 	for _, task := range tasks {

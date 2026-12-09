@@ -134,11 +134,11 @@ type areaPage struct {
 }
 
 type lessonLink struct {
-	Title      string
-	Summary    string
-	URL        string
-	Navigation []navigationItem
-	IsTheory   bool
+	Title            string
+	Summary          string
+	URL              string
+	Navigation       []navigationItem
+	StandaloneTheory bool
 }
 
 // Beide Übersichten verwenden dieselben Kursdaten. In der Theorieübersicht
@@ -192,8 +192,8 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 				return nil, err
 			}
 			area.Lessons = append(area.Lessons, lessonLink{
-				Title: unit.Metadata.Title, Summary: unit.Metadata.Summary, URL: url, Navigation: unit.Metadata.Navigation,
-				IsTheory: unit.Metadata.Type == "theory",
+				Title: unit.Metadata.Title, Summary: cmp.Or(unit.Metadata.Summary, unit.Metadata.Description), URL: url, Navigation: unit.Metadata.Navigation,
+				StandaloneTheory: !theory && unit.Metadata.Type == "theory",
 			})
 		}
 		page.Areas = append(page.Areas, area)
