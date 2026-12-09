@@ -10,7 +10,7 @@ const examples = [...source.matchAll(/<div class="program-trace" id="([^"]+)"[\s
 const program = (id) => examples.find((example) => example.id === `ablauf-${id}`).program;
 
 test('Alle festen Beispiele besitzen endliche Abläufe und unabhängige Zustände', () => {
-  assert.equal(examples.length, 5);
+  assert.equal(examples.length, 6);
   for (const { program: example } of examples) {
     for (const start of example.starts || [{ value: undefined }]) {
       const trace = createTrace(example, start.value);
@@ -42,6 +42,14 @@ test('Bedingte Anweisungen wählen einen Weg; hinter dem Block geht es weiter', 
     assert.equal(two.filter((state) => state.id === 'yes' || state.id === 'no').length, 1);
     assert.equal(one.at(-1).id, 'output');
     assert.equal(two.at(-1).id, 'output');
+  }
+});
+
+test('else if wählt genau einen Fall und überspringt nach einem Treffer die weitere Prüfung', () => {
+  for (const [start, expected] of [[20, 'schwach'], [40, 'schwach'], [41, 'mittel'], [60, 'mittel'], [79, 'mittel'], [80, 'stark'], [100, 'stark']]) {
+    const trace = createTrace(program('else-if'), start);
+    assert.deepEqual(trace.at(-1).output, [expected]);
+    assert.equal(trace.some(state => state.id === 'check-high'), start > 40);
   }
 });
 

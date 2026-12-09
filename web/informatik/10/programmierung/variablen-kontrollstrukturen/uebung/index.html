@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
     <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=016230b24f55">
     <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
-    <link rel="stylesheet" href="../../../../../css/program-theory.css?v=b5cf6418a3bf">
+    <link rel="stylesheet" href="../../../../../css/program-theory.css?v=2743d888e254">
     <link rel="stylesheet" href="../../../../../css/java-workspaces.css?v=e89c777d3033">
     <link rel="stylesheet" href="../../../../../css/practice.css?v=3822701b14d7">
     <link rel="stylesheet" href="../../../../../css/boolean-table.css?v=0120f9dd11b8">
@@ -210,28 +210,13 @@ boolean lichtAn = true;</code></pre>
 <article class="practice-task" id="oop-vk-uebung-durchlaeufe" data-task-id="oop-vk-uebung-durchlaeufe">
   <p class="task-label">Aufgabe 3</p>
   <h3>Wiederholungen zählen</h3>
-  <p>Trage alle Ausgaben der Schleife in ihrer Reihenfolge ein, eine pro Zeile. Bestimme außerdem die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
+  <p>Bestimme die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
 
-<div class="output-exercise" data-output-exercise>
-  <div class="output-scroll">
-    <div class="output-grid">
-      <span class="output-heading">Java</span><span class="output-heading">Ausgabe</span>
-      <div class="output-lines">
-        <code class="output-code-line" data-java style="grid-row: 1;">int wert = 3;</code><code class="output-code-line" data-java style="grid-row: 2;">while (wert &lt; 10) {</code><code class="output-code-line" data-java style="grid-row: 3;">  println(wert);</code><code class="output-code-line" data-java style="grid-row: 4;">  wert = wert &#43; 3;</code><code class="output-code-line" data-java style="grid-row: 5;">}</code>
-        <div class="output-slot" style="grid-row: 3 / span 3;">
-          <div class="output-answer" data-output-answer>
-  <label for="oop-vk-uebung-durchlaeufe:ausgaben" class="sr-only">Ausgaben von println(wert), eine pro Zeile</label>
-  <div class="output-entry">
-    <textarea id="oop-vk-uebung-durchlaeufe:ausgaben" data-answer="oop-vk-uebung-durchlaeufe:ausgaben" data-expected="3
-6
-9" rows="3" spellcheck="false" autocomplete="off" aria-describedby="oop-vk-uebung-durchlaeufe:ausgaben-result"></textarea>
-    <span class="output-result" id="oop-vk-uebung-durchlaeufe:ausgaben-result" data-output-result></span>
-  </div>
-</div>
-        </div>
-      </div>
-    </div>
-  </div><div class="output-values">
+<div class="output-exercise" data-output-exercise><pre class="java-example"><code data-java>int wert = 3;
+while (wert &lt; 10) {
+  println(wert);
+  wert = wert &#43; 3;
+}</code></pre><div class="output-values">
     <div class="output-answer" data-output-answer>
   <label for="oop-vk-uebung-durchlaeufe:anzahl">Anzahl der Schleifendurchläufe</label>
   <div class="output-entry">
@@ -248,7 +233,7 @@ boolean lichtAn = true;</code></pre>
 </div></div>
   <button type="button" data-output-check disabled>Antworten prüfen</button>
   <p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
-  <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Ausgaben sind 3, 6 und 9. Es gibt drei Durchläufe. Nach der letzten Erhöhung ist wert = 12. Damit ist wert &lt; 10 falsch und die Schleife endet.</p></details>
+  <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Es gibt drei Durchläufe. Nach der letzten Erhöhung ist wert = 12. Damit ist wert &lt; 10 falsch und die Schleife endet.</p></details>
 </div>
 </article>
 
@@ -258,7 +243,7 @@ boolean lichtAn = true;</code></pre>
 <article class="practice-task" id="oop-vk-dimmen" data-task-id="oop-vk-dimmen">
   <p class="task-label">Aufgabe 4</p>
   <h3>Das Licht dimmen</h3>
-  <p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus. Führe das Programm anschließend auch mit dem Anfangswert 25 aus und vergleiche die Ausgaben.</p>
+  <p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus.</p>
 <div class="java-task" data-java-task="oop-vk-dimmen-v1">
   <pre class="java-example"><code data-java data-java-initial>int helligkeit = 90;
 
@@ -267,7 +252,7 @@ boolean lichtAn = true;</code></pre>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p>
+<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben.</p>
 <pre class="java-example"><code data-java >int helligkeit = 90;
 while (helligkeit &gt; 30) {
     helligkeit = helligkeit - 20;
@@ -276,25 +261,8 @@ while (helligkeit &gt; 30) {
 </article>
 
 
-<article class="practice-task" id="oop-vk-uebung-countdown" data-task-id="oop-vk-uebung-countdown">
-  <p class="task-label">Aufgabe 5</p>
-  <h3>Einen Countdown schreiben</h3>
-  <p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
-<div class="java-task" data-java-task="oop-vk-uebung-countdown-v1">
-  <pre class="java-example"><code data-java data-java-initial>// Schreibe hier deinen Countdown.</code></pre>
-  <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
-  <p class="work-feedback" data-java-status role="status"></p>
-</div>
-<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>for (int i = 5; i &gt;= 1; i = i - 1) {
-  println(i);
-}
-println(&#34;Start&#34;);</code></pre></details>
-</article>
-
-
 <article class="practice-task" id="oop-vk-uebung-pausen" data-task-id="oop-vk-uebung-pausen">
-  <p class="task-label">Aufgabe 6</p>
+  <p class="task-label">Aufgabe 5</p>
   <h3>Zeiten addieren</h3>
   <p>Ein Lichtsignal leuchtet viermal für jeweils 3 Sekunden. Ergänze eine Schleife mit vier Durchläufen. Erhöhe in jedem Durchlauf den Wert von <code>gesamtzeit</code> um 3 und gib ihn anschließend aus. Überprüfe die Ausgabe: 3, 6, 9 und 12.</p>
 <div class="java-task" data-java-task="oop-vk-uebung-pausen-v1">
@@ -309,6 +277,23 @@ for (int i = 1; i &lt;= 4; i = i &#43; 1) {
   gesamtzeit = gesamtzeit &#43; 3;
   println(gesamtzeit);
 }</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-vk-uebung-countdown" data-task-id="oop-vk-uebung-countdown">
+  <p class="task-label">Aufgabe 6</p>
+  <h3>Einen Countdown schreiben</h3>
+  <p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
+<div class="java-task" data-java-task="oop-vk-uebung-countdown-v1">
+  <pre class="java-example"><code data-java data-java-initial>// Schreibe hier deinen Countdown.</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>for (int i = 5; i &gt;= 1; i = i - 1) {
+  println(i);
+}
+println(&#34;Start&#34;);</code></pre></details>
 </article>
 
 
@@ -357,7 +342,7 @@ while (i &lt;= 5) {
 <article class="practice-task" id="oop-vk-uebung-signale" data-task-id="oop-vk-uebung-signale">
   <p class="task-label">Aufgabe 9</p>
   <h3>Signale unterscheiden</h3>
-  <p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“.</p>
+  <p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“. Verwende zur Auswahl der Meldung eine Fallunterscheidung mit <code>if</code>, <code>else if</code> und <code>else</code>.</p>
 <div class="java-task" data-java-task="oop-vk-uebung-signale-v1">
   <pre class="java-example"><code data-java data-java-initial>// Erzeuge die Werte und wähle jeweils die passende Meldung.</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
@@ -368,12 +353,10 @@ while (i &lt;= 5) {
   println(wert);
   if (wert &lt;= 40) {
     println(&#34;schwach&#34;);
+  } else if (wert &gt;= 80) {
+    println(&#34;stark&#34;);
   } else {
-    if (wert &gt;= 80) {
-      println(&#34;stark&#34;);
-    } else {
-      println(&#34;mittel&#34;);
-    }
+    println(&#34;mittel&#34;);
   }
 }</code></pre></details>
 </article>

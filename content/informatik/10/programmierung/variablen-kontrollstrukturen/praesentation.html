@@ -2,7 +2,7 @@
 id: oop-variablen-kontrollstrukturen-praesentation
 type: presentation
 title: Variablen und Kontrollstrukturen
-description: Präsentationsentwurf zur Wiederholung mit den Aufgaben zur Lichtshow.
+description: Erklärbeispiele und Arbeitsphasen zur Wiederholung von Variablen und Kontrollstrukturen.
 course: informatik-10-ntg
 area: programmierung
 lesson: oop-variablen-kontrollstrukturen
@@ -16,73 +16,93 @@ scripts:
 ---
 
 <section class="slide oop-slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
-  <p class="oop-slide-kicker">Wiederholung</p>
-  <h1 id="titel-heading">Variablen und<br><span>Kontrollstrukturen</span></h1>
+<p class="oop-slide-kicker">Wiederholung</p><h1 id="titel-heading">Variablen und<br><span>Kontrollstrukturen</span></h1>
 </section>
 
-<section class="slide oop-slide" id="werte" aria-labelledby="werte-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#werte-veraendern">Aufgabe 1</a></p><h2 id="werte-titel">Welche Werte werden ausgegeben?</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/werte-start" }}</code></pre></div><div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">20</span>
-<span data-reveal="2">35</span></pre></div></div>
+<section class="slide oop-slide" id="variablen-beispiel" aria-labelledby="variablen-beispiel-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="variablen-beispiel-titel">Eine Variable verändern</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/variable" }}</code></pre></div><div><table class="oop-slide-table"><thead><tr><th scope="col">Anweisung</th><th scope="col">Ergebnis</th></tr></thead><tbody><tr><td>Deklaration und Initialisierung</td><td><span data-reveal="1"><code>helligkeit = 10</code></span></td></tr><tr><td>Zuweisung</td><td><span data-reveal="2"><code>helligkeit = 30</code></span></td></tr><tr><td>Ausgabe</td><td><span data-reveal="3"><code>30</code></span></td></tr></tbody></table></div></div>
 </section>
 
-<section class="slide oop-slide" id="typen" aria-labelledby="typen-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#variablen-anlegen">Aufgabe 2</a></p><h2 id="typen-titel">Welche Datentypen passen?</h2></header>
-<table class="oop-slide-table"><thead><tr><th scope="col">Name</th><th scope="col">Anfangswert</th><th scope="col">Datentyp</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td><td><span data-reveal="1"><code>int</code></span></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td><td><span data-reveal="2"><code>double</code></span></td></tr><tr><td><code>farbe</code></td><td><code>&quot;Violett&quot;</code></td><td><span data-reveal="3"><code>String</code></span></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td><td><span data-reveal="4"><code>boolean</code></span></td></tr></tbody></table>
+<section class="slide oop-slide" id="werte" aria-labelledby="werte-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#werte-veraendern">Aufgabe 1</a></p><h2 id="werte-titel">Ein Programm verändern</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/werte-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Ausgaben vorhersagen und überprüfen.</li><li>Mit 10 beginnen, zweimal um 5 erhöhen.</li><li>Den Anfangswert und beide neuen Werte ausgeben.</li></ul></div></div>
 </section>
 
-<section class="slide oop-slide" id="einseitig" aria-labelledby="einseitig-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden">Aufgabe 3 · Teil 1</a></p><h2 id="einseitig-titel">Einseitig bedingte Anweisung</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement">—</div></div></div></div></div></div><table class="oop-slide-table"><thead><tr><th scope="col">Startwert</th><th scope="col">79</th><th scope="col">80</th><th scope="col">81</th></tr></thead><tbody><tr><td>Ausgabe</td><td><span data-reveal="1">Fertig.</span></td><td><span data-reveal="2">Spot an!<br>Fertig.</span></td><td><span data-reveal="3">Spot an!<br>Fertig.</span></td></tr></tbody></table>
+<section class="slide oop-slide" id="datentypen" aria-labelledby="datentypen-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="datentypen-titel">Datentypen</h2></header>
+<table class="oop-slide-table"><thead><tr><th scope="col">Datentyp</th><th scope="col">Werte</th><th scope="col">Beispiel</th></tr></thead><tbody><tr><td><code>int</code></td><td>Ganze Zahlen</td><td><code data-java>int helligkeit = 20;</code></td></tr><tr><td><code>double</code></td><td>Gleitkommazahlen</td><td><code data-java>double dauer = 1.5;</code></td></tr><tr><td><code>String</code></td><td>Zeichenketten</td><td><code data-java>String farbe = "Blau";</code></td></tr><tr><td><code>boolean</code></td><td>Wahrheitswerte</td><td><code data-java>boolean lichtAn = false;</code></td></tr></tbody></table>
 </section>
 
-<section class="slide oop-slide" id="zweiseitig" aria-labelledby="zweiseitig-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden">Aufgabe 3 · Teil 2</a></p><h2 id="zweiseitig-titel">Was geschieht unter 80?</h2></header>
-<p class="oop-slide-prompt">Ergänze den zweiten Fall.</p><div data-reveal="1"><div class="oop-slide-columns"><div><pre class="oop-slide-code" ><code data-java>int helligkeit = 79;
-if (helligkeit &gt;= 80) {
-    println(&quot;Spot an!&quot;);
-} else {
-    println(&quot;Mehr Licht!&quot;);
-}
-println(&quot;Fertig.&quot;);</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement">„Mehr Licht!“ ausgeben</div></div></div></div></div></div></div>
+<section class="slide oop-slide" id="typen" aria-labelledby="typen-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#variablen-anlegen">Aufgabe 2</a></p><h2 id="typen-titel">Variablen deklarieren und initialisieren</h2></header>
+<div class="oop-slide-columns"><div><table class="oop-slide-table"><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td>30</td></tr><tr><td><code>dauer</code></td><td>0.5</td></tr><tr><td><code>farbe</code></td><td>"Violett"</td></tr><tr><td><code>lichtAn</code></td><td>true</td></tr></tbody></table></div><div><ul class="oop-slide-orders"><li>Passende Datentypen wählen.</li><li>Alle vier Werte ausgeben.</li><li>Helligkeit um 20 erhöhen und erneut ausgeben.</li></ul></div></div>
 </section>
 
-<section class="slide oop-slide" id="und" aria-labelledby="und-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden">Aufgabe 3 · Teil 3</a></p><h2 id="und-titel">Zwei Bedingungen verbinden</h2></header>
-<div class="oop-slide-columns"><div><div data-reveal="1"><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/and-loesung" }}</code></pre></div></div><div><table class="oop-slide-table"><thead><tr><th scope="col">lichtAn</th><th scope="col">Helligkeit</th><th scope="col">Meldung</th></tr></thead><tbody><tr><td>true</td><td>80</td><td><span data-reveal="2">Spot an!</span></td></tr><tr><td>true</td><td>79</td><td><span data-reveal="3">Noch nicht bereit.</span></td></tr><tr><td>false</td><td>80</td><td><span data-reveal="4">Noch nicht bereit.</span></td></tr></tbody></table></div></div>
+<section class="slide oop-slide" id="vergleiche" aria-labelledby="vergleiche-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="vergleiche-titel">Bedingungen auswerten</h2></header>
+<pre class="oop-slide-code"><code data-java>int helligkeit = 50;</code></pre><table class="oop-slide-table"><thead><tr><th scope="col">Bedingung</th><th scope="col">Vergleich</th><th scope="col">Wahrheitswert</th></tr></thead><tbody><tr><td><code>helligkeit == 50</code></td><td>gleich</td><td><span data-reveal="1">wahr</span></td></tr><tr><td><code>helligkeit != 50</code></td><td>ungleich</td><td><span data-reveal="1">falsch</span></td></tr><tr><td><code>helligkeit &lt; 60</code></td><td>kleiner</td><td><span data-reveal="2">wahr</span></td></tr><tr><td><code>helligkeit &lt;= 50</code></td><td>kleiner oder gleich</td><td><span data-reveal="2">wahr</span></td></tr><tr><td><code>helligkeit &gt; 50</code></td><td>größer</td><td><span data-reveal="3">falsch</span></td></tr><tr><td><code>helligkeit &gt;= 50</code></td><td>größer oder gleich</td><td><span data-reveal="3">wahr</span></td></tr></tbody></table>
 </section>
 
-<section class="slide oop-slide" id="while" aria-labelledby="while-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#wiederholen">Aufgabe 4</a></p><h2 id="while-titel">Bis zum Ziel wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div></div></div></div></div></div><table class="oop-slide-table"><thead><tr><th scope="col">Durchläufe</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>Helligkeit</td><td>20</td><td><span data-reveal="1">35</span></td><td><span data-reveal="2">50</span></td><td><span data-reveal="3">65</span></td><td><span data-reveal="4">80</span></td></tr></tbody></table>
+<section class="slide oop-slide" id="einseitig" aria-labelledby="einseitig-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="einseitig-titel">Einseitig bedingte Anweisung</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/if" }}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement">—</div></div></div></div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">Spot an!</span>
+<span data-reveal="2">Fertig.</span></pre></div></div><p class="oop-slide-takeaway">Bei falscher Bedingung wird der Block übersprungen.</p>
 </section>
 
-<section class="slide oop-slide" id="grenzen" aria-labelledby="grenzen-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#wiederholen">Aufgabe 4</a></p><h2 id="grenzen-titel">Wie oft läuft die Schleife?</h2></header>
-<p class="oop-slide-prompt"><code>while (helligkeit &lt; 80)</code> · Erhöhung um 15</p><table class="oop-slide-table"><thead><tr><th scope="col">Startwert</th><th scope="col">Durchläufe</th><th scope="col">Endwert</th></tr></thead><tbody><tr><td>20</td><td><span data-reveal="1">4</span></td><td><span data-reveal="1">80</span></td></tr><tr><td>80</td><td><span data-reveal="2">0</span></td><td><span data-reveal="2">80</span></td></tr><tr><td>75</td><td><span data-reveal="3">1</span></td><td><span data-reveal="3">90</span></td></tr></tbody></table><p class="oop-slide-takeaway" data-reveal="4">Die Bedingung wird vor jedem Durchlauf geprüft.</p>
+<section class="slide oop-slide" id="zweiseitig" aria-labelledby="zweiseitig-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="zweiseitig-titel">Zweiseitig bedingte Anweisung</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/if-else" }}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement">„Mehr Licht!“ ausgeben</div></div></div></div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">Mehr Licht!</span>
+<span data-reveal="2">Fertig.</span></pre></div></div><p class="oop-slide-takeaway">Genau einer der beiden Blöcke wird ausgeführt.</p>
 </section>
 
-<section class="slide oop-slide" id="for" aria-labelledby="for-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#zaehlen">Aufgabe 5</a></p><h2 id="for-titel">Eine feste Anzahl wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/for-start" }}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen<br>Helligkeit ausgeben</div></div></div></div></div></div><table class="oop-slide-table"><thead><tr><th scope="col">i im Schleifenrumpf</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>Ausgabe</td><td><span data-reveal="1">15</span></td><td><span data-reveal="2">30</span></td><td><span data-reveal="3">45</span></td><td><span data-reveal="4">60</span></td></tr></tbody></table>
+<section class="slide oop-slide" id="und" aria-labelledby="und-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="und-titel">Bedingungen verknüpfen</h2></header>
+<pre class="oop-slide-code"><code data-java>int helligkeit = 50;
+boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><th scope="col">Operator</th><th scope="col">Bedingung</th><th scope="col">Wahrheitswert</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code> (UND)</td><td><code>lichtAn &amp;&amp; helligkeit &gt;= 80</code></td><td><span data-reveal="1">falsch</span></td></tr><tr><td><code>||</code> (ODER)</td><td><code>lichtAn || helligkeit &gt;= 80</code></td><td><span data-reveal="2">wahr</span></td></tr><tr><td><code>!</code> (NICHT)</td><td><code>!lichtAn</code></td><td><span data-reveal="3">falsch</span></td></tr></tbody></table>
 </section>
 
-<section class="slide oop-slide" id="for-aendern" aria-labelledby="for-aendern-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#zaehlen">Aufgabe 5 · Teil 2 und 3</a></p><h2 id="for-aendern-titel">Fünf Lichtwechsel</h2></header>
-<p class="oop-slide-prompt">Fünfmal um 10 erhöhen. Die Abschlussmeldung erscheint einmal.</p><div class="oop-slide-columns"><div><div data-reveal="1"><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/for-loesung" }}</code></pre></div></div><div><div data-reveal="2"><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output">10
-20
-30
-40
-50
-Lichtwechsel beendet.</pre></div></div></div>
+<section class="slide oop-slide" id="entscheiden" aria-labelledby="entscheiden-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden">Aufgabe 3</a></p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Die Startwerte 79, 80 und 81 untersuchen.</li><li>Den Fall unter 80 ergänzen.</li><li>„Spot an!“ nur bei eingeschaltetem Licht und mindestens 80 ausgeben.</li></ul></div></div>
 </section>
 
-<section class="slide oop-slide" id="kombinieren" aria-labelledby="kombinieren-titel">
+<section class="slide oop-slide" id="while" aria-labelledby="while-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="while-titel">Bedingte Wiederholung</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/while" }}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 40</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 10 erhöhen</div></div></div></div></div></div><table class="oop-slide-table"><thead><tr><th scope="col">Durchläufe</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><td>Helligkeit</td><td>10</td><td><span data-reveal="1">20</span></td><td><span data-reveal="2">30</span></td><td><span data-reveal="3">40</span></td></tr></tbody></table><p class="oop-slide-takeaway">Vor jedem Durchlauf die Bedingung prüfen.</p>
+</section>
+
+<section class="slide oop-slide" id="grenzen" aria-labelledby="grenzen-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#wiederholen">Aufgabe 4</a></p><h2 id="grenzen-titel">Bis zum Ziel wiederholen</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Für 20, 80 und 75 die Durchlaufzahl und den Endwert bestimmen.</li><li>Eine Ausgabe im Schleifenrumpf ergänzen.</li><li>Den Endwert beim Start mit 75 begründen.</li></ul></div></div>
+</section>
+
+<section class="slide oop-slide" id="for" aria-labelledby="for-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="for-titel">Zählwiederholung</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/for" }}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 3-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 10 erhöhen<br>Helligkeit ausgeben</div></div></div></div></div></div><table class="oop-slide-table"><thead><tr><th scope="col">Zählvariable i</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><td>Ausgabe</td><td><span data-reveal="1">10</span></td><td><span data-reveal="2">20</span></td><td><span data-reveal="3">30</span></td></tr></tbody></table><p class="oop-slide-takeaway"><code>i++</code> erhöht die Zählvariable nach jedem Durchlauf um 1.</p>
+</section>
+
+<section class="slide oop-slide" id="for-aendern" aria-labelledby="for-aendern-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#zaehlen">Aufgabe 5</a></p><h2 id="for-aendern-titel">Eine feste Anzahl wiederholen</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/for-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Ausgaben des vorgegebenen Programms bestimmen.</li><li>Von 0 aus fünfmal um 10 erhöhen.</li><li>Jeden neuen Wert ausgeben.</li><li>Am Ende einmal „Lichtwechsel beendet.“ ausgeben.</li></ul></div></div>
+</section>
+
+<section class="slide oop-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="mehrere-faelle-titel">Mehrere Fälle unterscheiden</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/else-if" }}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt;= 40</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches ns-branches-multiple"><div class="ns-statement">„schwach“<br>ausgeben</div><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„stark“<br>ausgeben</div><div class="ns-statement">„mittel“<br>ausgeben</div></div></div></div></div></div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">mittel</span></pre></div></div><p class="oop-slide-takeaway">Der erste zutreffende Fall entscheidet. Sonst folgt <code>else</code>.</p>
+</section>
+
+<section class="slide oop-slide" id="verschachteln" aria-labelledby="verschachteln-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="verschachteln-titel">Eine Bedingung in der Schleife</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk-beispiel/verschachtelt" }}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 3-mal</div><div class="ns-body"><div class="ns-statement">i ausgeben</div><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>i == 3</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Letzter Durchlauf.“<br>ausgeben</div><div class="ns-statement">—</div></div></div></div></div></div></div></div><p class="oop-slide-takeaway">Die Bedingung wird in jedem Durchlauf geprüft.</p><p class="oop-slide-result">Ausgabe: <span data-reveal="1"><code>1</code></span> <span data-reveal="2"><code>2</code></span> <span data-reveal="3"><code>3</code> und „Letzter Durchlauf.“</span></p>
+</section>
+
+<section class="slide oop-slide" id="kombinieren" aria-labelledby="kombinieren-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#kombinieren">Aufgabe 6</a></p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2></header>
-<ul class="oop-slide-orders"><li>Startwert 0, fünfmal um 20 erhöhen.</li><li>Nach jeder Erhöhung den Wert ausgeben.</li><li>Ab 60 „Spot an!“, sonst „Mehr Licht!“.</li></ul><table class="oop-slide-table"><thead><tr><th scope="col">Helligkeit</th><th scope="col">20</th><th scope="col">40</th><th scope="col">60</th><th scope="col">80</th><th scope="col">100</th></tr></thead><tbody><tr><td>Meldung</td><td><span data-reveal="1">Mehr Licht!</span></td><td><span data-reveal="1">Mehr Licht!</span></td><td><span data-reveal="1">Spot an!</span></td><td><span data-reveal="1">Spot an!</span></td><td><span data-reveal="1">Spot an!</span></td></tr></tbody></table>
+<ul class="oop-slide-orders"><li>Helligkeit von 0 aus fünfmal um 20 erhöhen.</li><li>In jedem Durchlauf den Wert und genau eine Meldung ausgeben.</li></ul><table class="oop-slide-table"><thead><tr><th scope="col">Helligkeit</th><th scope="col">Meldung</th></tr></thead><tbody><tr><td>unter 60</td><td>Mehr Licht!</td></tr><tr><td>ab 60 bis unter 100</td><td>Spot an!</td></tr><tr><td>ab 100</td><td>Volle Helligkeit!</td></tr></tbody></table>
 </section>
 
-<section class="slide oop-slide" id="kombination-loesung" aria-labelledby="kombination-loesung-titel">
-<header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#kombinieren">Aufgabe 6 · Besprechung</a></p><h2 id="kombination-loesung-titel">Bedingung in der Schleife</h2></header>
-<div class="oop-slide-columns"><div><div data-reveal="1"><pre class="oop-slide-code" ><code data-java>{{ template "components/oop-vk/kombination-loesung" }}</code></pre></div></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 20 erhöhen<br>Helligkeit ausgeben</div><div class="ns-selection" data-reveal="1"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div></div></div></div></div></div><p class="oop-slide-takeaway" data-reveal="0" data-hide-at="1">Wohin gehört die bedingte Anweisung?</p></div></div>
+<section class="slide oop-slide" id="ueben" aria-labelledby="ueben-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="ueben-titel">Selbstständig üben</h2></header>
+<div class="oop-practice-links"><a href="{{ pageURL "oop-variablen-kontrollstrukturen-uebung" }}#basis">Basis</a><a href="{{ pageURL "oop-variablen-kontrollstrukturen-uebung" }}#standard">Standard</a><a href="{{ pageURL "oop-variablen-kontrollstrukturen-uebung" }}#vertiefung">Vertiefung</a></div>
 </section>

@@ -73,6 +73,7 @@
 .ns-branch-labels span { padding: 0 .25rem; border-radius: .2rem; }
 .trace-branch-active { background: var(--mint); color: var(--teal); font-weight: 650; outline: 1px solid var(--teal); }
 .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #858193; }
+.ns-branches-multiple { grid-template-columns: 1fr 2fr; }
 .ns-branches > * + * { border-left: 1px solid #858193; }
 .ns-branches .ns-statement { display: flex; align-items: center; justify-content: center; min-height: 3.3rem; padding-inline: .35rem; }
 .ns-empty { color: var(--muted); }

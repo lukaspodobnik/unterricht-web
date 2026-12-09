@@ -2,6 +2,7 @@
 {{ define "components/output-exercise" -}}
 {{ $id := .ID }}
 <div class="output-exercise" data-output-exercise>
+  {{- if index . "Outputs" }}
   <div class="output-scroll">
     <div class="output-grid">
       <span class="output-heading">Java</span><span class="output-heading">Ausgabe</span>
@@ -13,6 +14,7 @@
       </div>
     </div>
   </div>
+  {{- else }}<pre class="java-example"><code data-java>{{ .Code }}</code></pre>{{ end }}
   {{- with index . "Values" }}<div class="output-values">{{ range . }}
     {{ template "components/output-field" (dict "ID" (printf "%s:%s" $id .ID) "Label" .Label "Expected" .Expected "Multiline" false "Inline" false) }}
   {{- end }}</div>{{ end }}

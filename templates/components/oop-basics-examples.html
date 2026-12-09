@@ -1,0 +1,46 @@
+{{/* Erklärbeispiele vor den Arbeitsphasen der ersten Wiederholung. */}}
+{{ define "components/oop-vk-beispiel/variable" }}int helligkeit = 10;
+helligkeit = helligkeit + 20;
+println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk-beispiel/if" }}int helligkeit = 90;
+if (helligkeit &gt;= 80) {
+    println("Spot an!");
+}
+println("Fertig.");{{ end }}
+
+{{ define "components/oop-vk-beispiel/if-else" }}int helligkeit = 50;
+if (helligkeit &gt;= 80) {
+    println("Spot an!");
+} else {
+    println("Mehr Licht!");
+}
+println("Fertig.");{{ end }}
+
+{{ define "components/oop-vk-beispiel/while" }}int helligkeit = 10;
+while (helligkeit &lt; 40) {
+    helligkeit = helligkeit + 10;
+}
+println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk-beispiel/for" }}int helligkeit = 0;
+for (int i = 1; i &lt;= 3; i++) {
+    helligkeit = helligkeit + 10;
+    println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk-beispiel/else-if" }}int helligkeit = 60;
+if (helligkeit &lt;= 40) {
+    println("schwach");
+} else if (helligkeit &gt;= 80) {
+    println("stark");
+} else {
+    println("mittel");
+}{{ end }}
+
+{{ define "components/oop-vk-beispiel/verschachtelt" }}for (int i = 1; i &lt;= 3; i++) {
+    println(i);
+    if (i == 3) {
+        println("Letzter Durchlauf.");
+    }
+}{{ end }}

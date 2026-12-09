@@ -11,11 +11,7 @@ println(helligkeit);
 helligkeit = helligkeit + 5;
 println(helligkeit);{{ end }}
 
-{{ define "components/oop-vk/typen-start" }}// Deklariere und initialisiere hier die vier Variablen.
-
-// Gib ihre Werte aus.
-
-// Erhöhe die Helligkeit und gib den neuen Wert aus.{{ end }}
+{{ define "components/oop-vk/typen-start" }}// Aufgabe 2{{ end }}
 
 {{ define "components/oop-vk/typen-loesung" }}int helligkeit = 30;
 double dauer = 0.5;
@@ -73,15 +69,15 @@ for (int i = 1; i &lt;= 5; i++) {
 }
 println(&quot;Lichtwechsel beendet.&quot;);{{ end }}
 
-{{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;
-
-// Ergänze den Ablauf.{{ end }}
+{{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;{{ end }}
 
 {{ define "components/oop-vk/kombination-loesung" }}int helligkeit = 0;
 for (int i = 1; i &lt;= 5; i++) {
     helligkeit = helligkeit + 20;
     println(helligkeit);
-    if (helligkeit &gt;= 60) {
+    if (helligkeit &gt;= 100) {
+        println(&quot;Volle Helligkeit!&quot;);
+    } else if (helligkeit &gt;= 60) {
         println(&quot;Spot an!&quot;);
     } else {
         println(&quot;Mehr Licht!&quot;);

@@ -69,41 +69,33 @@ boolean lichtAn = true;</code></pre>
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-durchlaeufe" "Wiederholungen zählen") }}
 {{ define "task/oop-vk-uebung-durchlaeufe" -}}
-<p>Trage alle Ausgaben der Schleife in ihrer Reihenfolge ein, eine pro Zeile. Bestimme außerdem die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
-{{ template "components/output-exercise" (dict "ID" .ID "Lines" (list
-  (dict "Row" 1 "Code" "int wert = 3;")
-  (dict "Row" 2 "Code" "while (wert < 10) {")
-  (dict "Row" 3 "Code" "  println(wert);")
-  (dict "Row" 4 "Code" "  wert = wert + 3;")
-  (dict "Row" 5 "Code" "}")
-) "Outputs" (list
-  (dict "ID" "ausgaben" "Row" 3 "Span" 3 "Label" "Ausgaben von println(wert), eine pro Zeile" "Expected" "3\n6\n9" "Multiline" true)
-) "Values" (list
+<p>Bestimme die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
+{{ template "components/output-exercise" (dict "ID" .ID "Code" "int wert = 3;\nwhile (wert < 10) {\n  println(wert);\n  wert = wert + 3;\n}" "Values" (list
   (dict "ID" "anzahl" "Label" "Anzahl der Schleifendurchläufe" "Expected" "3")
   (dict "ID" "endwert" "Label" "wert nach der Schleife" "Expected" "12")
-) "Solution" "Die Ausgaben sind 3, 6 und 9. Es gibt drei Durchläufe. Nach der letzten Erhöhung ist wert = 12. Damit ist wert < 10 falsch und die Schleife endet.") }}
+) "Solution" "Es gibt drei Durchläufe. Nach der letzten Erhöhung ist wert = 12. Damit ist wert < 10 falsch und die Schleife endet.") }}
 {{- end }}
 
 </section>
 <section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-dimmen" "Das Licht dimmen") }}
 {{ define "task/oop-vk-dimmen" -}}
-<p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus. Führe das Programm anschließend auch mit dem Anfangswert 25 aus und vergleiche die Ausgaben.</p>
+<p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus.</p>
 {{ template "components/java-editor" (dict "ID" "oop-vk-dimmen-v1" "Starter" (javaSource "oop-vk/dimmen-start")) }}
-<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p>
+<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben.</p>
 <pre class="java-example"><code data-java >{{ template "components/oop-vk/dimmen-loesung" }}</code></pre></details>
-{{- end }}
-
-{{ template "components/practice-task" (practiceTask "oop-vk-uebung-countdown" "Einen Countdown schreiben") }}
-{{ define "task/oop-vk-uebung-countdown" -}}
-<p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" "// Schreibe hier deinen Countdown." "Solution" "for (int i = 5; i >= 1; i = i - 1) {\n  println(i);\n}\nprintln(\"Start\");") }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-pausen" "Zeiten addieren") }}
 {{ define "task/oop-vk-uebung-pausen" -}}
 <p>Ein Lichtsignal leuchtet viermal für jeweils 3 Sekunden. Ergänze eine Schleife mit vier Durchläufen. Erhöhe in jedem Durchlauf den Wert von <code>gesamtzeit</code> um 3 und gib ihn anschließend aus. Überprüfe die Ausgabe: 3, 6, 9 und 12.</p>
 {{ template "components/practice-program" (dict "ID" "oop-vk-uebung-pausen-v1" "Starter" "int gesamtzeit = 0;\n// Ergänze eine Schleife." "Solution" "int gesamtzeit = 0;\nfor (int i = 1; i <= 4; i = i + 1) {\n  gesamtzeit = gesamtzeit + 3;\n  println(gesamtzeit);\n}") }}
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-countdown" "Einen Countdown schreiben") }}
+{{ define "task/oop-vk-uebung-countdown" -}}
+<p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
+{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" "// Schreibe hier deinen Countdown." "Solution" "for (int i = 5; i >= 1; i = i - 1) {\n  println(i);\n}\nprintln(\"Start\");") }}
 {{- end }}
 
 </section>
@@ -128,8 +120,8 @@ while (i &lt;= 5) {
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-signale" "Signale unterscheiden") }}
 {{ define "task/oop-vk-uebung-signale" -}}
-<p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" "// Erzeuge die Werte und wähle jeweils die passende Meldung." "Solution" "for (int wert = 20; wert <= 100; wert = wert + 20) {\n  println(wert);\n  if (wert <= 40) {\n    println(\"schwach\");\n  } else {\n    if (wert >= 80) {\n      println(\"stark\");\n    } else {\n      println(\"mittel\");\n    }\n  }\n}") }}
+<p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“. Verwende zur Auswahl der Meldung eine Fallunterscheidung mit <code>if</code>, <code>else if</code> und <code>else</code>.</p>
+{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" "// Erzeuge die Werte und wähle jeweils die passende Meldung." "Solution" "for (int wert = 20; wert <= 100; wert = wert + 20) {\n  println(wert);\n  if (wert <= 40) {\n    println(\"schwach\");\n  } else if (wert >= 80) {\n    println(\"stark\");\n  } else {\n    println(\"mittel\");\n  }\n}") }}
 {{- end }}
 
 </section>

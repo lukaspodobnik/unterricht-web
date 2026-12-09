@@ -1,0 +1,7 @@
+/* Ungeprüfte Vorhersagen für die gemeinsame Besprechung. */
+.oop-predictions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 1rem; }
+.oop-predictions label { display: grid; gap: .35rem; font-size: .9375rem; }
+.oop-predictions input, .oop-prediction-table input { width: 7rem; max-width: 100%; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--page); font: inherit; }
+.oop-prediction-table { max-width: 38rem; margin-block: 1rem; }
+.oop-prediction-table table { min-width: 26rem; }
+.oop-prediction-table th, .oop-prediction-table td { padding: .45rem .7rem; }
