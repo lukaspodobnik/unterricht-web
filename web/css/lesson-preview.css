@@ -89,7 +89,8 @@
 .extra-task details[open] { padding-top: .75rem; border-top: 1px solid #e1d8ee; }
 .extra-task details p { margin-bottom: 0; }
 .extra-section .extra-task:first-of-type { margin-top: 1.25rem; }
-.storage-note { padding: 1rem 0; font-size: .8125rem; color: var(--muted); }
+.storage-note { position: sticky; top: 0; z-index: 2; }
+.storage-note > span { display: block; padding: .6rem 1rem; border-inline-start: 3px solid #a56339; background: #fff4e8; color: #693b22; font-size: .9375rem; }
 .chapter-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .chapter-list li + li { border-top: 1px solid var(--line); }
 .chapter-list a { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: baseline; gap: .7rem; padding: 1.25rem 0; text-decoration: none; }

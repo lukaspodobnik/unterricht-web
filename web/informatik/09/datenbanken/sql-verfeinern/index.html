@@ -6,12 +6,12 @@
     <meta name="description" content="Mustersuche, Sortierung, fehlende Werte und passende Ergebnisspalten.">
     <title>SQL-Abfragen verfeinern · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=7c3b85c65115">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=016230b24f55">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=30b805bb7a23">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
-    <script src="../../../../js/work-state.js?v=2999e23c9519" defer></script>
+    <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/answer-check.js?v=a219edc4525d" defer></script>
     <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
@@ -61,6 +61,7 @@
           </nav>
           <p class="print-feedback" data-print-feedback role="status" hidden></p>
         </header>
+        <div class="storage-note" role="status"><span data-storage-warning hidden>Deine Eingaben können gerade nicht gespeichert werden. Kopiere sie, bevor du die Seite verlässt.</span></div>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
           <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#alle-spalten">Aufgabe 1</a></li><li><a href="#mustersuche">Aufgabe 2</a></li><li><a href="#doppelte-ergebnisse">Aufgabe 3</a></li><li><a href="#sortieren">Aufgabe 4</a></li><li><a href="#fehlende-werte">Aufgabe 5</a></li><li><a href="#spalten-benennen">Aufgabe 6</a></li></ol>
@@ -146,7 +147,6 @@ WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Z
 FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-name-titel"><span>Erste Ergebnisspalte</span><input id="db-v-name-titel" data-answer="db-v-name-titel" data-expected="Buchtitel" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-name-seiten"><span>Zweite Ergebnisspalte</span><input id="db-v-name-seiten" data-answer="db-v-name-seiten" data-expected="Umfang" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-as-quelle">Welche Spaltennamen müsstest du verwenden, wenn du anschließend erneut die Tabelle Buch abfragst?</label><textarea id="db-v-as-quelle" data-answer="db-v-as-quelle" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Die Ergebnisspalten heißen <code>Buchtitel</code> und <code>Umfang</code>. In der Ausgangstabelle heißen die Spalten weiterhin <code>Titel</code> und <code>Seiten</code>.</p></details>
 </section>
 <p id="sql-uebungen"><a href="uebung/">Weitere Aufgaben findest du unter Übung.</a></p>
-<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
 <noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">

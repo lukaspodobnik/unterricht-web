@@ -13,7 +13,7 @@
     <a class="skip-link" href="#folien">Zu den Folien</a>
     <header class="deck-header">
       <a href="{{ .LessonURL }}">← Unterricht</a>
-      <span class="deck-storage-status" data-storage-note data-storage-errors-only role="status" hidden></span>
+      {{ template "components/storage-warning" "deck-storage-status" }}
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1">{{ .Content }}</main>

@@ -3,20 +3,22 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../web/js/work-state.js'), 'utf8');
-function open(unit = 'db-umsetzen', role = 'student', memory = new Map()) {
+function open(unit = 'db-umsetzen', role = 'student', memory = new Map(), failWrites = false) {
   const storage = {
-    fail: false,
+    fail: failWrites,
     getItem: key => memory.get(key) || null,
     setItem(key, value) { if (this.fail) throw new Error('Speicher voll'); memory.set(key, value); },
     removeItem: key => memory.delete(key)
   };
   const window = {};
+  const warning = { hidden: true };
   vm.runInNewContext(source, { window, localStorage: storage, document: {
     body: { dataset: { workRole: role } },
-    querySelector: () => ({ dataset: { unitId: unit } }),
+    querySelector: selector => selector === '[data-unit-id]' ? { dataset: { unitId: unit } }
+      : selector === '[data-storage-warning]' ? warning : null,
     querySelectorAll: () => []
   } });
-  return { store: window.UWWorkState, memory, storage };
+  return { store: window.UWWorkState, memory, storage, warning };
 }
 test('Dateiübertragung erhält Eingaben, Modell und Datenbank beim Gerätewechsel', () => {
   const first = open();
@@ -65,10 +67,18 @@ test('Unterricht und Übung erhalten bei paralleler Bearbeitung die Antworten de
 
 test('Ungespeicherte Eingaben bleiben bis zum nächsten erfolgreichen Speichern erhalten', () => {
   const view = open();
+  assert.equal(view.warning.hidden, true);
   view.storage.fail = true;
   view.store.set('eins', 'Behalten');
+  assert.equal(view.warning.hidden, false);
   view.storage.fail = false;
   view.store.set('zwei', 'Auch behalten');
+  assert.equal(view.warning.hidden, true);
   assert.deepEqual(JSON.parse(open('db-umsetzen', 'student', view.memory).store.export()).answers,
     {eins:'Behalten', zwei:'Auch behalten'});
+});
+
+test('Bei gesperrtem Speicher erscheint die Warnung schon beim Öffnen', () => {
+  const view = open('db-umsetzen', 'student', new Map(), true);
+  assert.equal(view.warning.hidden, false);
 });

@@ -1,7 +1,7 @@
 .presentation-page { background: #f4f3f7; }
-.presentation-page.deck-ready { height: 100dvh; display: grid; grid-template-rows: 4rem minmax(0, 1fr) 4rem; overflow: hidden; }
+.presentation-page.deck-ready { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) 4rem; overflow: hidden; }
 .presentation-page [hidden] { display: none !important; }
-.deck-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 2rem; font-size: .8125rem; color: var(--muted); height: 4rem; }
+.deck-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 2rem; font-size: .8125rem; color: var(--muted); min-height: 4rem; }
 .deck-header a { color: var(--muted); text-decoration: none; }
 .deck-header button { padding: .4rem .8rem; font-size: .8125rem; }
 .deck { max-width: 100rem; margin: 0 auto; }
@@ -54,8 +54,9 @@
   .slide .work-table th, .slide .work-table td { padding: 1.1rem .9rem; }
 }
 @media (max-height: 820px) and (min-width: 1000px) {
-  .presentation-page.deck-ready { grid-template-rows: 3.25rem minmax(0, 1fr) 3.25rem; }
-  .deck-header, .deck-controls { height: 3.25rem; }
+  .presentation-page.deck-ready { grid-template-rows: auto minmax(0, 1fr) 3.25rem; }
+  .deck-header { min-height: 3.25rem; }
+  .deck-controls { height: 3.25rem; }
   .slide { padding: 1.5rem 3rem; }
   .slide h1, .slide h2 { margin-bottom: 1rem; }
   .function-path { margin: 2.5rem 0; }

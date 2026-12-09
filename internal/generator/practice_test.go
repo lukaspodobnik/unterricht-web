@@ -15,6 +15,11 @@ func TestPracticeUsesUnitStateAndSeparateGroupedNavigation(t *testing.T) {
 	}
 	practice := readTestFile(t, root, practiceOutput)
 	lesson := readTestFile(t, root, lessonOutput)
+	for _, path := range []string{lessonOutput, practiceOutput, presentationOutput} {
+		if strings.Count(readTestFile(t, root, path), "data-storage-warning") != 1 {
+			t.Errorf("%s muss genau eine Speicherwarnung enthalten", path)
+		}
+	}
 	for _, part := range []string{`data-page-id="db-einfuehrung-uebung"`, `data-unit-id="db-einfuehrung"`, `href="../"`, `href="../../../theorie/datenbanken/"`, `data-print-summary="../sicherung/"`, `data-database-url="../../../../../data/db-einfuehrung.sqlite?v=`, `data-database-key="../../../../data/db-einfuehrung.sqlite?v=`, `data-task-id="db-sql-buchtitel"`, `id="basis"`, `id="standard"`, `id="vertiefung"`} {
 		if !strings.Contains(practice, part) {
 			t.Errorf("Übungsansicht verliert %s", part)

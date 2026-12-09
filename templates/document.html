@@ -45,6 +45,10 @@
           {{- end }}
         </header>
 
+        {{- if .UnitID }}
+        {{ template "components/storage-warning" "storage-note" }}
+        {{- end }}
+
         {{- if and (eq .Type "theory") .Navigation }}
         <details class="mobile-contents">
           <summary>In diesem Kapitel</summary>

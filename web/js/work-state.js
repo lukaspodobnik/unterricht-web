@@ -10,6 +10,7 @@
   let available = true;
   let pendingAnswers = {};
   const boundFields = new WeakSet();
+  const warning = document.querySelector("[data-storage-warning]");
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved?.version === 2 && saved.unit === unit && saved.role === role &&
@@ -22,19 +23,9 @@
   } catch { available = false; }
 
   function report() {
-    for (const note of document.querySelectorAll("[data-storage-note]")) {
-      if (note.hasAttribute("data-storage-errors-only")) {
-        note.hidden = available;
-        note.textContent = available ? "" : "Eingaben können gerade nicht gespeichert werden.";
-        continue;
-      }
-      note.textContent = available
-        ? role === "teacher"
-          ? "Folieneingaben werden nur in diesem Browser gespeichert, getrennt von Schülerantworten."
-          : "Deine Eingaben werden nur in diesem Browser gespeichert."
-        : "Eingaben können in diesem Browser gerade nicht gespeichert werden.";
-    }
+    if (warning) warning.hidden = available;
   }
+  report();
   function save() {
     try { localStorage.setItem(key, JSON.stringify(state)); available = true; pendingAnswers = {}; }
     catch { available = false; }
