@@ -14,7 +14,8 @@
 .object-explanation-text p:first-child { margin-top: 0; }
 .object-explanation-text p:last-child { margin-bottom: 0; }
 .class-diagram, .object-diagram { border: 1px solid #858193; font-size: .875rem; line-height: 1.6; }
-.class-diagram { max-width: 26rem; }
+.class-diagram { max-width: 26rem; border-radius: 0; }
+.object-diagram { border-radius: .65rem; overflow: hidden; }
 .diagram-title { padding: .4rem .6rem; text-align: center; font-weight: 600; background: #f2eef7; }
 .diagram-compartment { border-top: 1px solid #858193; padding: .4rem .7rem; }
 .diagram-compartment > code { display: block; }

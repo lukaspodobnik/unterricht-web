@@ -8,6 +8,7 @@ Stand: 8. Dezember 2026. **Theorie bestätigt.** Der Nutzer hat die aktuelle Fas
 - Niedrig ansetzen: Klassen nach gegebenem Klassendiagramm umsetzen, Methoden definieren, Objekte erzeugen und verwenden. Vererbung folgt später.
 - Zuerst die Theorie ausarbeiten, danach gemeinsam die Unterrichtsseiten. Theorie dient dem eigenständigen Nachlesen, nicht als Voraussetzung für den geführten Unterricht.
 - Stil des ersten Blocks übernehmen: kurze Erklärungen, gezielte Stichpunkte, Code links, dazu passende Darstellung rechts, Syntaxfarben und bekannte Schrittsteuerung. Keine zusätzlichen Syntax-Merkkästen.
+- Klassenkarten eckig, Objektkarten mit runden Ecken darstellen; dies gilt auch für die Objektzustände in der Ablaufdarstellung.
 - Unterricht und Sicherung bleiben vorerst inhaltlich leer. Keine Änderungen am Generator oder an der gemeinsamen Seitenhülle.
 
 ## Bestätigte Theorie
