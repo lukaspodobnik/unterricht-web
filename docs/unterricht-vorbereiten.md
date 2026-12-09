@@ -26,6 +26,8 @@ Der Theorieteil ist damit das erste vollständig ausgearbeitete Erklärmaterial.
 
 Aus Theorie und Lernweg die Folien sowie die Arbeitsaufträge im Bereich „Unterricht“ entwickeln. Erklärungen, Schüleraktivitäten, Vorhersagen, Rückmeldungen und Besprechungen aufeinander abstimmen. Die Präsentation erhält ihre eigene Dramaturgie mit Fragen, Pausen und zunächst offenen Problemen; sie ist keine bloße Aufteilung des Theorietexts auf Folien.
 
+Im Unterrichtsbereich keine abrufbaren Musterlösungen zu den Arbeitsaufträgen anbieten. Die Besprechung erfolgt gemeinsam; zugehörige Lösungen können in der Präsentation schrittweise eingeblendet werden. Automatische Rückmeldungen sowie separate ausgearbeitete Beispiele zu anderen Aufgaben bleiben möglich. Aufklappbare Aufgabenlösungen gehören auf die Übungsseite.
+
 Auch die Übernahme ausgewählter Ergebnisse in die Sicherung konkret gestalten. Vorgegebene Erläuterungen und persönliche Ergebnisse sollen eine übersichtliche gemeinsame Struktur ergeben.
 
 Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite und Präsentationsfolie: Die Schüler formulieren eigene Einträge, der Lehrer hält im Gespräch Vorschläge beziehungsweise eine abgestimmte Formulierung fest. Die Schüler vergleichen und korrigieren eigenverantwortlich. Die Eingaben bleiben getrennt; eine automatische Synchronisation ist dafür nicht erforderlich. Geeignete eigene Ergebnisse fließen in die Sicherung ein. Deren Reihenfolge kann von der Reihenfolge der Erarbeitung abweichen.

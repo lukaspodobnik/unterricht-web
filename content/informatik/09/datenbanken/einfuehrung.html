@@ -59,11 +59,11 @@ navigation:
   <p class="task-label">Erarbeitung · Aufgabe {{ .Number }}</p>
   <h2 id="abfrage-schreiben-titel">{{ .Title }}</h2>
   <div class="sql-task" id="{{ .ID }}" data-sql-task data-task-id="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}">
-    <p class="sql-prompt">{{ .Prompt }}</p>
+    <p class="sql-prompt">Schau dir zunächst das Lösungsbeispiel an und gib dann eine SQL-Abfrage an, die {{ .PrintPrompt }}</p>
+    {{ template "components/database-filter-example" (dict "Data" $.Data "Presentation" false) }}
     {{ template "components/sql-task-editor" (dict "Task" . "Solution" false) }}
   </div>
 {{ end }}
-{{ template "components/database-filter-example" (dict "Data" .Data "Presentation" false) }}
 </section>
 
 <section id="festhalten" class="lesson-section" data-task-id="db-sql-bedeutung" aria-labelledby="festhalten-titel">

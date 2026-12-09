@@ -17,10 +17,10 @@ scripts:
   - js/presentation.js
 ---
 <section class="slide" id="titel" data-title-slide><h1>SQL-Abfragen<br><span>verfeinern</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Weitere Filterfunktionen</h2></header>
-<p class="deck-question">Welche weiteren Funktionen bietet ein Bibliotheksfilter?</p><div class="table-scroll deck-table"><table><caption>Buch</caption>{{ template "components/table-content" .Data.Buch }}</table></div>
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2></header>
+<p class="deck-question">Welche weiteren Möglichkeiten sollte die Büchersuche bieten?</p><div class="table-scroll deck-table"><table><caption>Buch</caption>{{ template "components/table-content" .Data.Buch }}</table></div>
 </section>
-<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#alle-spalten">Aufgabe 1</a></p></header>
+<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2></header>
 {{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT *
 FROM Buch;`) "Step" 1) }}
 </section>
@@ -29,17 +29,17 @@ FROM Buch;`) "Step" 1) }}
 FROM Buch
 WHERE Titel LIKE 'Nacht%';`) "Step" 1) }}
 </section>
-<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#mustersuche">Aufgabe 2</a></p></header>
+<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#mustersuche">Aufgabe 1</a></p></header>
 <p class="deck-question">Bestimme die Ergebnistabelle.</p>{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel
 FROM Buch
 WHERE Titel LIKE '_a%';`) "Step" 1) }}
 </section>
-<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#doppelte-ergebnisse">Aufgabe 3</a></p></header>
+<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#doppelte-ergebnisse">Aufgabe 2</a></p></header>
 <div class="deck-pair"><div><pre class="work-query deck-code"><code data-sql-code>SELECT Kategorie
 FROM Buch;</code></pre><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption>{{ template "components/table-content" (query .Data.Buch "Buch" `SELECT Kategorie FROM Buch;`) }}</table></div></div></div><div><pre class="work-query deck-code"><code data-sql-code>SELECT DISTINCT Kategorie
 FROM Buch;</code></pre><div data-reveal="2"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption>{{ template "components/table-content" (query .Data.Buch "Buch" `SELECT DISTINCT Kategorie FROM Buch;`) }}</table></div></div></div></div>
 </section>
-<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#sortieren">Aufgabe 4</a></p></header>
+<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2></header>
 <p class="deck-question">Die umfangreichsten Bücher sollen oben stehen.</p>{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
 FROM Buch
 ORDER BY Seiten DESC;`) "Step" 1) }}
@@ -47,17 +47,17 @@ ORDER BY Seiten DESC;`) "Step" 1) }}
 <section class="slide" id="null" aria-labelledby="null-titel"><header class="slide-heading"><h2 id="null-titel">Fehlende Angaben</h2></header>
 <div class="table-scroll deck-table"><table><caption>Zeitschrift</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table></div><table class="deck-comparison"><tbody><tr><th><code>0</code></th><td data-reveal="1">Keine Ausleihe</td></tr><tr><th><code>NULL</code></th><td data-reveal="2">Frist noch nicht eingetragen</td></tr></tbody></table>
 </section>
-<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#fehlende-werte">Aufgabe 5</a></p></header>
+<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#fehlende-werte">Aufgabe 3</a></p></header>
 {{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel
 FROM Zeitschrift
 WHERE Ausleihfrist IS NULL;`) "Step" 1) }}
 </section>
-<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#fehlende-werte">Aufgabe 5</a></p></header>
+<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#fehlende-werte">Aufgabe 3</a></p></header>
 {{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel, Ausleihfrist
 FROM Zeitschrift
 WHERE Ausleihfrist IS NOT NULL;`) "Step" 1) }}
 </section>
-<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#spalten-benennen">Aufgabe 6</a></p></header>
+<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#spalten-benennen">Aufgabe 4</a></p></header>
 {{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel AS Buchtitel,
   Seiten AS Umfang
 FROM Buch;`) "Step" 1) }}

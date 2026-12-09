@@ -72,8 +72,10 @@
 .sql-table-heading { display: flex; align-items: baseline; gap: .4rem; margin-top: 1.5rem; }
 .sql-table-heading > span { margin-left: .75rem; }
 .sql-source .table-scroll { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-.sql-worked-example { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 3px solid #a68abc; background: var(--sidebar); border-radius: 0 .5rem .5rem 0; }
-.sql-worked-example h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.sql-worked-example { margin: 1rem 0 1.5rem; padding: 1rem 1.5rem; border-left: 3px solid #a68abc; background: var(--sidebar); border-radius: 0 .5rem .5rem 0; }
+.sql-worked-example > summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; }
+.sql-worked-example > summary::marker { color: var(--accent); }
+.sql-worked-example[open] > summary { margin-bottom: 1rem; }
 .sql-worked-example p { margin: 0 0 1rem; }
 .sql-worked-example pre { margin: 0; padding: 1rem; background: var(--page); border-radius: .35rem; }
 .sql-worked-example code { font: 1rem/1.6 "SFMono-Regular", Consolas, monospace; }

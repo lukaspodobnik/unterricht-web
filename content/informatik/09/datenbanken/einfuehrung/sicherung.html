@@ -76,15 +76,15 @@ scripts:
       <figure><figcaption><code>Raum</code> · Ausschnitt</figcaption><table>{{ template "components/table-content" (table .Data.Raum "" 2) }}</table></figure>
     </div>
   </div>
-  <p class="practice-context">Die Aufgaben beziehen sich auf die vollständigen Tabellen der Website.</p>
+  <p class="practice-context">Die Nummern verweisen auf Unterricht bzw. Übung. Die Aufgaben beziehen sich auf die vollständigen Tabellen der Website.</p>
   <p class="practice-instruction">Gib jeweils eine SQL-Abfrage an, die …</p>
   <div class="print-exercises">
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-buchtitel") }}
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-alle-zeitschriften") }}
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-raum-beamer") }}
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-abenteuer-verfuegbar") }}
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-buecher-klammern") }}
-    {{ template "components/print-exercise" (.SQL.Task "db-sql-raeume-klammern") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-buchtitel") "Source" "Übung") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-alle-zeitschriften") "Source" "Übung") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-raum-beamer") "Source" "Übung") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-erarbeitung-not") "Source" "Unterricht") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-buecher-klammern") "Source" "Übung") }}
+    {{ template "components/print-exercise" (dict "Task" (.SQL.Task "db-sql-raeume-klammern") "Source" "Übung") }}
   </div>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article>

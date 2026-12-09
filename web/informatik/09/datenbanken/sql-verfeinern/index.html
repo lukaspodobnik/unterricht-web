@@ -8,16 +8,14 @@
     <link rel="stylesheet" href="../../../../css/site.css?v=7c3b85c65115">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=016230b24f55">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=30b805bb7a23">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=c361da787d2f">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
-    <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
     <script src="../../../../js/work-state.js?v=2999e23c9519" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/answer-check.js?v=a219edc4525d" defer></script>
     <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
     <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
     <script src="../../../../js/sql-workbench.js?v=2cb6b62374a1" defer></script>
-    <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -38,12 +36,10 @@
     <p class="nav-title">Auf dieser Seite</p>
     <ol class="section-links">
       <li><a href="#einstieg">Einstieg</a></li>
-      <li><a href="#alle-spalten">Aufgabe 1</a></li>
-      <li><a href="#mustersuche">Aufgabe 2</a></li>
-      <li><a href="#doppelte-ergebnisse">Aufgabe 3</a></li>
-      <li><a href="#sortieren">Aufgabe 4</a></li>
-      <li><a href="#fehlende-werte">Aufgabe 5</a></li>
-      <li><a href="#spalten-benennen">Aufgabe 6</a></li>
+      <li><a href="#mustersuche">Aufgabe 1</a></li>
+      <li><a href="#doppelte-ergebnisse">Aufgabe 2</a></li>
+      <li><a href="#fehlende-werte">Aufgabe 3</a></li>
+      <li><a href="#spalten-benennen">Aufgabe 4</a></li>
     </ol>
   </nav>
 </aside>
@@ -63,27 +59,15 @@
         </header>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#alle-spalten">Aufgabe 1</a></li><li><a href="#mustersuche">Aufgabe 2</a></li><li><a href="#doppelte-ergebnisse">Aufgabe 3</a></li><li><a href="#sortieren">Aufgabe 4</a></li><li><a href="#fehlende-werte">Aufgabe 5</a></li><li><a href="#spalten-benennen">Aufgabe 6</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#mustersuche">Aufgabe 1</a></li><li><a href="#doppelte-ergebnisse">Aufgabe 2</a></li><li><a href="#fehlende-werte">Aufgabe 3</a></li><li><a href="#spalten-benennen">Aufgabe 4</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
-<p class="task-label">Einstieg</p><h2 id="einstieg-titel">Weitere Filterfunktionen</h2>
-<p>Der Bibliotheksfilter kann bereits Zeilen und Spalten auswählen. Welche weiteren Funktionen bietet ein solcher Filter in der Regel? Nenne eine Funktion und beschreibe eine Suche, bei der sie dir helfen würde.</p>
-</section>
-<section id="alle-spalten" class="lesson-section" aria-labelledby="alle-spalten-titel">
-<p class="task-label">Erarbeitung · Aufgabe 1</p>
-<h2 id="alle-spalten-titel">Alle Spalten auswählen</h2>
-<p>Der Stern in <code>SELECT *</code> steht für alle Spalten. Wähle die Spalten aus, die bei dieser Abfrage in der Ergebnistabelle erscheinen. Alle abgebildeten Zeilen bleiben enthalten.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-stern" data-columns="Titel,Kategorie,Seiten" data-rows="" data-select-rows="false"><pre class="work-query"><code data-sql-code>SELECT *
-FROM Buch;</code></pre><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
-<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
-<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
-<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
-<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
-</tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Die Ergebnistabelle enthält alle drei Spalten und alle vier abgebildeten Datensätze.</p></details>
+<p class="task-label">Einstieg</p><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2>
+<p>Im Bibliotheksprogramm kannst du bereits festlegen, welche Bücher und Angaben angezeigt werden. Welche weiteren Möglichkeiten zum Suchen und Anzeigen wären hilfreich? Beschreibe sie aus Sicht eines Benutzers.</p>
 </section>
 <section id="mustersuche" class="lesson-section" aria-labelledby="mustersuche-titel">
-<p class="task-label">Erarbeitung · Aufgabe 2</p>
+<p class="task-label">Erarbeitung · Aufgabe 1</p>
 <h2 id="mustersuche-titel">Nach Mustern suchen</h2>
 <p>Mit <code>LIKE</code> kannst du nach einem Textmuster suchen: <code>_</code> steht für genau ein Zeichen, <code>%</code> für beliebig viele Zeichen, auch für keines.</p>
 <p>Bestimme die Ergebnistabelle. Wähle die passenden Zeilen und Spalten aus.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-muster" data-columns="Titel" data-rows="Nacht im Wald,Nacht am See,Das Meer"><pre class="work-query"><code data-sql-code>SELECT Titel
@@ -94,10 +78,10 @@ WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre><p class="table-caption">Tabelle <
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div><label for="db-v-muster-erklaerung">Beschreibe in einem Satz, welche Titel dieses Muster auswählt.</label><textarea id="db-v-muster-erklaerung" data-answer="db-v-muster-erklaerung" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Das zweite Zeichen muss ein „a“ sein. Danach dürfen beliebig viele weitere Zeichen folgen. Im Ausschnitt passen <em>Nacht im Wald</em>, <em>Nacht am See</em> und <em>Das Meer</em>.</p></details>
+</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div><label for="db-v-muster-erklaerung">Beschreibe in einem Satz, welche Titel dieses Muster auswählt.</label><textarea id="db-v-muster-erklaerung" data-answer="db-v-muster-erklaerung" rows="2"></textarea>
 </section>
 <section id="doppelte-ergebnisse" class="lesson-section" aria-labelledby="doppelte-ergebnisse-titel">
-<p class="task-label">Erarbeitung · Aufgabe 3</p>
+<p class="task-label">Erarbeitung · Aufgabe 2</p>
 <h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2>
 <p>Für ein Auswahlmenü brauchen wir die vorhandenen Buchkategorien. Vergleiche die beiden Abfragen für diesen Ausschnitt. Gib jeweils an, wie viele Ergebniszeilen entstehen.</p><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p>
 <div class="table-scroll work-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
@@ -108,26 +92,10 @@ WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre><p class="table-caption">Tabelle <
 </tbody>
 </table></div><div class="query-pair"><div><pre class="work-query"><code data-sql-code>SELECT Kategorie
 FROM Buch;</code></pre></div><div><pre class="work-query"><code data-sql-code>SELECT DISTINCT Kategorie
-FROM Buch;</code></pre></div></div><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-ohne-distinct"><span>Ohne DISTINCT</span><input id="db-v-ohne-distinct" data-answer="db-v-ohne-distinct" data-expected="4" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-mit-distinct"><span>Mit DISTINCT</span><input id="db-v-mit-distinct" data-answer="db-v-mit-distinct" data-expected="2" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-distinct-erklaerung">Erkläre, was DISTINCT an der Ergebnistabelle verändert.</label><textarea id="db-v-distinct-erklaerung" data-answer="db-v-distinct-erklaerung" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Ohne <code>DISTINCT</code> entstehen vier Zeilen: Sachbuch, Abenteuer, Abenteuer, Sachbuch. Mit <code>DISTINCT</code> bleiben zwei unterschiedliche Ergebniszeilen: Sachbuch und Abenteuer. Die Ausgangstabelle ändert sich nicht.</p></details>
-</section>
-<section id="sortieren" class="lesson-section" aria-labelledby="sortieren-titel">
-<p class="task-label">Erarbeitung · Aufgabe 4</p>
-<h2 id="sortieren-titel">Ergebnisse sortieren</h2>
-<p>Die umfangreichsten Bücher sollen oben stehen. <code>ORDER BY</code> sortiert das Ergebnis; <code>DESC</code> bedeutet absteigend, <code>ASC</code> aufsteigend.</p>
-<p>Ordne die vier Ergebniszeilen passend zur Abfrage an. Du kannst sie ziehen oder eine Zeile und anschließend ihre Zielposition anklicken.</p><pre class="work-query"><code data-sql-code>SELECT Titel, Seiten
-FROM Buch
-ORDER BY Seiten DESC;</code></pre><div class="order-task" data-order-task data-task-id="db-v-erarbeitung-sortieren" data-correct-order="wald,see,meer,mond">
-<p class="table-caption">Ergebnis für den Ausschnitt aus Aufgabe 3</p>
-<p id="sortieren-tastatur" class="sr-only">Mit den Pfeiltasten verschiebst du die gewählte Zeile. Escape hebt die Auswahl auf.</p>
-<ol class="order-list" data-order-list aria-label="Deine sortierten Ergebniszeilen">
-<li><button type="button" class="order-block" data-order-item="mond" aria-describedby="sortieren-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Der Mond · 48</span></button></li>
-<li><button type="button" class="order-block" data-order-item="wald" aria-describedby="sortieren-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Nacht im Wald · 120</span></button></li>
-<li><button type="button" class="order-block" data-order-item="see" aria-describedby="sortieren-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Nacht am See · 96</span></button></li>
-<li><button type="button" class="order-block" data-order-item="meer" aria-describedby="sortieren-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><span data-order-label>Das Meer · 80</span></button></li>
-</ol><span class="sr-only" data-order-status role="status"></span><button type="button" data-order-check disabled>Prüfen</button><p class="work-feedback" data-order-feedback role="status"></p></div><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Nacht im Wald (120) → Nacht am See (96) → Das Meer (80) → Der Mond (48).</p></details>
+FROM Buch;</code></pre></div></div><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-ohne-distinct"><span>Ohne DISTINCT</span><input id="db-v-ohne-distinct" data-answer="db-v-ohne-distinct" data-expected="4" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-mit-distinct"><span>Mit DISTINCT</span><input id="db-v-mit-distinct" data-answer="db-v-mit-distinct" data-expected="2" data-number inputmode="decimal" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-distinct-erklaerung">Erkläre, was DISTINCT an der Ergebnistabelle verändert.</label><textarea id="db-v-distinct-erklaerung" data-answer="db-v-distinct-erklaerung" rows="2"></textarea>
 </section>
 <section id="fehlende-werte" class="lesson-section" aria-labelledby="fehlende-werte-titel">
-<p class="task-label">Erarbeitung · Aufgabe 5</p>
+<p class="task-label">Erarbeitung · Aufgabe 3</p>
 <h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2>
 <p>Bei einer neu aufgenommenen Zeitschrift steht die Ausleihfrist noch nicht fest: Dort ist <code>NULL</code> gespeichert. Die Frist <code>0</code> bedeutet dagegen, dass die Zeitschrift nicht ausgeliehen wird.</p>
 <p>Bestimme die Ergebnistabelle der Abfrage. Wähle die passenden Zeilen und Spalten aus.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-null" data-columns="Titel" data-rows="Forscherzeit"><pre class="work-query"><code data-sql-code>SELECT Titel
@@ -137,17 +105,17 @@ WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Z
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div><label for="db-v-null-erklaerung">Wie ändert sich die Auswahl bei IS NOT NULL?</label><textarea id="db-v-null-erklaerung" data-answer="db-v-null-erklaerung" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p><code>IS NULL</code> wählt im Ausschnitt nur <em>Forscherzeit</em> aus. Mit <code>IS NOT NULL</code> erhältst du <em>Schulblick</em> und <em>Wissen heute</em>: Auch 0 ist ein vorhandener Wert.</p></details>
+</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div><label for="db-v-null-erklaerung">Wie ändert sich die Auswahl bei IS NOT NULL?</label><textarea id="db-v-null-erklaerung" data-answer="db-v-null-erklaerung" rows="2"></textarea>
 </section>
 <section id="spalten-benennen" class="lesson-section" aria-labelledby="spalten-benennen-titel">
-<p class="task-label">Erarbeitung · Aufgabe 6</p>
+<p class="task-label">Erarbeitung · Aufgabe 4</p>
 <h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2>
 <p><code>AS</code> vergibt einen Namen für eine Ergebnisspalte. Gib die beiden Spaltenüberschriften an, die diese Abfrage erzeugt.</p><pre class="work-query"><code data-sql-code>SELECT Titel AS Buchtitel, Seiten AS Umfang
-FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-name-titel"><span>Erste Ergebnisspalte</span><input id="db-v-name-titel" data-answer="db-v-name-titel" data-expected="Buchtitel" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-name-seiten"><span>Zweite Ergebnisspalte</span><input id="db-v-name-seiten" data-answer="db-v-name-seiten" data-expected="Umfang" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-as-quelle">Welche Spaltennamen müsstest du verwenden, wenn du anschließend erneut die Tabelle Buch abfragst?</label><textarea id="db-v-as-quelle" data-answer="db-v-as-quelle" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Die Ergebnisspalten heißen <code>Buchtitel</code> und <code>Umfang</code>. In der Ausgangstabelle heißen die Spalten weiterhin <code>Titel</code> und <code>Seiten</code>.</p></details>
+FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-name-titel"><span>Erste Ergebnisspalte</span><input id="db-v-name-titel" data-answer="db-v-name-titel" data-expected="Buchtitel" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-name-seiten"><span>Zweite Ergebnisspalte</span><input id="db-v-name-seiten" data-answer="db-v-name-seiten" data-expected="Umfang" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-as-quelle">Welche Spaltennamen müsstest du verwenden, wenn du anschließend erneut die Tabelle Buch abfragst?</label><textarea id="db-v-as-quelle" data-answer="db-v-as-quelle" rows="2"></textarea>
 </section>
 <p id="sql-uebungen"><a href="uebung/">Weitere Aufgaben findest du unter Übung.</a></p>
 <p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
-<noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>
+<noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben und Tabellen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">
           <a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a class="presentation-link" href="praesentation/">Präsentation</a>

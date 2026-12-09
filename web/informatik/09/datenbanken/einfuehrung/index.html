@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../../../../css/sql-meaning.css?v=84af70745e43">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
     <link rel="stylesheet" href="../../../../css/library-catalog.css?v=1800c864bb19">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=30b805bb7a23">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=c361da787d2f">
     <script src="../../../../js/work-state.js?v=2999e23c9519" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
@@ -369,7 +369,14 @@
   <p class="task-label">Erarbeitung · Aufgabe 2</p>
   <h2 id="abfrage-schreiben-titel">Eine SQL-Abfrage schreiben</h2>
   <div class="sql-task" id="db-sql-erarbeitung-not" data-sql-task data-task-id="db-sql-erarbeitung-not" data-requires="AND NOT ">
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.</p>
+    <p class="sql-prompt">Schau dir zunächst das Lösungsbeispiel an und gib dann eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.</p>
+    <details class="sql-worked-example" aria-label="Lösungsbeispiel">
+  <summary>Lösungsbeispiel</summary>
+  <p>Gib eine SQL-Abfrage an, die aus der Tabelle <code>Zeitschrift</code> Titel und Ausgabe aller Zeitschriften ermittelt, die das Thema Natur behandeln oder deren Ausgabe nicht 11/2026 ist. Verwende OR und NOT.</p>
+  <pre><code data-sql-code>SELECT Titel, Ausgabe
+FROM Zeitschrift
+WHERE Thema = 'Natur' OR NOT Ausgabe = '11/2026';</code></pre>
+</details>
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">5 von 240 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
@@ -391,13 +398,6 @@
     <div class="sql-output" data-sql-output hidden></div>
   </div>
 
-<aside class="sql-worked-example" aria-label="Lösungsbeispiel">
-  <h3>Lösungsbeispiel</h3>
-  <p>Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht zur Kategorie Sachbuch gehören. Verwende AND und NOT.</p>
-  <pre><code data-sql-code>SELECT Titel, Autor
-FROM Buch
-WHERE Verfügbar = &#39;ja&#39; AND NOT Kategorie = &#39;Sachbuch&#39;;</code></pre>
-</aside>
 </section>
 
 <section id="festhalten" class="lesson-section" data-task-id="db-sql-bedeutung" aria-labelledby="festhalten-titel">

@@ -1,9 +1,8 @@
 {{ define "components/database-filter-example" -}}
+{{- if .Presentation -}}
 {{- $available := `Verfügbar = 'ja'` -}}
 {{- $category := `Kategorie = 'Sachbuch'` -}}
 {{- $condition := printf "%s AND NOT %s" $available $category -}}
-{{- $sql := printf "SELECT Titel, Autor\nFROM Buch\nWHERE %s;" $condition -}}
-{{- if .Presentation -}}
 {{- $source := table .Data.Buch "" 5 -}}
 {{- $columns := list "Titel" "Autor" "Kategorie" "Verfügbar" -}}
 {{- $matches := (sqlExample $source "Buch" (printf "SELECT BuchID FROM Buch WHERE %s;" $condition)).Result -}}
@@ -26,8 +25,7 @@
     <span class="flow-label" data-flow-sql-label>Funktion</span>
     <div class="flow-function-box">
       <strong class="flow-placeholder" data-flow-abstract-function>Funktion</strong>
-      <pre class="flow-code" data-flow-sql aria-label="SQL-Abfrage"><code><span data-flow-clause="SELECT"><b>SELECT</b> Titel, Autor</span><span data-flow-clause="FROM"><b>FROM</b> Buch</span><span data-flow-clause="WHERE"><b>WHERE</b> {{ $available }}
-  <b>AND NOT</b> {{ $category }};</span></code></pre>
+      <pre class="flow-code" data-flow-sql aria-label="SQL-Abfrage"><code><span data-flow-clause="SELECT"><b>SELECT</b> Titel, Autor</span><span data-flow-clause="FROM"><b>FROM</b> Buch</span><span data-flow-clause="WHERE"><b>WHERE</b> {{ $available }} <b>AND NOT</b> {{ $category }};</span></code></pre>
     </div>
   </div>
   <div class="flow-connector" data-flow-part="output" aria-hidden="true">↓</div>
@@ -41,10 +39,12 @@
   <span class="sr-only" data-flow-status role="status"></span>
 </div>
 {{- else -}}
-<aside class="sql-worked-example" aria-label="Lösungsbeispiel">
-  <h3>Lösungsbeispiel</h3>
-  <p>Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht zur Kategorie Sachbuch gehören. Verwende AND und NOT.</p>
-  <pre><code data-sql-code>{{ $sql }}</code></pre>
-</aside>
+<details class="sql-worked-example" aria-label="Lösungsbeispiel">
+  <summary>Lösungsbeispiel</summary>
+  <p>Gib eine SQL-Abfrage an, die aus der Tabelle <code>Zeitschrift</code> Titel und Ausgabe aller Zeitschriften ermittelt, die das Thema Natur behandeln oder deren Ausgabe nicht 11/2026 ist. Verwende OR und NOT.</p>
+  <pre><code data-sql-code>SELECT Titel, Ausgabe
+FROM Zeitschrift
+WHERE Thema = 'Natur' OR NOT Ausgabe = '11/2026';</code></pre>
+</details>
 {{- end -}}
 {{- end }}
