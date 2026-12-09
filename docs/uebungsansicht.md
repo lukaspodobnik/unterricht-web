@@ -6,6 +6,8 @@ Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Eine kurze senk
 
 Die Abschnittsnavigation der Übungsseite führt zu **Stufe I**, **Stufe II** und **Stufe III**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Die Übungsaufgaben beginnen je Einheit bei 1 und zählen über alle drei Stufen fort. Ihre IDs bleiben von der Nummerierung unabhängig. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
 
+Unterrichtsaufgaben erhalten keine abrufbaren Musterlösungen auf der Schülerseite. Ihre Lösungen werden gemeinsam besprochen, bei Bedarf schrittweise in der Präsentation. Separate ausgearbeitete Beispiele zu anderen Aufgaben und automatische Rückmeldungen sind davon nicht betroffen.
+
 ## Eine Übungsseite anlegen
 
 Die Quelle liegt unter `<Einheit>/uebung.html` oder `uebung.md`. Ein minimaler Dateikopf:

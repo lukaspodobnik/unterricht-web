@@ -17,8 +17,8 @@
 .query-function-flow th:first-child { width: 35%; }
 .query-function-flow .flow-ellipsis { width: 1.5rem; padding-inline: .2rem; color: var(--muted); text-align: center; }
 .query-function-flow .flow-continuation td { padding-block: 0; line-height: 1; height: 1rem; color: var(--muted); }
-.flow-function-box { display: grid; width: min(100%, 42rem); justify-self: center; background: var(--lavender); border: 1px solid #d5c7e4; border-radius: .5rem; min-width: 0; }
-.slide .flow-code { align-self: center; padding: .3rem .8rem; margin: 0; overflow: visible; background: transparent; }
+.flow-function-box { display: grid; width: min(100%, 56rem); justify-self: center; background: var(--lavender); border: 1px solid #d5c7e4; border-radius: .5rem; min-width: 0; }
+.slide .flow-code { align-self: center; padding: .3rem .8rem; margin: 0; overflow-x: auto; background: transparent; }
 .slide .flow-code code { font: clamp(1.05rem, 1.5vw, 1.55rem)/1.4 "SFMono-Regular", Consolas, monospace; background: transparent; padding: 0; white-space: pre; }
 .flow-code [data-flow-clause] { display: block; padding-inline: .4rem; border-left: 3px solid transparent; transition: background-color 250ms ease, border-color 250ms ease; }
 .flow-code b { font-weight: 500; color: var(--accent-hover); }

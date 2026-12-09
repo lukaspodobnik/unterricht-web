@@ -4,8 +4,8 @@ Stand: 9. Dezember 2026. Dieser Stand wird nach Rückmeldungen des Nutzers aktua
 
 | Einheit | Theorie | Unterricht | Präsentation | Sicherung |
 | --- | --- | --- | --- | --- |
-| 1 · Grundlagen von Datenbanken | Freigegeben | Grundstand freigegeben und im Unterricht erprobt. Aufgabe 2 jetzt ohne eigene Musterlösung, mit separatem Lösungsbeispiel und deutlicheren Tabellennamen; Änderungen noch durchzusehen. | Grundstand freigegeben und erprobt. Animation des ersten SQL-Beispiels ausdrücklich bestätigt. Neue Abstände und verschwindende Tabellenkästen auf Folie 5, Lösungsschritte zu Aufgabe 1/2, zentrierte Aufgabe 3 und Übergang von den Begriffen zum Schaubild noch durchzusehen. | Inhalt freigegeben. Neue Nummern auf der Übungsrückseite noch durchzusehen. |
-| 2 · SQL-Abfragen verfeinern | Freigegeben nach den letzten Textkorrekturen | Entwurf vorhanden, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
+| 1 · Grundlagen von Datenbanken | Freigegeben | Grundstand freigegeben und im Unterricht erprobt. Aufgabe 2 jetzt ohne eigene Musterlösung, mit separatem Lösungsbeispiel und deutlicheren Tabellennamen; Änderungen noch durchzusehen. | Grundstand freigegeben und erprobt. Animation des ersten SQL-Beispiels ausdrücklich bestätigt. Neue Abstände und verschwindende Tabellenkästen auf Folie 5, Lösungsschritte zu Aufgabe 1/2, zentrierte Aufgabe 3 und Übergang von den Begriffen zum Schaubild noch durchzusehen. | Vorderseite freigegeben. Rückseite an den aktuellen Unterricht angepasst: Schreibaufgabe mit AND und NOT statt der Abenteuer-Abfrage, sechs Beispiele mit eindeutigen Bereichsverweisen; noch durchzusehen. |
+| 2 · SQL-Abfragen verfeinern | Freigegeben nach den letzten Textkorrekturen | Erste Durchsicht: Einstieg präzisiert, SELECT-*-Aufgabe und reine Sortieraufgabe entfernt, keine aufklappbaren Lösungen. Ersatz für Sortieren sowie Überarbeitung von AS noch offen. | Aufgabenverweise an die neue Nummerierung angepasst; weiterhin durchzusehen. SELECT * und Sortieren bleiben als Beispiele. | Noch auszuarbeiten |
 | 3 · Daten mit SQL auswerten | Freigegeben nach den letzten Textkorrekturen | Entwurf vorhanden, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
 | 4 · Datenbanken modellieren | Überarbeitet; die letzte Fassung mit Objekt-Klassen-Übergang und stärker betontem Primärschlüssel noch abschließend durchzusehen | Neuer Entwurf, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
 | 5 · Datenbanken umsetzen | Freigegeben nach Entfernung des Satzteils über doppelte Schlüsselwerte | Neuer Entwurf samt veränderbarer SQL-Arbeitsumgebung, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
@@ -25,11 +25,13 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 
 ## Offene Durchsicht
 
-- Block 1: Aufgabe 2 mit AND und NOT ohne eigene Lösung, das separate Lösungsbeispiel und die hervorgehobenen Tabellennamen. Die Animation des ersten SQL-Beispiels ist bestätigt; offen bleiben die jüngsten Abstandsänderungen, die Lösungen als jeweils nächster Folienschritt, Aufgabe 3 und der Übergang Datenbank/DBMS → Schaubild. Die Theorie ist freigegeben. Auf der freigegebenen Sicherung wurden die Aufgabennummern der Rückseite angepasst.
-- Block 2 und 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und neuer Präsentationen.
+- Block 1: Aufgabe 2 mit AND und NOT ohne eigene Lösung, das aufklappbare Lösungsbeispiel mit Zeitschrift sowie OR und NOT direkt nach dem Arbeitsauftrag und die hervorgehobenen Tabellennamen. Die Animation des ersten SQL-Beispiels ist bestätigt; offen bleiben die jüngsten Abstandsänderungen, die Lösungen als jeweils nächster Folienschritt, Aufgabe 3 und der Übergang Datenbank/DBMS → Schaubild. Die Theorie ist freigegeben. Die Vorderseite der Sicherung ist freigegeben. Die Rückseite enthält jetzt Unterrichtsaufgabe 2 mit AND und NOT sowie Übung 1, 2, 3, 9 und 10; Auswahl und Bereichsverweise sind noch durchzusehen.
+- Block 2: Die bisherigen Aufgaben 1 (SELECT *) und 4 (vier Zeilen sortieren) sind entfernt. Aktuelle Aufgaben: 1 LIKE, 2 DISTINCT, 3 NULL, 4 AS. AS bleibt vorläufig unverändert, abgesehen von der entfernten Lösung. Noch zu besprechen: Statt einfacher Ergebnisvorhersagen eine eigene SQL-Abfrage mit Sortierung und sinnvoll benannten Ergebnisspalten; dieser Vorschlag ist nicht freigegeben oder umgesetzt. Unterricht, Übungsumfang und Präsentation weiter durchsehen.
+- Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.
 - Block 4: letzte Theoriefassung, Modellierungsaufgaben und Präsentation. Besonders prüfen: Eingabewerkzeug für Klassenkarten und Schema sowie Aufgaben zur Wahl des Primärschlüssels.
 - Block 5: Arbeitsaufträge, Bedienung und Hilfen der SQL-Werkstatt sowie Präsentation. Die veränderbare Datenbank braucht eine praktische Erprobung im Unterricht.
 - Sicherungen für Block 2–5 anschließend anhand der bestätigten Aufgaben gestalten.
+- Die neue Regel „keine abrufbaren Aufgabenlösungen im Unterricht“ ist für Block 2 umgesetzt. Bestehende Lösungsblöcke der übrigen Unterrichtsentwürfe bei deren Durchsicht entfernen; separate Lösungsbeispiele zu anderen Aufgaben bleiben möglich.
 
 ## Bestätigte gemeinsame Entscheidungen
 

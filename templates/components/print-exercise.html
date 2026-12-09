@@ -1,8 +1,11 @@
 {{ define "components/print-exercise" -}}
+{{- $source := .Source -}}
+{{- with .Task -}}
 <article class="print-exercise" data-print-task="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}">
-  <h3>Aufgabe {{ .Number }} · {{ .Title }}</h3>
+  <h3>{{ $source }} {{ .Number }} · {{ .Title }}</h3>
   <p>… {{ .PrintPrompt }}</p>
   <p class="solution-origin" data-solution-origin>Musterlösung</p>
   <pre><code data-print-sql data-sql-code>{{ .Solution }}</code></pre>
 </article>
+{{ end }}
 {{ end }}

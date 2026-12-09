@@ -6,7 +6,7 @@
     <meta name="description" content="Unterrichtspräsentation zu SQL-Abfragen verfeinern.">
     <title>SQL-Abfragen verfeinern · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-sql-verfeinern" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -16,8 +16,8 @@
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>SQL-Abfragen<br><span>verfeinern</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Weitere Filterfunktionen</h2></header>
-<p class="deck-question">Welche weiteren Funktionen bietet ein Bibliotheksfilter?</p><div class="table-scroll deck-table"><table><caption>Buch</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2></header>
+<p class="deck-question">Welche weiteren Möglichkeiten sollte die Büchersuche bieten?</p><div class="table-scroll deck-table"><table><caption>Buch</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
@@ -25,7 +25,7 @@
 </tbody>
 </table></div>
 </section>
-<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2><p class="slide-task-reference"><a href="../#alle-spalten">Aufgabe 1</a></p></header>
+<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
@@ -62,7 +62,7 @@ WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre><div class="deck-result" data-rev
 </table></div></div></div>
 </div>
 </section>
-<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="../#mustersuche">Aufgabe 2</a></p></header>
+<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="../#mustersuche">Aufgabe 1</a></p></header>
 <p class="deck-question">Bestimme die Ergebnistabelle.</p><div class="deck-query">
   <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
@@ -81,7 +81,7 @@ WHERE Titel LIKE &#39;_a%&#39;;</code></pre><div class="deck-result" data-reveal
 </table></div></div></div>
 </div>
 </section>
-<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="../#doppelte-ergebnisse">Aufgabe 3</a></p></header>
+<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="../#doppelte-ergebnisse">Aufgabe 2</a></p></header>
 <div class="deck-pair"><div><pre class="work-query deck-code"><code data-sql-code>SELECT Kategorie
 FROM Buch;</code></pre><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption><thead><tr><th scope="col">Kategorie</th></tr></thead><tbody>
 <tr><td>Sachbuch</td></tr>
@@ -96,7 +96,7 @@ FROM Buch;</code></pre><div data-reveal="2"><div class="table-scroll deck-table"
 </tbody>
 </table></div></div></div></div>
 </section>
-<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2><p class="slide-task-reference"><a href="../#sortieren">Aufgabe 4</a></p></header>
+<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2></header>
 <p class="deck-question">Die umfangreichsten Bücher sollen oben stehen.</p><div class="deck-query">
   <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
@@ -124,7 +124,7 @@ ORDER BY Seiten DESC;</code></pre><div class="deck-result" data-reveal="1"><div 
 </tbody>
 </table></div><table class="deck-comparison"><tbody><tr><th><code>0</code></th><td data-reveal="1">Keine Ausleihe</td></tr><tr><th><code>NULL</code></th><td data-reveal="2">Frist noch nicht eingetragen</td></tr></tbody></table>
 </section>
-<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="../#frist-fehlt">Aufgabe 5a)</a></p></header>
+<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="../#frist-fehlt">Aufgabe 3a)</a></p></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
@@ -140,7 +140,7 @@ WHERE Ausleihfrist IS NULL;</code></pre><div class="deck-result" data-reveal="1"
 </table></div></div></div>
 </div>
 </section>
-<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="../#frist-vorhanden">Aufgabe 5b)</a></p></header>
+<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="../#frist-vorhanden">Aufgabe 3b)</a></p></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
@@ -157,7 +157,7 @@ WHERE Ausleihfrist IS NOT NULL;</code></pre><div class="deck-result" data-reveal
 </table></div></div></div>
 </div>
 </section>
-<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="../#spalten-benennen">Aufgabe 6</a></p></header>
+<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="../#spalten-benennen">Aufgabe 4</a></p></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>

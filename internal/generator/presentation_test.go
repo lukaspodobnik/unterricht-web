@@ -80,7 +80,7 @@ func TestGuidedSQLTaskUsesSharedSourceOutsideExercisePicker(t *testing.T) {
 		t.Fatal("SQL-Schreibaufgabe fehlt")
 	}
 	guided := strings.SplitN(lesson[start:], "</section>", 2)[0]
-	if strings.Contains(guided, `class="sql-solution"`) || !strings.Contains(guided, `aria-label="Lösungsbeispiel"`) || !strings.Contains(guided, "NOT Kategorie") {
+	if strings.Contains(guided, `class="sql-solution"`) || !strings.Contains(guided, `aria-label="Lösungsbeispiel"`) || !strings.Contains(guided, "OR NOT Ausgabe") {
 		t.Fatal("Schreibaufgabe braucht ein separates Beispiel statt ihrer eigenen Lösung")
 	}
 	practice := readTestFile(t, root, practiceOutput)
