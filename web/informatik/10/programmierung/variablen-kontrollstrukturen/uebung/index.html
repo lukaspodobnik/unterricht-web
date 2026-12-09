@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../../../../css/output-exercise.css?v=aa637194826b">
     <script src="../../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
-    <script src="../../../../../js/java-workspaces.js?v=264509733406" defer></script>
+    <script src="../../../../../js/java-workspaces.js?v=5aa9ed3e1f35" defer></script>
     <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
     <script src="../../../../../js/boolean-table.js?v=2598b64a0840" defer></script>
     <script src="../../../../../js/output-exercise.js?v=440bde0d3852" defer></script>
@@ -72,7 +72,6 @@
   <p class="task-label">Aufgabe 1</p>
   <h3>Werte verfolgen</h3>
   <p>Bestimme die Ausgaben des Programms. Trage neben jeder <code>println</code>-Anweisung den ausgegebenen Wert ein.</p>
-
 <div class="output-exercise" data-output-exercise>
   <div class="output-scroll">
     <div class="output-grid">
@@ -212,7 +211,6 @@ boolean lichtAn = true;</code></pre>
   <p class="task-label">Aufgabe 3</p>
   <h3>Wiederholungen zählen</h3>
   <p>Bestimme die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
-
 <div class="output-exercise" data-output-exercise><pre class="java-example"><code data-java>int wert = 3;
 while (wert &lt; 10) {
   println(wert);
@@ -308,10 +306,11 @@ println(&#34;Start&#34;);</code></pre></details>
   <li>Teste das Programm mit den Anfangswerten 20, 75 und 80.</li>
 </ol>
 <div class="java-task" data-java-task="oop-vk-begrenzen-v1">
-  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 75;
+  <pre class="java-example"><code data-java data-java-initial>// b) Teste die Anfangswerte 20, 75 und 80.
+int helligkeit = 75;
 while (helligkeit &lt; 80) {
     helligkeit = helligkeit &#43; 15;
-    // Begrenze den Wert auf höchstens 80.
+    // a) Begrenze den Wert auf höchstens 80.
     println(helligkeit);
 }</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>

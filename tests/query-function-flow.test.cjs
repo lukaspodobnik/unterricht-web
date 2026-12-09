@@ -21,23 +21,27 @@ test('WHERE ergänzt passende Zeilen; SELECT entfernt Spalten; Zurück stellt je
   assert.deepEqual(at(99), at(15));
 });
 
-test('Die animierte Ausgabe entspricht der sichtbaren SQL-Abfrage und dem separaten Lösungsbeispiel', async () => {
-  const web = path.resolve(__dirname, '../web');
+const web = path.resolve(__dirname, '../web');
+
+async function openLibraryDatabase() {
+  const vendor = path.join(web, 'vendor/sql.js-1.17.0');
+  const SQL = await require(path.join(vendor, 'sql-wasm.js'))({ locateFile: name => path.join(vendor, name), useOldExtensionFunctions: false });
+  return new SQL.Database(fs.readFileSync(path.join(web, 'data/db-einfuehrung.sqlite')));
+}
+
+function decode(value) {
+  return value.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+
+test('Die animierte Ausgabe entspricht der sichtbaren SQL-Abfrage auf Buch', async () => {
   const html = fs.readFileSync(path.join(web, 'informatik/09/datenbanken/einfuehrung/praesentation/index.html'), 'utf8');
   const section = html.match(/<div class="query-function-flow"[\s\S]*?<span class="sr-only" data-flow-status/)[0];
   const ids = [...section.matchAll(/data-flow-row="(\d+)"/g)].map(match => Number(match[1]));
   const matchedIds = section.match(/data-flow-matches="([\d ]+)"/)[1].trim().split(/\s+/).map(Number);
   const selected = section.match(/data-flow-columns="([^"]+)"/)[1].split(',');
   const columns = [...section.matchAll(/<th data-flow-column>([^<]+)<\/th>/g)].map(match => match[1]);
-  const decode = value => value.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   const sql = decode(section.match(/<pre class="flow-code"[^>]*><code>([\s\S]*?)<\/code>/)[1].replace(/<\/span>/g, ' ').replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
-  const lesson = fs.readFileSync(path.join(web, 'informatik/09/datenbanken/einfuehrung/index.html'), 'utf8');
-  const example = lesson.match(/<aside class="sql-worked-example"[\s\S]*?<code data-sql-code>([\s\S]*?)<\/code>/)[1];
-  assert.equal(decode(example).replace(/\s+/g, ' ').trim(), sql);
-
-  const vendor = path.join(web, 'vendor/sql.js-1.17.0');
-  const SQL = await require(path.join(vendor, 'sql-wasm.js'))({ locateFile: name => path.join(vendor, name), useOldExtensionFunctions: false });
-  const db = new SQL.Database(fs.readFileSync(path.join(web, 'data/db-einfuehrung.sqlite')));
+  const db = await openLibraryDatabase();
   try {
     db.run(`DELETE FROM Buch WHERE BuchID NOT IN (${ids.join(',')})`);
     const source = db.exec(`SELECT BuchID, ${columns.join(',')} FROM Buch ORDER BY BuchID`)[0].values;
@@ -46,5 +50,20 @@ test('Die animierte Ausgabe entspricht der sichtbaren SQL-Abfrage und dem separa
     assert.deepEqual(final.columns, selected);
     assert.deepEqual(actual, db.exec(sql)[0].values);
     assert.equal(actual.length, 2);
+  } finally { db.close(); }
+});
+
+test('Das aufklappbare Lösungsbeispiel liefert die geforderten Zeitschriften', async () => {
+  const lesson = fs.readFileSync(path.join(web, 'informatik/09/datenbanken/einfuehrung/index.html'), 'utf8');
+  const details = lesson.match(/<details class="sql-worked-example"[^>]*>([\s\S]*?)<\/details>/)[1];
+  const sql = decode(details.match(/<code data-sql-code>([\s\S]*?)<\/code>/)[1]);
+  const db = await openLibraryDatabase();
+  try {
+    const magazines = db.exec('SELECT Titel, Ausgabe, Thema FROM Zeitschrift')[0].values;
+    const expected = magazines.filter(([, issue, topic]) => topic === 'Natur' || issue !== '11/2026')
+      .map(([title, issue]) => [title, issue]);
+    const [result] = db.exec(sql);
+    assert.deepEqual(result.columns, ['Titel', 'Ausgabe']);
+    assert.deepEqual(result.values.sort(), expected.sort());
   } finally { db.close(); }
 });

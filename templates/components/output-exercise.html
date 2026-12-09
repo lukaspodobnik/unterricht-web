@@ -1,6 +1,6 @@
 {{/* Zeilen und Eingabefelder werden vom Inhalt konfiguriert; kein Code wird ausgeführt. */}}
 {{ define "components/output-exercise" -}}
-{{ $id := .ID }}
+{{ $id := .ID -}}
 <div class="output-exercise" data-output-exercise>
   {{- if index . "Outputs" }}
   <div class="output-scroll">
@@ -20,7 +20,9 @@
   {{- end }}</div>{{ end }}
   <button type="button" data-output-check disabled>Antworten prüfen</button>
   <p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
-  <details class="practice-solution"><summary>Lösung anzeigen</summary><p>{{ .Solution }}</p></details>
+  {{- with index . "Solution" }}
+  <details class="practice-solution"><summary>Lösung anzeigen</summary><p>{{ . }}</p></details>
+  {{- end }}
 </div>
 {{- end }}
 

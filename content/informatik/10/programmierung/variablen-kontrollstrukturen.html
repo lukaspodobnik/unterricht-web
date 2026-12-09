@@ -12,11 +12,13 @@ styles:
   - css/lesson-work.css
   - css/program-theory.css
   - css/java-workspaces.css
+  - css/output-exercise.css
   - css/oop-lesson.css
 scripts:
   - js/work-state.js
   - js/java-highlight.js
   - js/java-workspaces.js
+  - js/output-exercise.js
 navigation:
   - {id: einstieg, label: Einstieg}
   - {id: werte-veraendern, label: Aufgabe 1}
@@ -35,20 +37,26 @@ navigation:
 <section id="werte-veraendern" class="lesson-section" data-task-id="oop-vk-werte-veraendern" aria-labelledby="werte-veraendern-titel">
 <p class="task-label">Aufgabe 1</p><h2 id="werte-veraendern-titel">Ein Programm verändern</h2>
 <ol class="subtasks" type="a">
-  <li>Bestimme die beiden Ausgaben des vorgegebenen Programms und trage sie unten ein. Führe das Programm anschließend aus und vergleiche die tatsächlichen Ausgaben mit deiner Vorhersage.</li>
-  <li>Initialisiere die Variable <code>helligkeit</code> mit 10 und erhöhe ihren Wert anschließend um 5. Gib den Anfangswert und den Wert nach der Erhöhung aus.</li>
-  <li>Ergänze eine weitere Zuweisung, die <code>helligkeit</code> noch einmal um 5 erhöht. Gib anschließend auch diesen Wert aus.</li>
+  <li>Bestimme die beiden Ausgaben. Trage sie ein und prüfe deine Antworten.
+    {{ template "components/output-exercise" (dict "ID" "oop-vk-werte" "Code" (javaSource "oop-vk/werte-start") "Values" (list
+      (dict "ID" "ausgabe-1" "Label" "Erste Ausgabe" "Expected" "20")
+      (dict "ID" "ausgabe-2" "Label" "Zweite Ausgabe" "Expected" "35")
+    )) }}
+  </li>
+  <li>Ändere das Programm: Initialisiere <code>helligkeit</code> mit 10 und erhöhe den Wert um 5. Gib beide Werte aus.</li>
+  <li>Ergänze eine weitere Erhöhung um 5 mit anschließender Ausgabe. Überprüfe das veränderte Programm durch Ausführen.</li>
 </ol>
-{{ template "components/java-editor" (dict "ID" "oop-vk-werte-v1" "Starter" (javaSource "oop-vk/werte-start")) }}
-<div class="oop-predictions"><label>Erste Ausgabe<input type="text" inputmode="numeric" data-answer="oop-vk-werte:ausgabe-1" autocomplete="off"></label><label>Zweite Ausgabe<input type="text" inputmode="numeric" data-answer="oop-vk-werte:ausgabe-2" autocomplete="off"></label></div>
+{{ template "components/java-editor" (dict "ID" "oop-vk-werte-v1" "Starter" (javaSource "oop-vk/werte-bearbeiten")) }}
 </section>
 
 <section id="variablen-anlegen" class="lesson-section" data-task-id="oop-vk-variablen-anlegen" aria-labelledby="variablen-anlegen-titel">
 <p class="task-label">Aufgabe 2</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
 <ol class="subtasks" type="a">
-  <li>Deklariere die folgenden Variablen mit jeweils passendem Datentyp und initialisiere sie mit dem angegebenen Wert:<div class="table-scroll program-reference"><table><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td></tr><tr><td><code>farbe</code></td><td><code>"Violett"</code></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td></tr></tbody></table></div></li>
-  <li>Gib die Werte der vier Variablen mit <code>println()</code> jeweils in einer eigenen Zeile aus.</li>
-  <li>Erhöhe den Wert von <code>helligkeit</code> durch eine Zuweisung um 20. Gib anschließend den neuen Wert aus.</li>
+  <li>Deklariere die Variablen mit passendem Datentyp und initialisiere sie wie angegeben:
+    <div class="table-scroll program-reference"><table><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td></tr><tr><td><code>farbe</code></td><td><code>"Violett"</code></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td></tr></tbody></table></div>
+  </li>
+  <li>Gib jeden Wert in einer eigenen Zeile aus.</li>
+  <li>Erhöhe <code>helligkeit</code> um 20 und gib den neuen Wert aus. Überprüfe das Programm durch Ausführen.</li>
 </ol>
 {{ template "components/java-editor" (dict "ID" "oop-vk-typen-v1" "Starter" (javaSource "oop-vk/typen-start")) }}
 </section>
@@ -56,38 +64,66 @@ navigation:
 <section id="entscheiden" class="lesson-section" data-task-id="oop-vk-entscheiden" aria-labelledby="entscheiden-titel">
 <p class="task-label">Aufgabe 3</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
 <ol class="subtasks" type="a">
-  <li>Untersuche das vorgegebene Programm für die Anfangswerte 79, 80 und 81 der Variable <code>helligkeit</code>. Bestimme jeweils die Ausgaben und überprüfe sie durch Ausführen. Nenne die Meldung, die in allen drei Fällen erscheint.</li>
-  <li>Ergänze einen <code>else</code>-Zweig, der bei einer Helligkeit unter 80 „Mehr Licht!“ ausgibt. Überprüfe das veränderte Programm erneut mit allen drei Anfangswerten.</li>
-  <li>Deklariere zusätzlich die Variable <code>lichtAn</code> vom Datentyp <code>boolean</code> und initialisiere sie mit <code>true</code>. Ändere die bedingte Anweisung: „Spot an!“ soll nur erscheinen, wenn das Licht eingeschaltet <em>und</em> die Helligkeit mindestens 80 ist; andernfalls „Noch nicht bereit.“. Teste die Helligkeitswerte 79 und 80 jeweils mit <code>lichtAn = true</code> und <code>lichtAn = false</code>.</li>
-</ol><div class="program-diagram"><p class="table-caption">Einseitig bedingte Anweisung</p><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty">—</div></div></div></div></div>{{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-v1" "Starter" (javaSource "oop-vk/if-start")) }}
+  <li>Bestimme für die Anfangswerte 79, 80 und 81, welche Meldungen jeweils ausgegeben werden. Trage sie zeilenweise in die Tabelle ein und prüfe deine Antworten.
+    <pre class="java-example"><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre>
+    <div class="output-exercise" data-output-exercise>
+      <div class="table-scroll oop-prediction-table"><table><thead><tr><th scope="col">Anfangswert</th><th scope="col">Ausgaben in ihrer Reihenfolge</th></tr></thead><tbody>
+      {{- range (list (dict "Start" "79" "Expected" "Fertig.") (dict "Start" "80" "Expected" "Spot an!\nFertig.") (dict "Start" "81" "Expected" "Spot an!\nFertig.")) }}
+        <tr><th scope="row">{{ .Start }}</th><td>{{ template "components/output-field" (dict "ID" (printf "oop-vk-if:%s:ausgaben" .Start) "Label" (printf "Ausgaben bei Anfangswert %s" .Start) "Expected" .Expected "Multiline" true "Inline" true) }}</td></tr>
+      {{- end }}
+      </tbody></table></div>
+      <button type="button" data-output-check disabled>Antworten prüfen</button><p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
+    </div>
+  </li>
+  <li>Implementiere Struktogramm A in Java. Ergänze dazu den vorgegebenen <code>if</code>-Block.</li>
+  <li>Erweitere das Programm entsprechend Struktogramm B. Teste beide Fassungen mit 79, 80 und 81.</li>
+  <li>Deklariere <code>lichtAn</code> als <code>boolean</code> mit Anfangswert <code>true</code>. Ändere die Bedingung: „Spot an!“ erscheint nur bei eingeschaltetem Licht und mindestens 80, andernfalls „Noch nicht bereit.“. Teste 79 und 80 jeweils mit <code>true</code> und <code>false</code>.</li>
+</ol>
+<div class="oop-code-workspace">
+  <div class="oop-code-reference">
+    <fieldset class="oop-diagram-picker"><legend>Struktogramm</legend>
+      <label><input type="radio" name="oop-vk-diagramm" value="a" checked> A · Aufgabe 3b)</label>
+      <label><input type="radio" name="oop-vk-diagramm" value="b"> B · Aufgabe 3c)</label>
+    </fieldset>
+    <div class="oop-diagram-a">{{ template "components/oop-vk/diagramm-einseitig" }}</div>
+    <div class="oop-diagram-b">{{ template "components/oop-vk/diagramm-zweiseitig" }}</div>
+  </div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-v1" "Starter" (javaSource "oop-vk/if-bearbeiten")) }}
+</div>
 </section>
 
 <section id="wiederholen" class="lesson-section" data-task-id="oop-vk-wiederholen" aria-labelledby="wiederholen-titel">
 <p class="task-label">Aufgabe 4</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
 <ol class="subtasks" type="a">
-  <li>Bestimme für die Anfangswerte 20, 80 und 75 die Anzahl der Schleifendurchläufe und den Wert von <code>helligkeit</code> nach der Schleife. Trage deine Vorhersagen in die Tabelle ein. Überprüfe sie anschließend durch Ausführen des Programms.</li>
-  <li>Ergänze im Schleifenrumpf direkt nach der Erhöhung eine Ausgabe des neuen Helligkeitswerts. Behalte die Ausgabe nach der Schleife bei und führe das Programm erneut aus.</li>
-  <li>Vergleiche beim Anfangswert 75 die Helligkeit nach der Schleife mit der Grenze 80. Begründe den Unterschied anhand der Reihenfolge von Bedingungsprüfung und Zuweisung.</li>
-</ol><div class="table-scroll oop-prediction-table"><table><thead><tr><th scope="col">Startwert</th><th scope="col">Durchläufe</th><th scope="col">Endwert</th></tr></thead><tbody><tr><th scope="row">20</th><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:20:anzahl" aria-label="Durchläufe bei Startwert 20" autocomplete="off"></td><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:20:endwert" aria-label="Endwert bei Startwert 20" autocomplete="off"></td></tr><tr><th scope="row">80</th><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:80:anzahl" aria-label="Durchläufe bei Startwert 80" autocomplete="off"></td><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:80:endwert" aria-label="Endwert bei Startwert 80" autocomplete="off"></td></tr><tr><th scope="row">75</th><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:75:anzahl" aria-label="Durchläufe bei Startwert 75" autocomplete="off"></td><td><input type="text" inputmode="numeric" data-answer="oop-vk-while:75:endwert" aria-label="Endwert bei Startwert 75" autocomplete="off"></td></tr></tbody></table></div><div class="program-diagram"><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div></div></div></div></div>{{ template "components/java-editor" (dict "ID" "oop-vk-while-v1" "Starter" (javaSource "oop-vk/while-start")) }}
+  <li>Bestimme Durchlaufanzahl und Endwert für die drei Anfangswerte. Trage sie ein und prüfe deine Antworten.
+    <pre class="java-example"><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre>
+    <div class="output-exercise" data-output-exercise>
+      <div class="table-scroll oop-prediction-table"><table><thead><tr><th scope="col">Anfangswert</th><th scope="col">Durchlaufanzahl</th><th scope="col">Endwert</th></tr></thead><tbody>
+      {{- range (list (dict "Start" "20" "Count" "4" "End" "80") (dict "Start" "80" "Count" "0" "End" "80") (dict "Start" "75" "Count" "1" "End" "90")) }}
+        <tr><th scope="row">{{ .Start }}</th><td>{{ template "components/output-field" (dict "ID" (printf "oop-vk-while:%s:anzahl" .Start) "Label" (printf "Durchlaufanzahl bei Anfangswert %s" .Start) "Expected" .Count "Multiline" false "Inline" true) }}</td><td>{{ template "components/output-field" (dict "ID" (printf "oop-vk-while:%s:endwert" .Start) "Label" (printf "Endwert bei Anfangswert %s" .Start) "Expected" .End "Multiline" false "Inline" true) }}</td></tr>
+      {{- end }}
+      </tbody></table></div>
+      <button type="button" data-output-check disabled>Antworten prüfen</button><p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
+    </div>
+  </li>
+  <li>Implementiere den Ablauf des Struktogramms mit einer <code>while</code>-Schleife. Ergänze die Programmvorlage und teste die drei Anfangswerte.
+    <div class="program-diagram">{{ template "components/oop-vk/diagramm-while" }}</div>
+    {{ template "components/java-editor" (dict "ID" "oop-vk-while-v1" "Starter" (javaSource "oop-vk/while-bearbeiten")) }}
+  </li>
+</ol>
 </section>
 
 <section id="zaehlen" class="lesson-section" data-task-id="oop-vk-zaehlen" aria-labelledby="zaehlen-titel">
 <p class="task-label">Aufgabe 5</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
-<ol class="subtasks" type="a">
-  <li>Bestimme die Ausgaben des vorgegebenen Programms in ihrer Reihenfolge. Überprüfe deine Vorhersage durch Ausführen.</li>
-  <li>Ändere die Zählwiederholung so, dass die Helligkeit vom Anfangswert 0 aus fünfmal um jeweils 10 erhöht wird. Gib nach jeder Erhöhung den neuen Wert aus.</li>
-  <li>Ergänze nach der Schleife die Ausgabe „Lichtwechsel beendet.“. Überprüfe, dass sie genau einmal nach den fünf Helligkeitswerten erscheint.</li>
-</ol><div class="program-diagram"><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen<br>Helligkeit ausgeben</div></div></div></div></div>{{ template "components/java-editor" (dict "ID" "oop-vk-for-v1" "Starter" (javaSource "oop-vk/for-start")) }}
+<p>Implementiere den Ablauf des Struktogramms mit einer <code>for</code>-Schleife. Ergänze die Programmvorlage und überprüfe sie durch Ausführen.</p>
+<div class="program-diagram">{{ template "components/oop-vk/diagramm-for" }}</div>
+{{ template "components/java-editor" (dict "ID" "oop-vk-for-v1" "Starter" (javaSource "oop-vk/for-bearbeiten")) }}
 </section>
 
 <section id="kombinieren" class="lesson-section" data-task-id="oop-vk-kombinieren" aria-labelledby="kombinieren-titel">
 <p class="task-label">Aufgabe 6</p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2>
-<p>Implementiere ein Programm mit folgendem Ablauf:</p>
-<ol class="subtasks" type="a">
-  <li>Die Variable <code>helligkeit</code> beginnt mit dem Wert 0. Erhöhe ihren Wert in fünf Schleifendurchläufen um jeweils 20 und gib nach jeder Erhöhung den neuen Wert aus.</li>
-  <li>Gib anschließend im selben Durchlauf genau eine Meldung aus: unter 60 „Mehr Licht!“, ab 60 bis unter 100 „Spot an!“, ab 100 „Volle Helligkeit!“. Verwende <code>if</code>, <code>else if</code> und <code>else</code>.</li>
-  <li>Führe das Programm aus und überprüfe für jeden Durchlauf die Helligkeit und die zugehörige Meldung.</li>
-</ol>
+<p>Implementiere den dargestellten Ablauf in Java. Verwende eine <code>for</code>-Schleife sowie <code>if</code>, <code>else if</code> und <code>else</code>. Überprüfe das Programm durch Ausführen.</p>
+<div class="program-diagram oop-diagram-wide">{{ template "components/oop-vk/diagramm-kombination" }}</div>
 {{ template "components/java-editor" (dict "ID" "oop-vk-kombination-v1" "Starter" (javaSource "oop-vk/kombination-start")) }}
 </section>
 

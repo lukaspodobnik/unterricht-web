@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=8877783c4f9c">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
-    <script src="../../../../js/java-workspaces.js?v=264509733406" defer></script>
+    <script src="../../../../js/java-workspaces.js?v=5aa9ed3e1f35" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
   <body class="preview-page lesson-page">
@@ -146,18 +146,18 @@ probe.heller(10);
 println(probe.gibHelligkeit());
 
 class Scheinwerfer {
-    // Deklariere hier das private Attribut.
+    // a) Deklariere hier das private Attribut.
 
     public Scheinwerfer(int startwert) {
-        // Lege die Anfangshelligkeit fest.
+        // b) Lege die Anfangshelligkeit fest.
     }
 
     public void heller(int schritt) {
-        // Erhöhe die Helligkeit um schritt.
+        // c) Erhöhe die Helligkeit um schritt.
     }
 
     public int gibHelligkeit() {
-        return 0; // Ersetze die vorläufige Rückgabe.
+        return 0; // d) Ersetze die vorläufige Rückgabe.
     }
 }</code></pre></details>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
@@ -189,7 +189,7 @@ class Scheinwerfer {
   <div class="model-card-section"><code>heller(schritt: int): void</code><code>dunkler(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
 </div></div><ol class="subtasks" type="a"><li>Definiere in der Klasse die öffentliche Methode <code>dunkler(int schritt)</code>. Sie soll die Helligkeit um den übergebenen Wert verringern und keinen Wert zurückgeben.</li><li>Speichere das Ergebnis der Subtraktion zunächst in einer lokalen Variable <code>neuerWert</code>. Weise es anschließend dem Attribut zu.</li><li>Im Hauptprogramm beginnt <code>links</code> mit Helligkeit 30. Rufe <code>dunkler</code> zuerst mit 10, danach mit 15 auf. Gib nach jedem Aufruf die Helligkeit aus. Erwartet werden 20 und 5.</li></ol><details class="program-help"><summary>Tipp</summary><p>Orientiere dich an <code>heller</code>. Verwende für den Methodenkopf <code data-java>public void dunkler(int schritt)</code> und im Rumpf eine Subtraktion.</p></details><div class="java-task" data-java-task="oop-ko-dimmen-v1">
   <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(30);
-// Rufe dunkler zuerst mit 10, danach mit 15 auf.
+// c) Rufe dunkler zuerst mit 10, danach mit 15 auf.
 // Gib nach jedem Aufruf die Helligkeit aus.
 
 class Scheinwerfer {
@@ -208,7 +208,7 @@ class Scheinwerfer {
         return helligkeit;
     }
 
-    // Ergänze hier die Methode dunkler.
+    // a) Ergänze hier die Methode dunkler.
 }</code></pre></details>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
@@ -276,7 +276,7 @@ class Scheinwerfer {
   <div class="model-card-section"><code>fuellstand: int</code></div>
   <div class="model-card-section"><code>spruehen(menge: int): void</code><code>gibFuellstand(): int</code></div>
 </div></div><ol class="subtasks" type="a"><li>Implementiere die Klasse nach der Klassenkarte. Das Attribut ist privat; Konstruktor und Methoden sind öffentlich. Der Konstruktor <code>Nebelmaschine(int startwert)</code> setzt den Anfangsfüllstand.</li><li>Die Methode <code>spruehen(int menge)</code> verringert den Füllstand um <code>menge</code>. <code>gibFuellstand()</code> liefert den aktuellen Wert zurück. Eine Prüfung der Grenzen ist hier nicht nötig; verwende nur die vorgegebenen Werte.</li><li>Erzeuge im Hauptprogramm <code>buehne</code> mit Füllstand 80 und <code>eingang</code> mit Füllstand 50. Lasse nur <code>buehne</code> die Menge 15 versprühen. Gib beide Füllstände aus und prüfe: 65 und 50.</li></ol><details class="program-help"><summary>Tipp</summary><p>Die Klasse ist wie <code>Scheinwerfer</code> aufgebaut. Verwende für <code>spruehen</code> eine Subtraktion wie in <code>dunkler</code>. Übernimm jeweils die Namen aus der neuen Klassenkarte.</p></details><div class="java-task" data-java-task="oop-ko-nebel-v1">
-  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>// Erzeuge hier die zwei Objekte und teste ihre Methoden.
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>// c) Erzeuge hier die zwei Objekte und teste ihre Methoden.
 
 class Nebelmaschine {
     // Ergänze Attribut, Konstruktor und Methoden.
