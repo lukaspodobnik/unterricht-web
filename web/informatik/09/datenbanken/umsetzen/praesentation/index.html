@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unterrichtspräsentation zu Datenbanken umsetzen.">
+    <title>Datenbanken umsetzen · Präsentation · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=d59ffe2ec967"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=0d6d3d80216d" defer></script>
+  </head>
+  <body class="presentation-page" data-unit-id="db-umsetzen" data-work-role="teacher">
+    <a class="skip-link" href="#folien">Zu den Folien</a>
+    <header class="deck-header">
+      <a href="../">← Unterricht</a>
+      <span class="deck-storage-status" data-storage-note data-storage-errors-only role="status" hidden></span>
+      <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
+    </header>
+    <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>umsetzen</span></h1></section>
+
+
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Vom Modell zur Datenbank</h2></header>
+<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div><p class="deck-question">Wie wird daraus eine Tabelle, mit der wir arbeiten können?</p>
+</section>
+<section class="slide" id="datentypen" aria-labelledby="datentypen-titel"><header class="slide-heading"><h2 id="datentypen-titel">Datentypen festlegen</h2><p class="slide-task-reference"><a href="../#datentypen">Aufgabe 1</a></p></header>
+<table class="deck-comparison"><tbody><tr><th><code>Inventarnummer</code></th><td data-reveal="1"><code>TEXT</code></td></tr><tr><th><code>Titel</code></th><td data-reveal="2"><code>TEXT</code></td></tr><tr><th><code>SpielerMin</code></th><td data-reveal="3"><code>INTEGER</code></td></tr><tr><th><code>SpielerMax</code></th><td data-reveal="4"><code>INTEGER</code></td></tr><tr><th><code>Dauer</code></th><td data-reveal="5"><code>INTEGER</code></td></tr></tbody></table>
+</section>
+<section class="slide" id="tabelle-anlegen" aria-labelledby="tabelle-anlegen-titel"><header class="slide-heading"><h2 id="tabelle-anlegen-titel">Eine Tabelle anlegen</h2><p class="slide-task-reference"><a href="../#tabelle-anlegen">Aufgabe 2</a></p></header>
+<p class="deck-question">Lege Spiel mit passenden Datentypen und Primärschlüssel an.</p><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>CREATE TABLE Spiel (
+  Inventarnummer TEXT PRIMARY KEY NOT NULL,
+  Titel TEXT NOT NULL,
+  SpielerMin INTEGER NOT NULL,
+  SpielerMax INTEGER NOT NULL,
+  Dauer INTEGER NOT NULL
+);</code></pre>
+</section>
+<section class="slide" id="daten-einfuegen" aria-labelledby="daten-einfuegen-titel"><header class="slide-heading"><h2 id="daten-einfuegen-titel">Datensätze einfügen</h2><p class="slide-task-reference"><a href="../#daten-einfuegen">Aufgabe 3</a></p></header>
+<div class="table-scroll deck-table"><table><caption>Spiel</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>INSERT INTO &#34;Spiel&#34;
+  (&#34;Inventarnummer&#34;, &#34;Titel&#34;, &#34;SpielerMin&#34;, &#34;SpielerMax&#34;, &#34;Dauer&#34;)
+VALUES
+  (&#39;S01&#39;, &#39;Schach&#39;, 2, 2, 30),
+  (&#39;S02&#39;, &#39;Schach&#39;, 2, 2, 30),
+  (&#39;S03&#39;, &#39;Kniffel&#39;, 2, 8, 20);</code></pre>
+</section>
+<section class="slide" id="daten-aendern" aria-labelledby="daten-aendern-titel"><header class="slide-heading"><h2 id="daten-aendern-titel">Gespeicherte Daten ändern</h2><p class="slide-task-reference"><a href="../#daten-aendern">Aufgabe 4</a></p></header>
+<p class="deck-question">Für Kniffel sind künftig 25 Minuten vorgesehen.</p><div class="deck-query">
+  <div class="deck-source"><p class="table-name">Spiel</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Spiel" tabindex="0"><table><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>20</td></tr>
+</tbody>
+</table></div></div>
+  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>UPDATE Spiel
+SET Dauer = 25
+WHERE Inventarnummer = &#39;S03&#39;;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Spiel nach der Änderung" tabindex="0"><table><caption>Spiel nach der Änderung</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>25</td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+</section>
+<section class="slide" id="datenbank-pruefen" aria-labelledby="datenbank-pruefen-titel"><header class="slide-heading"><h2 id="datenbank-pruefen-titel">Die Datenbank prüfen</h2><p class="slide-task-reference"><a href="../#datenbank-pruefen">Aufgabe 5</a></p></header>
+<p class="deck-question">Welche Spiele eignen sich für vier Spieler und dauern höchstens 30 Minuten?</p><div class="deck-query">
+  <div class="deck-source"><p class="table-name">Spiel</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Spiel" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Kniffel</td><td>2</td><td>8</td><td>25</td></tr>
+</tbody>
+</table></div></div>
+  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel, Dauer
+FROM Spiel
+WHERE SpielerMin &lt;= 4
+  AND SpielerMax &gt;= 4
+  AND Dauer &lt;= 30;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Kniffel</td><td>25</td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+</section>
+<section class="slide" id="fehler-untersuchen" aria-labelledby="fehler-untersuchen-titel"><header class="slide-heading"><h2 id="fehler-untersuchen-titel">Fehler untersuchen</h2><p class="slide-task-reference"><a href="../#fehler-untersuchen">Aufgabe 6</a></p></header>
+<div class="failure-examples"><pre class="work-query deck-code"><code data-sql-code>INSERT INTO Spiel
+VALUES ('S01', 'Schach', 2, 2, 30);</code></pre><p data-reveal="1">Schlüsselwert S01 bereits vorhanden</p><pre class="work-query deck-code"><code data-sql-code>UPDATE Spiel SET Titel = NULL
+WHERE Inventarnummer = 'S02';</code></pre><p data-reveal="2">Titel ist erforderlich</p><pre class="work-query deck-code"><code data-sql-code>UPDATE Spiel SET Dauer = 'kurz'
+WHERE Inventarnummer = 'S03';</code></pre><p data-reveal="3">Dauer verlangt eine ganze Zahl</p></div>
+</section>
+<section class="slide" id="uebungen" aria-labelledby="uebungen-titel"><header class="slide-heading"><h2 id="uebungen-titel">Ein zweites Modell umsetzen</h2><p class="slide-task-reference"><a href="../#uebungen">Aufgabe 7</a></p></header>
+<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>CREATE TABLE Leihgeraet (
+  Geraetenummer TEXT PRIMARY KEY NOT NULL,
+  Bezeichnung TEXT NOT NULL,
+  Geraeteart TEXT NOT NULL,
+  Anschaffungsjahr INTEGER NOT NULL
+);</code></pre>
+</section>
+<section class="slide" id="geraete-eintragen" aria-labelledby="geraete-eintragen-titel"><header class="slide-heading"><h2 id="geraete-eintragen-titel">Geräte eintragen</h2><p class="slide-task-reference"><a href="../#uebungen">Aufgabe 7</a></p></header>
+<div class="table-scroll deck-table"><table><caption>Leihgeraet</caption><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Bezeichnung</th><th scope="col">Geraeteart</th><th scope="col">Anschaffungsjahr</th></tr></thead><tbody>
+<tr><td>G01</td><td>Kamera Nord</td><td>Kamera</td><td>2022</td></tr>
+<tr><td>G02</td><td>Kamera Sued</td><td>Kamera</td><td>2024</td></tr>
+<tr><td>G03</td><td>Mikrofon Aula</td><td>Mikrofon</td><td>2023</td></tr>
+</tbody>
+</table></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>INSERT INTO &#34;Leihgeraet&#34;
+  (&#34;Geraetenummer&#34;, &#34;Bezeichnung&#34;, &#34;Geraeteart&#34;, &#34;Anschaffungsjahr&#34;)
+VALUES
+  (&#39;G01&#39;, &#39;Kamera Nord&#39;, &#39;Kamera&#39;, 2022),
+  (&#39;G02&#39;, &#39;Kamera Sued&#39;, &#39;Kamera&#39;, 2024),
+  (&#39;G03&#39;, &#39;Mikrofon Aula&#39;, &#39;Mikrofon&#39;, 2023);</code></pre>
+</section>
+<section class="slide" id="weiterarbeiten" aria-labelledby="weiterarbeiten-titel"><header class="slide-heading"><h2 id="weiterarbeiten-titel">Gezielt ändern und abfragen</h2><p class="slide-task-reference"><a href="../#weiterarbeiten">Aufgabe 8</a></p></header>
+<p class="deck-question">G01 stammt aus dem Jahr 2023. Gesucht sind alle Kameras ab 2023.</p><div class="deck-pair"><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>UPDATE Leihgeraet
+SET Anschaffungsjahr = 2023
+WHERE Geraetenummer = 'G01';</code></pre><pre class="work-query deck-code" data-reveal="2"><code data-sql-code>SELECT Geraetenummer, Bezeichnung
+FROM Leihgeraet
+WHERE Geraeteart = 'Kamera'
+  AND Anschaffungsjahr >= 2023;</code></pre></div><div data-reveal="3"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Bezeichnung</th></tr></thead><tbody>
+<tr><td>G01</td><td>Kamera Nord</td></tr>
+<tr><td>G02</td><td>Kamera Sued</td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section class="slide" id="partnerpruefung" aria-labelledby="partnerpruefung-titel"><header class="slide-heading"><h2 id="partnerpruefung-titel">Die Umsetzung vergleichen</h2><p class="slide-task-reference"><a href="../#weiterarbeiten">Aufgabe 8</a></p></header>
+<p class="deck-practice">Prüft zu zweit eure Tabellen, Primärschlüssel und Datensätze. Vergleicht anschließend die Ergebnisse eurer Abfragen.</p>
+</section></main>
+    <nav class="deck-controls" aria-label="Foliennavigation" hidden>
+      <button type="button" class="quiet-button" data-slide-previous aria-label="Zurück">←</button>
+      <span data-slide-count role="status" aria-live="polite"></span>
+      <button type="button" class="quiet-button" data-slide-next aria-label="Weiter">→</button>
+    </nav>
+    <noscript><p>Ohne JavaScript werden alle Folien untereinander angezeigt. Die interaktiven Beispiele benötigen JavaScript.</p></noscript>
+  </body>
+</html>

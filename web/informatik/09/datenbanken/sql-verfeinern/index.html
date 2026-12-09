@@ -8,14 +8,15 @@
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=58ed5b9c9a3a">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=30b805bb7a23">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
-    <script src="../../../../js/work-state.js?v=33de839a0939" defer></script>
+    <script src="../../../../js/work-state.js?v=48cc664b08bb" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/answer-check.js?v=a219edc4525d" defer></script>
     <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
-    <script src="../../../../js/sql-workbench.js?v=0e0bc322deb8" defer></script>
+    <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../js/sql-workbench.js?v=4a69c43aebfe" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
   </head>
   <body class="preview-page lesson-page">
@@ -143,7 +144,7 @@ WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Z
 FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-name-titel"><span>Erste Ergebnisspalte</span><input id="db-v-name-titel" data-answer="db-v-name-titel" data-expected="Buchtitel" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-name-seiten"><span>Zweite Ergebnisspalte</span><input id="db-v-name-seiten" data-answer="db-v-name-seiten" data-expected="Umfang" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-as-quelle">Welche Spaltennamen müsstest du verwenden, wenn du anschließend erneut die Tabelle Buch abfragst?</label><textarea id="db-v-as-quelle" data-answer="db-v-as-quelle" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Die Ergebnisspalten heißen <code>Buchtitel</code> und <code>Umfang</code>. In der Ausgangstabelle heißen die Spalten weiterhin <code>Titel</code> und <code>Seiten</code>.</p></details>
 </section>
 
-<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../js/sql-worker.js?v=81a6d8d4a292">
+<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../js/sql-worker.js?v=68742ca3ab6d">
   <p class="task-label">Üben</p>
   <h2 id="sql-uebungen-titel">SQL-Abfragen schreiben</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
@@ -156,7 +157,7 @@ FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value
     <h3 id="db-verfeinern-alle-titel">Der gesamte Bücherbestand</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt. Verwende SELECT *.</p>
 <p class="sql-note">Der Stern in SELECT * wählt alle Spalten aus.</p>
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -181,7 +182,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-verfeinern-anfang-titel">Titel mit „Nacht“ am Anfang</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel mit „Nacht“ beginnt. Verwende LIKE.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -207,7 +208,7 @@ WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre></details>
     <h3 id="db-verfeinern-enthalten-titel">Bücher über das Meer</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält. Verwende LIKE.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -233,7 +234,7 @@ WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre></details>
     <h3 id="db-verfeinern-zeichen-titel">Das zweite Zeichen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren zweites Zeichen ein „a“ ist. Danach dürfen beliebig viele weitere Zeichen folgen. Verwende LIKE.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -259,7 +260,7 @@ WHERE Titel LIKE &#39;_a%&#39;;</code></pre></details>
     <h3 id="db-verfeinern-vier-titel">Vier Zeichen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel aus genau vier Zeichen besteht. Verwende LIKE.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -285,7 +286,7 @@ WHERE Titel LIKE &#39;____&#39;;</code></pre></details>
     <h3 id="db-verfeinern-kategorien-titel">Kategorien im Bestand</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle vorkommenden Kategorien ermittelt. Jede Kategorie soll nur einmal erscheinen.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -310,7 +311,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-verfeinern-kombinationen-titel">Wochentage und Jahrgangsstufen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Kombinationen aus Wochentag und Mindestjahrgang der AGs ermittelt. Jede Kombination soll nur einmal erscheinen.</p>
 
-    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
 <tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
 <tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
@@ -335,7 +336,7 @@ FROM AG;</code></pre></details>
     <h3 id="db-verfeinern-titel-sortieren-titel">Alphabetische Bücherliste</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel aller Bücher ermittelt und alphabetisch aufsteigend sortiert.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -361,7 +362,7 @@ ORDER BY Titel ASC;</code></pre></details>
     <h3 id="db-verfeinern-umfang-titel">Die umfangreichsten Bücher zuerst</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Sortiere absteigend nach Seitenzahl, bei gleicher Seitenzahl alphabetisch aufsteigend nach Titel.</p>
 <p class="sql-note">Mehrere Sortierkriterien stehen hinter ORDER BY, durch Kommas getrennt. Das zweite entscheidet bei Gleichstand im ersten.</p>
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -387,7 +388,7 @@ ORDER BY Seiten DESC, Titel ASC;</code></pre></details>
     <h3 id="db-verfeinern-fehlende-frist-titel">Frist noch offen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Zeitschriften ohne eingetragene Ausleihfrist ermittelt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -413,7 +414,7 @@ WHERE Ausleihfrist IS NULL;</code></pre></details>
     <h3 id="db-verfeinern-bekannte-frist-titel">Frist eingetragen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt. Auch 0 ist eine eingetragene Frist.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -439,7 +440,7 @@ WHERE Ausleihfrist IS NOT NULL;</code></pre></details>
     <h3 id="db-verfeinern-namen-titel">Passende Spaltennamen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Die Ergebnisspalten sollen Buchtitel und Umfang heißen.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -464,7 +465,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-verfeinern-praesenz-titel">Nur in der Bibliothek lesen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit der Ausleihfrist 0 ermittelt. Verwende SELECT *.</p>
 <p class="sql-note">Eine Ausleihfrist von 0 Tagen bedeutet: Diese Zeitschrift wird nicht ausgeliehen. NULL bedeutet dagegen, dass noch keine Frist eingetragen wurde.</p>
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -490,7 +491,7 @@ WHERE Ausleihfrist = 0;</code></pre></details>
     <h3 id="db-verfeinern-kategorien-sortieren-titel">Kategorien längerer Bücher</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Kategorien von Büchern mit mindestens 120 Seiten ermittelt. Jede Kategorie soll nur einmal erscheinen; sortiere alphabetisch aufsteigend.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -517,7 +518,7 @@ ORDER BY Kategorie ASC;</code></pre></details>
     <h3 id="db-verfeinern-suche-sortieren-titel">Eine kombinierte Suche</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl der Bücher ermittelt, deren Titel „Nacht“ oder „Meer“ enthält und die höchstens 160 Seiten haben. Sortiere alphabetisch aufsteigend nach Titel.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -545,7 +546,7 @@ ORDER BY Titel ASC;</code></pre></details>
     <h3 id="db-verfeinern-raeume-titel">Geeignete Projekträume</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Raumnummer und Sitzplätze der Räume mit Beamer und mindestens 24 Sitzplätzen ermittelt. Die Ergebnisspalten sollen Raum und Plaetze heißen. Sortiere absteigend nach Platzzahl, bei Gleichstand aufsteigend nach Raumnummer.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -572,7 +573,7 @@ ORDER BY Sitzplaetze DESC, RaumNr ASC;</code></pre></details>
     <h3 id="db-verfeinern-ag-titel">Freie Plätze am Dienstag oder Donnerstag</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Name, Wochentag und FreiePlaetze der AGs am Dienstag oder Donnerstag mit mindestens einem freien Platz ermittelt. Sortiere absteigend nach freien Plätzen, bei Gleichstand alphabetisch aufsteigend nach Name.</p>
 
-    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
 <tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
 <tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
@@ -600,7 +601,7 @@ ORDER BY FreiePlaetze DESC, Name ASC;</code></pre></details>
     <h3 id="db-verfeinern-null-oder-null-titel">Keine bekannte positive Frist</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist der Zeitschriften ermittelt, deren Frist fehlt oder 0 beträgt. Sortiere alphabetisch aufsteigend nach Titel.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -629,7 +630,7 @@ ORDER BY Titel ASC;</code></pre></details>
 <noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">
-          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a class="presentation-link" href="praesentation/">Präsentation</a>
           <a href="#inhalt">Zum Anfang</a>
         </footer>
       </main>

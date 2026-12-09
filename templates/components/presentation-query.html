@@ -1,0 +1,6 @@
+{{ define "components/presentation-query" -}}
+<div class="deck-query">
+  <div class="deck-source"><p class="table-name">{{ .Example.Name }}</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle {{ .Example.Name }}" tabindex="0"><table>{{ template "components/table-content" .Example.Source }}</table></div></div>
+  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>{{ .Example.SQL }}</code></pre><div class="deck-result" data-reveal="{{ .Step }}"><div class="table-scroll deck-table" role="region" aria-label="{{ if (index . "ResultLabel") }}{{ (index . "ResultLabel") }}{{ else }}Ergebnistabelle{{ end }}" tabindex="0"><table>{{ if (index . "ResultLabel") }}<caption>{{ (index . "ResultLabel") }}</caption>{{ end }}{{ template "components/table-content" .Example.Result }}</table></div>{{ if not .Example.Result.Rows }}<p>Keine Datensätze.</p>{{ end }}</div></div>
+</div>
+{{- end }}

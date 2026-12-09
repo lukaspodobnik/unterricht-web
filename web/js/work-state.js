@@ -44,6 +44,21 @@
     set(name, value) { state.answers[name] = value; save(); },
     // Gemeinsames Datenformat auch für einen späteren Import/Export der Arbeit.
     export: () => JSON.stringify(state, null, 2),
+    import(text) {
+      if (text.length > 3000000) throw new Error("Der Arbeitsstand ist zu groß.");
+      const saved = JSON.parse(text);
+      if (saved?.version !== 2 || saved.unit !== unit || saved.role !== role ||
+          !saved.answers || typeof saved.answers !== "object" || Array.isArray(saved.answers) ||
+          Object.values(saved.answers).some(value => typeof value !== "string" && typeof value !== "boolean")) {
+        throw new Error("Dieser Arbeitsstand gehört nicht zu dieser Einheit oder verwendet ein anderes Format.");
+      }
+      const next = { version: 2, unit, role, answers: Object.fromEntries(Object.entries(saved.answers)) };
+      // Erst ersetzen, wenn der neue Stand tatsächlich gespeichert wurde.
+      localStorage.setItem(key, JSON.stringify(next));
+      state = next;
+      available = true;
+      report();
+    },
     bindFields(root = document) {
       for (const field of root.querySelectorAll("[data-answer]")) {
         if (boundFields.has(field)) continue;

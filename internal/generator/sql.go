@@ -17,17 +17,18 @@ import (
 // Aufgaben und Musterlösungen kommen aus den Autorenquellen. Die Lösung wird
 // aufklappbar angezeigt; für die Prüfung werden ihre Ergebnisse bereitgestellt.
 type sqlTask struct {
-	ID       string    `yaml:"id"`
-	Title    string    `yaml:"title"`
-	Table    string    `yaml:"table"`
-	Prompt   string    `yaml:"prompt"`
-	Note     string    `yaml:"note"`
-	Solution string    `yaml:"solution"`
-	Requires []string  `yaml:"requires"`
-	Ordered  bool      `yaml:"ordered"`
-	Number   int       `yaml:"-"`
-	Source   dataTable `yaml:"-"`
-	Preview  dataTable `yaml:"-"`
+	ID          string    `yaml:"id"`
+	Title       string    `yaml:"title"`
+	Table       string    `yaml:"table"`
+	Prompt      string    `yaml:"prompt"`
+	Note        string    `yaml:"note"`
+	Solution    string    `yaml:"solution"`
+	Requires    []string  `yaml:"requires"`
+	Ordered     bool      `yaml:"ordered"`
+	Number      int       `yaml:"number"`
+	PreviewRows int       `yaml:"preview_rows"`
+	Source      dataTable `yaml:"-"`
+	Preview     dataTable `yaml:"-"`
 }
 type sqlGroup struct {
 	Title string    `yaml:"title"`
@@ -35,6 +36,7 @@ type sqlGroup struct {
 }
 type sqlExercises struct {
 	StartNumber int        `yaml:"start_number"`
+	Guided      []sqlTask  `yaml:"guided"`
 	Groups      []sqlGroup `yaml:"groups"`
 	DatabaseURL string     `yaml:"-"`
 	ChecksURL   string     `yaml:"-"`
@@ -50,14 +52,36 @@ func (task sqlTask) PrintPrompt() string {
 	return strings.TrimPrefix(task.Prompt, "Gib eine SQL-Abfrage an, die ")
 }
 
+// Unterricht und Präsentation verwenden dieselbe Musterlösung. Die Folie
+// kann ihre Zeilen mit der vorhandenen Schrittsteuerung nacheinander zeigen.
+type sqlSolutionStep struct {
+	Step int
+	Text string
+}
+
+func (task sqlTask) SolutionSteps() []sqlSolutionStep {
+	var steps []sqlSolutionStep
+	for i, line := range strings.Split(strings.TrimSpace(task.Solution), "\n") {
+		steps = append(steps, sqlSolutionStep{i + 1, line})
+	}
+	return steps
+}
+
+func (exercises *sqlExercises) allTasks() []sqlTask {
+	if exercises == nil {
+		return nil
+	}
+	tasks := append([]sqlTask(nil), exercises.Guided...)
+	for _, group := range exercises.Groups {
+		tasks = append(tasks, group.Tasks...)
+	}
+	return tasks
+}
+
 func (exercises *sqlExercises) Task(id string) (sqlTask, error) {
-	if exercises != nil {
-		for _, group := range exercises.Groups {
-			for _, task := range group.Tasks {
-				if task.ID == id {
-					return task, nil
-				}
-			}
+	for _, task := range exercises.allTasks() {
+		if task.ID == id {
+			return task, nil
 		}
 	}
 	return sqlTask{}, fmt.Errorf("unbekannte SQL-Aufgabe %q", id)
@@ -121,6 +145,10 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 	if number < 1 || len(exercises.Groups) == 0 {
 		return nil, fmt.Errorf("%s: SQL-Aufgaben oder start_number fehlen", filename)
 	}
+	var tasks []*sqlTask
+	for i := range exercises.Guided {
+		tasks = append(tasks, &exercises.Guided[i])
+	}
 	for gi := range exercises.Groups {
 		group := &exercises.Groups[gi]
 		if group.Title == "" || len(group.Tasks) == 0 {
@@ -128,25 +156,32 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 		}
 		for ti := range group.Tasks {
 			task := &group.Tasks[ti]
-			source, exists := doc.Data[task.Table]
-			if !idPattern.MatchString(task.ID) || seen[task.ID] || task.Title == "" || task.Prompt == "" || !exists {
-				return nil, fmt.Errorf("%s: ungültige oder doppelte SQL-Aufgabe %q", filename, task.ID)
-			}
-			if !strings.HasPrefix(strings.ToUpper(strings.TrimSpace(task.Solution)), "SELECT ") {
-				return nil, fmt.Errorf("%s: Musterlösung für %s muss eine SELECT-Abfrage sein", filename, task.ID)
-			}
-			for _, requirement := range task.Requires {
-				if !slices.Contains([]string{"NOT", "AND", "OR", "*", "(", "LIKE", "DISTINCT", "ORDER", "BY", "AS", "IS", "NULL", "COUNT", "SUM", "AVG", "MIN", "MAX"}, requirement) {
-					return nil, fmt.Errorf("%s: unbekannte SQL-Anforderung %q", filename, requirement)
-				}
-			}
-			seen[task.ID] = true
 			task.Number = number
-			task.Source = source
-			task.Preview = source
-			task.Preview.Rows = source.Rows[:min(3, len(source.Rows))]
 			number++
+			tasks = append(tasks, task)
 		}
+	}
+	for _, task := range tasks {
+		source, exists := doc.Data[task.Table]
+		if !idPattern.MatchString(task.ID) || seen[task.ID] || task.Title == "" || task.Prompt == "" || !exists || task.Number < 1 || task.PreviewRows < 0 {
+			return nil, fmt.Errorf("%s: ungültige oder doppelte SQL-Aufgabe %q", filename, task.ID)
+		}
+		if !strings.HasPrefix(strings.ToUpper(strings.TrimSpace(task.Solution)), "SELECT ") {
+			return nil, fmt.Errorf("%s: Musterlösung für %s muss eine SELECT-Abfrage sein", filename, task.ID)
+		}
+		for _, requirement := range task.Requires {
+			if !slices.Contains([]string{"NOT", "AND", "OR", "*", "(", "LIKE", "DISTINCT", "ORDER", "BY", "AS", "IS", "NULL", "COUNT", "SUM", "AVG", "MIN", "MAX"}, requirement) {
+				return nil, fmt.Errorf("%s: unbekannte SQL-Anforderung %q", filename, requirement)
+			}
+		}
+		seen[task.ID] = true
+		task.Source = source
+		task.Preview = source
+		rows := task.PreviewRows
+		if rows == 0 {
+			rows = 3
+		}
+		task.Preview.Rows = source.Rows[:min(rows, len(source.Rows))]
 	}
 	temporary, err := os.MkdirTemp("", "unterricht-sql-*")
 	if err != nil {
@@ -167,18 +202,16 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 		return nil, err
 	}
 	checks := make(map[string]sqlResult)
-	for _, group := range exercises.Groups {
-		for _, task := range group.Tasks {
-			result, err := expectedSQLResult(db, task.Solution)
-			if err != nil {
-				return nil, fmt.Errorf("%s, Aufgabe %s: %w", filename, task.ID, err)
-			}
-			if len(result.Values) == 0 {
-				return nil, fmt.Errorf("%s: Musterlösung für %s liefert keine Datensätze", filename, task.ID)
-			}
-			result.Ordered = task.Ordered
-			checks[task.ID] = result
+	for _, task := range exercises.allTasks() {
+		result, err := expectedSQLResult(db, task.Solution)
+		if err != nil {
+			return nil, fmt.Errorf("%s, Aufgabe %s: %w", filename, task.ID, err)
 		}
+		if len(result.Values) == 0 {
+			return nil, fmt.Errorf("%s: Musterlösung für %s liefert keine Datensätze", filename, task.ID)
+		}
+		result.Ordered = task.Ordered
+		checks[task.ID] = result
 	}
 	if err := db.Close(); err != nil {
 		return nil, err

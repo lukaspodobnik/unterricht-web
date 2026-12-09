@@ -44,17 +44,18 @@ func TestSQLDatabaseAndTeachingCounterexamples(t *testing.T) {
 		t.Fatal(err)
 	}
 	queries := make(map[string]string)
-	for _, group := range exercises.Groups {
-		for _, task := range group.Tasks {
-			queries[task.ID] = strings.Join(strings.Fields(task.Solution), " ")
-		}
+	for _, task := range exercises.allTasks() {
+		queries[task.ID] = strings.Join(strings.Fields(task.Solution), " ")
 	}
-	if len(checks) != 12 || len(queries) != 12 {
-		t.Fatal("zwölf geprüfte Aufgaben erwartet")
+	if len(checks) != 13 || len(queries) != 13 || len(exercises.Guided) != 1 {
+		t.Fatal("eine Erarbeitungsaufgabe und zwölf geprüfte Übungen erwartet")
 	}
 	// Jeder typische Fehler muss auf den Beispieldaten einen Unterschied
 	// bewirken. Ein reiner Vergleich mit der Musterabfrage würde das nicht prüfen.
 	for _, tc := range []struct{ id, before, after string }{
+		{"db-sql-erarbeitung-not", "NOT ", ""},
+		{"db-sql-erarbeitung-not", " AND ", " OR "},
+		{"db-sql-erarbeitung-not", "Verfügbar = 'ja' AND ", ""},
 		{"db-sql-raum-beamer", ">= 28", "> 28"},
 		{"db-sql-raum-beamer", " AND ", " OR "},
 		{"db-sql-ag-tage", " OR ", " AND "},
@@ -92,6 +93,8 @@ func TestInvalidSQLSourcesLeaveOutputIntact(t *testing.T) {
 	for _, tc := range []struct{ name, file, before, after, want string }{
 		{"unbekannte Spalte", "data/datenbanken-sql.yaml", "SELECT Titel\n          FROM Buch;", "SELECT Fehlt\n          FROM Buch;", "Fehlt"},
 		{"doppelte ID", "data/datenbanken-sql.yaml", "id: db-sql-alle-zeitschriften", "id: db-sql-buchtitel", "doppelte SQL-Aufgabe"},
+		{"doppelte ID zwischen Erarbeitung und Übung", "data/datenbanken-sql.yaml", "id: db-sql-buchtitel", "id: db-sql-erarbeitung-not", "doppelte SQL-Aufgabe"},
+		{"fehlende Aufgabennummer", "data/datenbanken-sql.yaml", "number: 2", "number: 0", "ungültige"},
 		{"falsche Zahl", "data/bibliothek.json", `"BuchID": "101"`, `"BuchID": "keine Zahl"`, "ganze Zahl erwartet"},
 		{"falscher Datentyp", "data/bibliothek.json", `"BuchID": "INTEGER"`, `"BuchID": "INTEGR"`, "ungültiger SQL-Typ"},
 	} {

@@ -22,6 +22,7 @@
 
 # Didaktische Leitlinien
 
+- Freigaben und ausstehende Durchsichten für Datenbanken 9 in [docs/planung/datenbanken-09-pruefstand.md](docs/planung/datenbanken-09-pruefstand.md) fortführen. Nur ausdrückliche Nutzerbestätigungen als Freigabe eintragen; nach Änderungen den betroffenen Teil wieder als offen kennzeichnen. Technische Tests ersetzen die Durchsicht nicht.
 - Die bestätigte Gesamtplanung für Datenbanken in Informatik 9 steht in [docs/planung/datenbanken-09-ntg.md](docs/planung/datenbanken-09-ntg.md). PULT bildet die beschlossene Ausgangslage für fünf Einheiten. `SELECT *` gehört in die zweite Einheit, nicht in die Grundlagen. Die Umsetzung bleibt browserbasiert; LibreOffice Base wird nicht eingesetzt. Pro Einheit eine Theorie-Vorderseite und eine Aufgabenrückseite als Sicherung vorsehen.
 - Der vereinbarte Vorbereitungsablauf steht in [docs/unterricht-vorbereiten.md](docs/unterricht-vorbereiten.md). Ihn als Ausgangspunkt verwenden und die konkreten Planungsentscheidungen pro Einheit getrennt dokumentieren. Unbestätigte Vorschläge als Entwurf kennzeichnen.
 - Für die Vorbereitung ungefähr drei Lernziele pro 45 Minuten als Richtlinie verwenden; Website-Einheiten können mehrere Schulstunden umfassen und sind nicht auf drei Lernziele beschränkt. Nicht für jede Aufgabe ein eigenes Lernziel verlangen. Vorhandene PULT-Stundentitel und Lernziele dienen als anpassbare Grundlage.

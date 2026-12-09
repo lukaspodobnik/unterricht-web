@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=58ed5b9c9a3a">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=30b805bb7a23">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
-    <script src="../../../../js/work-state.js?v=33de839a0939" defer></script>
+    <script src="../../../../js/work-state.js?v=48cc664b08bb" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/answer-check.js?v=a219edc4525d" defer></script>
     <script src="../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
-    <script src="../../../../js/sql-workbench.js?v=0e0bc322deb8" defer></script>
+    <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../js/sql-workbench.js?v=4a69c43aebfe" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -116,7 +117,7 @@ FROM Raum
 WHERE Sitzplaetze IS NULL;</code></pre></details>
 </section>
 
-<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-url="../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-worker-url="../../../../js/sql-worker.js?v=81a6d8d4a292">
+<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-url="../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-worker-url="../../../../js/sql-worker.js?v=68742ca3ab6d">
   <p class="task-label">Üben</p>
   <h2 id="sql-uebungen-titel">SQL-Abfragen schreiben</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
@@ -129,7 +130,7 @@ WHERE Sitzplaetze IS NULL;</code></pre></details>
     <h3 id="db-auswerten-anzahl-titel">Bücher zählen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -154,7 +155,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-auswerten-summe-titel">Eingetragene Sitzplätze</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe aller eingetragenen Sitzplätze ermittelt. Nenne die Ergebnisspalte Gesamt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -179,7 +180,7 @@ FROM Raum;</code></pre></details>
     <h3 id="db-auswerten-durchschnitt-titel">Durchschnittlicher Buchumfang</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche Seitenzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -204,7 +205,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-auswerten-minimum-titel">Das kürzeste Buch</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die kleinste Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Minimum.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -229,7 +230,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-auswerten-maximum-titel">Das längste Buch</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die größte Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Maximum.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -254,7 +255,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-auswerten-beamer-titel">Räume mit Beamer</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -280,7 +281,7 @@ WHERE Beamer = &#39;ja&#39;;</code></pre></details>
     <h3 id="db-auswerten-dienstag-titel">AG-Plätze am Dienstag</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs am Dienstag ermittelt. Nenne die Ergebnisspalte FreiePlaetze.</p>
 
-    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
 <tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
 <tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
@@ -306,7 +307,7 @@ WHERE Wochentag = &#39;Dienstag&#39;;</code></pre></details>
     <h3 id="db-auswerten-durchschnitt-beamer-titel">Durchschnittliche Raumgröße</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche eingetragene Platzzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -332,7 +333,7 @@ WHERE Beamer = &#39;ja&#39;;</code></pre></details>
     <h3 id="db-auswerten-abenteuer-fantasy-titel">Abenteuer und Fantasy</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Bücher aus den Kategorien Abenteuer oder Fantasy mit mindestens 120 Seiten ermittelt. Die Seitenbedingung gilt für beide Kategorien. Nenne die Ergebnisspalte Anzahl.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -359,7 +360,7 @@ WHERE (Kategorie = &#39;Abenteuer&#39; OR Kategorie = &#39;Fantasy&#39;)
     <h3 id="db-auswerten-spanne-titel">Umfang der Sachbücher</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die kleinste und die größte Seitenzahl der Sachbücher ermittelt. Nenne die Ergebnisspalten Minimum und Maximum.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -385,7 +386,7 @@ WHERE Kategorie = &#39;Sachbuch&#39;;</code></pre></details>
     <h3 id="db-auswerten-vollstaendigkeit-titel">Räume und bekannte Platzzahlen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl aller Räume und die Anzahl der Räume mit eingetragener Platzzahl ermittelt. Nenne die Ergebnisspalten Raeume und MitAngabe.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -410,7 +411,7 @@ FROM Raum;</code></pre></details>
     <h3 id="db-auswerten-fehlende-frist-titel">Wie viele Fristen fehlen?</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Zeitschriften ohne eingetragene Ausleihfrist ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -436,7 +437,7 @@ WHERE Ausleihfrist IS NULL;</code></pre></details>
     <h3 id="db-auswerten-frist-durchschnitt-titel">Mittlere eingetragene Frist</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die den Durchschnitt der eingetragenen Ausleihfristen ermittelt. Eingetragene Nullen sollen mitgezählt werden, fehlende Angaben nicht. Nenne die Ergebnisspalte Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -461,7 +462,7 @@ FROM Zeitschrift;</code></pre></details>
     <h3 id="db-auswerten-frist-positiv-titel">Mittlere positive Frist</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche Ausleihfrist der Zeitschriften mit einer Frist größer als 0 ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Zeitschrift · 3 von 8 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
@@ -487,7 +488,7 @@ WHERE Ausleihfrist &gt; 0;</code></pre></details>
     <h3 id="db-auswerten-suche-titel">Bücher mit „Meer“ im Titel</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl und die durchschnittliche Seitenzahl der Bücher mit „Meer“ im Titel ermittelt. Nenne die Ergebnisspalten Anzahl und Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -513,7 +514,7 @@ WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre></details>
     <h3 id="db-auswerten-ag-mitte-titel">AG-Plätze an drei Tagen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs ermittelt, die weder am Montag noch am Freitag stattfinden. Verwende NOT und OR. Nenne die Ergebnisspalte Gesamt.</p>
 
-    <details class="sql-source" open><summary>Tabelle AG · 3 von 18 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
 <tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
 <tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
@@ -539,7 +540,7 @@ WHERE NOT (Wochentag = &#39;Montag&#39; OR Wochentag = &#39;Freitag&#39;);</code
     <h3 id="db-auswerten-kategorien-titel">Unterschiedliche Kategorien zählen</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl unterschiedlicher Buchkategorien ermittelt. Nenne die Ergebnisspalte Kategorien.</p>
 <p class="sql-note">Mit COUNT(DISTINCT Spalte) kannst du unterschiedliche vorhandene Werte zählen.</p>
-    <details class="sql-source" open><summary>Tabelle Buch · 3 von 16 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
@@ -564,7 +565,7 @@ FROM Buch;</code></pre></details>
     <h3 id="db-auswerten-planung-titel">Eine Übersicht für die Raumplanung</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die für Räume mit Beamer vier Werte ermittelt: die Anzahl der Räume, die Anzahl bekannter Platzzahlen, die Summe und den Durchschnitt der bekannten Platzzahlen. Nenne die Ergebnisspalten Raeume, MitAngabe, Gesamt und Durchschnitt.</p>
 
-    <details class="sql-source" open><summary>Tabelle Raum · 3 von 12 Datensätzen</summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
@@ -593,7 +594,7 @@ WHERE Beamer = &#39;ja&#39;;</code></pre></details>
 <noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">
-          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="../../#datenbanken">Zur Übersicht Informatik 9</a><a class="presentation-link" href="praesentation/">Präsentation</a>
           <a href="#inhalt">Zum Anfang</a>
         </footer>
       </main>

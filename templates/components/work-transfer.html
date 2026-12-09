@@ -1,0 +1,7 @@
+{{ define "components/work-transfer" -}}
+<details class="work-transfer" data-work-transfer>
+  <summary>Arbeitsstand mitnehmen</summary>
+  <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>
+  <p data-work-transfer-status role="status"></p>
+</details>
+{{- end }}

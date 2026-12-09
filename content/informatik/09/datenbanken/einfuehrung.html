@@ -23,11 +23,12 @@ scripts:
   - js/order-task.js
   - js/library-catalog.js
   - js/sql-highlight.js
+  - js/sql-result.js
   - js/sql-workbench.js
 navigation:
   - {id: einstieg, label: Einstieg}
   - {id: zeilen, label: Aufgabe 1}
-  - {id: reihenfolge, label: Aufgabe 2}
+  - {id: abfrage-schreiben, label: Aufgabe 2}
   - {id: festhalten, label: Aufgabe 3}
   - {id: filterablauf, label: Aufgabe 4}
   - {id: sql-uebungen, label: SQL-Übungen}
@@ -47,28 +48,23 @@ navigation:
   <p>Bestimme die Ergebnistabelle. Wähle links die passenden Zeilen und im Tabellenkopf die benötigten Spalten aus.</p>
   <div class="result-task" data-result-task data-task-id="db-abenteuer-auswahl" data-columns="Titel,Autor" data-rows="101,103">
     <pre class="work-query"><code><span>SELECT Titel, Autor</span><span>FROM Buch</span><span>WHERE Kategorie = 'Abenteuer';</span></code></pre>
-    <p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p>
+    <p class="sql-table-heading">Tabelle <strong><code>Buch</code></strong><span>Ausschnitt</span></p>
     <div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) }}</table></div>
     <div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div>
     <button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p>
   </div>
 </section>
 
-<section id="reihenfolge" class="lesson-section" aria-labelledby="reihenfolge-titel">
-  <p class="task-label">Erarbeitung · Aufgabe 2</p>
-  <h2 id="reihenfolge-titel">Die logische Abarbeitung</h2>
-  <p>Ordne die drei Blöcke in der logischen Abarbeitungsreihenfolge an. Du kannst sie ziehen oder einen Block und anschließend seine Zielposition anklicken.</p>
-  <div class="order-task" data-order-task data-task-id="db-sql-reihenfolge" data-correct-order="FROM,WHERE,SELECT">
-    <p id="reihenfolge-tastatur" class="sr-only">Mit den Pfeiltasten verschiebst du den gewählten Block. Escape hebt die Auswahl auf.</p>
-    <ol class="order-list" data-order-list aria-label="Deine Reihenfolge">
-      <li><button type="button" class="order-block" data-order-item="SELECT" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>SELECT</code></button></li>
-      <li><button type="button" class="order-block" data-order-item="FROM" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>FROM</code></button></li>
-      <li><button type="button" class="order-block" data-order-item="WHERE" aria-describedby="reihenfolge-tastatur" disabled><span class="order-grip" aria-hidden="true">⠿</span><code>WHERE</code></button></li>
-    </ol>
-    <span class="sr-only" data-order-status role="status"></span>
-    <button type="button" data-order-check disabled>Prüfen</button>
-    <p class="work-feedback" data-order-feedback role="status"></p>
+<section id="abfrage-schreiben" class="lesson-section sql-workbench sql-guided" aria-labelledby="abfrage-schreiben-titel" data-sql-workbench data-database-url="{{ .SQL.DatabaseURL }}" data-checks-url="{{ .SQL.ChecksURL }}" data-worker-url="{{ .SQL.WorkerURL }}">
+{{ with .SQL.Task "db-sql-erarbeitung-not" }}
+  <p class="task-label">Erarbeitung · Aufgabe {{ .Number }}</p>
+  <h2 id="abfrage-schreiben-titel">{{ .Title }}</h2>
+  <div class="sql-task" id="{{ .ID }}" data-sql-task data-task-id="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}">
+    <p class="sql-prompt">{{ .Prompt }}</p>
+    {{ template "components/sql-task-editor" (dict "Task" . "Solution" false) }}
   </div>
+{{ end }}
+{{ template "components/database-filter-example" (dict "Data" .Data "Presentation" false) }}
 </section>
 
 <section id="festhalten" class="lesson-section" data-task-id="db-sql-bedeutung" aria-labelledby="festhalten-titel">

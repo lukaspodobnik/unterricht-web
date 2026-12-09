@@ -55,6 +55,8 @@ func loadTemplates(root string) (*template.Template, error) {
 		"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) },
 		"asset":         assetVersions(filepath.Join(root, "web")),
 		"dict":          templateDict,
+		"table":         tableExcerpt,
+		"sqlExample":    makeSQLExample,
 		"list":          templateList,
 	}).Option("missingkey=error").ParseFiles(files...)
 }
@@ -174,9 +176,9 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 }
 
 func renderDocument(tmpl *template.Template, doc document, contents courseContents, site site) ([]byte, error) {
-	// Sicherungen wählen Aufgaben aus der zugehörigen Einheit. Musterlösungen
+	// Sicherungen und Präsentationen wählen Aufgaben aus der zugehörigen Einheit. Musterlösungen
 	// und Prüfdaten werden nicht als zweite Quelle gepflegt.
-	if doc.Metadata.Type == "summary" {
+	if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" {
 		doc.SQL = site.ByID[doc.Metadata.Lesson].SQL
 	}
 	rootURL, err := relativeDirectoryURL(doc.OutputDir, ".")
@@ -247,6 +249,7 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 			"sqlExample":  makeSQLExample,
 			"sqlSequence": makeSQLSequence,
 			"insertSQL":   insertSQL,
+			"createSQL":   createSQL,
 			"pageURL": func(id string) (string, error) {
 				target, ok := byID[id]
 				if !ok {

@@ -12,6 +12,7 @@
 .sql-source { margin: 1.5rem 0 1.4rem; }
 .sql-source summary { cursor: pointer; color: var(--muted); font-size: .875rem; width: fit-content; }
 .sql-source .table-scroll { max-height: 13rem; margin: .75rem 0; border: 1px solid var(--line); border-radius: .4rem; }
+.sql-guided .sql-source .table-scroll { max-height: 17rem; }
 .sql-source th { position: sticky; top: 0; z-index: 1; background: var(--sidebar); }
 .sql-source th, .sql-source td { padding: .5rem .75rem; white-space: nowrap; }
 .sql-code-editor { position: relative; border: 1px solid #b9bfce; border-radius: var(--radius); background: #fcfcfe; overflow: hidden; }
@@ -59,3 +60,20 @@
   .sql-code-editor .sql-highlight { display: none !important; }
   .sql-code-editor.is-highlighted .sql-editor { color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
+
+/* Der Tabellenname ist der Bezugspunkt für FROM, auch bei eingeklappter Vorschau. */
+.sql-source { border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.sql-source summary { width: 100%; padding: .75rem 1rem; background: var(--sidebar); color: var(--text); }
+.sql-source summary::marker { color: var(--accent); }
+.sql-table-label { margin-right: 1rem; font-size: .95rem; }
+.sql-table-label strong, .sql-table-heading strong { margin-left: .35rem; color: var(--accent-hover); font-weight: 600; }
+.sql-table-label code, .sql-table-heading code { font-size: 1.25rem; background: transparent; padding: 0; }
+.sql-table-count, .sql-table-heading > span { color: var(--muted); font-size: .8125rem; }
+.sql-table-heading { display: flex; align-items: baseline; gap: .4rem; margin-top: 1.5rem; }
+.sql-table-heading > span { margin-left: .75rem; }
+.sql-source .table-scroll { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.sql-worked-example { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 3px solid #a68abc; background: var(--sidebar); border-radius: 0 .5rem .5rem 0; }
+.sql-worked-example h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.sql-worked-example p { margin: 0 0 1rem; }
+.sql-worked-example pre { margin: 0; padding: 1rem; background: var(--page); border-radius: .35rem; }
+.sql-worked-example code { font: 1rem/1.6 "SFMono-Regular", Consolas, monospace; }

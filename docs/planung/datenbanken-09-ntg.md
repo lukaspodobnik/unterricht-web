@@ -1,6 +1,6 @@
 # Informatik 9 (NTG): Datenbanken – Gesamtplanung
 
-Stand: 8. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Die erste Einheit ist ausgearbeitet. Die vier weiteren Theorieteile liegen als erster ausgearbeiteter Entwurf mit kurzen Texten und bedienbaren Beispielen vor. Die Unterrichtsseiten enthalten weiterhin nur eine Arbeitsgliederung, noch keine ausgearbeiteten Arbeitsaufträge.
+Stand: 9. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Alle Einheiten besitzen ausgearbeitete Unterrichtsseiten, Theorie und Präsentationen. Neu angelegte und überarbeitete Teile bleiben bis zur Rückmeldung Entwürfe. Der verbindliche [Prüfstand](datenbanken-09-pruefstand.md) unterscheidet Freigaben, offene Durchsichten und noch fehlende Sicherungen.
 
 ## Grundlage und Umfang
 
@@ -18,7 +18,7 @@ Die starke Gewichtung von SQL in den ersten drei Einheiten ist gewünscht. Eine 
 
 `SELECT *` gehört ab jetzt ausschließlich in die zweite Einheit. In der Grundlageneinheit entfällt das entsprechende Theoriebeispiel. Aufgabe 6 wählt stattdessen ausdrücklich `Titel` und `Thema` aus der Tabelle `Zeitschrift`; dieselbe Änderung gilt für die Übungsrückseite. Bestehende Seiten- und Aufgaben-IDs bleiben erhalten.
 
-LibreOffice Base wird nicht eingesetzt. Auch das Anlegen und Ändern von Tabellen erfolgt im Browser, voraussichtlich mit SQLite. Ein geeigneteres browserbasiertes Verfahren kann bei der konkreten Ausarbeitung noch geprüft werden. `DELETE` ist eine mögliche Ergänzung, kein festgelegter Pflichtinhalt.
+LibreOffice Base wird nicht eingesetzt. Auch das Anlegen und Ändern von Tabellen erfolgt im Browser, mit einer eigenen SQLite-Arbeitsdatenbank je Schüler und Browser. `DELETE` ist eine mögliche Ergänzung, kein festgelegter Pflichtinhalt.
 
 ## Lernziele und Lernweg
 
@@ -38,7 +38,7 @@ Auf Grundlage von PULT 03–04, ergänzt um das verschobene `SELECT *`:
 - Fehlende beziehungsweise vorhandene Werte mit `IS NULL` beziehungsweise `IS NOT NULL` auswählen.
 - Mit `AS` Spaltenüberschriften der Ergebnistabelle festlegen.
 
-Die vorhandene Bibliothek bietet einen Anschluss an die erste Einheit. Zunächst einzelne Erweiterungen an überschaubaren Beispielen untersuchen; anschließend bekannte Bedingungen und neue Bestandteile in einer abgestuften Übungsreihe verbinden. Der Theorieentwurf beginnt mit der Frage nach weiteren Filterfunktionen. Kleine Beispiele zeigen Mustersuche und Ausgabevarianten; fehlende Ausleihfristen führen echte NULL-Werte ein. Die Aufgaben werden später ausgearbeitet.
+Die vorhandene Bibliothek bietet einen Anschluss an die erste Einheit. Zunächst einzelne Erweiterungen an überschaubaren Beispielen untersuchen; anschließend bekannte Bedingungen und neue Bestandteile in einer abgestuften Übungsreihe verbinden. Die Theorie beschreibt weitere Filterfunktionen; Unterricht und Präsentation beginnen mit einer Gesprächsfrage dazu. Kleine Beispiele zeigen Mustersuche und Ausgabevarianten; fehlende Ausleihfristen führen echte NULL-Werte ein. Die zugehörigen Aufgaben sind als Entwurf ausgearbeitet.
 
 ### 3. Daten mit SQL auswerten
 
@@ -62,7 +62,7 @@ Auf Grundlage von PULT 07–08:
 - Vorgeschlagene Primärschlüssel auf eindeutige und nicht fehlende Werte prüfen.
 - Das Tabellenschema um einen geeigneten Primärschlüssel ergänzen.
 
-Der bestätigte neue Kontext ist der Spielebestand einer Schul-AG. Jedes Exemplar wird als Objekt der Klasse Spiel modelliert; zwei Schachspiele machen die Inventarnummer als Primärschlüssel notwendig. Dasselbe Modell wird in Einheit 5 umgesetzt. Das Eingabewerkzeug für die späteren Modellierungsaufgaben ist noch festzulegen. Die bereits verwendeten Tabellen-ID-Spalten können einen Rückbezug bieten; der Begriff Primärschlüssel wird hier erarbeitet.
+Der bestätigte neue Kontext ist der Spielebestand einer Schul-AG. Jedes Exemplar wird als Objekt der Klasse Spiel modelliert; zwei Schachspiele machen die Inventarnummer als Primärschlüssel notwendig. Dasselbe Modell wird in Einheit 5 umgesetzt. Die Unterrichtsseite bietet eine bearbeitbare Klassenkarte mit Schema-Vorschau und auswählbarem Primärschlüssel. Freie Modelle werden anhand von Vergleichslösungen und im Partnergespräch beurteilt. Die bereits verwendeten Tabellen-ID-Spalten können einen Rückbezug bieten; der Begriff Primärschlüssel wird hier erarbeitet.
 
 ### 5. Datenbanken umsetzen
 
@@ -74,7 +74,7 @@ PULT 09 wird für die Browserumsetzung angepasst. PULT 10 enthält bislang keine
 - Vorhandene Datensätze mit `UPDATE` und einer passenden Bedingung gezielt ändern.
 - Die Umsetzung mit SQL-Abfragen prüfen und im Partnervergleich beurteilen.
 
-Die Besonderheiten der SQLite-Typisierung bei der fachlichen Ausarbeitung berücksichtigen; eine Typangabe allein erzwingt dort nicht in jedem Fall den erwarteten Wertebereich. Die Übungsumgebung benötigt eine eigene veränderbare Datenbankkopie mit einem klaren Ausgangsstand. Das ist noch nicht implementiert.
+Die Besonderheiten der SQLite-Typisierung bei der fachlichen Ausarbeitung berücksichtigen; eine Typangabe allein erzwingt dort nicht in jedem Fall den erwarteten Wertebereich. Die SQL-Werkstatt beginnt mit einer leeren Datenbank. Die aufeinander aufbauenden Aufgaben teilen diesen Zustand. Änderungen werden im Browser gespeichert; der letzte Änderungsbefehl lässt sich zurücknehmen. Eine Dateiübertragung nimmt Eingaben und Datenbank gemeinsam mit.
 
 ## Sicherungen
 
@@ -88,7 +88,7 @@ Für jede Einheit ist eine DIN-A4-Seite Theorie mit einer Aufgabenrückseite vor
 | Modellieren | Zusammenhang zwischen Objekten, Klasse und Tabellenschema sowie die Rolle des Primärschlüssels. | Ausgewählte bearbeitete Modellierungsaufgaben. |
 | Umsetzen | Zusammenhang von Schema, Datentypen und SQL-Befehlen anhand eines kleinen Beispiels. | Ausgewählte Schritte der Tabellenanlage, Datenänderung und Prüfung. |
 
-Bei SQL-Aufgaben nur aktuell erfolgreich geprüfte eigene Lösungen übernehmen, andernfalls Musterlösungen. Freie Beiträge können ungeprüft übernommen werden, wenn das fachlich sinnvoll ist und im festen Layout funktioniert. Die genaue Auswahl wird mit den Aufgaben ausgearbeitet. Noch keine leeren Drucksicherungen oder Präsentationen verlinken; diese entstehen bei der Ausarbeitung der jeweiligen Einheit.
+Bei SQL-Aufgaben nur aktuell erfolgreich geprüfte eigene Lösungen übernehmen, andernfalls Musterlösungen. Freie Beiträge können ungeprüft übernommen werden, wenn das fachlich sinnvoll ist und im festen Layout funktioniert. Die genaue Auswahl wird mit den Aufgaben ausgearbeitet. Die Präsentationen aller fünf Einheiten sind über den Seitenfuß erreichbar. Die Sicherungen für Block 2–5 fehlen noch und werden bis zur Ausarbeitung nicht verlinkt.
 
 ## Seitenstruktur und nächste Schritte
 
@@ -99,10 +99,10 @@ Die Kursübersicht führt zu allen fünf Einheiten. Jede neue Einheit verweist �
 | Grundlagen | `content/informatik/09/datenbanken/einfuehrung.html` | `content/informatik/09/theorie/datenbanken.html` |
 | Verfeinern | `content/informatik/09/datenbanken/sql-verfeinern.html` | `content/informatik/09/theorie/sql-verfeinern.html` |
 | Auswerten | `content/informatik/09/datenbanken/sql-auswerten.html` | `content/informatik/09/theorie/sql-auswerten.html` |
-| Modellieren | `content/informatik/09/datenbanken/modellieren.md` | `content/informatik/09/theorie/modellieren.html` |
-| Umsetzen | `content/informatik/09/datenbanken/umsetzen.md` | `content/informatik/09/theorie/umsetzen.html` |
+| Modellieren | `content/informatik/09/datenbanken/modellieren.html` | `content/informatik/09/theorie/modellieren.html` |
+| Umsetzen | `content/informatik/09/datenbanken/umsetzen.html` | `content/informatik/09/theorie/umsetzen.html` |
 
-Die noch nicht ausgearbeiteten Unterrichtsgliederungen bleiben Markdown-Dateien. Die Unterrichtsentwürfe zu Verfeinern und Auswerten sowie die ausgearbeiteten Theorieteile verwenden HTML-Fragmente, weil sie gemeinsame Tabellen- und SQL-Bausteine einbetten. Die Beispieldaten stehen in `data/datenbanken-theorie.json`, unabhängig von den bisherigen Übungsdaten. SQL-Beispiele werden beim Build mit SQLite berechnet, auch fehlende Werte und die Folge CREATE → INSERT → UPDATE. Im Browser werden nur vorberechnete Ansichten umgeschaltet. Das ist noch keine veränderbare Schülerdatenbank.
+Alle fünf Unterrichtsseiten verwenden HTML-Fragmente mit gemeinsamen Bausteinen. Die zugehörigen Präsentationen liegen jeweils unter `content/informatik/09/datenbanken/<Einheit>/praesentation.html`. Die Daten stehen in `data/`: `datenbanken-theorie.json` liefert die kleinen Theorie- und Folienbeispiele einschließlich Spiel und Leihgeraet; die umfangreicheren SQL-Übungen verwenden ihre eigenen Bestände. Theorie- und Folienergebnisse werden beim Build mit SQLite berechnet. Die SQL-Werkstatt in Block 5 führt dagegen die Befehle der Schüler im Browser aus; ihre persönlichen Daten sind vom Autorenbestand getrennt.
 
 ## Bestätigte Ausrichtung der Theorie
 
@@ -110,7 +110,7 @@ Die noch nicht ausgearbeiteten Unterrichtsgliederungen bleiben Markdown-Dateien.
 - Block 2: weitere Funktionen des Bibliotheksfilters als Einstieg; Mustersuche, Ausgabevarianten und fehlende Werte.
 - Block 3: Räume mit Beamer für einen Projekttag auswerten. Der Projekttag motiviert Anzahl, Gesamtzahl der Plätze, größte Platzzahl und Durchschnitt. Den Begriff Aggregatfunktion ausdrücklich einführen. Ein fehlender Wert verdeutlicht Zählen, Zusammenfassen und die Grenzen der Aussage. Kein zusätzlicher Theorieabschnitt „Abfragen verstehen“; das Erklären und Korrigieren von Abfragen bleibt für Übungen vorgesehen. Kein GROUP BY oder HAVING.
 - Block 4: Spielebestand modellieren; Zusammenhang Objekt → Datensatz, Attribut → Spalte und Attributwert → Zelle sichtbar machen. Objekte, Attribute und Attributwerte von Grund auf wiederholen, unterstützt durch auswählbare Spieleexemplare und untersuchbare Objektkarten. Drei Objektkarten → Klassenkarte → Tabellenschema → Tabellenspalten → Datensätze in einer umkehrbaren Schrittfolge aufbauen. Beim Übergang zur Klasse bewegen sich die Objektkarten langsam zusammen; konkrete Werte werden ausgeblendet und die gemeinsamen Attribute bleiben. Bei reduzierter Bewegung erfolgt der Zustandswechsel ohne Bewegung. Schema und Primärschlüssel gehören weiterhin zu dieser Einheit und werden ausdrücklich erklärt. Pro Exemplar ein Datensatz, auch bei gleichem Spieltitel. Klassenkarten rechteckig, Objektkarten abgerundet darstellen. Den Primärschlüssel durch eigene Überschrift und hervorgehobene Definition mit den Anforderungen „eindeutig“ und „nicht fehlend“ betonen. Das dritte Spieleexemplar ist Kniffel; Spielerzahl (2–8) und ursprüngliche Dauer (20 Minuten) orientieren sich an [Schmidt Spiele](https://www.schmidtspiele.de/details/produkt/Kniffel.html). Die spätere Änderung auf 25 Minuten ist eine Planungsentscheidung der Spiele-AG im Beispiel.
-- Block 5: dasselbe Modell umsetzen, Spiele einfügen, eine Angabe gezielt ändern und die Ausgangsfrage mit SELECT prüfen. SQLite ist die interne Ausführungsumgebung und kein eigener Lerninhalt. STRICT gehört nicht in Schülererklärungen oder angezeigte Beispiele. Die Theoriebeispiele werden intern weiter mit STRICT ausgeführt; nur in der Anzeige entfällt der Zusatz. Für die spätere veränderbare Übungsdatenbank ist vorgesehen, CREATE-TABLE-Eingaben im Ausführungsschritt automatisch streng typisiert anzulegen. Diese Ergänzung ist noch nicht implementiert; dafür eine kontrollierte Verarbeitung der unterstützten CREATE-TABLE-Syntax vorsehen, keine pauschale Textersetzung in beliebigem SQL.
+- Block 5: dasselbe Modell umsetzen, Spiele einfügen, eine Angabe gezielt ändern und die Ausgangsfrage mit SELECT prüfen. SQLite ist die interne Ausführungsumgebung und kein eigener Lerninhalt. STRICT gehört nicht in Schülererklärungen oder angezeigte Beispiele. Die Theoriebeispiele werden intern weiter mit STRICT ausgeführt; nur in der Anzeige entfällt der Zusatz. In der veränderbaren Übungsdatenbank ergänzt der Ausführungsschritt die unterstützte CREATE-TABLE-Syntax automatisch um STRICT. Ein kleiner Parser prüft die unterstützten Spaltendefinitionen; Kommentare, Literale und zitierte Namen werden getrennt verarbeitet.
 
 ## Unterrichtsentwürfe für die SQL-Erweiterungen
 
@@ -122,4 +122,17 @@ Die Unterrichtsseiten für Einheit 2 und 3 sind als prüfbare Entwürfe ausgearb
 - `data/datenbanken-sql-erweiterungen.json` enthält 16 Bücher, 8 Zeitschriften, 12 Räume und 18 AGs. Die ersten Datensätze von Buch, Raum und Zeitschrift stimmen mit den kleinen Theoriebeispielen überein. Erarbeitung verwendet ausdrücklich Ausschnitte; die SQL-Übungen den vollständigen Bestand. Die Datenbank der Einführung bleibt unverändert.
 - Aufgaben und Musterabfragen stehen in `data/datenbanken-sql-verfeinern.yaml` und `data/datenbanken-sql-auswerten.yaml`. `ordered: true` verlangt dieselbe Zeilenreihenfolge wie die Musterlösung. Sortieraufträge legen bei Gleichständen ein zweites Kriterium fest. Ohne Sortierauftrag bleibt die Reihenfolge unerheblich. Die Prüfkennung umfasst diese Anforderung über die versionierte Prüfdatei.
 
-Die Theorieteile von Block 2, 3 und 5 sind nach den letzten Textanpassungen bestätigt: Block 2 führt weitere Filterfunktionen ohne Gesprächsfrage ein; Block 3 verwendet „zusammenfassen“ und „aggregieren“ gemeinsam. In Block 5 entfällt der zusätzliche Satzteil über das Abweisen doppelter Schlüsselwerte. Die jüngsten Anpassungen an Block 4 sind umgesetzt; eine abschließende Bestätigung steht noch aus. Danach die Unterrichtsentwürfe abstimmen und die zugehörigen Präsentationen entwickeln; anschließend die Sicherungen gestalten. Für Einheit 2 und 3 sind noch keine Präsentationen oder Drucksicherungen angelegt. Später folgen Modellierungswerkzeug und veränderbare SQLite-Umgebung; dafür jetzt keine zusätzliche Infrastruktur anlegen.
+## Unterrichtsentwürfe für Modellierung und Umsetzung
+
+Die folgenden konkreten Aufgabenfolgen sind neue Entwürfe zur Durchsicht; die fachliche Gesamtplanung bleibt bestätigt.
+
+- **Modellieren:** Sechs Aufgaben führen von der zweckbezogenen Attributauswahl über drei Objektkarten zur eigenen Klassenkarte und zum Tabellenschema. Zwei gleichartige Schachspiele motivieren einen Primärschlüssel; vier Schlüsselvorschläge werden geprüft. Anschließend übertragen die Schüler das Modellieren auf Leihgeräte und korrigieren fehlerhafte Modellvorschläge. Freie Namen und Attribute erscheinen unmittelbar in der Karten- und Schemavorschau. Lösungen bleiben aufklappbar; freie Entwürfe werden nicht als automatisch geprüft dargestellt.
+- **Umsetzen:** Acht Aufgaben umfassen Datentypen, CREATE TABLE, INSERT INTO, gezieltes UPDATE, eine prüfende SELECT-Abfrage, drei Fehlerfälle, den selbstständigeren Transfer auf Leihgeraete und die Partnerprüfung. Die ersten Befehle sind teilweise vorbereitet, spätere Eingaben bleiben leer. Aufgaben mit „Stand prüfen“ vergleichen Schema oder gespeicherte Tabelleninhalte; bei SELECT zusätzlich das ausgeführte Ergebnis. Fehlerhafte Schreibbefehle werden zurückgerollt. Aufgabe 8 wird im Partnervergleich und anhand der Lösung geprüft.
+- Die Typisierung bleibt fachlich auf TEXT und INTEGER beschränkt. Technisch ergänzt die Werkstatt STRICT, ohne es in den Schülerbeispielen zu verlangen. DELETE und allgemeine Verwaltungsbefehle sind weiterhin nicht vorgesehen.
+- `work-state.js` speichert freie Antworten, Modelle und die Arbeitsdatenbank in einem gemeinsamen versionierten Arbeitsstand. „Arbeitsstand mitnehmen“ ermöglicht Speichern und Laden einer Datei. Das ist eine manuelle Übertragung, keine zentrale Speicherung oder automatische Synchronisation.
+
+## Präsentationsentwürfe und nächste Durchsicht
+
+Block 2 enthält zwölf, Block 3 zehn, Block 4 zehn und Block 5 zwölf Folien. Alle beginnen mit einer Titelfolie. Aufgabennummern und Links verweisen auf die zugehörigen Unterrichtsabschnitte. Ergebnisanzeigen und Lösungen werden manuell eingeblendet. In Block 4 steuern die Folienpfeile zusätzlich die gemeinsame Animation von Objekten über Klasse und Schema zur Tabelle; Zurück nimmt denselben Schritt zurück. Theorie- und Unterrichtsdaten werden wiederverwendet.
+
+Die Theorieteile von Block 2, 3 und 5 sind bestätigt. Die letzte Überarbeitung von Block 4 ist noch abschließend durchzusehen. Nächste Schritte: Unterrichtsseiten und Präsentationen nach und nach beurteilen, Rückmeldungen im [Prüfstand](datenbanken-09-pruefstand.md) festhalten und anschließend die Sicherungen für Block 2–5 gestalten. Eine technische Funktionsprüfung ersetzt keine Freigabe durch den Nutzer.

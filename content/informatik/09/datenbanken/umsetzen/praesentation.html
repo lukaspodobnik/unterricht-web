@@ -1,0 +1,71 @@
+---
+id: db-umsetzen-praesentation
+type: presentation
+title: Datenbanken umsetzen
+description: Unterrichtspräsentation zu Datenbanken umsetzen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-umsetzen
+data: datenbanken-theorie.json
+styles:
+  - css/lesson-work.css
+  - css/sql-workbench.css
+  - css/model-cards.css
+  - css/database-reference.css
+  - css/presentation.css
+  - css/database-slides.css
+scripts:
+  - js/sql-highlight.js
+  - js/database-reference.js
+  - js/presentation.js
+---
+<section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>umsetzen</span></h1></section>
+{{ $steps := sqlSequence "Spiel" (createSQL .Data.Spiel "Spiel" "Inventarnummer") (insertSQL .Data.Spiel "Spiel") `UPDATE Spiel SET Dauer = 25 WHERE Inventarnummer = 'S03';` `SELECT Titel, Dauer FROM Spiel WHERE SpielerMin <= 4 AND SpielerMax >= 4 AND Dauer <= 30;` }}
+{{ $devices := sqlSequence "Leihgeraet" (createSQL .Data.Leihgeraet "Leihgeraet" "Geraetenummer") (insertSQL .Data.Leihgeraet "Leihgeraet") `UPDATE Leihgeraet SET Anschaffungsjahr = 2023 WHERE Geraetenummer = 'G01';` `SELECT Geraetenummer, Bezeichnung FROM Leihgeraet WHERE Geraeteart = 'Kamera' AND Anschaffungsjahr >= 2023;` }}
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Vom Modell zur Datenbank</h2></header>
+<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div><p class="deck-question">Wie wird daraus eine Tabelle, mit der wir arbeiten können?</p>
+</section>
+<section class="slide" id="datentypen" aria-labelledby="datentypen-titel"><header class="slide-heading"><h2 id="datentypen-titel">Datentypen festlegen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#datentypen">Aufgabe 1</a></p></header>
+<table class="deck-comparison"><tbody><tr><th><code>Inventarnummer</code></th><td data-reveal="1"><code>TEXT</code></td></tr><tr><th><code>Titel</code></th><td data-reveal="2"><code>TEXT</code></td></tr><tr><th><code>SpielerMin</code></th><td data-reveal="3"><code>INTEGER</code></td></tr><tr><th><code>SpielerMax</code></th><td data-reveal="4"><code>INTEGER</code></td></tr><tr><th><code>Dauer</code></th><td data-reveal="5"><code>INTEGER</code></td></tr></tbody></table>
+</section>
+<section class="slide" id="tabelle-anlegen" aria-labelledby="tabelle-anlegen-titel"><header class="slide-heading"><h2 id="tabelle-anlegen-titel">Eine Tabelle anlegen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#tabelle-anlegen">Aufgabe 2</a></p></header>
+<p class="deck-question">Lege Spiel mit passenden Datentypen und Primärschlüssel an.</p><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>{{ (index $steps 0).SQLForTeaching }}</code></pre>
+</section>
+<section class="slide" id="daten-einfuegen" aria-labelledby="daten-einfuegen-titel"><header class="slide-heading"><h2 id="daten-einfuegen-titel">Datensätze einfügen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#daten-einfuegen">Aufgabe 3</a></p></header>
+<div class="table-scroll deck-table"><table><caption>Spiel</caption>{{ template "components/table-content" .Data.Spiel }}</table></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>{{ (index $steps 1).SQL }}</code></pre>
+</section>
+<section class="slide" id="daten-aendern" aria-labelledby="daten-aendern-titel"><header class="slide-heading"><h2 id="daten-aendern-titel">Gespeicherte Daten ändern</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#daten-aendern">Aufgabe 4</a></p></header>
+<p class="deck-question">Für Kniffel sind künftig 25 Minuten vorgesehen.</p>{{ template "components/presentation-query" (dict "Example" (dict "Name" "Spiel" "Source" (table .Data.Spiel "Inventarnummer,Titel,Dauer" 0) "SQL" `UPDATE Spiel
+SET Dauer = 25
+WHERE Inventarnummer = 'S03';` "Result" (table (index $steps 2).Result "Inventarnummer,Titel,Dauer" 0)) "Step" 1 "ResultLabel" "Spiel nach der Änderung") }}
+</section>
+<section class="slide" id="datenbank-pruefen" aria-labelledby="datenbank-pruefen-titel"><header class="slide-heading"><h2 id="datenbank-pruefen-titel">Die Datenbank prüfen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#datenbank-pruefen">Aufgabe 5</a></p></header>
+<p class="deck-question">Welche Spiele eignen sich für vier Spieler und dauern höchstens 30 Minuten?</p>{{ template "components/presentation-query" (dict "Example" (dict "Name" "Spiel" "Source" (table (index $steps 2).Result "Titel,SpielerMin,SpielerMax,Dauer" 0) "SQL" `SELECT Titel, Dauer
+FROM Spiel
+WHERE SpielerMin <= 4
+  AND SpielerMax >= 4
+  AND Dauer <= 30;` "Result" (index $steps 3).Result) "Step" 1) }}
+</section>
+<section class="slide" id="fehler-untersuchen" aria-labelledby="fehler-untersuchen-titel"><header class="slide-heading"><h2 id="fehler-untersuchen-titel">Fehler untersuchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#fehler-untersuchen">Aufgabe 6</a></p></header>
+<div class="failure-examples"><pre class="work-query deck-code"><code data-sql-code>INSERT INTO Spiel
+VALUES ('S01', 'Schach', 2, 2, 30);</code></pre><p data-reveal="1">Schlüsselwert S01 bereits vorhanden</p><pre class="work-query deck-code"><code data-sql-code>UPDATE Spiel SET Titel = NULL
+WHERE Inventarnummer = 'S02';</code></pre><p data-reveal="2">Titel ist erforderlich</p><pre class="work-query deck-code"><code data-sql-code>UPDATE Spiel SET Dauer = 'kurz'
+WHERE Inventarnummer = 'S03';</code></pre><p data-reveal="3">Dauer verlangt eine ganze Zahl</p></div>
+</section>
+<section class="slide" id="uebungen" aria-labelledby="uebungen-titel"><header class="slide-heading"><h2 id="uebungen-titel">Ein zweites Modell umsetzen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#uebungen">Aufgabe 7</a></p></header>
+<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>{{ (index $devices 0).SQLForTeaching }}</code></pre>
+</section>
+<section class="slide" id="geraete-eintragen" aria-labelledby="geraete-eintragen-titel"><header class="slide-heading"><h2 id="geraete-eintragen-titel">Geräte eintragen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#uebungen">Aufgabe 7</a></p></header>
+<div class="table-scroll deck-table"><table><caption>Leihgeraet</caption>{{ template "components/table-content" .Data.Leihgeraet }}</table></div><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>{{ (index $devices 1).SQL }}</code></pre>
+</section>
+<section class="slide" id="weiterarbeiten" aria-labelledby="weiterarbeiten-titel"><header class="slide-heading"><h2 id="weiterarbeiten-titel">Gezielt ändern und abfragen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#weiterarbeiten">Aufgabe 8</a></p></header>
+<p class="deck-question">G01 stammt aus dem Jahr 2023. Gesucht sind alle Kameras ab 2023.</p><div class="deck-pair"><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>UPDATE Leihgeraet
+SET Anschaffungsjahr = 2023
+WHERE Geraetenummer = 'G01';</code></pre><pre class="work-query deck-code" data-reveal="2"><code data-sql-code>SELECT Geraetenummer, Bezeichnung
+FROM Leihgeraet
+WHERE Geraeteart = 'Kamera'
+  AND Anschaffungsjahr >= 2023;</code></pre></div><div data-reveal="3"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption>{{ template "components/table-content" (index $devices 3).Result }}</table></div></div>
+</section>
+<section class="slide" id="partnerpruefung" aria-labelledby="partnerpruefung-titel"><header class="slide-heading"><h2 id="partnerpruefung-titel">Die Umsetzung vergleichen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#weiterarbeiten">Aufgabe 8</a></p></header>
+<p class="deck-practice">Prüft zu zweit eure Tabellen, Primärschlüssel und Datensätze. Vergleicht anschließend die Ergebnisse eurer Abfragen.</p>
+</section>

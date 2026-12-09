@@ -1,0 +1,49 @@
+---
+id: db-modellieren-praesentation
+type: presentation
+title: Datenbanken modellieren
+description: Unterrichtspräsentation zu Datenbanken modellieren.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-modellieren
+data: datenbanken-theorie.json
+styles:
+  - css/lesson-work.css
+  - css/sql-workbench.css
+  - css/model-cards.css
+  - css/database-reference.css
+  - css/presentation.css
+  - css/database-slides.css
+scripts:
+  - js/sql-highlight.js
+  - js/database-reference.js
+  - js/presentation.js
+---
+<section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>modellieren</span></h1></section>
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Den Spielebestand erfassen</h2></header>
+<p class="deck-question">Die Spiele-AG möchte ihren Schrankbestand erstmals digital erfassen.</p><p class="slide-statement">Gesucht werden Spiele für vier Spieler mit höchstens 30 Minuten Dauer.</p><div class="work-object-grid">{{ $attributes := (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}{{ $names := list "spiel1" "spiel2" "spiel3" }}{{ range $i, $object := .Data.Spiel.Rows }}{{ template "components/database-object-card" (dict "Name" (index $names $i) "Attributes" $attributes "Values" $object) }}{{ end }}</div>
+</section>
+<section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#attribute">Aufgabe 1</a></p></header>
+<p class="deck-question">Welche Angaben müssen wir speichern?</p><table class="deck-comparison"><tbody><tr><th>Titel</th><td data-reveal="1">✓</td></tr><tr><th>Farbe der Schachtel</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Kleinste und größte Spielerzahl</th><td data-reveal="1">✓</td></tr><tr><th>Gewicht</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Dauer in Minuten</th><td data-reveal="1">✓</td></tr></tbody></table>
+</section>
+<section class="slide" id="klassendiagramm" aria-labelledby="klassendiagramm-titel"><header class="slide-heading"><h2 id="klassendiagramm-titel">Ein Klassendiagramm entwickeln</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#klassendiagramm">Aufgabe 2</a></p></header>
+{{ template "components/database-model-build" (dict "Spiel" .Data.Spiel "Presentation" true "Start" 0 "Limit" 1) }}
+</section>
+<section class="slide" id="tabellenschema" aria-labelledby="tabellenschema-titel"><header class="slide-heading"><h2 id="tabellenschema-titel">Ein Tabellenschema aufstellen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#tabellenschema">Aufgabe 3</a></p></header>
+{{ template "components/database-model-build" (dict "Spiel" .Data.Spiel "Presentation" true "Start" 1 "Limit" 4) }}
+</section>
+<section class="slide" id="primaerschluessel" aria-labelledby="primaerschluessel-titel"><header class="slide-heading"><h2 id="primaerschluessel-titel">Welches Schachspiel?</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#primaerschluessel">Aufgabe 4</a></p></header>
+<p class="deck-question">Das zweite Schachspiel geht verloren. Welcher Datensatz gehört dazu?</p><div class="deck-swap"><div data-reveal="0" data-hide-at="1"><div class="table-scroll deck-table"><table><caption>Spiel</caption>{{ template "components/table-content" (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0) }}</table></div></div><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Spiel</caption>{{ template "components/table-content" .Data.Spiel }}</table></div></div></div><p class="deck-answer" data-reveal="2">Primärschlüssel: eindeutig und nicht fehlend</p>
+</section>
+<section class="slide" id="schluessel-pruefen" aria-labelledby="schluessel-pruefen-titel"><header class="slide-heading"><h2 id="schluessel-pruefen-titel">Einen Primärschlüssel wählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#primaerschluessel">Aufgabe 4</a></p></header>
+<table class="deck-comparison"><tbody><tr><th>Schach, Schach, Kniffel</th><td data-reveal="1">nicht eindeutig</td></tr><tr><th>S01, S02, NULL</th><td data-reveal="2">fehlender Wert</td></tr><tr><th>S01, S01, S03</th><td data-reveal="3">nicht eindeutig</td></tr><tr><th>S01, S02, S03</th><td data-reveal="4">geeignet</td></tr></tbody></table>
+</section>
+<section class="slide" id="fertiges-modell" aria-labelledby="fertiges-modell-titel"><header class="slide-heading"><h2 id="fertiges-modell-titel">Das Modell des Spielebestands</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#primaerschluessel">Aufgabe 4</a></p></header>
+<div class="deck-pair"><div>{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" .Data.Spiel.Columns) }}</div><div class="model-schema" data-reveal="1"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div></div>
+</section>
+<section class="slide" id="modellierungsuebungen" aria-labelledby="modellierungsuebungen-titel"><header class="slide-heading"><h2 id="modellierungsuebungen-titel">Ein weiteres Modell entwickeln</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#modellierungsuebungen">Aufgabe 5</a></p></header>
+<p class="deck-question">Die Medien-AG möchte Leihgeräte nach Art und Anschaffungsjahr suchen und jedes Exemplar wiederfinden.</p><div class="deck-pair" data-reveal="1"><div>{{ template "components/database-class-card" (dict "Name" "Leihgeraet" "Attributes" .Data.Leihgeraet.Columns) }}</div><div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div></div>
+</section>
+<section class="slide" id="modell-pruefen" aria-labelledby="modell-pruefen-titel"><header class="slide-heading"><h2 id="modell-pruefen-titel">Ein Modell prüfen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#modell-pruefen">Aufgabe 6</a></p></header>
+<div class="deck-pair"><div>{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" (list "Schach" "2" "30")) }}</div><div data-reveal="1">{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" (list "Titel" "SpielerMin" "SpielerMax" "Dauer")) }}</div></div><p class="deck-answer" data-reveal="2">Die Zeilenposition ändert sich beim Sortieren. Die Inventarnummer bleibt beim Exemplar.</p>
+</section>

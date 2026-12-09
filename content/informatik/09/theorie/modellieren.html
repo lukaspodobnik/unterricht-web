@@ -59,23 +59,7 @@ navigation:
 <p>Alle drei Objekte lassen sich durch dieselben Attribute beschreiben. Wir fassen sie deshalb in der <strong>Klasse</strong> <code>Spiel</code> zusammen. Eine Klasse legt die gemeinsamen Attribute ihrer Objekte fest; jedes Objekt besitzt dafür seine eigenen Werte.</p>
 <p>Die <strong>Klassenkarte</strong> zeigt den Klassennamen und die Attribute. Konkrete Werte wie <code>Schach</code> oder <code>30</code> gehören in die Objektkarten.</p>
 <p>Aus dieser Klasse leiten wir die Struktur einer Tabelle ab. Diese Struktur heißt <strong>Tabellenschema</strong>: Wir schreiben den Tabellennamen und dahinter die Attributnamen in Klammern. Das Schema legt fest, welche Angaben jeder Datensatz enthält.</p>
-<div class="model-build" data-model-build>
-<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
-<p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
-<div class="model-stage">
-<div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
-{{ range $i, $object := .Data.Spiel.Rows }}
-{{ template "components/database-object-card" (dict "Name" (index $objectNames $i) "Attributes" $attributes "Values" $object "Model" true) }}
-{{ end }}
-</div>
-<div class="model-overview" data-model-overview data-model-reveal="1">
-{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" $attributes "Model" true) }}
-<span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
-<div class="model-schema" id="tabellenschema" data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
-</div>
-</div>
-<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption>{{ template "components/table-content" (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0) }}</table></div>
-</div>
+{{ template "components/database-model-build" (dict "Spiel" .Data.Spiel) }}
 <p>Das <strong>Schema</strong> beschreibt die Struktur; die <strong>Datensätze</strong> bilden den Inhalt. Ein neues Spieleexemplar ergibt eine weitere Zeile, während das Schema gleich bleibt.</p>
 </section>
 <section id="primaerschluessel" class="lesson-section">

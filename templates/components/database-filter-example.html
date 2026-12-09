@@ -1,0 +1,50 @@
+{{ define "components/database-filter-example" -}}
+{{- $available := `Verfügbar = 'ja'` -}}
+{{- $category := `Kategorie = 'Sachbuch'` -}}
+{{- $condition := printf "%s AND NOT %s" $available $category -}}
+{{- $sql := printf "SELECT Titel, Autor\nFROM Buch\nWHERE %s;" $condition -}}
+{{- if .Presentation -}}
+{{- $source := table .Data.Buch "" 5 -}}
+{{- $columns := list "Titel" "Autor" "Kategorie" "Verfügbar" -}}
+{{- $matches := (sqlExample $source "Buch" (printf "SELECT BuchID FROM Buch WHERE %s;" $condition)).Result -}}
+<div class="query-function-flow" data-function-flow data-flow-columns="Titel,Autor" data-flow-matches="{{ range $matches.Rows }}{{ index . "BuchID" }} {{ end }}">
+  <div class="flow-stage flow-input" data-flow-part="input">
+    <span class="flow-label">Eingabe<strong class="flow-table-name" data-flow-name>Buch</strong></span>
+    <div class="flow-surface flow-source-surface">
+      <strong class="flow-placeholder" data-flow-abstract-input>Ausgangstabelle</strong>
+      <div class="flow-concrete-source" data-flow-concrete>
+        <table data-flow-source aria-label="Ausschnitt aus Buch; weitere Spalten und Datensätze folgen">
+          <thead><tr>{{ range $columns }}<th data-flow-column>{{ . }}</th>{{ end }}<th class="flow-ellipsis" aria-label="Weitere Spalten">…</th></tr></thead>
+          <tbody>{{ range $source.Rows }}{{ $row := . }}<tr data-flow-row="{{ index . "BuchID" }}">{{ range $columns }}<td>{{ index $row . }}</td>{{ end }}<td class="flow-ellipsis" aria-hidden="true">…</td></tr>{{ end }}
+          <tr class="flow-continuation" aria-label="Weitere Datensätze">{{ range $columns }}<td aria-hidden="true">⋮</td>{{ end }}<td aria-hidden="true">⋱</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="flow-connector" data-flow-part="input" aria-hidden="true">↓</div>
+  <div class="flow-stage flow-function">
+    <span class="flow-label" data-flow-sql-label>Funktion</span>
+    <div class="flow-function-box">
+      <strong class="flow-placeholder" data-flow-abstract-function>Funktion</strong>
+      <pre class="flow-code" data-flow-sql aria-label="SQL-Abfrage"><code><span data-flow-clause="SELECT"><b>SELECT</b> Titel, Autor</span><span data-flow-clause="FROM"><b>FROM</b> Buch</span><span data-flow-clause="WHERE"><b>WHERE</b> {{ $available }}
+  <b>AND NOT</b> {{ $category }};</span></code></pre>
+    </div>
+  </div>
+  <div class="flow-connector" data-flow-part="output" aria-hidden="true">↓</div>
+  <div class="flow-stage flow-output" data-flow-part="output">
+    <span class="flow-label">Ausgabe</span>
+    <div class="flow-surface flow-output-surface">
+      <strong class="flow-placeholder" data-flow-abstract-output>Ergebnistabelle</strong>
+      <div data-flow-output></div>
+    </div>
+  </div>
+  <span class="sr-only" data-flow-status role="status"></span>
+</div>
+{{- else -}}
+<aside class="sql-worked-example" aria-label="Lösungsbeispiel">
+  <h3>Lösungsbeispiel</h3>
+  <p>Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht zur Kategorie Sachbuch gehören. Verwende AND und NOT.</p>
+  <pre><code data-sql-code>{{ $sql }}</code></pre>
+</aside>
+{{- end -}}
+{{- end }}

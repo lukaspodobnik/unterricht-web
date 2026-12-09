@@ -1,4 +1,16 @@
 start_number: 5
+guided:
+  - id: db-sql-erarbeitung-not
+    number: 2
+    title: Eine SQL-Abfrage schreiben
+    table: Buch
+    preview_rows: 5
+    prompt: Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.
+    requires: [AND, NOT]
+    solution: |-
+      SELECT Titel, Autor
+      FROM Buch
+      WHERE Verfügbar = 'ja' AND NOT Sprache = 'Englisch';
 groups:
   - title: Einfache Abfragen
     tasks:

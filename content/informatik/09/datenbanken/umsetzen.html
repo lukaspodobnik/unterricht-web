@@ -1,0 +1,92 @@
+---
+id: db-umsetzen
+type: lesson
+title: Datenbanken umsetzen
+description: Das Modell des Spielebestands mit SQL anlegen, mit Daten füllen und gezielt ändern.
+summary: Tabellen anlegen, Datensätze einfügen, ändern und prüfen.
+course: informatik-09-ntg
+area: datenbanken
+order: 50
+context: Datenbanken
+theory: db-umsetzen-theorie
+data: datenbanken-theorie.json
+styles:
+  - css/lesson-work.css
+  - css/sql-workbench.css
+  - css/sql-discovery.css
+  - css/model-cards.css
+  - css/database-work.css
+scripts:
+  - js/work-state.js
+  - js/answer-check.js
+  - js/sql-highlight.js
+  - js/sql-result.js
+  - js/sql-lab.js
+  - js/work-transfer.js
+navigation:
+  - {id: einstieg, label: Einstieg}
+  - {id: datentypen, label: Aufgabe 1}
+  - {id: tabelle-anlegen, label: Aufgabe 2}
+  - {id: daten-einfuegen, label: Aufgabe 3}
+  - {id: daten-aendern, label: Aufgabe 4}
+  - {id: datenbank-pruefen, label: Aufgabe 5}
+  - {id: fehler-untersuchen, label: Aufgabe 6}
+  - {id: uebungen, label: Aufgabe 7}
+  - {id: weiterarbeiten, label: Aufgabe 8}
+---
+{{ $steps := sqlSequence "Spiel" (createSQL .Data.Spiel "Spiel" "Inventarnummer") (insertSQL .Data.Spiel "Spiel") `UPDATE Spiel SET Dauer = 25 WHERE Inventarnummer = 'S03';` `SELECT Titel, Dauer FROM Spiel WHERE SpielerMin <= 4 AND SpielerMax >= 4 AND Dauer <= 30;` }}
+{{ $deviceSteps := sqlSequence "Leihgeraet" (createSQL .Data.Leihgeraet "Leihgeraet" "Geraetenummer") (insertSQL .Data.Leihgeraet "Leihgeraet") }}
+<div data-sql-lab>
+<script type="application/json" data-lab-config>{{ dict "version" 1 "tables" (dict "Spiel" .Data.Spiel "Leihgeraet" .Data.Leihgeraet) "selection" (dict "columns" (index $steps 3).Result.Columns "values" (index $steps 3).Result.Values) }}</script>
+<section id="einstieg" class="lesson-section"><p class="task-label">Einstieg</p><h2>Vom Modell zur Datenbank</h2>
+<p>Das Modell des Spielebestands steht. Jetzt legen wir die Tabelle an, erfassen die Exemplare und passen eine Angabe an. Anschließend suchen wir passende Spiele für vier Spieler.</p>
+<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+<p>Die SQL-Bereiche dieser Seite arbeiten mit derselben Datenbank. Führe jeweils einen Befehl aus. Mit „Stand prüfen“ prüfst du das Ergebnis deiner Arbeit, ohne einen Befehl erneut auszuführen.</p>
+<details class="lab-inspector"><summary>Deine Datenbank</summary><div data-lab-tables></div><div class="sql-actions"><button type="button" class="quiet-button" data-lab-undo disabled>Letzten Änderungsbefehl zurücknehmen</button><button type="button" class="quiet-button" data-lab-reset disabled>Datenbank zurücksetzen</button><button type="button" class="quiet-button" data-lab-cancel hidden>Abbrechen</button></div><p class="lab-error" data-lab-status role="status"></p></details>
+</section>
+<section id="datentypen" class="lesson-section"><p class="task-label">Aufgabe 1</p><h2>Datentypen festlegen</h2>
+<p>Ordne jedem Attribut einen passenden Datentyp zu: <code>TEXT</code> für Zeichenketten oder <code>INTEGER</code> für ganze Zahlen. Die Inventarnummern lauten zum Beispiel S01 und S02; die Dauer wird in ganzen Minuten angegeben.</p><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-u-typ-inventarnummer"><span>Inventarnummer</span><select id="db-u-typ-inventarnummer" data-answer="db-u-typ-inventarnummer" data-expected="TEXT"><option value="">Auswählen</option><option>TEXT</option><option>INTEGER</option></select><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-u-typ-titel"><span>Titel</span><select id="db-u-typ-titel" data-answer="db-u-typ-titel" data-expected="TEXT"><option value="">Auswählen</option><option>TEXT</option><option>INTEGER</option></select><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-u-typ-spielermin"><span>SpielerMin</span><select id="db-u-typ-spielermin" data-answer="db-u-typ-spielermin" data-expected="INTEGER"><option value="">Auswählen</option><option>TEXT</option><option>INTEGER</option></select><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-u-typ-spielermax"><span>SpielerMax</span><select id="db-u-typ-spielermax" data-answer="db-u-typ-spielermax" data-expected="INTEGER"><option value="">Auswählen</option><option>TEXT</option><option>INTEGER</option></select><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-u-typ-dauer"><span>Dauer</span><select id="db-u-typ-dauer" data-answer="db-u-typ-dauer" data-expected="INTEGER"><option value="">Auswählen</option><option>TEXT</option><option>INTEGER</option></select><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-u-datentyp-zweck">Erkläre am Attribut Dauer, wozu die Festlegung eines Datentyps dient.</label><textarea id="db-u-datentyp-zweck" data-answer="db-u-datentyp-zweck" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Inventarnummer und Titel: TEXT. SpielerMin, SpielerMax und Dauer: INTEGER. Für Dauer sollen ganze Zahlen gespeichert werden, etwa 30. Eine Angabe wie „kurz“ passt nicht zu diesem Datentyp.</p></details>
+</section>
+<section id="tabelle-anlegen" class="lesson-section"><p class="task-label">Aufgabe 2</p><h2>Eine Tabelle anlegen</h2>
+<p>Vervollständige den Befehl für die Tabelle <code>Spiel</code>. Ergänze SpielerMin, SpielerMax und Dauer mit passenden Datentypen. Alle Angaben sind erforderlich: Verwende deshalb bei jeder Spalte <code>NOT NULL</code>. Die Inventarnummer erhält <code>PRIMARY KEY</code>.</p><p>Führe den vollständigen Befehl aus und prüfe den Stand. Falls du die Tabelle unvollständig angelegt hast, nimm den letzten Änderungsbefehl unter „Deine Datenbank“ zurück.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-create" "Number" 2 "Goal" "create" "Starter" `CREATE TABLE Spiel (
+  Inventarnummer TEXT PRIMARY KEY NOT NULL,
+  Titel TEXT NOT NULL
+);` "Rows" 8) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $steps 0).SQLForTeaching }}</code></pre><p>Die neue Tabelle enthält zunächst nur ihre Spalten, noch keine Datensätze.</p></details>
+</section>
+<section id="daten-einfuegen" class="lesson-section"><p class="task-label">Aufgabe 3</p><h2>Datensätze einfügen</h2>
+<p>Trage diese drei Exemplare mit <code>INSERT INTO</code> ein. Gib die Spalten an; die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge. Du kannst einen Datensatz pro Befehl oder mehrere Wertetupel durch Kommas getrennt einfügen.</p><div class="table-scroll work-table"><table><caption>Einzutragende Exemplare</caption>{{ template "components/table-content" .Data.Spiel }}</table></div><p>Der vorbereitete Befehl trägt S01 ein. Ergänze die weiteren Exemplare und prüfe anschließend die gespeicherte Tabelle.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-insert" "Number" 3 "Goal" "insert" "Starter" `INSERT INTO Spiel
+  (Inventarnummer, Titel, SpielerMin, SpielerMax, Dauer)
+VALUES ('S01', 'Schach', 2, 2, 30);` "Rows" 6) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $steps 1).SQL }}</code></pre></details>
+</section>
+<section id="daten-aendern" class="lesson-section"><p class="task-label">Aufgabe 4</p><h2>Gespeicherte Daten ändern</h2>
+<p>Die Spiele-AG plant für Kniffel künftig 25 Minuten ein. Ändere ausschließlich die Dauer des Exemplars S03 mit <code>UPDATE</code>. Verwende die Inventarnummer in der Bedingung.</p><p><code>SET</code> legt den neuen Wert fest. <code>WHERE</code> begrenzt die Änderung auf passende Datensätze.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-update" "Number" 4 "Goal" "update" "Starter" `` "Rows" 4) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>UPDATE Spiel
+SET Dauer = 25
+WHERE Inventarnummer = 'S03';</code></pre><p>Ohne WHERE würde die Dauer aller Spiele geändert. Die beiden Schachspiele sollen ihre 30 Minuten behalten.</p></details>
+</section>
+<section id="datenbank-pruefen" class="lesson-section"><p class="task-label">Aufgabe 5</p><h2>Die Datenbank prüfen</h2>
+<p>Gib eine SQL-Abfrage an, die Titel und Dauer der Spiele ermittelt, die für vier Spieler geeignet sind und höchstens 30 Minuten dauern. Beachte sowohl die kleinste als auch die größte Spielerzahl. Führe die Abfrage aus und prüfe das Ergebnis.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-select" "Number" 5 "Goal" "select" "Starter" `` "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>SELECT Titel, Dauer
+FROM Spiel
+WHERE SpielerMin &lt;= 4 AND SpielerMax &gt;= 4
+  AND Dauer &lt;= 30;</code></pre><p>Die Ergebnistabelle enthält Kniffel mit 25 Minuten.</p></details>
+</section>
+<section id="fehler-untersuchen" class="lesson-section"><p class="task-label">Aufgabe 6</p><h2>Fehler untersuchen</h2>
+<p>Untersuche nacheinander diese drei Befehle. Notiere jeweils zuerst deine Erwartung, führe dann den einzelnen Befehl aus und vergleiche mit der Rückmeldung.</p><pre class="work-query"><code data-sql-code>INSERT INTO Spiel
+VALUES ('S01', 'Schach', 2, 2, 30);</code></pre><pre class="work-query"><code data-sql-code>UPDATE Spiel SET Titel = NULL
+WHERE Inventarnummer = 'S02';</code></pre><pre class="work-query"><code data-sql-code>UPDATE Spiel SET Dauer = 'kurz'
+WHERE Inventarnummer = 'S03';</code></pre><label for="db-u-fehler-erwartung">Deine Erwartungen und Erklärungen</label><textarea id="db-u-fehler-erwartung" data-answer="db-u-fehler-erwartung" rows="4"></textarea>{{ template "components/sql-lab-task" (dict "ID" "db-u-fehler" "Number" 6 "Goal" "" "Starter" `` "Rows" 4) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><p>Alle drei Befehle werden zurückgewiesen. S01 ist bereits vergeben, Titel verlangt durch NOT NULL einen Wert und „kurz“ ist keine ganze Zahl. Bei diesen fehlgeschlagenen Befehlen bleibt der vorherige Datenbestand erhalten.</p></details>
+</section>
+<section id="uebungen" class="lesson-section"><p class="task-label">Aufgabe 7</p><h2>Ein zweites Modell umsetzen</h2>
+<p>Setze das Modell der Medien-AG um. Geraetenummer ist der Primärschlüssel. Alle Angaben sind erforderlich; Anschaffungsjahr ist eine ganze Zahl. Lege die Tabelle an und füge anschließend die drei Geräte ein. Führe die Befehle einzeln aus.</p><div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><div class="table-scroll work-table"><table>{{ template "components/table-content" .Data.Leihgeraet }}</table></div>{{ template "components/sql-lab-task" (dict "ID" "db-u-transfer" "Number" 7 "Goal" "transfer" "Starter" `` "Rows" 7) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 0).SQLForTeaching }}</code></pre><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 1).SQL }}</code></pre></details>
+</section>
+<section id="weiterarbeiten" class="lesson-section"><p class="task-label">Aufgabe 8</p><h2>Gezielt ändern und abfragen</h2>
+<p>Die Kamera G01 wurde tatsächlich 2023 angeschafft. Berichtige den Eintrag. Gib danach eine SQL-Abfrage an, die Nummer und Bezeichnung aller Kameras ermittelt, die ab 2023 angeschafft wurden. Führe beide Befehle einzeln aus.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-geraete-suche" "Number" 8 "Goal" "" "Starter" `` "Rows" 5) }}<p>Vergleicht eure Datenbanken zu zweit: Stimmen Spalten, Datentypen und Schlüssel? Enthält die Geräteabfrage genau G01 und G02? Prüft auch, ob nur der beabsichtigte Datensatz geändert wurde.</p><label for="db-u-partnerpruefung">Ergebnis eurer Prüfung und nötige Korrekturen</label><textarea id="db-u-partnerpruefung" data-answer="db-u-partnerpruefung" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>UPDATE Leihgeraet
+SET Anschaffungsjahr = 2023
+WHERE Geraetenummer = 'G01';</code></pre><pre class="work-query"><code data-sql-code>SELECT Geraetenummer, Bezeichnung
+FROM Leihgeraet
+WHERE Geraeteart = 'Kamera'
+  AND Anschaffungsjahr &gt;= 2023;</code></pre><p>Ergebnis: G01 / Kamera Nord und G02 / Kamera Sued. G03 bleibt unverändert.</p></details>
+</section>
+</div>
+{{ template "components/work-transfer" . }}
+<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
+<noscript><p>Für die SQL-Werkstatt benötigst du JavaScript. Aufträge, Tabellen und Lösungen bleiben lesbar.</p></noscript>

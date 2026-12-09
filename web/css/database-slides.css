@@ -1,0 +1,46 @@
+/* Gleiche Typografie wie die Einführung, kompakte Tabellen für die Folien. */
+.slide .deck-question { font-size: clamp(1.3rem, 2.2vw, 2.2rem); line-height: 1.5; max-width: none; margin: 0 0 1.5rem; }
+.slide .deck-query { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: start; }
+.deck-query > div { min-width: 0; }
+.slide .deck-table { margin: .5rem 0 0; }
+.slide .deck-table table { width: 100%; min-width: 0; table-layout: auto; }
+.slide .deck-table th, .slide .deck-table td { font-size: clamp(1.125rem, 1.4vw, 1.4rem); padding: .45rem .6rem; line-height: 1.35; }
+.slide .deck-query .work-query { font-size: clamp(1.2rem, 1.5vw, 1.5rem); line-height: 1.5; margin: 0 0 1rem; padding: 1rem; }
+.slide .deck-query .work-query code, .slide .deck-code code { font-size: inherit; }
+.slide .deck-query .work-query code, .slide .deck-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.slide .deck-query code[data-sql-code] > span, .slide .deck-code code[data-sql-code] > span { display: inline; }
+.slide .deck-code { margin: 1rem 0; font-size: clamp(1.05rem, 1.6vw, 1.6rem); line-height: 1.5; }
+.deck-result { padding-top: .5rem; border-top: 2px solid #d5cfdf; }
+.deck-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: start; }
+.deck-pair > div { min-width: 0; }
+.deck-pair .model-card { max-width: 28rem; margin-inline: auto; }
+.deck-comparison { width: min(100%, 55rem); margin: 1.5rem auto; border-collapse: collapse; }
+.slide .deck-comparison th, .slide .deck-comparison td { font-size: clamp(1rem, 1.6vw, 1.55rem); padding: .7rem 1rem; }
+.deck-comparison th { text-align: left; font-weight: 500; }
+.deck-comparison td:last-child { color: var(--accent-hover); }
+.slide .work-object-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; margin: 1.75rem 0; }
+.slide .model-card { font-size: clamp(1.2rem, 1.6vw, 1.6rem); }
+.slide .model-schema { padding: 1.2rem; background: var(--sidebar); font-size: clamp(1.1rem, 1.6vw, 1.6rem); }
+.slide .model-schema code { white-space: normal; }
+.slide .model-schema u { text-underline-offset: .25em; }
+.slide [data-model-presentation] .sequence-controls, .slide [data-model-presentation] .model-step-note { display: none !important; }
+.slide [data-model-presentation] { margin-top: 1rem; }
+.slide [data-model-presentation] .model-stage { min-height: 16rem; }
+.slide [data-model-presentation] .model-overview { grid-template-columns: 15rem 1.5rem minmax(0, 1fr); }
+.slide [data-model-presentation][data-model-limit="1"] .model-overview { width: 18rem; justify-self: center; grid-template-columns: 1fr; }
+.slide [data-model-presentation][data-model-limit="1"] .model-overview > :not(.model-card) { display: none; }
+.slide [data-model-presentation] .reference-table { margin-top: 1rem; }
+.slide [data-model-presentation] .reference-table th, .slide [data-model-presentation] .reference-table td { font-size: 1.125rem; padding: .4rem .65rem; }
+.deck-swap { display: grid; }
+.deck-swap > * { grid-area: 1 / 1; align-self: start; }
+.slide .deck-answer { font-size: clamp(1.15rem, 1.8vw, 1.75rem); line-height: 1.5; color: var(--accent-hover); margin-top: 1.5rem; }
+.slide .deck-calculation { font-size: clamp(1.4rem, 2.4vw, 2.5rem); margin: 1.5rem 0; text-align: center; }
+.slide .failure-examples { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: .75rem 2rem; }
+.slide .failure-examples .work-query { margin: 0; font-size: clamp(.95rem, 1.35vw, 1.35rem); }
+.slide .failure-examples p { margin: 0; font-size: clamp(1rem, 1.6vw, 1.6rem); }
+.slide .deck-practice { max-width: 50rem; margin-block: 3rem; font-size: clamp(1.3rem, 2.2vw, 2.1rem); line-height: 1.65; }
+@media (max-width: 900px) { .slide .deck-query, .deck-pair, .slide .work-object-grid, .slide [data-model-presentation] .model-overview { grid-template-columns: 1fr; } }
+@media (max-height: 820px) and (min-width: 1000px) {
+  .slide .deck-question { font-size: 1.35rem; margin-bottom: 1rem; }
+  .slide .deck-code { font-size: 1.25rem; line-height: 1.4; padding: .75rem 1rem; }
+}

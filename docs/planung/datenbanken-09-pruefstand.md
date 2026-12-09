@@ -1,0 +1,23 @@
+# Datenbanken 9: Freigaben und offene Durchsicht
+
+Stand: 9. Dezember 2026. Dieser Stand wird nach Rückmeldungen des Nutzers aktualisiert. Eine technische Prüfung durch den Agenten ist keine didaktische Freigabe. Schweigen oder der Auftrag, am nächsten Teil weiterzuarbeiten, gilt ebenfalls nicht als Freigabe.
+
+| Einheit | Theorie | Unterricht | Präsentation | Sicherung |
+| --- | --- | --- | --- | --- |
+| 1 · Grundlagen von Datenbanken | Freigegeben | Grundstand freigegeben und im Unterricht erprobt. Aufgabe 2 jetzt ohne eigene Musterlösung, mit separatem Lösungsbeispiel und deutlicheren Tabellennamen; Änderungen noch durchzusehen. | Grundstand freigegeben und erprobt. Neue vertikale Funktionsfolie mit AND NOT, reduzierte Folienfolge und ruhigere Übergänge noch durchzusehen. | Freigegeben |
+| 2 · SQL-Abfragen verfeinern | Freigegeben nach den letzten Textkorrekturen | Entwurf vorhanden, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
+| 3 · Daten mit SQL auswerten | Freigegeben nach den letzten Textkorrekturen | Entwurf vorhanden, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
+| 4 · Datenbanken modellieren | Überarbeitet; die letzte Fassung mit Objekt-Klassen-Übergang und stärker betontem Primärschlüssel noch abschließend durchzusehen | Neuer Entwurf, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
+| 5 · Datenbanken umsetzen | Freigegeben nach Entfernung des Satzteils über doppelte Schlüsselwerte | Neuer Entwurf samt veränderbarer SQL-Arbeitsumgebung, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
+
+## Offene Durchsicht
+
+- Block 1: Aufgabe 2 mit AND und NOT ohne eigene Lösung, das separate Lösungsbeispiel, die hervorgehobenen Tabellennamen und die neue Funktionsfolie einschließlich Übergängen. Theorie und Sicherung bleiben freigegeben.
+- Block 2 und 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und neuer Präsentationen.
+- Block 4: letzte Theoriefassung, Modellierungsaufgaben und Präsentation. Besonders prüfen: Eingabewerkzeug für Klassenkarten und Schema sowie Aufgaben zur Wahl des Primärschlüssels.
+- Block 5: Arbeitsaufträge, Bedienung und Hilfen der SQL-Werkstatt sowie Präsentation. Die veränderbare Datenbank braucht eine praktische Erprobung im Unterricht.
+- Sicherungen für Block 2–5 anschließend anhand der bestätigten Aufgaben gestalten.
+
+## Bestätigte gemeinsame Entscheidungen
+
+Fünf Einheiten nach PULT, SELECT * erst in Block 2, eine Tabelle je FROM, keine Beziehungen oder Verbundabfragen und keine GROUP-BY-Erweiterung. Spielebestand als gemeinsamer Kontext für Modellierung und Umsetzung. Umsetzung im Browser ohne LibreOffice Base. Unterricht und Theorie bleiben getrennt. Die Präsentationen erhalten Titelfolien, knappe Aufträge und manuell umkehrbare Einblendungen. Pro Einheit ist eine Theorie-Vorderseite mit Aufgabenrückseite vorgesehen.

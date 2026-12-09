@@ -1,0 +1,13 @@
+{{ define "components/model-editor" -}}
+<div class="model-editor" data-model-editor>
+  <div class="model-editor-fields">
+    <label for="{{ .ID }}-name">Klassenname<input id="{{ .ID }}-name" data-answer="{{ .ID }}:name" data-model-name value="{{ index . "Name" }}" autocomplete="off"></label>
+    <label for="{{ .ID }}-attributes">Attribute · eines pro Zeile<textarea id="{{ .ID }}-attributes" data-answer="{{ .ID }}:attributes" data-model-attributes rows="5" spellcheck="false">{{ index . "Attributes" }}</textarea></label>
+{{ if index . "Schema" }}    <label for="{{ .ID }}-key">Primärschlüssel<select id="{{ .ID }}-key" data-answer="{{ .ID }}:key" data-model-key><option value="">Noch nicht festgelegt</option></select></label>{{ end }}
+  </div>
+  <div class="model-editor-preview" aria-label="Dein Modell">
+    {{ template "components/database-class-card" (dict "Name" "…" "Attributes" (list)) }}
+{{ if index . "Schema" }}    <p class="model-schema" data-model-schema><code></code></p>{{ end }}
+  </div>
+</div>
+{{- end }}

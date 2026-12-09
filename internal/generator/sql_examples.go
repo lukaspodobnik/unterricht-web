@@ -3,9 +3,43 @@ package generator
 import (
 	"database/sql"
 	"fmt"
+	"regexp"
 	"strconv"
 	"strings"
 )
+
+// Die hier verwendeten Klassen besitzen einfache Bezeichner. Dieselbe
+// Tabellenanlage dient als Muster in Unterricht und Präsentation.
+func createSQL(table dataTable, name, key string) (string, error) {
+	identifier := regexp.MustCompile(`^[A-Za-z_][A-Za-z_0-9]*$`)
+	if !identifier.MatchString(name) {
+		return "", fmt.Errorf("ungültiger Tabellenname %q", name)
+	}
+	var columns []string
+	foundKey := false
+	for _, column := range table.Columns {
+		if !identifier.MatchString(column) {
+			return "", fmt.Errorf("ungültiger Spaltenname %q", column)
+		}
+		kind := table.Types[column]
+		if kind == "" {
+			kind = "TEXT"
+		}
+		if kind != "TEXT" && kind != "INTEGER" {
+			return "", fmt.Errorf("ungültiger Datentyp %q", kind)
+		}
+		definition := "  " + column + " " + kind
+		if column == key {
+			definition += " PRIMARY KEY"
+			foundKey = true
+		}
+		columns = append(columns, definition+" NOT NULL")
+	}
+	if !foundKey {
+		return "", fmt.Errorf("Primärschlüssel %q fehlt", key)
+	}
+	return "CREATE TABLE " + name + " (\n" + strings.Join(columns, ",\n") + "\n) STRICT;", nil
+}
 
 // Theoriebeispiele enthalten vertrauenswürdiges Autoren-SQL. Ihre Ergebnisse
 // entstehen beim Build, ohne Browser-Datenbanken oder Schülerantworten.
@@ -14,6 +48,18 @@ type sqlExample struct {
 	SQL    string
 	Source dataTable
 	Result dataTable
+}
+
+func (table dataTable) Values() [][]any {
+	values := make([][]any, 0, len(table.Rows))
+	for _, row := range table.Rows {
+		var record []any
+		for _, column := range table.Columns {
+			record = append(record, row[column])
+		}
+		values = append(values, record)
+	}
+	return values
 }
 
 func makeSQLExample(source dataTable, name, statement string) (sqlExample, error) {

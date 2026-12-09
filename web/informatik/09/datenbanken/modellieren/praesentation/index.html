@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unterrichtspräsentation zu Datenbanken modellieren.">
+    <title>Datenbanken modellieren · Präsentation · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=d59ffe2ec967"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=0d6d3d80216d" defer></script>
+  </head>
+  <body class="presentation-page" data-unit-id="db-modellieren" data-work-role="teacher">
+    <a class="skip-link" href="#folien">Zu den Folien</a>
+    <header class="deck-header">
+      <a href="../">← Unterricht</a>
+      <span class="deck-storage-status" data-storage-note data-storage-errors-only role="status" hidden></span>
+      <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
+    </header>
+    <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>modellieren</span></h1></section>
+<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Den Spielebestand erfassen</h2></header>
+<p class="deck-question">Die Spiele-AG möchte ihren Schrankbestand erstmals digital erfassen.</p><p class="slide-statement">Gesucht werden Spiele für vier Spieler mit höchstens 30 Minuten Dauer.</p><div class="work-object-grid"><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel1">
+  <h3 class="model-card-title">spiel1</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Schach</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 2</span></li><li><span>Dauer</span><span> = 30</span></li></ul>
+</article><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel2">
+  <h3 class="model-card-title">spiel2</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Schach</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 2</span></li><li><span>Dauer</span><span> = 30</span></li></ul>
+</article><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel3">
+  <h3 class="model-card-title">spiel3</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Kniffel</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 8</span></li><li><span>Dauer</span><span> = 20</span></li></ul>
+</article></div>
+</section>
+<section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="../#attribute">Aufgabe 1</a></p></header>
+<p class="deck-question">Welche Angaben müssen wir speichern?</p><table class="deck-comparison"><tbody><tr><th>Titel</th><td data-reveal="1">✓</td></tr><tr><th>Farbe der Schachtel</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Kleinste und größte Spielerzahl</th><td data-reveal="1">✓</td></tr><tr><th>Gewicht</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Dauer in Minuten</th><td data-reveal="1">✓</td></tr></tbody></table>
+</section>
+<section class="slide" id="klassendiagramm" aria-labelledby="klassendiagramm-titel"><header class="slide-heading"><h2 id="klassendiagramm-titel">Ein Klassendiagramm entwickeln</h2><p class="slide-task-reference"><a href="../#klassendiagramm">Aufgabe 2</a></p></header>
+<div class="model-build" data-model-build data-model-presentation data-model-start="0" data-model-limit="1">
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
+<p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
+<div class="model-stage">
+<div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel1">
+  <h3 class="model-card-title" data-model-object-value>spiel1</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel2">
+  <h3 class="model-card-title" data-model-object-value>spiel2</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel3">
+  <h3 class="model-card-title" data-model-object-value>spiel3</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Kniffel</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 8</span></li><li><span>Dauer</span><span data-model-object-value> = 20</span></li></ul>
+</article>
+
+</div>
+<div class="model-overview" data-model-overview data-model-reveal="1">
+<div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel" data-model-class>
+  <strong class="model-card-title" data-class-name>Spiel</strong>
+  <ul class="model-card-section"><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul>
+</div>
+<span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
+<div class="model-schema" data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
+</div>
+</div>
+<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="slide" id="tabellenschema" aria-labelledby="tabellenschema-titel"><header class="slide-heading"><h2 id="tabellenschema-titel">Ein Tabellenschema aufstellen</h2><p class="slide-task-reference"><a href="../#tabellenschema">Aufgabe 3</a></p></header>
+<div class="model-build" data-model-build data-model-presentation data-model-start="1" data-model-limit="4">
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
+<p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
+<div class="model-stage">
+<div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel1">
+  <h3 class="model-card-title" data-model-object-value>spiel1</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel2">
+  <h3 class="model-card-title" data-model-object-value>spiel2</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Schach</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 2</span></li><li><span>Dauer</span><span data-model-object-value> = 30</span></li></ul>
+</article>
+
+<article class="model-card model-card--object model-card--database model-card--compact model-object" aria-label="Objekt spiel3">
+  <h3 class="model-card-title" data-model-object-value>spiel3</h3>
+  <ul class="model-card-section model-card-values"><li><span>Titel</span><span data-model-object-value> = Kniffel</span></li><li><span>SpielerMin</span><span data-model-object-value> = 2</span></li><li><span>SpielerMax</span><span data-model-object-value> = 8</span></li><li><span>Dauer</span><span data-model-object-value> = 20</span></li></ul>
+</article>
+
+</div>
+<div class="model-overview" data-model-overview data-model-reveal="1">
+<div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel" data-model-class>
+  <strong class="model-card-title" data-class-name>Spiel</strong>
+  <ul class="model-card-section"><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul>
+</div>
+<span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
+<div class="model-schema" data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
+</div>
+</div>
+<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="slide" id="primaerschluessel" aria-labelledby="primaerschluessel-titel"><header class="slide-heading"><h2 id="primaerschluessel-titel">Welches Schachspiel?</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<p class="deck-question">Das zweite Schachspiel geht verloren. Welcher Datensatz gehört dazu?</p><div class="deck-swap"><div data-reveal="0" data-hide-at="1"><div class="table-scroll deck-table"><table><caption>Spiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div></div><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Spiel</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
+<tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
+</tbody>
+</table></div></div></div><p class="deck-answer" data-reveal="2">Primärschlüssel: eindeutig und nicht fehlend</p>
+</section>
+<section class="slide" id="schluessel-pruefen" aria-labelledby="schluessel-pruefen-titel"><header class="slide-heading"><h2 id="schluessel-pruefen-titel">Einen Primärschlüssel wählen</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<table class="deck-comparison"><tbody><tr><th>Schach, Schach, Kniffel</th><td data-reveal="1">nicht eindeutig</td></tr><tr><th>S01, S02, NULL</th><td data-reveal="2">fehlender Wert</td></tr><tr><th>S01, S01, S03</th><td data-reveal="3">nicht eindeutig</td></tr><tr><th>S01, S02, S03</th><td data-reveal="4">geeignet</td></tr></tbody></table>
+</section>
+<section class="slide" id="fertiges-modell" aria-labelledby="fertiges-modell-titel"><header class="slide-heading"><h2 id="fertiges-modell-titel">Das Modell des Spielebestands</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<div class="deck-pair"><div><div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel">
+  <strong class="model-card-title" data-class-name>Spiel</strong>
+  <ul class="model-card-section"><li data-class-attribute>Inventarnummer</li><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul>
+</div></div><div class="model-schema" data-reveal="1"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div></div>
+</section>
+<section class="slide" id="modellierungsuebungen" aria-labelledby="modellierungsuebungen-titel"><header class="slide-heading"><h2 id="modellierungsuebungen-titel">Ein weiteres Modell entwickeln</h2><p class="slide-task-reference"><a href="../#modellierungsuebungen">Aufgabe 5</a></p></header>
+<p class="deck-question">Die Medien-AG möchte Leihgeräte nach Art und Anschaffungsjahr suchen und jedes Exemplar wiederfinden.</p><div class="deck-pair" data-reveal="1"><div><div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Leihgeraet">
+  <strong class="model-card-title" data-class-name>Leihgeraet</strong>
+  <ul class="model-card-section"><li data-class-attribute>Geraetenummer</li><li data-class-attribute>Bezeichnung</li><li data-class-attribute>Geraeteart</li><li data-class-attribute>Anschaffungsjahr</li></ul>
+</div></div><div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div></div>
+</section>
+<section class="slide" id="modell-pruefen" aria-labelledby="modell-pruefen-titel"><header class="slide-heading"><h2 id="modell-pruefen-titel">Ein Modell prüfen</h2><p class="slide-task-reference"><a href="../#modell-pruefen">Aufgabe 6</a></p></header>
+<div class="deck-pair"><div><div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel">
+  <strong class="model-card-title" data-class-name>Spiel</strong>
+  <ul class="model-card-section"><li data-class-attribute>Schach</li><li data-class-attribute>2</li><li data-class-attribute>30</li></ul>
+</div></div><div data-reveal="1"><div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel">
+  <strong class="model-card-title" data-class-name>Spiel</strong>
+  <ul class="model-card-section"><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul>
+</div></div></div><p class="deck-answer" data-reveal="2">Die Zeilenposition ändert sich beim Sortieren. Die Inventarnummer bleibt beim Exemplar.</p>
+</section></main>
+    <nav class="deck-controls" aria-label="Foliennavigation" hidden>
+      <button type="button" class="quiet-button" data-slide-previous aria-label="Zurück">←</button>
+      <span data-slide-count role="status" aria-live="polite"></span>
+      <button type="button" class="quiet-button" data-slide-next aria-label="Weiter">→</button>
+    </nav>
+    <noscript><p>Ohne JavaScript werden alle Folien untereinander angezeigt. Die interaktiven Beispiele benötigen JavaScript.</p></noscript>
+  </body>
+</html>

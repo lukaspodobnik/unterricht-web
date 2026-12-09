@@ -12,18 +12,7 @@
     <h3 id="{{ .ID }}-titel">{{ .Title }}</h3>
     <p class="sql-prompt">{{ .Prompt }}</p>
 {{ with .Note }}<p class="sql-note">{{ . }}</p>{{ end }}
-    <details class="sql-source" open><summary>Tabelle {{ .Table }} · {{ len .Preview.Rows }} von {{ len .Source.Rows }} Datensätzen</summary>
-      <div class="table-scroll" role="region" aria-label="Ausschnitt aus {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" .Preview }}</table></div>
-    </details>
-    <label for="{{ .ID }}-sql">Deine SQL-Abfrage</label>
-    <div class="sql-code-editor">
-      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
-      <textarea id="{{ .ID }}-sql" class="sql-editor" data-sql-editor data-answer="{{ .ID }}:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe {{ .Number }}" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
-    </div>
-    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
-    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
-    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>{{ .Solution }}</code></pre></details>
-    <div class="sql-output" data-sql-output hidden></div>
+    {{ template "components/sql-answer" . }}
   </article>
 {{ end }}{{ end }}
   <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>

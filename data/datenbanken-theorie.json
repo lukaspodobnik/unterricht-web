@@ -122,5 +122,36 @@
       "SpielerMax": "INTEGER",
       "Dauer": "INTEGER"
     }
+  },
+  "Leihgeraet": {
+    "columns": [
+      "Geraetenummer",
+      "Bezeichnung",
+      "Geraeteart",
+      "Anschaffungsjahr"
+    ],
+    "types": {
+      "Anschaffungsjahr": "INTEGER"
+    },
+    "rows": [
+      {
+        "Geraetenummer": "G01",
+        "Bezeichnung": "Kamera Nord",
+        "Geraeteart": "Kamera",
+        "Anschaffungsjahr": "2022"
+      },
+      {
+        "Geraetenummer": "G02",
+        "Bezeichnung": "Kamera Sued",
+        "Geraeteart": "Kamera",
+        "Anschaffungsjahr": "2024"
+      },
+      {
+        "Geraetenummer": "G03",
+        "Bezeichnung": "Mikrofon Aula",
+        "Geraeteart": "Mikrofon",
+        "Anschaffungsjahr": "2023"
+      }
+    ]
   }
 }

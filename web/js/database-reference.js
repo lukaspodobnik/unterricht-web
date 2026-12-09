@@ -96,6 +96,7 @@
     update();
   });
 
+  window.UWDatabaseDemos = new WeakMap();
   document.querySelectorAll("[data-model-build]").forEach(model => {
     const previous = model.querySelector("[data-model-prev]"), next = model.querySelector("[data-model-next]");
     const objects = model.querySelector("[data-model-objects]");
@@ -109,7 +110,9 @@
       "Aus jedem Attribut wird eine Spalte. Bis jetzt enthält die Tabelle nur ihre Struktur, noch keine Datensätze.",
       "Jedes Objekt wird als Datensatz eingetragen. Die erste Zeile gehört zu spiel1; seine Attributwerte stehen in den passenden Spalten."
     ];
-    let phase = 0;
+    const start = Number(model.dataset.modelStart || 0);
+    const limit = Number(model.dataset.modelLimit || 4);
+    let phase = start;
     let animations = [], transition = 0;
     function finishTransition() {
       transition++;
@@ -174,12 +177,13 @@
       }
     }
     model.classList.add("is-enhanced");
-    model.querySelector(".sequence-controls").hidden = false;
+    model.querySelector(".sequence-controls").hidden = model.hasAttribute("data-model-presentation");
     previous.addEventListener("click", () => show(phase - 1));
     next.addEventListener("click", () => show(phase + 1));
     window.addEventListener("resize", finishTransition);
     reducedMotion.addEventListener("change", finishTransition);
-    show(0, false);
+    show(start, false);
+    window.UWDatabaseDemos.set(model, { length: limit - start, render: step => show(start + step) });
   });
 
   document.querySelectorAll("[data-key-comparison]").forEach(comparison => {

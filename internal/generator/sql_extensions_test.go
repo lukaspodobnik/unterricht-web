@@ -3,6 +3,7 @@ package generator
 import (
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -24,24 +25,38 @@ func TestSQLExtensionsUseTheoryExamplesAndGenerateLinkedLessons(t *testing.T) {
 		}
 	}
 	root := exampleProject(t)
-	for _, unit := range []string{"sql-verfeinern", "sql-auswerten"} {
+	units := []string{"sql-verfeinern", "sql-auswerten", "modellieren", "umsetzen"}
+	for _, unit := range units {
 		for _, folder := range []string{"datenbanken", "theorie"} {
 			file := "content/informatik/09/" + folder + "/" + unit + ".html"
 			writeTestFile(t, root, file, readTestFile(t, "../..", file))
 		}
+		file := "content/informatik/09/datenbanken/" + unit + "/praesentation.html"
+		writeTestFile(t, root, file, readTestFile(t, "../..", file))
 	}
 	files, err := Build(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, unit := range []string{"sql-verfeinern", "sql-auswerten"} {
+	for _, unit := range units {
 		lesson := readTestFile(t, root, "web/informatik/09/datenbanken/"+unit+"/index.html")
-		if strings.Count(lesson, `class="sql-task"`) != 18 || !strings.Contains(lesson, `href="../../theorie/`+unit+`/"`) {
+		if (strings.HasPrefix(unit, "sql-") && strings.Count(lesson, `class="sql-task"`) != 18) || !strings.Contains(lesson, `href="../../theorie/`+unit+`/"`) {
 			t.Errorf("%s: Übungen oder Theorieverweis fehlen", unit)
 		}
 		course := readTestFile(t, root, "web/informatik/09/index.html")
 		if !strings.Contains(course, `href="datenbanken/`+unit+`/"`) {
 			t.Errorf("%s: Kursverweis fehlt", unit)
+		}
+		if !strings.Contains(lesson, `class="presentation-link" href="praesentation/"`) {
+			t.Errorf("%s: Präsentation ist nicht über die Einheit erreichbar", unit)
+		}
+		deck := readTestFile(t, root, "web/informatik/09/datenbanken/"+unit+"/praesentation/index.html")
+		ids := map[string]bool{}
+		for _, match := range regexp.MustCompile(`\bid="([^"]+)"`).FindAllStringSubmatch(deck, -1) {
+			if ids[match[1]] {
+				t.Errorf("%s: doppelte Folien-/Baustein-ID %s", unit, match[1])
+			}
+			ids[match[1]] = true
 		}
 	}
 	before := outputSnapshot(t, files)

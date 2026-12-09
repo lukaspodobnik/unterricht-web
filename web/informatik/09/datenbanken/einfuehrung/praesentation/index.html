@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Probefolien zur Suche im Bibliotheksbestand und zu einfachen SQL-Abfragen.">
     <title>Grundlagen von Datenbanken · Präsentation · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-meaning.css?v=84af70745e43"><link rel="stylesheet" href="../../../../../css/library-catalog.css?v=1800c864bb19"><link rel="stylesheet" href="../../../../../css/database-system.css?v=f98afd9c69f6"><link rel="stylesheet" href="../../../../../css/presentation.css?v=e4a417be2878"><script src="../../../../../js/work-state.js?v=33de839a0939" defer></script><script src="../../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script><script src="../../../../../js/library-catalog.js?v=bba385808a51" defer></script><script src="../../../../../js/presentation.js?v=6826acc89320" defer></script>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-meaning.css?v=84af70745e43"><link rel="stylesheet" href="../../../../../css/library-catalog.css?v=1800c864bb19"><link rel="stylesheet" href="../../../../../css/database-system.css?v=f98afd9c69f6"><link rel="stylesheet" href="../../../../../css/presentation.css?v=d59ffe2ec967"><link rel="stylesheet" href="../../../../../css/query-function-flow.css?v=e35e60782fe6"><script src="../../../../../js/work-state.js?v=48cc664b08bb" defer></script><script src="../../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script><script src="../../../../../js/library-catalog.js?v=bba385808a51" defer></script><script src="../../../../../js/query-function-flow.js?v=fd1f92bae844" defer></script><script src="../../../../../js/presentation.js?v=0d6d3d80216d" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-einfuehrung" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -15,7 +15,7 @@
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
-  <h1 id="titel-heading">Einführung in <span>Datenbanken</span></h1>
+  <h1 id="titel-heading">Grundlagen von <span>Datenbanken</span></h1>
 </section>
 
 <section class="slide" id="suche" aria-labelledby="suche-titel">
@@ -326,96 +326,79 @@
   </div>
 </section>
 
-<section class="slide" id="funktion" aria-labelledby="funktion-titel" data-zoom-to="spalten-beispiel">
+<section class="slide function-flow-slide" id="funktion" aria-labelledby="funktion-titel">
   <h2 id="funktion-titel">Daten mit SQL auswählen</h2>
-  <p class="slide-statement">Für die Filterung brauchen wir eine Funktion:</p>
-  <div class="function-path function-example" aria-label="Ausgangstabelle, Abfrage als Funktion, Ergebnistabelle">
-    <div class="function-table-card" data-reveal="1">
-      <span class="function-caption">Eingabe</span>
-      <div class="function-replacement">
-        <strong class="function-placeholder" data-reveal="1" data-hide-at="4">Ausgangstabelle</strong>
-        <div class="function-table" data-reveal="4">
-          <span class="function-table-name">Buch</span>
-          <table aria-label="Ausschnitt aus Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
-<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td></tr>
-<tr><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td></tr>
-<tr><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td></tr>
-</tbody>
-</table>
-        </div>
-      </div>
-    </div>
-    <span class="function-arrow" data-reveal="2" aria-hidden="true">→</span>
-    <div class="function-middle" data-reveal="2" data-zoom-origin><span class="function-caption">Funktion</span><strong>Abfrage</strong></div>
-    <span class="function-arrow" data-reveal="3" aria-hidden="true">→</span>
-    <div class="function-table-card" data-reveal="3">
-      <span class="function-caption">Ausgabe</span>
-      <div class="function-replacement">
-        <strong class="function-placeholder" data-reveal="3" data-hide-at="5">Ergebnistabelle</strong>
-        <div class="function-table" data-reveal="5">
-          <span class="function-table-name">Ergebnistabelle</span>
-          <table aria-label="Titel und Autor der drei Bücher"><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
-<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
-<tr><td>Unser Sonnensystem</td><td>Timo Reuter</td></tr>
-<tr><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td></tr>
-</tbody>
-</table>
-        </div>
+  <p class="flow-introduction">Für die Filterung brauchen wir eine Funktion.</p>
+  <div class="query-function-flow" data-function-flow data-flow-columns="Titel,Autor" data-flow-matches="101 105 ">
+  <div class="flow-stage flow-input" data-flow-part="input">
+    <span class="flow-label">Eingabe<strong class="flow-table-name" data-flow-name>Buch</strong></span>
+    <div class="flow-surface flow-source-surface">
+      <strong class="flow-placeholder" data-flow-abstract-input>Ausgangstabelle</strong>
+      <div class="flow-concrete-source" data-flow-concrete>
+        <table data-flow-source aria-label="Ausschnitt aus Buch; weitere Spalten und Datensätze folgen">
+          <thead><tr><th data-flow-column>Titel</th><th data-flow-column>Autor</th><th data-flow-column>Kategorie</th><th data-flow-column>Verfügbar</th><th class="flow-ellipsis" aria-label="Weitere Spalten">…</th></tr></thead>
+          <tbody><tr data-flow-row="101"><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>ja</td><td class="flow-ellipsis" aria-hidden="true">…</td></tr><tr data-flow-row="102"><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>ja</td><td class="flow-ellipsis" aria-hidden="true">…</td></tr><tr data-flow-row="103"><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td><td>nein</td><td class="flow-ellipsis" aria-hidden="true">…</td></tr><tr data-flow-row="104"><td>Wie Computer denken</td><td>Leon Berger</td><td>Sachbuch</td><td>ja</td><td class="flow-ellipsis" aria-hidden="true">…</td></tr><tr data-flow-row="105"><td>The Glass Tower</td><td>Ella West</td><td>Fantasy</td><td>ja</td><td class="flow-ellipsis" aria-hidden="true">…</td></tr>
+          <tr class="flow-continuation" aria-label="Weitere Datensätze"><td aria-hidden="true">⋮</td><td aria-hidden="true">⋮</td><td aria-hidden="true">⋮</td><td aria-hidden="true">⋮</td><td aria-hidden="true">⋱</td></tr></tbody>
+        </table>
       </div>
     </div>
   </div>
-  <div class="function-context">
-    <p data-reveal="4">In unserem Bibliotheksbeispiel</p>
-  </div>
-</section>
-
-<section class="slide" id="spalten-beispiel" aria-labelledby="spalten-beispiel-titel" data-query-slide>
-  <header class="slide-heading"><h2 id="spalten-beispiel-titel">Eine SQL-Abfrage</h2><p class="slide-task-reference">Gemeinsames Beispiel</p></header>
-  <div class="query-demonstration query-focus" data-query-demo data-query-intro data-source-visible="false" data-columns="Titel,Autor" data-select-rows="false">
-    <pre class="work-query"><code><span data-clause="SELECT">SELECT Titel, Autor</span><span data-clause="FROM">FROM Buch;</span></code></pre>
-    <div class="demo-tables" data-query-input>
-      <div><div class="table-scroll work-table" role="region" aria-label="Ausgangstabelle Buch" tabindex="0"><table data-selection-source><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
-<tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td></tr>
-<tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td></tr>
-<tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td></tr>
-</tbody>
-</table></div></div>
-      <span class="demo-arrow" aria-hidden="true">→</span>
-      <div class="demo-result"><div data-selection-output></div></div>
+  <div class="flow-connector" data-flow-part="input" aria-hidden="true">↓</div>
+  <div class="flow-stage flow-function">
+    <span class="flow-label" data-flow-sql-label>Funktion</span>
+    <div class="flow-function-box">
+      <strong class="flow-placeholder" data-flow-abstract-function>Funktion</strong>
+      <pre class="flow-code" data-flow-sql aria-label="SQL-Abfrage"><code><span data-flow-clause="SELECT"><b>SELECT</b> Titel, Autor</span><span data-flow-clause="FROM"><b>FROM</b> Buch</span><span data-flow-clause="WHERE"><b>WHERE</b> Verfügbar = &#39;ja&#39;
+  <b>AND NOT</b> Kategorie = &#39;Sachbuch&#39;;</span></code></pre>
     </div>
-    <span class="sr-only" data-demo-status role="status"></span>
   </div>
+  <div class="flow-connector" data-flow-part="output" aria-hidden="true">↓</div>
+  <div class="flow-stage flow-output" data-flow-part="output">
+    <span class="flow-label">Ausgabe</span>
+    <div class="flow-surface flow-output-surface">
+      <strong class="flow-placeholder" data-flow-abstract-output>Ergebnistabelle</strong>
+      <div data-flow-output></div>
+    </div>
+  </div>
+  <span class="sr-only" data-flow-status role="status"></span>
+</div>
 </section>
 
 <section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
   <header class="slide-heading"><h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2><p class="slide-task-reference">Aufgabe 1</p></header>
-  <div class="query-demonstration" data-query-demo data-columns="Titel,Autor" data-rows="101,103">
-    <pre class="work-query"><code><span data-clause="SELECT">SELECT Titel, Autor</span><span data-clause="FROM">FROM Buch</span><span data-clause="WHERE">WHERE Kategorie = 'Abenteuer';</span></code></pre>
-    <div class="demo-tables">
-      <div><div class="table-scroll work-table" role="region" aria-label="Ausgangstabelle Buch" tabindex="0"><table data-selection-source><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
+  <p class="slide-statement">Bestimme die Ergebnistabelle auf der Unterrichtsseite.</p>
+  <div class="sql-writing-example">
+    <pre class="work-query"><code>SELECT Titel, Autor
+FROM Buch
+WHERE Kategorie = 'Abenteuer';</code></pre>
+    <p class="table-name">Buch</p>
+    <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td></tr>
 <tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td></tr>
 <tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td></tr>
 <tr><td>104</td><td>Wie Computer denken</td><td>Leon Berger</td><td>Sachbuch</td></tr>
 </tbody>
-</table></div></div>
-      <span class="demo-arrow" aria-hidden="true">→</span>
-      <div class="demo-result"><div data-selection-output></div></div>
-    </div>
-    <span class="sr-only" data-demo-status role="status"></span>
+</table></div>
   </div>
 </section>
 
-<section class="slide" id="reihenfolge" aria-labelledby="reihenfolge-titel">
-  <header class="slide-heading"><h2 id="reihenfolge-titel">Die logische Abarbeitung</h2><p class="slide-task-reference"><a href="../#reihenfolge" aria-label="Aufgabe 2 · Die logische Abarbeitung">Aufgabe 2</a></p></header>
-  <div class="written-order"><span>Schreibweise</span><code>SELECT</code><span aria-hidden="true">→</span><code>FROM</code><span aria-hidden="true">→</span><code>WHERE</code></div>
-  <div class="logical-order" aria-label="Logische Abarbeitung">
-    <div data-reveal="1"><span class="step-number">1</span><code>FROM</code></div>
-    <span class="function-arrow" data-reveal="2" aria-hidden="true">→</span>
-    <div data-reveal="2"><span class="step-number">2</span><code>WHERE</code></div>
-    <span class="function-arrow" data-reveal="3" aria-hidden="true">→</span>
-    <div data-reveal="3"><span class="step-number">3</span><code>SELECT</code></div>
+<section class="slide" id="abfrage-schreiben" aria-labelledby="abfrage-schreiben-titel">
+
+
+  <header class="slide-heading"><h2 id="abfrage-schreiben-titel">Eine SQL-Abfrage schreiben</h2><p class="slide-task-reference"><a href="../#abfrage-schreiben" aria-label="Aufgabe 2 · Eine SQL-Abfrage schreiben">Aufgabe 2</a></p></header>
+  <p class="slide-statement">Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.</p>
+  <div class="sql-writing-example">
+    <p class="table-name">Buch</p>
+    <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
+<tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Deutsch</td><td>nein</td></tr>
+<tr><td>Wie Computer denken</td><td>Leon Berger</td><td>Deutsch</td><td>ja</td></tr>
+<tr><td>The Glass Tower</td><td>Ella West</td><td>Englisch</td><td>ja</td></tr>
+</tbody>
+</table></div>
   </div>
+
 </section>
 
 <section class="slide" id="bedeutung" aria-labelledby="bedeutung-titel">

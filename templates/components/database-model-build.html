@@ -1,0 +1,21 @@
+{{ define "components/database-model-build" -}}
+{{- $attributes := (table .Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns -}}
+{{- $objectNames := list "spiel1" "spiel2" "spiel3" -}}
+<div class="model-build" data-model-build{{ if index . "Presentation" }} data-model-presentation data-model-start="{{ .Start }}" data-model-limit="{{ .Limit }}"{{ end }}>
+<div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
+<p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
+<div class="model-stage">
+<div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
+{{ range $i, $object := .Spiel.Rows }}
+{{ template "components/database-object-card" (dict "Name" (index $objectNames $i) "Attributes" $attributes "Values" $object "Model" true) }}
+{{ end }}
+</div>
+<div class="model-overview" data-model-overview data-model-reveal="1">
+{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" $attributes "Model" true) }}
+<span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
+<div class="model-schema"{{ if not (index . "Presentation") }} id="tabellenschema"{{ end }} data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
+</div>
+</div>
+<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption>{{ template "components/table-content" (table .Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0) }}</table></div>
+</div>
+{{- end }}

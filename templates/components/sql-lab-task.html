@@ -1,0 +1,9 @@
+{{ define "components/sql-lab-task" -}}
+<div class="sql-lab-task" data-lab-task data-lab-goal="{{ index . "Goal" }}">
+  <label for="{{ .ID }}-sql">Dein SQL-Befehl</label>
+  <div class="sql-code-editor"><pre class="sql-highlight" aria-hidden="true"><code></code></pre><textarea id="{{ .ID }}-sql" class="sql-editor" data-sql-editor data-answer="{{ .ID }}:sql" rows="{{ .Rows }}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Befehl zu Aufgabe {{ .Number }}" disabled>{{ index . "Starter" }}</textarea></div>
+  <div class="sql-actions"><button type="button" data-lab-run disabled>Ausführen</button>{{ if index . "Goal" }}<button type="button" class="quiet-button" data-lab-check disabled>Stand prüfen</button>{{ end }}</div>
+  <p class="work-feedback" data-lab-feedback role="status" aria-live="polite"></p>
+  <div class="sql-output" data-lab-output hidden></div>
+</div>
+{{- end }}
