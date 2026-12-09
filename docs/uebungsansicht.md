@@ -2,7 +2,7 @@
 
 Stand: 9. Dezember 2026.
 
-Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Unterricht und Übung teilen sich einen dezenten Hintergrund und bleiben getrennt auswählbar. Unterricht enthält den geführten Lernweg einschließlich der Aufgaben mit Präsentationsbezug. Übung bietet mehr Aufgaben zur selbstständigen Bearbeitung, als jeder Schüler vollständig lösen muss.
+Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Eine kurze senkrechte Linie trennt Theorie von den benachbarten Links für Unterricht und Übung. Die aktuelle Ansicht ist unterstrichen. Unterricht enthält den geführten Lernweg einschließlich der Aufgaben mit Präsentationsbezug. Übung bietet mehr Aufgaben zur selbstständigen Bearbeitung, als jeder Schüler vollständig lösen muss.
 
 Die Abschnittsnavigation der Übungsseite führt zu **Basis**, **Standard** und **Vertiefung**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Die Übungsaufgaben beginnen je Einheit bei 1 und zählen über alle drei Stufen fort. Ihre IDs bleiben von der Nummerierung unabhängig. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
 
