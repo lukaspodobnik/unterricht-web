@@ -1,0 +1,16 @@
+{{ define "components/java-starter" -}}
+<pre class="java-example"><code data-java data-java-initial>{{ .Starter }}</code></pre>
+{{- end }}
+
+{{ define "components/java-editor" -}}
+<div class="java-task" data-java-task="{{ .ID }}">
+  {{- if index . "Folded" }}
+  <details class="program-help"><summary>Programmvorlage</summary>{{ template "components/java-starter" . }}</details>
+  {{- else }}
+  {{ template "components/java-starter" . }}
+  {{- end }}
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+{{- end }}

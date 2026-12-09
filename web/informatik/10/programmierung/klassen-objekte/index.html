@@ -22,30 +22,29 @@
 
     <div class="page-layout">
       <aside class="sidebar" aria-label="Seitennavigation">
-        <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="../../../../#jahrgang-10">Jahrgang wechseln</a></li>
-            <li><a href="../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
-            <li><a href="../../theorie/">Theorieübersicht</a></li>
-          </ul>
-        </nav>
-        <nav class="section-navigation" aria-label="Auf dieser Seite">
-          <p class="nav-title">Auf dieser Seite</p>
-          <ol class="section-links">
-            <li><a href="#einstieg">Einstieg</a></li>
-            <li><a href="#modell-lesen">Aufgabe 1</a></li>
-            <li><a href="#objekte-verwenden">Aufgabe 2</a></li>
-            <li><a href="#klasse-ergaenzen">Aufgabe 3</a></li>
-            <li><a href="#methode-ergaenzen">Aufgabe 4</a></li>
-            <li><a href="#werte-zuordnen">Aufgabe 5</a></li>
-            <li><a href="#eigene-klasse">Aufgabe 6</a></li>
-          </ol>
-        </nav>
-      </aside>
+  <a class="brand" href="../../../../" aria-label="unterricht-web · Startseite">
+    <span>unterricht<span class="brand-suffix">-web</span></span>
+  </a>
+  <nav class="site-navigation" aria-label="Hauptnavigation">
+    <ul class="site-links">
+      <li><a href="../../../../#jahrgang-10">Jahrgang wechseln</a></li>
+      <li><a href="../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
+      <li><a href="../../theorie/">Theorieübersicht</a></li>
+    </ul>
+  </nav>
+  <nav class="section-navigation" aria-label="Auf dieser Seite">
+    <p class="nav-title">Auf dieser Seite</p>
+    <ol class="section-links">
+      <li><a href="#einstieg">Einstieg</a></li>
+      <li><a href="#modell-lesen">Aufgabe 1</a></li>
+      <li><a href="#objekte-verwenden">Aufgabe 2</a></li>
+      <li><a href="#klasse-ergaenzen">Aufgabe 3</a></li>
+      <li><a href="#methode-ergaenzen">Aufgabe 4</a></li>
+      <li><a href="#werte-zuordnen">Aufgabe 5</a></li>
+      <li><a href="#eigene-klasse">Aufgabe 6</a></li>
+    </ol>
+  </nav>
+</aside>
 
       <main id="inhalt" class="page-content" data-page-id="oop-klassen-objekte" data-unit-id="oop-klassen-objekte" tabindex="-1">
         <header class="page-header"><p class="page-context">Wiederholung</p>
@@ -94,7 +93,8 @@
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
 System.out.println(links.gibHelligkeit());
-System.out.println(rechts.gibHelligkeit());</code></pre><ol class="program-orders"><li>Notiere die beiden Ausgaben, bevor du das Programm ausführst. Prüfe anschließend deine Vermutung.</li><li>Erhöhe danach auch die Helligkeit von <code>rechts</code> um 5 und gib seinen neuen Wert aus.</li><li>Erzeuge zusätzlich ein Objekt <code>mitte</code> mit der Anfangshelligkeit 40. Erhöhe sie um 10 und gib den neuen Wert aus.</li></ol><label class="program-answer">Deine vermuteten Ausgaben<textarea rows="2" data-answer="oop-ko-verwenden:vorhersage"></textarea></label><details class="program-help"><summary>Tipp</summary><p><code data-java>new Scheinwerfer(40)</code> erzeugt ein neues Objekt. Verwende für <code>mitte</code> dieselben Aufrufe wie für <code>links</code>.</p></details><div class="java-task" data-java-task="oop-ko-verwenden-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(20);
+System.out.println(rechts.gibHelligkeit());</code></pre><ol class="program-orders"><li>Notiere die beiden Ausgaben, bevor du das Programm ausführst. Prüfe anschließend deine Vermutung.</li><li>Erhöhe danach auch die Helligkeit von <code>rechts</code> um 5 und gib seinen neuen Wert aus.</li><li>Erzeuge zusätzlich ein Objekt <code>mitte</code> mit der Anfangshelligkeit 40. Erhöhe sie um 10 und gib den neuen Wert aus.</li></ol><label class="program-answer">Deine vermuteten Ausgaben<textarea rows="2" data-answer="oop-ko-verwenden:vorhersage"></textarea></label><details class="program-help"><summary>Tipp</summary><p><code data-java>new Scheinwerfer(40)</code> erzeugt ein neues Objekt. Verwende für <code>mitte</code> dieselben Aufrufe wie für <code>links</code>.</p></details><div class="java-task" data-java-task="oop-ko-verwenden-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
 System.out.println(links.gibHelligkeit());
@@ -108,14 +108,18 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
     public int gibHelligkeit() {
         return helligkeit;
     }
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die ursprünglichen Ausgaben sind 35 und 80. Die ergänzten Ausgaben sind 85 und 50. Die Klasse bleibt unverändert.</p><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(20);
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div><details class="program-solution"><summary>Musterlösung</summary><p>Die ursprünglichen Ausgaben sind 35 und 80. Die ergänzten Ausgaben sind 85 und 50. Die Klasse bleibt unverändert.</p><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
 System.out.println(links.gibHelligkeit());
@@ -133,7 +137,8 @@ System.out.println(mitte.gibHelligkeit());</code></pre></details>
   <div class="model-card-title">Scheinwerfer</div>
   <div class="model-card-section"><code>helligkeit: int</code></div>
   <div class="model-card-section"><code>heller(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
-</div></div><ol class="program-orders"><li>Ergänze in der Klassenvorlage das private Attribut <code>helligkeit</code> mit dem Datentyp <code>int</code>.</li><li>Der Konstruktor erhält <code>startwert</code>. Weise diesen Wert dem Attribut zu.</li><li>Ergänze <code>heller(int schritt)</code>: Der übergebene Wert soll zur Helligkeit addiert werden.</li><li>Ersetze in <code>gibHelligkeit()</code> die vorläufige Rückgabe <code>0</code> durch den aktuellen Attributwert. Führe das vorgegebene Hauptprogramm aus. Es soll zuerst 30, danach 40 ausgeben.</li></ol><details class="program-help"><summary>Tipp</summary><p>Im Konstruktor lautet die Zuweisung <code data-java>helligkeit = startwert;</code>. Die Methode <code>heller</code> verändert dasselbe Attribut. Die Methode <code>gibHelligkeit</code> gibt dessen Wert mit <code>return</code> zurück.</p></details><div class="java-task" data-java-task="oop-ko-klasse-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer probe = new Scheinwerfer(30);
+</div></div><ol class="program-orders"><li>Ergänze in der Klassenvorlage das private Attribut <code>helligkeit</code> mit dem Datentyp <code>int</code>.</li><li>Der Konstruktor erhält <code>startwert</code>. Weise diesen Wert dem Attribut zu.</li><li>Ergänze <code>heller(int schritt)</code>: Der übergebene Wert soll zur Helligkeit addiert werden.</li><li>Ersetze in <code>gibHelligkeit()</code> die vorläufige Rückgabe <code>0</code> durch den aktuellen Attributwert. Führe das vorgegebene Hauptprogramm aus. Es soll zuerst 30, danach 40 ausgeben.</li></ol><details class="program-help"><summary>Tipp</summary><p>Im Konstruktor lautet die Zuweisung <code data-java>helligkeit = startwert;</code>. Die Methode <code>heller</code> verändert dasselbe Attribut. Die Methode <code>gibHelligkeit</code> gibt dessen Wert mit <code>return</code> zurück.</p></details><div class="java-task" data-java-task="oop-ko-klasse-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer probe = new Scheinwerfer(30);
 System.out.println(probe.gibHelligkeit());
 probe.heller(10);
 System.out.println(probe.gibHelligkeit());
@@ -152,7 +157,11 @@ class Scheinwerfer {
     public int gibHelligkeit() {
         return 0; // Ersetze die vorläufige Rückgabe.
     }
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>class Scheinwerfer {
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div><details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>class Scheinwerfer {
     private int helligkeit;
 
     public Scheinwerfer(int startwert) {
@@ -176,7 +185,8 @@ class Scheinwerfer {
   <div class="model-card-title">Scheinwerfer</div>
   <div class="model-card-section"><code>helligkeit: int</code></div>
   <div class="model-card-section"><code>heller(schritt: int): void</code><code>dunkler(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
-</div></div><ol class="program-orders"><li>Definiere in der Klasse die öffentliche Methode <code>dunkler(int schritt)</code>. Sie soll die Helligkeit um den übergebenen Wert verringern und keinen Wert zurückgeben.</li><li>Speichere das Ergebnis der Subtraktion zunächst in einer lokalen Variable <code>neuerWert</code>. Weise es anschließend dem Attribut zu.</li><li>Im Hauptprogramm beginnt <code>links</code> mit Helligkeit 30. Rufe <code>dunkler</code> zuerst mit 10, danach mit 15 auf. Gib nach jedem Aufruf die Helligkeit aus. Erwartet werden 20 und 5.</li></ol><details class="program-help"><summary>Tipp</summary><p>Orientiere dich an <code>heller</code>. Verwende für den Methodenkopf <code data-java>public void dunkler(int schritt)</code> und im Rumpf eine Subtraktion.</p></details><div class="java-task" data-java-task="oop-ko-dimmen-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(30);
+</div></div><ol class="program-orders"><li>Definiere in der Klasse die öffentliche Methode <code>dunkler(int schritt)</code>. Sie soll die Helligkeit um den übergebenen Wert verringern und keinen Wert zurückgeben.</li><li>Speichere das Ergebnis der Subtraktion zunächst in einer lokalen Variable <code>neuerWert</code>. Weise es anschließend dem Attribut zu.</li><li>Im Hauptprogramm beginnt <code>links</code> mit Helligkeit 30. Rufe <code>dunkler</code> zuerst mit 10, danach mit 15 auf. Gib nach jedem Aufruf die Helligkeit aus. Erwartet werden 20 und 5.</li></ol><details class="program-help"><summary>Tipp</summary><p>Orientiere dich an <code>heller</code>. Verwende für den Methodenkopf <code data-java>public void dunkler(int schritt)</code> und im Rumpf eine Subtraktion.</p></details><div class="java-task" data-java-task="oop-ko-dimmen-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(30);
 // Rufe dunkler zuerst mit 10, danach mit 15 auf.
 // Gib nach jedem Aufruf die Helligkeit aus.
 
@@ -188,7 +198,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -197,7 +207,11 @@ class Scheinwerfer {
     }
 
     // Ergänze hier die Methode dunkler.
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die neue Methode gehört innerhalb der Klasse hinter eine der vorhandenen Methoden:</p><pre class="java-example"><code data-java>    public void dunkler(int schritt) {
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div><details class="program-solution"><summary>Musterlösung</summary><p>Die neue Methode gehört innerhalb der Klasse hinter eine der vorhandenen Methoden:</p><pre class="java-example"><code data-java>    public void dunkler(int schritt) {
         int neuerWert = helligkeit - schritt;
         helligkeit = neuerWert;
     }</code></pre><p>Das Hauptprogramm:</p><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(30);
@@ -216,7 +230,8 @@ System.out.println(links.gibHelligkeit());</code></pre></details>
 links.dunkler(5);
 System.out.println(links.gibHelligkeit());
 links.dunkler(10);
-System.out.println(links.gibHelligkeit());</code></pre><ol class="program-orders"><li>Ordne <code>helligkeit</code>, <code>schritt</code> und <code>neuerWert</code> den Begriffen Attribut, Parameter und lokale Variable zu.</li><li>Notiere die beiden Ausgaben. Welche Werte hat <code>schritt</code> beim ersten und beim zweiten Aufruf?</li><li>Welche der drei Variablen gehört dauerhaft zum Objekt? Erkläre, was mit den beiden anderen nach dem Ende eines Methodenaufrufs geschieht.</li><li>Benenne in der Methode den Parameter <code>schritt</code> in <code>betrag</code> um und passe seine Verwendung im Methodenrumpf an. Führe das Programm aus. Prüfe, ob die Aufrufe im Hauptprogramm unverändert funktionieren.</li></ol><label class="program-answer">Zuordnung, Werte und Erklärung<textarea rows="5" data-answer="oop-ko-werte:antwort"></textarea></label><div class="java-task" data-java-task="oop-ko-werte-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(25);
+System.out.println(links.gibHelligkeit());</code></pre><ol class="program-orders"><li>Ordne <code>helligkeit</code>, <code>schritt</code> und <code>neuerWert</code> den Begriffen Attribut, Parameter und lokale Variable zu.</li><li>Notiere die beiden Ausgaben. Welche Werte hat <code>schritt</code> beim ersten und beim zweiten Aufruf?</li><li>Welche der drei Variablen gehört dauerhaft zum Objekt? Erkläre, was mit den beiden anderen nach dem Ende eines Methodenaufrufs geschieht.</li><li>Benenne in der Methode den Parameter <code>schritt</code> in <code>betrag</code> um und passe seine Verwendung im Methodenrumpf an. Führe das Programm aus. Prüfe, ob die Aufrufe im Hauptprogramm unverändert funktionieren.</li></ol><label class="program-answer">Zuordnung, Werte und Erklärung<textarea rows="5" data-answer="oop-ko-werte:antwort"></textarea></label><div class="java-task" data-java-task="oop-ko-werte-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(25);
 links.dunkler(5);
 System.out.println(links.gibHelligkeit());
 links.dunkler(10);
@@ -230,7 +245,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -242,7 +257,11 @@ class Scheinwerfer {
         int neuerWert = helligkeit - schritt;
         helligkeit = neuerWert;
     }
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p><code>helligkeit</code> ist das Attribut, <code>schritt</code> der Parameter und <code>neuerWert</code> die lokale Variable. Die Ausgaben sind 20 und 10. Der Parameter erhält beim ersten Aufruf 5, beim zweiten 10. Das Attribut behält seinen Wert nach dem Aufruf; Parameter und lokale Variable gehören nur zum jeweiligen Methodenaufruf.</p><p>Beim Aufruf wird ein Wert übergeben. Deshalb ändert die Umbenennung des Parameters im Methodenkopf und im Rumpf nichts an den Aufrufen:</p><pre class="java-example"><code data-java>    public void dunkler(int betrag) {
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div><details class="program-solution"><summary>Musterlösung</summary><p><code>helligkeit</code> ist das Attribut, <code>schritt</code> der Parameter und <code>neuerWert</code> die lokale Variable. Die Ausgaben sind 20 und 10. Der Parameter erhält beim ersten Aufruf 5, beim zweiten 10. Das Attribut behält seinen Wert nach dem Aufruf; Parameter und lokale Variable gehören nur zum jeweiligen Methodenaufruf.</p><p>Beim Aufruf wird ein Wert übergeben. Deshalb ändert die Umbenennung des Parameters im Methodenkopf und im Rumpf nichts an den Aufrufen:</p><pre class="java-example"><code data-java>    public void dunkler(int betrag) {
         int neuerWert = helligkeit - betrag;
         helligkeit = neuerWert;
     }</code></pre></details>
@@ -254,11 +273,16 @@ class Scheinwerfer {
   <div class="model-card-title">Nebelmaschine</div>
   <div class="model-card-section"><code>fuellstand: int</code></div>
   <div class="model-card-section"><code>spruehen(menge: int): void</code><code>gibFuellstand(): int</code></div>
-</div></div><ol class="program-orders"><li>Implementiere die Klasse nach der Klassenkarte. Das Attribut ist privat; Konstruktor und Methoden sind öffentlich. Der Konstruktor <code>Nebelmaschine(int startwert)</code> setzt den Anfangsfüllstand.</li><li>Die Methode <code>spruehen(int menge)</code> verringert den Füllstand um <code>menge</code>. <code>gibFuellstand()</code> liefert den aktuellen Wert zurück. Eine Prüfung der Grenzen ist hier nicht nötig; verwende nur die vorgegebenen Werte.</li><li>Erzeuge im Hauptprogramm <code>buehne</code> mit Füllstand 80 und <code>eingang</code> mit Füllstand 50. Lasse nur <code>buehne</code> die Menge 15 versprühen. Gib beide Füllstände aus und prüfe: 65 und 50.</li></ol><details class="program-help"><summary>Tipp</summary><p>Die Klasse ist wie <code>Scheinwerfer</code> aufgebaut. Verwende für <code>spruehen</code> eine Subtraktion wie in <code>dunkler</code>. Übernimm jeweils die Namen aus der neuen Klassenkarte.</p></details><div class="java-task" data-java-task="oop-ko-nebel-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>// Erzeuge hier die zwei Objekte und teste ihre Methoden.
+</div></div><ol class="program-orders"><li>Implementiere die Klasse nach der Klassenkarte. Das Attribut ist privat; Konstruktor und Methoden sind öffentlich. Der Konstruktor <code>Nebelmaschine(int startwert)</code> setzt den Anfangsfüllstand.</li><li>Die Methode <code>spruehen(int menge)</code> verringert den Füllstand um <code>menge</code>. <code>gibFuellstand()</code> liefert den aktuellen Wert zurück. Eine Prüfung der Grenzen ist hier nicht nötig; verwende nur die vorgegebenen Werte.</li><li>Erzeuge im Hauptprogramm <code>buehne</code> mit Füllstand 80 und <code>eingang</code> mit Füllstand 50. Lasse nur <code>buehne</code> die Menge 15 versprühen. Gib beide Füllstände aus und prüfe: 65 und 50.</li></ol><details class="program-help"><summary>Tipp</summary><p>Die Klasse ist wie <code>Scheinwerfer</code> aufgebaut. Verwende für <code>spruehen</code> eine Subtraktion wie in <code>dunkler</code>. Übernimm jeweils die Namen aus der neuen Klassenkarte.</p></details><div class="java-task" data-java-task="oop-ko-nebel-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>// Erzeuge hier die zwei Objekte und teste ihre Methoden.
 
 class Nebelmaschine {
     // Ergänze Attribut, Konstruktor und Methoden.
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Nebelmaschine buehne = new Nebelmaschine(80);
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div><details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Nebelmaschine buehne = new Nebelmaschine(80);
 Nebelmaschine eingang = new Nebelmaschine(50);
 buehne.spruehen(15);
 System.out.println(buehne.gibFuellstand());

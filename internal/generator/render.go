@@ -120,12 +120,13 @@ func renderSite(templates *template.Template, site site, webDir string) ([]outpu
 }
 
 type coursePage struct {
-	Course     course
-	RootPath   string
-	YearURL    string
-	CourseURL  string
-	HasContent bool
-	Areas      []areaPage
+	TheoryIndex bool
+	Course      course
+	RootPath    string
+	YearURL     string
+	CourseURL   string
+	HasContent  bool
+	Areas       []areaPage
 }
 
 type areaPage struct {
@@ -159,7 +160,8 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 		return nil, err
 	}
 	page := coursePage{
-		Course: contents.Course, RootPath: rootURL,
+		TheoryIndex: theory,
+		Course:      contents.Course, RootPath: rootURL,
 		YearURL:   fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
 		CourseURL: courseURL, HasContent: contents.HasLessons || contents.HasTheory,
 	}
@@ -280,15 +282,18 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 	if doc.Format == ".html" {
 		// Jede HTML-Quelle bekommt einen eigenen Namensraum. Gemeinsame Bausteine
 		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
+		tasks := practiceTasks{seen: make(map[string]bool)}
 		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
-			"dict":        templateDict,
-			"list":        templateList,
-			"table":       tableExcerpt,
-			"query":       queryTable,
-			"sqlExample":  makeSQLExample,
-			"sqlSequence": makeSQLSequence,
-			"insertSQL":   insertSQL,
-			"createSQL":   createSQL,
+			"dict":         templateDict,
+			"list":         templateList,
+			"table":        tableExcerpt,
+			"query":        queryTable,
+			"sqlExample":   makeSQLExample,
+			"sqlSequence":  makeSQLSequence,
+			"insertSQL":    insertSQL,
+			"createSQL":    createSQL,
+			"practiceTask": tasks.next,
+			"javaSource":   func(names ...string) (string, error) { return javaSource(shared, names...) },
 			"pageURL": func(id string) (string, error) {
 				target, ok := byID[id]
 				if !ok {
@@ -308,6 +313,7 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 		if _, err := tmpl.Parse(string(doc.Body)); err != nil {
 			return "", fmt.Errorf("HTML-Inhalt lesen: %w", err)
 		}
+		tasks.templates = tmpl
 		output, err := executeTemplate(tmpl, "content", doc)
 		return strings.TrimSpace(string(output)), err
 	}

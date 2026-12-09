@@ -1,6 +1,7 @@
 package generator
 
 import (
+	"fmt"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -82,5 +83,31 @@ func TestSharedTheoryGroupsPracticeWithTheCorrectUnit(t *testing.T) {
 	writeTestFile(t, root, filepath.ToSlash(filepath.Join("content/informatik/09/datenbanken/zweite", "weitere.html")), strings.Replace(readTestFile(t, root, "content/informatik/09/datenbanken/zweite/uebung.md"), "id: zweite-uebung", "id: andere-uebung", 1))
 	if _, err := Build(root); err == nil {
 		t.Error("Zweite Übungsansicht akzeptiert")
+	}
+}
+
+func TestPracticeInsertionRenumbersToolsAndKeepsAnswerKeys(t *testing.T) {
+	root := exampleProject(t)
+	source := readTestFile(t, root, practiceSource)
+	header, _, ok := strings.Cut(source, "\n---\n")
+	if !ok {
+		t.Fatal("Dateikopf fehlt")
+	}
+	calls := `{{ template "components/practice-task" (practiceTask "schluessel" "Primärschlüssel") }}
+{{ define "task/schluessel" }}{{ template "components/sql-lab-task" (dict "ID" .ID "Number" .Number "Rows" 3) }}{{ end }}`
+	build := func(calls string) string {
+		t.Helper()
+		writeTestFile(t, root, practiceSource, header+"\n---\n"+calls)
+		if _, err := Build(root); err != nil {
+			t.Fatal(err)
+		}
+		return readTestFile(t, root, practiceOutput)
+	}
+	for i, body := range []string{calls, `{{ template "components/practice-task" (practiceTask "attribute" "Attribute") }}
+{{ define "task/attribute" }}Nenne zwei Attribute.{{ end }}` + calls} {
+		page := build(body)
+		if !strings.Contains(page, fmt.Sprintf(`aria-label="SQL-Befehl zu Aufgabe %d"`, i+1)) || !strings.Contains(page, `data-answer="schluessel:sql"`) {
+			t.Fatal("Das Einfügen einer Aufgabe muss die Werkzeugbeschriftung aktualisieren und den Speicherschlüssel erhalten")
+		}
 	}
 }

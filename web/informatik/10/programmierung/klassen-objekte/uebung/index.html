@@ -22,26 +22,25 @@
 
     <div class="page-layout">
       <aside class="sidebar" aria-label="Seitennavigation">
-        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="../../../../../#jahrgang-10">Jahrgang wechseln</a></li>
-            <li><a href="../../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
-            <li><a href="../../../theorie/">Theorieübersicht</a></li>
-          </ul>
-        </nav>
-        <nav class="section-navigation" aria-label="Auf dieser Seite">
-          <p class="nav-title">Auf dieser Seite</p>
-          <ol class="section-links">
-            <li><a href="#basis">Basis</a></li>
-            <li><a href="#standard">Standard</a></li>
-            <li><a href="#vertiefung">Vertiefung</a></li>
-          </ol>
-        </nav>
-      </aside>
+  <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
+    <span>unterricht<span class="brand-suffix">-web</span></span>
+  </a>
+  <nav class="site-navigation" aria-label="Hauptnavigation">
+    <ul class="site-links">
+      <li><a href="../../../../../#jahrgang-10">Jahrgang wechseln</a></li>
+      <li><a href="../../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
+      <li><a href="../../../theorie/">Theorieübersicht</a></li>
+    </ul>
+  </nav>
+  <nav class="section-navigation" aria-label="Auf dieser Seite">
+    <p class="nav-title">Auf dieser Seite</p>
+    <ol class="section-links">
+      <li><a href="#basis">Basis</a></li>
+      <li><a href="#standard">Standard</a></li>
+      <li><a href="#vertiefung">Vertiefung</a></li>
+    </ol>
+  </nav>
+</aside>
 
       <main id="inhalt" class="page-content" data-page-id="oop-klassen-objekte-uebung" data-unit-id="oop-klassen-objekte" tabindex="-1">
         <header class="page-header"><p class="page-context">Übung</p>
@@ -64,15 +63,41 @@
 
         <p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
 <section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
-<article class="practice-task" id="oop-ko-uebung-zustaende" data-task-id="oop-ko-uebung-zustaende"><p class="task-label">Aufgabe 1</p><h3>Zustände auseinanderhalten</h3><p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p><label class="practice-answer" for="oop-ko-uebung-zustaende-answer">Deine Antwort<textarea id="oop-ko-uebung-zustaende-answer" data-answer="oop-ko-uebung-zustaende:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Nach dem ersten Aufruf: links = 30, rechts = 70. Danach: links = 30, rechts = 75. Am Ende: links = 40, rechts = 75.</p></details></article>
-<article class="practice-task" id="oop-ko-uebung-begriffe" data-task-id="oop-ko-uebung-begriffe"><p class="task-label">Aufgabe 2</p><h3>Attribut und Parameter unterscheiden</h3><p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;. Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu. Welche Werte bleiben nach dem Methodenaufruf erhalten?</p><label class="practice-answer" for="oop-ko-uebung-begriffe-answer">Deine Antwort<textarea id="oop-ko-uebung-begriffe-answer" data-answer="oop-ko-uebung-begriffe:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.</p></details></article>
-<article class="practice-task" id="oop-ko-uebung-methoden" data-task-id="oop-ko-uebung-methoden"><p class="task-label">Aufgabe 3</p><h3>Methodenköpfe lesen</h3><p>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp. Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</p><label class="practice-answer" for="oop-ko-uebung-methoden-answer">Deine Antwort<textarea id="oop-ko-uebung-methoden-answer" data-answer="oop-ko-uebung-methoden:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();</p></details></article>
+<article class="practice-task" id="oop-ko-uebung-zustaende" data-task-id="oop-ko-uebung-zustaende">
+  <p class="task-label">Aufgabe 1</p>
+  <h3>Zustände auseinanderhalten</h3>
+  <p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p>
+<label class="practice-answer" for="oop-ko-uebung-zustaende-answer">Deine Antwort<textarea id="oop-ko-uebung-zustaende-answer" data-answer="oop-ko-uebung-zustaende:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Nach dem ersten Aufruf: links = 30, rechts = 70. Danach: links = 30, rechts = 75. Am Ende: links = 40, rechts = 75.</p></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-begriffe" data-task-id="oop-ko-uebung-begriffe">
+  <p class="task-label">Aufgabe 2</p>
+  <h3>Attribut und Parameter unterscheiden</h3>
+  <p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;. Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu. Welche Werte bleiben nach dem Methodenaufruf erhalten?</p>
+<label class="practice-answer" for="oop-ko-uebung-begriffe-answer">Deine Antwort<textarea id="oop-ko-uebung-begriffe-answer" data-answer="oop-ko-uebung-begriffe:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.</p></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-methoden" data-task-id="oop-ko-uebung-methoden">
+  <p class="task-label">Aufgabe 3</p>
+  <h3>Methodenköpfe lesen</h3>
+  <p>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp. Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</p>
+<label class="practice-answer" for="oop-ko-uebung-methoden-answer">Deine Antwort<textarea id="oop-ko-uebung-methoden-answer" data-answer="oop-ko-uebung-methoden:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();</p></details>
+</article>
+
+
 </section>
 <section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
-<article class="practice-task" id="oop-ko-hell-genug" data-task-id="oop-ko-hell-genug"><p class="task-label">Aufgabe 4</p><h3>Einen Wahrheitswert zurückgeben</h3><p>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>. Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</p><div class="java-task" data-java-task="oop-ko-hell-genug-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(60);
+<article class="practice-task" id="oop-ko-hell-genug" data-task-id="oop-ko-hell-genug">
+  <p class="task-label">Aufgabe 4</p>
+  <h3>Einen Wahrheitswert zurückgeben</h3>
+  <p>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>. Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</p>
+<div class="java-task" data-java-task="oop-ko-hell-genug-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(60);
 // Prüfe die Grenzen 50, 60 und 70.
 
 class Scheinwerfer {
@@ -83,7 +108,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -92,7 +117,13 @@ class Scheinwerfer {
     }
 
     // Ergänze hier istHellGenug(int grenze).
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p><pre class="java-example"><code data-java>class Scheinwerfer {
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p>
+<pre class="java-example"><code data-java>class Scheinwerfer {
     private int helligkeit;
 
     public Scheinwerfer(int startwert) {
@@ -114,8 +145,16 @@ class Scheinwerfer {
 }</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
 System.out.println(links.istHellGenug(50));
 System.out.println(links.istHellGenug(60));
-System.out.println(links.istHellGenug(70));</code></pre></details></article>
-<article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler"><p class="task-label">Aufgabe 5</p><h3>Eine kleine Klasse ergänzen</h3><p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p><div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1"><pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
+System.out.println(links.istHellGenug(70));</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler">
+  <p class="task-label">Aufgabe 5</p>
+  <h3>Eine kleine Klasse ergänzen</h3>
+  <p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p>
+<div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1">
+  <pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
 System.out.println(z.gibWert());
@@ -126,7 +165,11 @@ class Zaehler {
     // Ergänzen.
   }
   public int gibWert() { return wert; }
-}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+}</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
 <details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
@@ -136,12 +179,27 @@ class Zaehler {
   private int wert = 0;
   public void erhoehen() { wert = wert &#43; 1; }
   public int gibWert() { return wert; }
-}</code></pre></details></article>
-<article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor"><p class="task-label">Aufgabe 6</p><h3>Einen Konstruktor untersuchen</h3><p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;. Erkläre den Fehler und korrigiere die Anweisung.</p><label class="practice-answer" for="oop-ko-uebung-konstruktor-answer">Deine Antwort<textarea id="oop-ko-uebung-konstruktor-answer" data-answer="oop-ko-uebung-konstruktor:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.</p></details></article>
+}</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor">
+  <p class="task-label">Aufgabe 6</p>
+  <h3>Einen Konstruktor untersuchen</h3>
+  <p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;. Erkläre den Fehler und korrigiere die Anweisung.</p>
+<label class="practice-answer" for="oop-ko-uebung-konstruktor-answer">Deine Antwort<textarea id="oop-ko-uebung-konstruktor-answer" data-answer="oop-ko-uebung-konstruktor:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.</p></details>
+</article>
+
+
 </section>
 <section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
-<article class="practice-task" id="oop-ko-begrenzen" data-task-id="oop-ko-begrenzen"><p class="task-label">Aufgabe 7</p><h3>Die Helligkeit begrenzen</h3><p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p><div class="java-task" data-java-task="oop-ko-begrenzen-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
+<article class="practice-task" id="oop-ko-begrenzen" data-task-id="oop-ko-begrenzen">
+  <p class="task-label">Aufgabe 7</p>
+  <h3>Die Helligkeit begrenzen</h3>
+  <p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p>
+<div class="java-task" data-java-task="oop-ko-begrenzen-v1">
+  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
 System.out.println(links.gibHelligkeit());
 // Prüfe danach auch helligkeit = 30 mit schritt = 10.
@@ -155,7 +213,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -167,7 +225,13 @@ class Scheinwerfer {
         int neuerWert = helligkeit - schritt;
         helligkeit = neuerWert;
     }
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p><pre class="java-example"><code data-java>class Scheinwerfer {
+}</code></pre></details>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p>
+<pre class="java-example"><code data-java>class Scheinwerfer {
     private int helligkeit;
 
     public Scheinwerfer(int startwert) {
@@ -195,16 +259,35 @@ links.dunkler(15);
 System.out.println(links.gibHelligkeit());
 Scheinwerfer rechts = new Scheinwerfer(30);
 rechts.dunkler(10);
-System.out.println(rechts.gibHelligkeit());</code></pre></details></article>
-<article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe"><p class="task-label">Aufgabe 8</p><h3>Lesen ohne Nebenwirkung</h3><p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;. Erkläre, weshalb sie ihren Namen nicht erfüllt. Gib einen passenden Methodenrumpf an.</p><label class="practice-answer" for="oop-ko-uebung-rueckgabe-answer">Deine Antwort<textarea id="oop-ko-uebung-rueckgabe-answer" data-answer="oop-ko-uebung-rueckgabe:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.</p></details></article>
-<article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler"><p class="task-label">Aufgabe 9</p><h3>Zwei Objekte testen</h3><p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p><div class="java-task" data-java-task="oop-ko-uebung-zwei-zaehler-v1"><pre class="java-example"><code data-java data-java-initial>// Ergänze das Hauptprogramm.
+System.out.println(rechts.gibHelligkeit());</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe">
+  <p class="task-label">Aufgabe 8</p>
+  <h3>Lesen ohne Nebenwirkung</h3>
+  <p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;. Erkläre, weshalb sie ihren Namen nicht erfüllt. Gib einen passenden Methodenrumpf an.</p>
+<label class="practice-answer" for="oop-ko-uebung-rueckgabe-answer">Deine Antwort<textarea id="oop-ko-uebung-rueckgabe-answer" data-answer="oop-ko-uebung-rueckgabe:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.</p></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler">
+  <p class="task-label">Aufgabe 9</p>
+  <h3>Zwei Objekte testen</h3>
+  <p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p>
+<div class="java-task" data-java-task="oop-ko-uebung-zwei-zaehler-v1">
+  <pre class="java-example"><code data-java data-java-initial>// Ergänze das Hauptprogramm.
 
 class Zaehler {
   private int wert = 0;
   public void erhoehen() { wert = wert &#43; 1; }
   public int gibWert() { return wert; }
-}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+}</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
 <details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler alice = new Zaehler();
 Zaehler bob = new Zaehler();
 alice.erhoehen();
@@ -218,7 +301,10 @@ class Zaehler {
   private int wert = 0;
   public void erhoehen() { wert = wert &#43; 1; }
   public int gibWert() { return wert; }
-}</code></pre></details></article>
+}</code></pre></details>
+</article>
+
+
 </section>
 
 <p class="sql-note">Java-Programme speicherst du über die Dateifunktionen im jeweiligen Editor. Der Arbeitsstand enthält deine übrigen Eingaben aus Unterricht und Übung.</p>

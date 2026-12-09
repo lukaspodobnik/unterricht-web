@@ -11,26 +11,7 @@
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
     <div class="page-layout">
-      <aside class="sidebar" aria-label="Seitennavigation">
-        <a class="brand" href="./" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="./" aria-current="page">Startseite</a></li>
-          </ul>
-        </nav>
-
-        <nav class="section-navigation grade-navigation" aria-label="Jahrgangsstufen">
-          <p class="nav-title">Jahrgangsstufen</p>
-          <ul class="grade-jumps">
-            {{- range .Years }}
-            <li><a href="#jahrgang-{{ .Number }}" aria-label="Jahrgangsstufe {{ .Number }}">{{ .Number }}</a></li>
-            {{- end }}
-          </ul>
-        </nav>
-      </aside>
+      {{ template "components/sidebar" .Sidebar }}
 
       <main id="inhalt" class="page-content" tabindex="-1">
         <header class="page-header home-header">

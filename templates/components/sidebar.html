@@ -1,0 +1,41 @@
+{{ define "components/sidebar" -}}
+<aside class="sidebar" aria-label="Seitennavigation">
+  <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
+    <span>unterricht<span class="brand-suffix">-web</span></span>
+  </a>
+  <nav class="site-navigation" aria-label="Hauptnavigation">
+    <ul class="site-links">
+      {{- if .Course.URL }}
+      <li><a href="{{ .Course.YearURL }}">Jahrgang wechseln</a></li>
+      <li><a href="{{ .Course.URL }}"{{ if eq .Course.URL "./" }} aria-current="page"{{ end }}>{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+      {{- with .TheoryURL }}
+      <li><a href="{{ . }}"{{ if eq . "./" }} aria-current="page"{{ end }}>Theorieübersicht</a></li>
+      {{- end }}
+      {{- else }}
+      <li><a href="{{ .RootPath }}" aria-current="page">Startseite</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+
+  {{- with .Years }}
+  <nav class="section-navigation grade-navigation" aria-label="Jahrgangsstufen">
+    <p class="nav-title">Jahrgangsstufen</p>
+    <ul class="grade-jumps">
+      {{- range . }}
+      <li><a href="#jahrgang-{{ .Number }}" aria-label="Jahrgangsstufe {{ .Number }}">{{ .Number }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+  {{- with .Sections }}
+  <nav class="section-navigation" aria-label="{{ $.SectionLabel }}">
+    <p class="nav-title">{{ $.SectionLabel }}</p>
+    <ol class="section-links">
+      {{- range . }}
+      <li><a href="#{{ .ID }}">{{ .Label }}</a></li>
+      {{- end }}
+    </ol>
+  </nav>
+  {{- end }}
+</aside>
+{{- end }}

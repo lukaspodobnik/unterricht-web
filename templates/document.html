@@ -21,32 +21,7 @@
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
 
     <div class="page-layout">
-      <aside class="sidebar" aria-label="Seitennavigation">
-        <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
-          <span>unterricht<span class="brand-suffix">-web</span></span>
-        </a>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-          <ul class="site-links">
-            <li><a href="{{ .Course.YearURL }}">Jahrgang wechseln</a></li>
-            <li><a href="{{ .Course.URL }}">{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
-            {{- if .TheoryOverviewURL }}
-            <li><a href="{{ .TheoryOverviewURL }}">Theorieübersicht</a></li>
-            {{- end }}
-          </ul>
-        </nav>
-
-        {{- if .Navigation }}
-        <nav class="section-navigation" aria-label="Auf dieser Seite">
-          <p class="nav-title">Auf dieser Seite</p>
-          <ol class="section-links">
-            {{- range .Navigation }}
-            <li><a href="#{{ .ID }}">{{ .Label }}</a></li>
-            {{- end }}
-          </ol>
-        </nav>
-        {{- end }}
-      </aside>
+      {{ template "components/sidebar" .Sidebar }}
 
       <main id="inhalt" class="page-content" data-page-id="{{ .ID }}"{{ with .UnitID }} data-unit-id="{{ . }}"{{ end }} tabindex="-1">
         <header class="page-header">

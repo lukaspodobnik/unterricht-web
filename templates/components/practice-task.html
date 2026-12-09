@@ -1,0 +1,7 @@
+{{ define "components/practice-task" -}}
+<article class="practice-task" id="{{ .ID }}" data-task-id="{{ .ID }}">
+  <p class="task-label">Aufgabe {{ .Number }}</p>
+  <h3>{{ .Title }}</h3>
+  {{ .Body }}
+</article>
+{{- end }}

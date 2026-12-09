@@ -29,6 +29,26 @@ Kurs und Lernbereich müssen zur referenzierten Einheit passen. Pro Einheit ist 
 
 Benötigte Werkzeuge werden wie bisher über `scripts` und `styles` geladen. Einfache Antwortfelder und Java-Aufgaben verwenden die gemeinsamen Vorlagen `components/practice-response` und `components/practice-program`; ihre Gestaltung liegt in `web/css/practice.css`. Die drei Abschnitte tragen die IDs `basis`, `standard` und `vertiefung`.
 
+## Aufgaben mit eigenem Material
+
+In HTML-Übungsseiten vergibt `practiceTask` die Nummer in der Reihenfolge der Aufrufe über alle drei Stufen hinweg. Die ID ist dauerhaft. Der zugehörige Baustein `task/<ID>` enthält den Auftrag und kann Antwortfelder, Modelle, Programmvorlagen oder die SQL-Werkstatt einbinden.
+
+```html
+{{ template "components/practice-task" (practiceTask "buch-schluessel" "Einen Schlüssel wählen") }}
+{{ define "task/buch-schluessel" -}}
+<p>Die Bibliothek hat zwei Exemplare desselben Buchs. Warum eignet sich der Titel nicht als Primärschlüssel?</p>
+{{ template "components/practice-response" (dict "ID" .ID "Solution" "Beide Exemplare haben denselben Titel.") }}
+{{- end }}
+```
+
+Der Aufgabenbaustein erhält `.ID` und `.Number`. Werkzeuge übernehmen daraus ihren Speicherschlüssel bzw. die Nummer für die Beschriftung ihrer Eingabe. Die Java-Editoren erhalten ihre eigene dauerhafte Workspace-ID. Für einen Editor mit zunächst eingeklappter Programmvorlage lautet der Aufruf beispielsweise
+
+```html
+{{ template "components/java-editor" (dict "ID" "mein-java-beispiel-v1" "Starter" (javaSource "oop-ko/verwenden-start" "oop-ko/scheinwerfer") "Folded" true) }}
+```
+
+`Starter` akzeptiert auch direkt Java-Text. `components/practice-program` kombiniert denselben Editor mit einer aufklappbaren Musterlösung.
+
 ## SQL-Aufgaben
 
 Die Unterrichtsdatei bleibt die gemeinsame Quelle für `data` und `sql_exercises`. Die Übungsseite übernimmt diese Angaben. Aufgaben stehen weiterhin in derselben YAML-Datei; jede Übungsgruppe besitzt `difficulty: basis`, `standard` oder `vertiefung`. Ohne Angabe gilt `standard`. Der Baustein `components/sql-exercises` erzeugt daraus die drei Abschnitte mit jeweils eigener Aufgabenauswahl. Geführte Aufgaben werden weiterhin gesondert in Unterricht und Präsentation verwendet.
