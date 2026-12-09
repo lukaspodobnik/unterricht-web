@@ -1,6 +1,6 @@
 # Informatik 10 (NTG): OOP – Rahmenplanung
 
-Stand: 8. Dezember 2026. Dieses Dokument hält die Entscheidungen aus der gemeinsamen Planung fest. Noch nicht abgestimmte Einzelheiten sind ausdrücklich als Vorschlag oder offen gekennzeichnet. Die technische Umsetzung ist damit nicht bereits erfolgt.
+Stand: 9. Dezember 2026. Dieses Dokument hält die Entscheidungen aus der gemeinsamen Planung fest. Noch nicht abgestimmte Einzelheiten sind ausdrücklich als Vorschlag oder offen gekennzeichnet. Die technische Umsetzung ist damit nicht bereits erfolgt.
 
 Grundlage für die Vorbereitung einzelner Einheiten ist der [vereinbarte Vorbereitungsablauf](../unterricht-vorbereiten.md). Die Lehrpläne `INF09-NTG_LPP.pdf` und `INF10-NTG_LPP.pdf` dienen als fachliche Referenz.
 
@@ -68,16 +68,16 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-Die Theoriebereiche beider Wiederholungsblöcke sind bestätigt. Ihre Gliederung und Einzelplanung stehen in den [Einheitenplanungen zu Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) sowie [Klassen und Objekten](oop-wiederholung-klassen-objekte.md). Als Nächstes den bereits angelegten Unterrichtsentwurf des ersten Blocks gemeinsam sichten. Die Theorie bleibt eine eigenständig verständliche Referenz außerhalb des regulären Arbeitswegs im geführten Unterricht.
+Die Theoriebereiche beider Wiederholungsblöcke sind bestätigt. Ihre Gliederung und Einzelplanung stehen in den [Einheitenplanungen zu Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) sowie [Klassen und Objekten](oop-wiederholung-klassen-objekte.md). Als Nächstes den Präsentationsentwurf des ersten Blocks und danach den Unterrichtsentwurf des zweiten Blocks gemeinsam sichten. Die Theorie bleibt eine eigenständig verständliche Referenz außerhalb des regulären Arbeitswegs im geführten Unterricht.
 
 ## Angelegte Seitenstruktur
 
 Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitzen die Ansichten Unterricht und Theorie sowie die Druckaktion Sicherung. Die Zuordnung erfolgt mit den vorhandenen Feldern `theory` und `lesson`; eine Generatoränderung war dafür nicht erforderlich.
 
-- **Variablen und Kontrollstrukturen:** Theorie als Grundlage bestätigt; erster Unterrichtsentwurf mit sechs regulären und zwei Zusatzaufgaben sowie prototypischer Online-IDE-Einbettung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen.html`. Sicherung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen/sicherung.html` weiterhin inhaltlich leer. Der Unterrichtsentwurf steht als Nächstes zur gemeinsamen Durchsicht an. Grenzen und offene Prüfungen der IDE-Einbettung stehen in der Einheitenplanung.
-- **Klassen und Objekte:** Theorie unter `content/informatik/10/theorie/klassen-objekte.html` ohne Änderungswünsche bestätigt; Unterricht und Sicherung bleiben inhaltlich leer, unter `content/informatik/10/programmierung/klassen-objekte.html` und `content/informatik/10/programmierung/klassen-objekte/sicherung.html`.
+- **Variablen und Kontrollstrukturen:** Theorie als Grundlage bestätigt; erster Unterrichtsentwurf mit sechs regulären und zwei Zusatzaufgaben sowie prototypischer Online-IDE-Einbettung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen.html`. Sicherung unter `content/informatik/10/programmierung/variablen-kontrollstrukturen/sicherung.html` weiterhin inhaltlich leer. Eine zwölfseitige HTML-Präsentation liegt als Entwurf unter `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html` vor und ist im Fuß der Unterrichtsseite verlinkt. Grenzen und offene Prüfungen der IDE-Einbettung stehen in der Einheitenplanung.
+- **Klassen und Objekte:** Theorie unter `content/informatik/10/theorie/klassen-objekte.html` ohne Änderungswünsche bestätigt; Unterrichtsentwurf mit sechs regulären und zwei Zusatzaufgaben unter `content/informatik/10/programmierung/klassen-objekte.html`. Sicherung unter `content/informatik/10/programmierung/klassen-objekte/sicherung.html` weiterhin inhaltlich leer. Die Aufgaben greifen die bestätigte Theorie auf und verwenden eigene vorgegebene Programmstände.
 
-Die Sicherungen enthalten nur den A4-Rahmen mit Titel, Kopf- und Fußzeile. Präsentationen sind noch nicht angelegt.
+Die Sicherungen enthalten nur den A4-Rahmen mit Titel, Kopf- und Fußzeile. Die Präsentation des zweiten Blocks ist noch nicht angelegt. Beide neuen Entwürfe sind zur Durchsicht erstellt und noch nicht didaktisch bestätigt.
 
 ## Noch offene Planungsentscheidungen
 
