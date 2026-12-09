@@ -6,6 +6,7 @@
     <meta name="description" content="{{ .Description }}">
     <title>{{ .Title }} · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/subtasks.css" }}">
     {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
     {{- range .Scripts }}<script src="{{ $.RootPath }}{{ asset . }}" defer></script>{{ end }}
   </head>

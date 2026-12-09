@@ -34,24 +34,24 @@ WHERE Beamer = 'ja';`) "Step" 1) }}<p class="deck-calculation" data-reveal="2">3
 FROM Raum
 WHERE Beamer = 'ja';`) "Step" 1) }}<p class="deck-answer" data-reveal="2">Reichen die Plätze sicher für 50 Schüler?</p>
 </section>
-<section class="slide" id="abfragen-erklaeren" aria-labelledby="abfragen-erklaeren-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#abfragen-erklaeren">Aufgabe 3</a></p></header>
+<section class="slide" id="abfragen-erklaeren" aria-labelledby="abfragen-erklaeren-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#frage-maximum">Aufgabe 3a)</a></p></header>
 <p class="deck-question">Welche Frage beantwortet diese Abfrage?</p><pre class="work-query deck-code"><code data-sql-code>SELECT MAX(Sitzplaetze) AS Maximum
 FROM Raum
 WHERE Beamer = 'ja';</code></pre><p class="deck-answer" data-reveal="1">Was ist die größte eingetragene Platzzahl eines Raums mit Beamer?</p>
 </section>
-<section class="slide" id="abfragen-erklaeren-2" aria-labelledby="abfragen-erklaeren-2-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-2-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#abfragen-erklaeren">Aufgabe 3</a></p></header>
+<section class="slide" id="abfragen-erklaeren-2" aria-labelledby="abfragen-erklaeren-2-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-2-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#frage-anzahl">Aufgabe 3b)</a></p></header>
 <p class="deck-question">Welche Frage beantwortet diese Abfrage?</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja' AND Sitzplaetze >= 24;</code></pre><p class="deck-answer" data-reveal="1">Wie viele Räume haben einen Beamer und mindestens 24 Sitzplätze?</p>
 </section>
-<section class="slide" id="fehler-korrigieren" aria-labelledby="fehler-korrigieren-titel"><header class="slide-heading"><h2 id="fehler-korrigieren-titel">Fehler in Abfragen korrigieren</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#fehler-korrigieren">Aufgabe 4</a></p></header>
+<section class="slide" id="fehler-korrigieren" aria-labelledby="fehler-korrigieren-titel"><header class="slide-heading"><h2 id="fehler-korrigieren-titel">Fehler in Abfragen korrigieren</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#abfrage-alice">Aufgabe 4a)</a></p></header>
 <p class="deck-question">Gesucht: die Anzahl der Räume mit Beamer.</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(Sitzplaetze) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja';</code></pre><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja';</code></pre>
 </section>
-<section class="slide" id="null-korrigieren" aria-labelledby="null-korrigieren-titel"><header class="slide-heading"><h2 id="null-korrigieren-titel">Fehlende Werte zählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#fehler-korrigieren">Aufgabe 4</a></p></header>
+<section class="slide" id="null-korrigieren" aria-labelledby="null-korrigieren-titel"><header class="slide-heading"><h2 id="null-korrigieren-titel">Fehlende Werte zählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-auswerten" }}#abfrage-bob">Aufgabe 4b)</a></p></header>
 <p class="deck-question">Gesucht: die Anzahl der Räume ohne eingetragene Platzzahl.</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Sitzplaetze = NULL;</code></pre><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>SELECT COUNT(*) AS Anzahl

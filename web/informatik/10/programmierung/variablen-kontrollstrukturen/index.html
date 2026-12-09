@@ -6,10 +6,11 @@
     <meta name="description" content="Eine Lichtshow mit Variablen, Verzweigungen und Schleifen steuern.">
     <title>Variablen und Kontrollstrukturen · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=2743d888e254">
-    <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=e89c777d3033">
+    <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=8877783c4f9c">
     <link rel="stylesheet" href="../../../../css/oop-lesson.css?v=2dc4580fa0f3">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
@@ -72,7 +73,7 @@
 
 <section id="werte-veraendern" class="lesson-section" data-task-id="oop-vk-werte-veraendern" aria-labelledby="werte-veraendern-titel">
 <p class="task-label">Aufgabe 1</p><h2 id="werte-veraendern-titel">Ein Programm verändern</h2>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Bestimme die beiden Ausgaben des vorgegebenen Programms und trage sie unten ein. Führe das Programm anschließend aus und vergleiche die tatsächlichen Ausgaben mit deiner Vorhersage.</li>
   <li>Initialisiere die Variable <code>helligkeit</code> mit 10 und erhöhe ihren Wert anschließend um 5. Gib den Anfangswert und den Wert nach der Erhöhung aus.</li>
   <li>Ergänze eine weitere Zuweisung, die <code>helligkeit</code> noch einmal um 5 erhöht. Gib anschließend auch diesen Wert aus.</li>
@@ -91,7 +92,7 @@ println(helligkeit);</code></pre>
 
 <section id="variablen-anlegen" class="lesson-section" data-task-id="oop-vk-variablen-anlegen" aria-labelledby="variablen-anlegen-titel">
 <p class="task-label">Aufgabe 2</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Deklariere die folgenden Variablen mit jeweils passendem Datentyp und initialisiere sie mit dem angegebenen Wert:<div class="table-scroll program-reference"><table><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td></tr><tr><td><code>farbe</code></td><td><code>"Violett"</code></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td></tr></tbody></table></div></li>
   <li>Gib die Werte der vier Variablen mit <code>println()</code> jeweils in einer eigenen Zeile aus.</li>
   <li>Erhöhe den Wert von <code>helligkeit</code> durch eine Zuweisung um 20. Gib anschließend den neuen Wert aus.</li>
@@ -106,7 +107,7 @@ println(helligkeit);</code></pre>
 
 <section id="entscheiden" class="lesson-section" data-task-id="oop-vk-entscheiden" aria-labelledby="entscheiden-titel">
 <p class="task-label">Aufgabe 3</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Untersuche das vorgegebene Programm für die Anfangswerte 79, 80 und 81 der Variable <code>helligkeit</code>. Bestimme jeweils die Ausgaben und überprüfe sie durch Ausführen. Nenne die Meldung, die in allen drei Fällen erscheint.</li>
   <li>Ergänze einen <code>else</code>-Zweig, der bei einer Helligkeit unter 80 „Mehr Licht!“ ausgibt. Überprüfe das veränderte Programm erneut mit allen drei Anfangswerten.</li>
   <li>Deklariere zusätzlich die Variable <code>lichtAn</code> vom Datentyp <code>boolean</code> und initialisiere sie mit <code>true</code>. Ändere die bedingte Anweisung: „Spot an!“ soll nur erscheinen, wenn das Licht eingeschaltet <em>und</em> die Helligkeit mindestens 80 ist; andernfalls „Noch nicht bereit.“. Teste die Helligkeitswerte 79 und 80 jeweils mit <code>lichtAn = true</code> und <code>lichtAn = false</code>.</li>
@@ -124,7 +125,7 @@ println(&#34;Fertig.&#34;);</code></pre>
 
 <section id="wiederholen" class="lesson-section" data-task-id="oop-vk-wiederholen" aria-labelledby="wiederholen-titel">
 <p class="task-label">Aufgabe 4</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Bestimme für die Anfangswerte 20, 80 und 75 die Anzahl der Schleifendurchläufe und den Wert von <code>helligkeit</code> nach der Schleife. Trage deine Vorhersagen in die Tabelle ein. Überprüfe sie anschließend durch Ausführen des Programms.</li>
   <li>Ergänze im Schleifenrumpf direkt nach der Erhöhung eine Ausgabe des neuen Helligkeitswerts. Behalte die Ausgabe nach der Schleife bei und führe das Programm erneut aus.</li>
   <li>Vergleiche beim Anfangswert 75 die Helligkeit nach der Schleife mit der Grenze 80. Begründe den Unterschied anhand der Reihenfolge von Bedingungsprüfung und Zuweisung.</li>
@@ -142,7 +143,7 @@ println(helligkeit);</code></pre>
 
 <section id="zaehlen" class="lesson-section" data-task-id="oop-vk-zaehlen" aria-labelledby="zaehlen-titel">
 <p class="task-label">Aufgabe 5</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Bestimme die Ausgaben des vorgegebenen Programms in ihrer Reihenfolge. Überprüfe deine Vorhersage durch Ausführen.</li>
   <li>Ändere die Zählwiederholung so, dass die Helligkeit vom Anfangswert 0 aus fünfmal um jeweils 10 erhöht wird. Gib nach jeder Erhöhung den neuen Wert aus.</li>
   <li>Ergänze nach der Schleife die Ausgabe „Lichtwechsel beendet.“. Überprüfe, dass sie genau einmal nach den fünf Helligkeitswerten erscheint.</li>
@@ -161,7 +162,7 @@ for (int i = 1; i &lt;= 4; i&#43;&#43;) {
 <section id="kombinieren" class="lesson-section" data-task-id="oop-vk-kombinieren" aria-labelledby="kombinieren-titel">
 <p class="task-label">Aufgabe 6</p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2>
 <p>Implementiere ein Programm mit folgendem Ablauf:</p>
-<ol class="program-orders">
+<ol class="subtasks" type="a">
   <li>Die Variable <code>helligkeit</code> beginnt mit dem Wert 0. Erhöhe ihren Wert in fünf Schleifendurchläufen um jeweils 20 und gib nach jeder Erhöhung den neuen Wert aus.</li>
   <li>Gib anschließend im selben Durchlauf genau eine Meldung aus: unter 60 „Mehr Licht!“, ab 60 bis unter 100 „Spot an!“, ab 100 „Volle Helligkeit!“. Verwende <code>if</code>, <code>else if</code> und <code>else</code>.</li>
   <li>Führe das Programm aus und überprüfe für jeden Durchlauf die Helligkeit und die zugehörige Meldung.</li>

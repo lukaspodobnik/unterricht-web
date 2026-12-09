@@ -33,13 +33,20 @@ navigation:
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-begriffe" "Attribut und Parameter unterscheiden") }}
 {{ define "task/oop-ko-uebung-begriffe" -}}
-<p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;. Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu. Welche Werte bleiben nach dem Methodenaufruf erhalten?</p>
+<p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;.</p>
+<ol class="subtasks" type="a">
+  <li>Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu.</li>
+  <li>Welche Werte bleiben nach dem Methodenaufruf erhalten?</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.") }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-methoden" "Methodenköpfe lesen") }}
 {{ define "task/oop-ko-uebung-methoden" -}}
-<p>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp. Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</p>
+<ol class="subtasks" type="a">
+  <li>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp.</li>
+  <li>Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();") }}
 {{- end }}
 
@@ -47,7 +54,10 @@ navigation:
 <section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
 {{ template "components/practice-task" (practiceTask "oop-ko-hell-genug" "Einen Wahrheitswert zurückgeben") }}
 {{ define "task/oop-ko-hell-genug" -}}
-<p>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>. Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</p>
+<ol class="subtasks" type="a">
+  <li>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>.</li>
+  <li>Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</li>
+</ol>
 {{ template "components/java-editor" (dict "ID" "oop-ko-hell-genug-v1" "Starter" (javaSource "oop-ko/hell-genug-test-start" "oop-ko/hell-genug-start") "Folded" true) }}
 <details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p>
 <pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-test" }}</code></pre></details>
@@ -61,7 +71,11 @@ navigation:
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-konstruktor" "Einen Konstruktor untersuchen") }}
 {{ define "task/oop-ko-uebung-konstruktor" -}}
-<p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;. Erkläre den Fehler und korrigiere die Anweisung.</p>
+<p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre den Fehler.</li>
+  <li>Korrigiere die Anweisung.</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.") }}
 {{- end }}
 
@@ -69,7 +83,11 @@ navigation:
 <section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
 {{ template "components/practice-task" (practiceTask "oop-ko-begrenzen" "Die Helligkeit begrenzen") }}
 {{ define "task/oop-ko-begrenzen" -}}
-<p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p>
+<p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen.</p>
+<ol class="subtasks" type="a">
+  <li>Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt.</li>
+  <li>Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</li>
+</ol>
 {{ template "components/java-editor" (dict "ID" "oop-ko-begrenzen-v1" "Starter" (javaSource "oop-ko/begrenzen-test-start" "oop-ko/scheinwerfer-dimmen") "Folded" true) }}
 <details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p>
 <pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-test" }}</code></pre></details>
@@ -77,7 +95,11 @@ navigation:
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-rueckgabe" "Lesen ohne Nebenwirkung") }}
 {{ define "task/oop-ko-uebung-rueckgabe" -}}
-<p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;. Erkläre, weshalb sie ihren Namen nicht erfüllt. Gib einen passenden Methodenrumpf an.</p>
+<p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre, weshalb sie ihren Namen nicht erfüllt.</li>
+  <li>Gib einen passenden Methodenrumpf an.</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.") }}
 {{- end }}
 

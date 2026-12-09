@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Unterrichtspräsentation zu Daten mit SQL auswerten.">
     <title>Daten mit SQL auswerten · Präsentation · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-sql-auswerten" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -68,24 +69,24 @@ WHERE Beamer = &#39;ja&#39;;</code></pre><div class="deck-result" data-reveal="1
 </table></div></div></div>
 </div><p class="deck-answer" data-reveal="2">Reichen die Plätze sicher für 50 Schüler?</p>
 </section>
-<section class="slide" id="abfragen-erklaeren" aria-labelledby="abfragen-erklaeren-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="../#abfragen-erklaeren">Aufgabe 3</a></p></header>
+<section class="slide" id="abfragen-erklaeren" aria-labelledby="abfragen-erklaeren-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="../#frage-maximum">Aufgabe 3a)</a></p></header>
 <p class="deck-question">Welche Frage beantwortet diese Abfrage?</p><pre class="work-query deck-code"><code data-sql-code>SELECT MAX(Sitzplaetze) AS Maximum
 FROM Raum
 WHERE Beamer = 'ja';</code></pre><p class="deck-answer" data-reveal="1">Was ist die größte eingetragene Platzzahl eines Raums mit Beamer?</p>
 </section>
-<section class="slide" id="abfragen-erklaeren-2" aria-labelledby="abfragen-erklaeren-2-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-2-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="../#abfragen-erklaeren">Aufgabe 3</a></p></header>
+<section class="slide" id="abfragen-erklaeren-2" aria-labelledby="abfragen-erklaeren-2-titel"><header class="slide-heading"><h2 id="abfragen-erklaeren-2-titel">Abfragen erklären</h2><p class="slide-task-reference"><a href="../#frage-anzahl">Aufgabe 3b)</a></p></header>
 <p class="deck-question">Welche Frage beantwortet diese Abfrage?</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja' AND Sitzplaetze >= 24;</code></pre><p class="deck-answer" data-reveal="1">Wie viele Räume haben einen Beamer und mindestens 24 Sitzplätze?</p>
 </section>
-<section class="slide" id="fehler-korrigieren" aria-labelledby="fehler-korrigieren-titel"><header class="slide-heading"><h2 id="fehler-korrigieren-titel">Fehler in Abfragen korrigieren</h2><p class="slide-task-reference"><a href="../#fehler-korrigieren">Aufgabe 4</a></p></header>
+<section class="slide" id="fehler-korrigieren" aria-labelledby="fehler-korrigieren-titel"><header class="slide-heading"><h2 id="fehler-korrigieren-titel">Fehler in Abfragen korrigieren</h2><p class="slide-task-reference"><a href="../#abfrage-alice">Aufgabe 4a)</a></p></header>
 <p class="deck-question">Gesucht: die Anzahl der Räume mit Beamer.</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(Sitzplaetze) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja';</code></pre><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Beamer = 'ja';</code></pre>
 </section>
-<section class="slide" id="null-korrigieren" aria-labelledby="null-korrigieren-titel"><header class="slide-heading"><h2 id="null-korrigieren-titel">Fehlende Werte zählen</h2><p class="slide-task-reference"><a href="../#fehler-korrigieren">Aufgabe 4</a></p></header>
+<section class="slide" id="null-korrigieren" aria-labelledby="null-korrigieren-titel"><header class="slide-heading"><h2 id="null-korrigieren-titel">Fehlende Werte zählen</h2><p class="slide-task-reference"><a href="../#abfrage-bob">Aufgabe 4b)</a></p></header>
 <p class="deck-question">Gesucht: die Anzahl der Räume ohne eingetragene Platzzahl.</p><pre class="work-query deck-code"><code data-sql-code>SELECT COUNT(*) AS Anzahl
 FROM Raum
 WHERE Sitzplaetze = NULL;</code></pre><pre class="work-query deck-code" data-reveal="1"><code data-sql-code>SELECT COUNT(*) AS Anzahl

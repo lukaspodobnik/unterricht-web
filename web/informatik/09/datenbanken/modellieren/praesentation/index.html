@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Unterrichtspräsentation zu Datenbanken modellieren.">
     <title>Datenbanken modellieren · Präsentation · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-modellieren" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -27,10 +28,10 @@
   <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Kniffel</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 8</span></li><li><span>Dauer</span><span> = 20</span></li></ul>
 </article></div>
 </section>
-<section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="../#attribute">Aufgabe 1</a></p></header>
+<section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="../#angaben-auswaehlen">Aufgabe 1a)</a></p></header>
 <p class="deck-question">Welche Angaben müssen wir speichern?</p><table class="deck-comparison"><tbody><tr><th>Titel</th><td data-reveal="1">✓</td></tr><tr><th>Farbe der Schachtel</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Kleinste und größte Spielerzahl</th><td data-reveal="1">✓</td></tr><tr><th>Gewicht</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Dauer in Minuten</th><td data-reveal="1">✓</td></tr></tbody></table>
 </section>
-<section class="slide" id="klassendiagramm" aria-labelledby="klassendiagramm-titel"><header class="slide-heading"><h2 id="klassendiagramm-titel">Ein Klassendiagramm entwickeln</h2><p class="slide-task-reference"><a href="../#klassendiagramm">Aufgabe 2</a></p></header>
+<section class="slide" id="klassendiagramm" aria-labelledby="klassendiagramm-titel"><header class="slide-heading"><h2 id="klassendiagramm-titel">Ein Klassendiagramm entwickeln</h2><p class="slide-task-reference"><a href="../#klassenkarte-erstellen">Aufgabe 2a)</a></p></header>
 <div class="model-build" data-model-build data-model-presentation data-model-start="0" data-model-limit="1">
 <div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
 <p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
@@ -70,7 +71,7 @@
 </table></div>
 </div>
 </section>
-<section class="slide" id="tabellenschema" aria-labelledby="tabellenschema-titel"><header class="slide-heading"><h2 id="tabellenschema-titel">Ein Tabellenschema aufstellen</h2><p class="slide-task-reference"><a href="../#tabellenschema">Aufgabe 3</a></p></header>
+<section class="slide" id="tabellenschema" aria-labelledby="tabellenschema-titel"><header class="slide-heading"><h2 id="tabellenschema-titel">Ein Tabellenschema aufstellen</h2><p class="slide-task-reference"><a href="../#schema-aufstellen">Aufgabe 3a)</a></p></header>
 <div class="model-build" data-model-build data-model-presentation data-model-start="1" data-model-limit="4">
 <div class="sequence-controls" hidden><button type="button" class="secondary-button" data-model-prev>← Zurück</button><span data-model-position aria-live="polite"></span><button type="button" class="secondary-button" data-model-next>Weiter →</button></div>
 <p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
@@ -110,7 +111,7 @@
 </table></div>
 </div>
 </section>
-<section class="slide" id="primaerschluessel" aria-labelledby="primaerschluessel-titel"><header class="slide-heading"><h2 id="primaerschluessel-titel">Welches Schachspiel?</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<section class="slide" id="primaerschluessel" aria-labelledby="primaerschluessel-titel"><header class="slide-heading"><h2 id="primaerschluessel-titel">Welches Schachspiel?</h2><p class="slide-task-reference"><a href="../#exemplar-unterscheiden">Aufgabe 4a)</a></p></header>
 <p class="deck-question">Das zweite Schachspiel geht verloren. Welcher Datensatz gehört dazu?</p><div class="deck-swap"><div data-reveal="0" data-hide-at="1"><div class="table-scroll deck-table"><table><caption>Spiel</caption><thead><tr><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
 <tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
@@ -123,10 +124,10 @@
 </tbody>
 </table></div></div></div><p class="deck-answer" data-reveal="2">Primärschlüssel: eindeutig und nicht fehlend</p>
 </section>
-<section class="slide" id="schluessel-pruefen" aria-labelledby="schluessel-pruefen-titel"><header class="slide-heading"><h2 id="schluessel-pruefen-titel">Einen Primärschlüssel wählen</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<section class="slide" id="schluessel-pruefen" aria-labelledby="schluessel-pruefen-titel"><header class="slide-heading"><h2 id="schluessel-pruefen-titel">Einen Primärschlüssel wählen</h2><p class="slide-task-reference"><a href="../#schluessel-beurteilen">Aufgabe 4b)</a></p></header>
 <table class="deck-comparison"><tbody><tr><th>Schach, Schach, Kniffel</th><td data-reveal="1">nicht eindeutig</td></tr><tr><th>S01, S02, NULL</th><td data-reveal="2">fehlender Wert</td></tr><tr><th>S01, S01, S03</th><td data-reveal="3">nicht eindeutig</td></tr><tr><th>S01, S02, S03</th><td data-reveal="4">geeignet</td></tr></tbody></table>
 </section>
-<section class="slide" id="fertiges-modell" aria-labelledby="fertiges-modell-titel"><header class="slide-heading"><h2 id="fertiges-modell-titel">Das Modell des Spielebestands</h2><p class="slide-task-reference"><a href="../#primaerschluessel">Aufgabe 4</a></p></header>
+<section class="slide" id="fertiges-modell" aria-labelledby="fertiges-modell-titel"><header class="slide-heading"><h2 id="fertiges-modell-titel">Das Modell des Spielebestands</h2><p class="slide-task-reference"><a href="../#inventarnummer-ergaenzen">Aufgabe 4c)</a></p></header>
 <div class="deck-pair"><div><div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse Spiel">
   <strong class="model-card-title" data-class-name>Spiel</strong>
   <ul class="model-card-section"><li data-class-attribute>Inventarnummer</li><li data-class-attribute>Titel</li><li data-class-attribute>SpielerMin</li><li data-class-attribute>SpielerMax</li><li data-class-attribute>Dauer</li></ul>

@@ -31,7 +31,11 @@ navigation:
 <section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
 {{ template "components/practice-task" (practiceTask "db-u-uebung-typen" "Datentypen wählen") }}
 {{ define "task/db-u-uebung-typen" -}}
-<p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand. Notiere passende Datentypen und begründe, welches Attribut der Primärschlüssel sein sollte.</p>
+<p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand.</p>
+<ol class="subtasks" type="a">
+  <li>Notiere passende Datentypen.</li>
+  <li>Begründe, welches Attribut der Primärschlüssel sein sollte.</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "Materialnummer und Bezeichnung: TEXT. Bestand: INTEGER. Materialnummer ist der Primärschlüssel; Bezeichnungen können mehrfach vorkommen.") }}
 {{- end }}
 
@@ -76,7 +80,10 @@ WHERE Bestand &lt; 15;</code></pre><p>Ergebnis: Stifte mit 12 und Kleber mit 8. 
 
 {{ template "components/practice-task" (practiceTask "db-u-uebung-fehler" "Fehlerhafte Angaben prüfen") }}
 {{ define "task/db-u-uebung-fehler" -}}
-<p>Erkläre zuerst, warum die folgenden Befehle scheitern müssen. Führe sie danach einzeln aus und kontrolliere, ob die drei Datensätze erhalten bleiben.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre zuerst, warum die folgenden Befehle scheitern müssen.</li>
+  <li>Führe sie danach einzeln aus und kontrolliere, ob die drei Datensätze erhalten bleiben.</li>
+</ol>
 <pre class="work-query"><code data-sql-code>INSERT INTO Material VALUES ('M01', 'Lineal', 3);
 UPDATE Material SET Bestand = 'viel' WHERE Materialnummer = 'M02';</code></pre>
 {{ template "components/sql-lab-task" (dict "ID" .ID "Number" .Number "Goal" "" "Starter" "" "Rows" 5) }}
@@ -95,7 +102,10 @@ WHERE Materialnummer = &#x27;M02&#x27;;</code></pre><p>M02 hat danach Bestand 10
 
 {{ template "components/practice-task" (practiceTask "db-u-uebung-kisten" "Eine weitere Tabelle umsetzen") }}
 {{ define "task/db-u-uebung-kisten" -}}
-<p>Lege Kiste mit Kistennummer als Primärschlüssel und Ort an. Beide Angaben sind erforderlich und vom Typ TEXT. Füge K01 am Ort „Schrank links“ und K02 am Ort „Schrank rechts“ ein. Führe CREATE und INSERT einzeln aus.</p>
+<ol class="subtasks" type="a">
+  <li>Lege Kiste mit Kistennummer als Primärschlüssel und Ort an. Beide Angaben sind erforderlich und vom Typ TEXT.</li>
+  <li>Füge K01 am Ort „Schrank links“ und K02 am Ort „Schrank rechts“ ein. Führe CREATE und INSERT einzeln aus.</li>
+</ol>
 {{ template "components/sql-lab-task" (dict "ID" .ID "Number" .Number "Goal" "" "Starter" "" "Rows" 5) }}
 <details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>CREATE TABLE Kiste (
   Kistennummer TEXT PRIMARY KEY NOT NULL,
@@ -107,7 +117,11 @@ VALUES (&#x27;K01&#x27;, &#x27;Schrank links&#x27;), (&#x27;K02&#x27;, &#x27;Sch
 
 {{ template "components/practice-task" (practiceTask "db-u-uebung-where" "Eine ungezielte Änderung erkennen") }}
 {{ define "task/db-u-uebung-where" -}}
-<p>Alice möchte ausschließlich M01 auf Bestand 0 setzen und schreibt UPDATE Material SET Bestand = 0;. Erkläre ohne Ausführung, welche Datensätze geändert würden, und gib die korrigierte Anweisung an.</p>
+<p>Alice möchte ausschließlich M01 auf Bestand 0 setzen und schreibt UPDATE Material SET Bestand = 0;.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre ohne Ausführung, welche Datensätze geändert würden.</li>
+  <li>Gib die korrigierte Anweisung an.</li>
+</ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "Ohne WHERE würden alle drei Bestände auf 0 gesetzt. Richtig ist: UPDATE Material SET Bestand = 0 WHERE Materialnummer = 'M01';") }}
 {{- end }}
 

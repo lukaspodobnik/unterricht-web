@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Unterrichtspräsentation zu SQL-Abfragen verfeinern.">
     <title>SQL-Abfragen verfeinern · Präsentation · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-sql-verfeinern" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -123,7 +124,7 @@ ORDER BY Seiten DESC;</code></pre><div class="deck-result" data-reveal="1"><div 
 </tbody>
 </table></div><table class="deck-comparison"><tbody><tr><th><code>0</code></th><td data-reveal="1">Keine Ausleihe</td></tr><tr><th><code>NULL</code></th><td data-reveal="2">Frist noch nicht eingetragen</td></tr></tbody></table>
 </section>
-<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="../#fehlende-werte">Aufgabe 5</a></p></header>
+<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="../#frist-fehlt">Aufgabe 5a)</a></p></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
@@ -139,7 +140,7 @@ WHERE Ausleihfrist IS NULL;</code></pre><div class="deck-result" data-reveal="1"
 </table></div></div></div>
 </div>
 </section>
-<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="../#fehlende-werte">Aufgabe 5</a></p></header>
+<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="../#frist-vorhanden">Aufgabe 5b)</a></p></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>

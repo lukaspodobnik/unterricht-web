@@ -1,0 +1,11 @@
+@counter-style subtask-letter {
+  system: extends lower-alpha;
+  suffix: ") ";
+}
+
+.subtasks {
+  list-style-type: subtask-letter;
+  padding-inline-start: 1.65em;
+  margin-block: 1em;
+}
+.subtasks > li + li { margin-block-start: .55em; }

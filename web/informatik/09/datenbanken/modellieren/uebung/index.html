@@ -6,6 +6,7 @@
     <meta name="description" content="Aufgaben zum selbstständigen Festigen und Vertiefen.">
     <title>Datenbanken modellieren · Übung · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8">
@@ -64,7 +65,11 @@
 <article class="practice-task" id="db-m-uebung-werte" data-task-id="db-m-uebung-werte">
   <p class="task-label">Aufgabe 1</p>
   <h3>Attribute und Werte trennen</h3>
-  <p>Eine Objektkarte enthält Titel = „Schach“, SpielerMin = 2 und Dauer = 30. Notiere die Attributnamen und die Attributwerte getrennt. Welche Angaben gehören in die Klassenkarte?</p>
+  <p>Eine Objektkarte enthält Titel = „Schach“, SpielerMin = 2 und Dauer = 30.</p>
+<ol class="subtasks" type="a">
+  <li>Notiere die Attributnamen und die Attributwerte getrennt.</li>
+  <li>Welche Angaben gehören in die Klassenkarte?</li>
+</ol>
 <label class="practice-answer" for="db-m-uebung-werte-answer">Deine Antwort<textarea id="db-m-uebung-werte-answer" data-answer="db-m-uebung-werte:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Attributnamen: Titel, SpielerMin, Dauer. Werte: Schach, 2, 30. Die Klassenkarte enthält die Namen; die konkreten Werte gehören zum Objekt.</p></details>
 </article>
@@ -82,7 +87,11 @@
 <article class="practice-task" id="db-m-uebung-schluessel" data-task-id="db-m-uebung-schluessel">
   <p class="task-label">Aufgabe 3</p>
   <h3>Einen Schlüssel prüfen</h3>
-  <p>Drei Leihgeräte erhalten die Nummern G01, G02 und G02. Erkläre den Fehler und verbessere die Nummern. Wäre eine fehlende Nummer zulässig?</p>
+  <p>Drei Leihgeräte erhalten die Nummern G01, G02 und G02.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre den Fehler und verbessere die Nummern.</li>
+  <li>Wäre eine fehlende Nummer zulässig?</li>
+</ol>
 <label class="practice-answer" for="db-m-uebung-schluessel-answer">Deine Antwort<textarea id="db-m-uebung-schluessel-answer" data-answer="db-m-uebung-schluessel:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>G02 kommt doppelt vor. Beispielsweise G01, G02 und G03 sind eindeutig. Eine fehlende Nummer ist für einen Primärschlüssel nicht zulässig.</p></details>
 </article>
@@ -93,7 +102,11 @@
 <article class="practice-task" id="db-m-uebung-buecher" data-task-id="db-m-uebung-buecher">
   <p class="task-label">Aufgabe 4</p>
   <h3>Bücher modellieren</h3>
-  <p>Eine Klassenbibliothek verwaltet jedes Exemplar einzeln. Gesucht werden soll nach Titel und Autor; für die Ausleihe erhält jedes Exemplar eine aufgeklebte Nummer. Entwickle eine Klassenkarte und ein Tabellenschema mit Primärschlüssel.</p>
+  <p>Eine Klassenbibliothek verwaltet jedes Exemplar einzeln. Gesucht werden soll nach Titel und Autor; für die Ausleihe erhält jedes Exemplar eine aufgeklebte Nummer.</p>
+<ol class="subtasks" type="a">
+  <li>Entwickle eine Klassenkarte.</li>
+  <li>Gib das zugehörige Tabellenschema mit Primärschlüssel an.</li>
+</ol>
 <div class="model-editor" data-model-editor>
   <div class="model-editor-fields">
     <label for="db-m-uebung-buecher-name">Klassenname<input id="db-m-uebung-buecher-name" data-answer="db-m-uebung-buecher:name" data-model-name value="" autocomplete="off"></label>
@@ -139,7 +152,11 @@
 <article class="practice-task" id="db-m-uebung-raum" data-task-id="db-m-uebung-raum">
   <p class="task-label">Aufgabe 6</p>
   <h3>Räume modellieren</h3>
-  <p>Die Schule sucht Räume nach Sitzplatzzahl und vorhandenen Beamern. Jeder Raum hat eine eindeutige Raumnummer. Entwickle eine Klassenkarte und ein Tabellenschema.</p>
+  <p>Die Schule sucht Räume nach Sitzplatzzahl und vorhandenen Beamern. Jeder Raum hat eine eindeutige Raumnummer.</p>
+<ol class="subtasks" type="a">
+  <li>Entwickle eine Klassenkarte.</li>
+  <li>Gib das zugehörige Tabellenschema an.</li>
+</ol>
 <div class="model-editor" data-model-editor>
   <div class="model-editor-fields">
     <label for="db-m-uebung-raum-name">Klassenname<input id="db-m-uebung-raum-name" data-answer="db-m-uebung-raum:name" data-model-name value="" autocomplete="off"></label>
@@ -164,7 +181,11 @@
 <article class="practice-task" id="db-m-uebung-zweck" data-task-id="db-m-uebung-zweck">
   <p class="task-label">Aufgabe 7</p>
   <h3>Ein Modell an den Zweck anpassen</h3>
-  <p>Alice ergänzt im Raummodell Wandfarbe, Bodenbelag und das Datum der letzten Reinigung. Für die Raumsuche sind nur Sitzplätze und Beamer wichtig. Beurteile die Ergänzungen. Wann wären sie sinnvoll?</p>
+  <p>Alice ergänzt im Raummodell Wandfarbe, Bodenbelag und das Datum der letzten Reinigung. Für die Raumsuche sind nur Sitzplätze und Beamer wichtig.</p>
+<ol class="subtasks" type="a">
+  <li>Beurteile die Ergänzungen.</li>
+  <li>Wann wären sie sinnvoll?</li>
+</ol>
 <label class="practice-answer" for="db-m-uebung-zweck-answer">Deine Antwort<textarea id="db-m-uebung-zweck-answer" data-answer="db-m-uebung-zweck:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Für die beschriebene Raumsuche werden die Ergänzungen nicht benötigt. Für die Planung von Renovierung oder Reinigung könnten sie sinnvoll sein. Die Auswahl der Attribute richtet sich nach dem Zweck.</p></details>
 </article>
@@ -182,7 +203,11 @@
 <article class="practice-task" id="db-m-uebung-modellfehler" data-task-id="db-m-uebung-modellfehler">
   <p class="task-label">Aufgabe 9</p>
   <h3>Ein Modell verbessern</h3>
-  <p>Für einzelne Spieleschachteln wird das Schema Spiel(Titel, Anzahl, Dauer) vorgeschlagen; Titel soll der Primärschlüssel sein. Beurteile das Modell für die Ausleihe einzelner Exemplare und verbessere es.</p>
+  <p>Für einzelne Spieleschachteln wird das Schema Spiel(Titel, Anzahl, Dauer) vorgeschlagen; Titel soll der Primärschlüssel sein.</p>
+<ol class="subtasks" type="a">
+  <li>Beurteile das Modell für die Ausleihe einzelner Exemplare.</li>
+  <li>Verbessere das Modell.</li>
+</ol>
 <label class="practice-answer" for="db-m-uebung-modellfehler-answer">Deine Antwort<textarea id="db-m-uebung-modellfehler-answer" data-answer="db-m-uebung-modellfehler:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Das Modell fasst gleiche Titel zusammen und kann einzelne Exemplare nicht unterscheiden. Ein mögliches Schema ist Spiel(Inventarnummer, Titel, Dauer) mit einem Datensatz pro Exemplar und Inventarnummer als Primärschlüssel. Anzahl ergibt sich aus der Zahl der Datensätze eines Titels.</p></details>
 </article>

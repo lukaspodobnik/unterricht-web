@@ -102,7 +102,10 @@ boolean lichtAn = true;</code></pre>
 <section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-begrenzen" "Den Zielwert genau treffen") }}
 {{ define "task/oop-vk-begrenzen" -}}
-<p>Erweitere den vorgegebenen Schleifenrumpf: Überschreitet die Helligkeit nach der Erhöhung den Wert 80, soll eine bedingte Anweisung sie auf 80 setzen. Gib in jedem Durchlauf erst nach dieser Prüfung den Helligkeitswert aus. Teste das Programm mit den Anfangswerten 20, 75 und 80.</p>
+<ol class="subtasks" type="a">
+  <li>Erweitere den vorgegebenen Schleifenrumpf: Überschreitet die Helligkeit nach der Erhöhung den Wert 80, soll eine bedingte Anweisung sie auf 80 setzen. Gib in jedem Durchlauf erst nach dieser Prüfung den Helligkeitswert aus.</li>
+  <li>Teste das Programm mit den Anfangswerten 20, 75 und 80.</li>
+</ol>
 {{ template "components/java-editor" (dict "ID" "oop-vk-begrenzen-v1" "Starter" (javaSource "oop-vk/begrenzen-start")) }}
 <details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p>
 <pre class="java-example"><code data-java >{{ template "components/oop-vk/begrenzen-loesung" }}</code></pre></details>
@@ -110,7 +113,11 @@ boolean lichtAn = true;</code></pre>
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-endlosschleife" "Einen Fehler begründen") }}
 {{ define "task/oop-vk-uebung-endlosschleife" -}}
-<p>Alice erwartet, dass das Programm die Zahlen von 1 bis 5 ausgibt und anschließend endet. Begründe, weshalb der vorgegebene Code das nicht leistet. Ergänze den Schleifenrumpf so, dass die erwartete Ausgabe entsteht.</p>
+<p>Alice erwartet, dass das Programm die Zahlen von 1 bis 5 ausgibt und anschließend endet.</p>
+<ol class="subtasks" type="a">
+  <li>Begründe, weshalb der vorgegebene Code das nicht leistet.</li>
+  <li>Ergänze den Schleifenrumpf so, dass die erwartete Ausgabe entsteht.</li>
+</ol>
 <pre class="java-example"><code data-java>int i = 1;
 while (i &lt;= 5) {
   println(i);

@@ -8,10 +8,8 @@
 .oop-slide-code code, .oop-slide-output code { font-size: inherit; padding: 0; background: transparent; }
 .oop-slide-output { background: transparent; padding-left: 0; }
 .oop-slide-caption, .oop-slide-kicker { color: var(--muted); font-size: 1.1rem; margin: 0 0 .6rem; }
-.oop-slide-prompt, .oop-slide-takeaway, .oop-slide-orders { font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 1.5; margin: 0 0 1.2rem; max-width: none; }
+.oop-slide-prompt, .oop-slide-takeaway, .oop-slide .subtasks { font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 1.5; margin: 0 0 1.2rem; max-width: none; }
 .oop-slide-takeaway { margin-top: 1.4rem; }
-.oop-slide-orders { padding-left: 1.3em; }
-.oop-slide-orders li + li { margin-top: .5rem; }
 .oop-slide .structogram { font-size: clamp(1rem, 1.45vw, 1.4rem); }
 .oop-slide .ns-statement { padding: .8rem; }
 .oop-slide-table { border-collapse: collapse; width: 100%; font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.5; margin-top: 1.4rem; }

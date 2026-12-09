@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex">
   <title>{{ .Title }} · Sicherung</title>
   <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/summary-print.css" }}">
+  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/subtasks.css" }}">
   {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
   <script src="{{ .RootPath }}{{ asset "js/work-state.js" }}" defer></script>
   <script src="{{ .RootPath }}{{ asset "js/summary-content.js" }}" defer></script>

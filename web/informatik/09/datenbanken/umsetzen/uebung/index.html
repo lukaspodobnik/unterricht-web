@@ -6,6 +6,7 @@
     <meta name="description" content="Aufgaben zum selbstständigen Festigen und Vertiefen.">
     <title>Datenbanken umsetzen · Übung · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23">
@@ -69,7 +70,11 @@
 <article class="practice-task" id="db-u-uebung-typen" data-task-id="db-u-uebung-typen">
   <p class="task-label">Aufgabe 1</p>
   <h3>Datentypen wählen</h3>
-  <p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand. Notiere passende Datentypen und begründe, welches Attribut der Primärschlüssel sein sollte.</p>
+  <p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand.</p>
+<ol class="subtasks" type="a">
+  <li>Notiere passende Datentypen.</li>
+  <li>Begründe, welches Attribut der Primärschlüssel sein sollte.</li>
+</ol>
 <label class="practice-answer" for="db-u-uebung-typen-answer">Deine Antwort<textarea id="db-u-uebung-typen-answer" data-answer="db-u-uebung-typen:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Materialnummer und Bezeichnung: TEXT. Bestand: INTEGER. Materialnummer ist der Primärschlüssel; Bezeichnungen können mehrfach vorkommen.</p></details>
 </article>
@@ -149,7 +154,10 @@ WHERE Bestand &lt; 15;</code></pre><p>Ergebnis: Stifte mit 12 und Kleber mit 8. 
 <article class="practice-task" id="db-u-uebung-fehler" data-task-id="db-u-uebung-fehler">
   <p class="task-label">Aufgabe 6</p>
   <h3>Fehlerhafte Angaben prüfen</h3>
-  <p>Erkläre zuerst, warum die folgenden Befehle scheitern müssen. Führe sie danach einzeln aus und kontrolliere, ob die drei Datensätze erhalten bleiben.</p>
+  <ol class="subtasks" type="a">
+  <li>Erkläre zuerst, warum die folgenden Befehle scheitern müssen.</li>
+  <li>Führe sie danach einzeln aus und kontrolliere, ob die drei Datensätze erhalten bleiben.</li>
+</ol>
 <pre class="work-query"><code data-sql-code>INSERT INTO Material VALUES ('M01', 'Lineal', 3);
 UPDATE Material SET Bestand = 'viel' WHERE Materialnummer = 'M02';</code></pre>
 <div class="sql-lab-task" data-lab-task data-lab-goal="">
@@ -184,7 +192,10 @@ WHERE Materialnummer = &#x27;M02&#x27;;</code></pre><p>M02 hat danach Bestand 10
 <article class="practice-task" id="db-u-uebung-kisten" data-task-id="db-u-uebung-kisten">
   <p class="task-label">Aufgabe 8</p>
   <h3>Eine weitere Tabelle umsetzen</h3>
-  <p>Lege Kiste mit Kistennummer als Primärschlüssel und Ort an. Beide Angaben sind erforderlich und vom Typ TEXT. Füge K01 am Ort „Schrank links“ und K02 am Ort „Schrank rechts“ ein. Führe CREATE und INSERT einzeln aus.</p>
+  <ol class="subtasks" type="a">
+  <li>Lege Kiste mit Kistennummer als Primärschlüssel und Ort an. Beide Angaben sind erforderlich und vom Typ TEXT.</li>
+  <li>Füge K01 am Ort „Schrank links“ und K02 am Ort „Schrank rechts“ ein. Führe CREATE und INSERT einzeln aus.</li>
+</ol>
 <div class="sql-lab-task" data-lab-task data-lab-goal="">
   <label for="db-u-uebung-kisten-sql">Dein SQL-Befehl</label>
   <div class="sql-code-editor"><pre class="sql-highlight" aria-hidden="true"><code></code></pre><textarea id="db-u-uebung-kisten-sql" class="sql-editor" data-sql-editor data-answer="db-u-uebung-kisten:sql" rows="5" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Befehl zu Aufgabe 8" disabled></textarea></div>
@@ -204,7 +215,11 @@ VALUES (&#x27;K01&#x27;, &#x27;Schrank links&#x27;), (&#x27;K02&#x27;, &#x27;Sch
 <article class="practice-task" id="db-u-uebung-where" data-task-id="db-u-uebung-where">
   <p class="task-label">Aufgabe 9</p>
   <h3>Eine ungezielte Änderung erkennen</h3>
-  <p>Alice möchte ausschließlich M01 auf Bestand 0 setzen und schreibt UPDATE Material SET Bestand = 0;. Erkläre ohne Ausführung, welche Datensätze geändert würden, und gib die korrigierte Anweisung an.</p>
+  <p>Alice möchte ausschließlich M01 auf Bestand 0 setzen und schreibt UPDATE Material SET Bestand = 0;.</p>
+<ol class="subtasks" type="a">
+  <li>Erkläre ohne Ausführung, welche Datensätze geändert würden.</li>
+  <li>Gib die korrigierte Anweisung an.</li>
+</ol>
 <label class="practice-answer" for="db-u-uebung-where-answer">Deine Antwort<textarea id="db-u-uebung-where-answer" data-answer="db-u-uebung-where:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ohne WHERE würden alle drei Bestände auf 0 gesetzt. Richtig ist: UPDATE Material SET Bestand = 0 WHERE Materialnummer = &#39;M01&#39;;</p></details>
 </article>

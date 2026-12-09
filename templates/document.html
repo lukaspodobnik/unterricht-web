@@ -6,6 +6,7 @@
     <meta name="description" content="{{ .Description }}">
     <title>{{ .Title }}{{ if eq .Type "theory" }} · Theorie{{ else if eq .Type "practice" }} · Übung{{ end }} · unterricht-web</title>
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/subtasks.css" }}">
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/lesson-preview.css" }}">
     {{- range .Styles }}
     <link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">
