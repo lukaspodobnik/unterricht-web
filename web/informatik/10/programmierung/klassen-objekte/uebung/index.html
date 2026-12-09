@@ -143,9 +143,9 @@ class Scheinwerfer {
         return helligkeit &gt;= grenze;
     }
 }</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
-System.out.println(links.istHellGenug(50));
-System.out.println(links.istHellGenug(60));
-System.out.println(links.istHellGenug(70));</code></pre></details>
+println(links.istHellGenug(50));
+println(links.istHellGenug(60));
+println(links.istHellGenug(70));</code></pre></details>
 </article>
 
 
@@ -157,7 +157,7 @@ System.out.println(links.istHellGenug(70));</code></pre></details>
   <pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
-System.out.println(z.gibWert());
+println(z.gibWert());
 
 class Zaehler {
   private int wert = 0;
@@ -173,7 +173,7 @@ class Zaehler {
 <details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
-System.out.println(z.gibWert());
+println(z.gibWert());
 
 class Zaehler {
   private int wert = 0;
@@ -201,7 +201,7 @@ class Zaehler {
 <div class="java-task" data-java-task="oop-ko-begrenzen-v1">
   <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 // Prüfe danach auch helligkeit = 30 mit schritt = 10.
 // Erzeuge dafür ein weiteres Objekt.
 
@@ -256,10 +256,10 @@ class Scheinwerfer {
     }
 }</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 Scheinwerfer rechts = new Scheinwerfer(30);
 rechts.dunkler(10);
-System.out.println(rechts.gibHelligkeit());</code></pre></details>
+println(rechts.gibHelligkeit());</code></pre></details>
 </article>
 
 
@@ -294,8 +294,8 @@ alice.erhoehen();
 alice.erhoehen();
 alice.erhoehen();
 bob.erhoehen();
-System.out.println(alice.gibWert());
-System.out.println(bob.gibWert());
+println(alice.gibWert());
+println(bob.gibWert());
 
 class Zaehler {
   private int wert = 0;

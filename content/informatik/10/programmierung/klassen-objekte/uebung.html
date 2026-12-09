@@ -56,7 +56,7 @@ navigation:
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zaehler" "Eine kleine Klasse ergänzen") }}
 {{ define "task/oop-ko-uebung-zaehler" -}}
 <p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p>
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Starter" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nSystem.out.println(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() {\n    // Ergänzen.\n  }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nSystem.out.println(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Starter" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nprintln(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() {\n    // Ergänzen.\n  }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nprintln(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-konstruktor" "Einen Konstruktor untersuchen") }}
@@ -84,7 +84,7 @@ navigation:
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zwei-zaehler" "Zwei Objekte testen") }}
 {{ define "task/oop-ko-uebung-zwei-zaehler" -}}
 <p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p>
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zwei-zaehler-v1" "Starter" "// Ergänze das Hauptprogramm.\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler alice = new Zaehler();\nZaehler bob = new Zaehler();\nalice.erhoehen();\nalice.erhoehen();\nalice.erhoehen();\nbob.erhoehen();\nSystem.out.println(alice.gibWert());\nSystem.out.println(bob.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zwei-zaehler-v1" "Starter" "// Ergänze das Hauptprogramm.\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler alice = new Zaehler();\nZaehler bob = new Zaehler();\nalice.erhoehen();\nalice.erhoehen();\nalice.erhoehen();\nbob.erhoehen();\nprintln(alice.gibWert());\nprintln(bob.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
 {{- end }}
 
 </section>

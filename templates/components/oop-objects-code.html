@@ -29,24 +29,24 @@
 {{ define "components/oop-ko/verwenden-start" }}Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
-System.out.println(links.gibHelligkeit());
-System.out.println(rechts.gibHelligkeit());{{ end }}
+println(links.gibHelligkeit());
+println(rechts.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/verwenden-loesung" }}Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
-System.out.println(links.gibHelligkeit());
-System.out.println(rechts.gibHelligkeit());
+println(links.gibHelligkeit());
+println(rechts.gibHelligkeit());
 rechts.heller(5);
-System.out.println(rechts.gibHelligkeit());
+println(rechts.gibHelligkeit());
 Scheinwerfer mitte = new Scheinwerfer(40);
 mitte.heller(10);
-System.out.println(mitte.gibHelligkeit());{{ end }}
+println(mitte.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/klasse-test" }}Scheinwerfer probe = new Scheinwerfer(30);
-System.out.println(probe.gibHelligkeit());
+println(probe.gibHelligkeit());
 probe.heller(10);
-System.out.println(probe.gibHelligkeit());{{ end }}
+println(probe.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/klasse-start" }}class Scheinwerfer {
     // Deklariere hier das private Attribut.
@@ -74,9 +74,9 @@ System.out.println(probe.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/dimmen-test" }}Scheinwerfer links = new Scheinwerfer(30);
 links.dunkler(10);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());{{ end }}
+println(links.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/dimmen-methode" }}    public void dunkler(int schritt) {
         int neuerWert = helligkeit - schritt;
@@ -85,9 +85,9 @@ System.out.println(links.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/werte-test" }}Scheinwerfer links = new Scheinwerfer(25);
 links.dunkler(5);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 links.dunkler(10);
-System.out.println(links.gibHelligkeit());{{ end }}
+println(links.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/werte-methode" }}    public void dunkler(int betrag) {
         int neuerWert = helligkeit - betrag;
@@ -103,8 +103,8 @@ class Nebelmaschine {
 {{ define "components/oop-ko/nebel-loesung" }}Nebelmaschine buehne = new Nebelmaschine(80);
 Nebelmaschine eingang = new Nebelmaschine(50);
 buehne.spruehen(15);
-System.out.println(buehne.gibFuellstand());
-System.out.println(eingang.gibFuellstand());
+println(buehne.gibFuellstand());
+println(eingang.gibFuellstand());
 
 class Nebelmaschine {
     private int fuellstand;
@@ -130,9 +130,9 @@ class Nebelmaschine {
 // Prüfe die Grenzen 50, 60 und 70.{{ end }}
 
 {{ define "components/oop-ko/hell-genug-test" }}Scheinwerfer links = new Scheinwerfer(60);
-System.out.println(links.istHellGenug(50));
-System.out.println(links.istHellGenug(60));
-System.out.println(links.istHellGenug(70));{{ end }}
+println(links.istHellGenug(50));
+println(links.istHellGenug(60));
+println(links.istHellGenug(70));{{ end }}
 
 {{ define "components/oop-ko/hell-genug-loesung" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
     public boolean istHellGenug(int grenze) {
@@ -142,16 +142,16 @@ System.out.println(links.istHellGenug(70));{{ end }}
 
 {{ define "components/oop-ko/begrenzen-test-start" }}Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 // Prüfe danach auch helligkeit = 30 mit schritt = 10.
 // Erzeuge dafür ein weiteres Objekt.{{ end }}
 
 {{ define "components/oop-ko/begrenzen-test" }}Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 Scheinwerfer rechts = new Scheinwerfer(30);
 rechts.dunkler(10);
-System.out.println(rechts.gibHelligkeit());{{ end }}
+println(rechts.gibHelligkeit());{{ end }}
 
 {{ define "components/oop-ko/begrenzen-loesung" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
     public void dunkler(int schritt) {

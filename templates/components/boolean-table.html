@@ -1,0 +1,22 @@
+{{/* Eine gemeinsame Liste liefert Auswahlzeilen und Prüfdaten. */}}
+{{ define "components/boolean-table" -}}
+{{ $id := .ID }}
+<div class="boolean-exercise" data-boolean-table>
+  <div class="table-scroll">
+    <table class="boolean-table">
+      <thead><tr><th scope="col">Bedingung</th><th scope="col" id="{{ $id }}-true">Wahr</th><th scope="col" id="{{ $id }}-false">Falsch</th><th scope="col">Prüfung</th></tr></thead>
+      <tbody>{{ range .Items }}
+        <tr data-boolean-row data-answer-key="{{ $id }}:{{ .ID }}" data-correct="{{ .Correct }}">
+          <th scope="row" id="{{ $id }}-{{ .ID }}"><code data-java>{{ .Expression }}</code></th>
+          <td><label class="boolean-choice"><input type="radio" name="{{ $id }}-{{ .ID }}" value="true" aria-labelledby="{{ $id }}-{{ .ID }} {{ $id }}-true"><span class="sr-only">Wahr</span></label></td>
+          <td><label class="boolean-choice"><input type="radio" name="{{ $id }}-{{ .ID }}" value="false" aria-labelledby="{{ $id }}-{{ .ID }} {{ $id }}-false"><span class="sr-only">Falsch</span></label></td>
+          <td class="boolean-result" data-boolean-result>—</td>
+        </tr>{{ end }}
+      </tbody>
+    </table>
+  </div>
+  <button type="button" data-boolean-check disabled>Antworten prüfen</button>
+  <button type="button" data-boolean-reset disabled>Auswahl zurücksetzen</button>
+  <p class="work-feedback" data-boolean-feedback role="status" aria-live="polite"></p>
+</div>
+{{- end }}

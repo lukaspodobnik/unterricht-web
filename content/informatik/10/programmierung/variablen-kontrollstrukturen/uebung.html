@@ -12,11 +12,15 @@ styles:
   - css/program-theory.css
   - css/java-workspaces.css
   - css/practice.css
+  - css/boolean-table.css
+  - css/output-exercise.css
 scripts:
   - js/work-state.js
   - js/java-highlight.js
   - js/java-workspaces.js
   - js/work-transfer.js
+  - js/boolean-table.js
+  - js/output-exercise.js
 navigation:
   - {id: basis, label: Basis}
   - {id: standard, label: Standard}
@@ -27,38 +31,64 @@ navigation:
 <section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-ausgaben" "Werte verfolgen") }}
 {{ define "task/oop-vk-uebung-ausgaben" -}}
-<p>Notiere die drei Ausgaben und die Werte von a und b nach jeder Zuweisung.</p>
-<pre class="java-example"><code data-java>int a = 4;
-int b = a + 3;
-a = 10;
-System.out.println(a);
-System.out.println(b);
-System.out.println(a + b);</code></pre>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Ausgaben: 10, 7, 17. Nach der ersten Zuweisung: a = 4. Danach: a = 4 und b = 7. Anschließend: a = 10 und b = 7. Die spätere Änderung von a berechnet b nicht neu.") }}
+<p>Bestimme die Ausgaben des Programms. Trage neben jeder <code>println</code>-Anweisung den ausgegebenen Wert ein.</p>
+{{ template "components/output-exercise" (dict "ID" .ID "Lines" (list
+  (dict "Row" 1 "Code" "int a = 4;")
+  (dict "Row" 2 "Code" "int b = a + 3;")
+  (dict "Row" 3 "Code" "a = 10;")
+  (dict "Row" 4 "Code" "println(a);")
+  (dict "Row" 5 "Code" "println(b);")
+  (dict "Row" 6 "Code" "println(a + b);")
+) "Outputs" (list
+  (dict "ID" "ausgabe-a" "Row" 4 "Span" 1 "Label" "Ausgabe von println(a)" "Expected" "10" "Multiline" false)
+  (dict "ID" "ausgabe-b" "Row" 5 "Span" 1 "Label" "Ausgabe von println(b)" "Expected" "7" "Multiline" false)
+  (dict "ID" "ausgabe-summe" "Row" 6 "Span" 1 "Label" "Ausgabe von println(a + b)" "Expected" "17" "Multiline" false)
+) "Solution" "Die Ausgaben sind 10, 7 und 17. b erhält bei seiner Initialisierung den Wert 7. Die spätere Änderung von a berechnet b nicht neu.") }}
 {{- end }}
 
-{{ template "components/practice-task" (practiceTask "oop-vk-uebung-grenze" "Eine Grenze prüfen") }}
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-grenze" "Bedingungen auswerten") }}
 {{ define "task/oop-vk-uebung-grenze" -}}
-<p>Für welche der Werte 49, 50 und 51 ist die Bedingung helligkeit &gt;= 50 wahr? Wie ändern sich die Ergebnisse bei helligkeit &gt; 50?</p>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Bei >= 50: falsch, wahr, wahr. Bei > 50: falsch, falsch, wahr.") }}
+<p>Bestimme für jede Bedingung, ob sie mit den folgenden Variablenwerten wahr oder falsch ist. Kreuze in jeder Zeile genau eine Antwort an.</p>
+<pre class="java-example"><code data-java>int helligkeit = 50;
+boolean lichtAn = true;</code></pre>
+{{ template "components/boolean-table" (dict "ID" "oop-vk-bedingungen" "Items" (list
+  (dict "ID" "ge" "Expression" "helligkeit >= 50" "Correct" true)
+  (dict "ID" "gt" "Expression" "helligkeit > 50" "Correct" false)
+  (dict "ID" "eq" "Expression" "helligkeit == 50" "Correct" true)
+  (dict "ID" "ne" "Expression" "helligkeit != 50" "Correct" false)
+  (dict "ID" "lt" "Expression" "helligkeit < 60" "Correct" true)
+  (dict "ID" "le" "Expression" "helligkeit <= 49" "Correct" false)
+  (dict "ID" "and-ge" "Expression" "lichtAn && helligkeit >= 50" "Correct" true)
+  (dict "ID" "and-gt" "Expression" "lichtAn && helligkeit > 50" "Correct" false)
+  (dict "ID" "not" "Expression" "!lichtAn" "Correct" false)
+  (dict "ID" "or-eq" "Expression" "!lichtAn || helligkeit == 50" "Correct" true)
+  (dict "ID" "or-gt" "Expression" "lichtAn || helligkeit > 50" "Correct" true)
+  (dict "ID" "not-and" "Expression" "!(lichtAn && helligkeit < 60)" "Correct" false)
+)) }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-durchlaeufe" "Wiederholungen zählen") }}
 {{ define "task/oop-vk-uebung-durchlaeufe" -}}
-<p>Notiere die Ausgabe und begründe, warum die Schleife endet.</p>
-<pre class="java-example"><code data-java>int wert = 3;
-while (wert &lt; 10) {
-  System.out.println(wert);
-  wert = wert + 3;
-}</code></pre>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Ausgaben: 3, 6, 9. Danach ist wert = 12; 12 < 10 ist falsch. Es gibt drei Durchläufe.") }}
+<p>Trage alle Ausgaben der Schleife in ihrer Reihenfolge ein, eine pro Zeile. Bestimme außerdem die Anzahl der Schleifendurchläufe und den Wert der Variable <code>wert</code> nach der Schleife.</p>
+{{ template "components/output-exercise" (dict "ID" .ID "Lines" (list
+  (dict "Row" 1 "Code" "int wert = 3;")
+  (dict "Row" 2 "Code" "while (wert < 10) {")
+  (dict "Row" 3 "Code" "  println(wert);")
+  (dict "Row" 4 "Code" "  wert = wert + 3;")
+  (dict "Row" 5 "Code" "}")
+) "Outputs" (list
+  (dict "ID" "ausgaben" "Row" 3 "Span" 3 "Label" "Ausgaben von println(wert), eine pro Zeile" "Expected" "3\n6\n9" "Multiline" true)
+) "Values" (list
+  (dict "ID" "anzahl" "Label" "Anzahl der Schleifendurchläufe" "Expected" "3")
+  (dict "ID" "endwert" "Label" "wert nach der Schleife" "Expected" "12")
+) "Solution" "Die Ausgaben sind 3, 6 und 9. Es gibt drei Durchläufe. Nach der letzten Erhöhung ist wert = 12. Damit ist wert < 10 falsch und die Schleife endet.") }}
 {{- end }}
 
 </section>
 <section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-dimmen" "Das Licht dimmen") }}
 {{ define "task/oop-vk-dimmen" -}}
-<p>Die Helligkeit beginnt bei 90. Verringere sie mit einer <code>while</code>-Schleife jeweils um 20, bis sie höchstens 30 beträgt. Gib nach jeder Änderung den neuen Wert aus. Prüfe anschließend auch den Startwert 25.</p>
+<p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus. Führe das Programm anschließend auch mit dem Anfangswert 25 aus und vergleiche die Ausgaben.</p>
 {{ template "components/java-editor" (dict "ID" "oop-vk-dimmen-v1" "Starter" (javaSource "oop-vk/dimmen-start")) }}
 <details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p>
 <pre class="java-example"><code data-java >{{ template "components/oop-vk/dimmen-loesung" }}</code></pre></details>
@@ -66,21 +96,21 @@ while (wert &lt; 10) {
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-countdown" "Einen Countdown schreiben") }}
 {{ define "task/oop-vk-uebung-countdown" -}}
-<p>Gib mit einer for-Schleife die Zahlen 5 bis 1 absteigend aus. Danach soll genau einmal „Start“ erscheinen.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" "// Schreibe hier deinen Countdown." "Solution" "for (int i = 5; i >= 1; i = i - 1) {\n  System.out.println(i);\n}\nSystem.out.println(\"Start\");") }}
+<p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
+{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" "// Schreibe hier deinen Countdown." "Solution" "for (int i = 5; i >= 1; i = i - 1) {\n  println(i);\n}\nprintln(\"Start\");") }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-pausen" "Zeiten addieren") }}
 {{ define "task/oop-vk-uebung-pausen" -}}
-<p>Ein Lichtsignal leuchtet viermal. Jeder Durchlauf verlängert die Gesamtzeit um 3 Sekunden. Gib nach jedem Durchlauf die bisherige Gesamtzeit aus: 3, 6, 9 und 12.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-pausen-v1" "Starter" "int gesamtzeit = 0;\n// Ergänze eine Schleife." "Solution" "int gesamtzeit = 0;\nfor (int i = 1; i <= 4; i = i + 1) {\n  gesamtzeit = gesamtzeit + 3;\n  System.out.println(gesamtzeit);\n}") }}
+<p>Ein Lichtsignal leuchtet viermal für jeweils 3 Sekunden. Ergänze eine Schleife mit vier Durchläufen. Erhöhe in jedem Durchlauf den Wert von <code>gesamtzeit</code> um 3 und gib ihn anschließend aus. Überprüfe die Ausgabe: 3, 6, 9 und 12.</p>
+{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-pausen-v1" "Starter" "int gesamtzeit = 0;\n// Ergänze eine Schleife." "Solution" "int gesamtzeit = 0;\nfor (int i = 1; i <= 4; i = i + 1) {\n  gesamtzeit = gesamtzeit + 3;\n  println(gesamtzeit);\n}") }}
 {{- end }}
 
 </section>
 <section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-begrenzen" "Den Zielwert genau treffen") }}
 {{ define "task/oop-vk-begrenzen" -}}
-<p>Erhöhe die Helligkeit wie in Aufgabe 4 im Unterricht um jeweils 15, bis sie 80 erreicht. Sorge dafür, dass ein Wert über 80 sofort auf 80 gesetzt wird. Gib nach jedem Durchlauf den begrenzten Wert aus. Prüfe die Startwerte 20, 75 und 80.</p>
+<p>Erweitere den vorgegebenen Schleifenrumpf: Überschreitet die Helligkeit nach der Erhöhung den Wert 80, soll eine bedingte Anweisung sie auf 80 setzen. Gib in jedem Durchlauf erst nach dieser Prüfung den Helligkeitswert aus. Teste das Programm mit den Anfangswerten 20, 75 und 80.</p>
 {{ template "components/java-editor" (dict "ID" "oop-vk-begrenzen-v1" "Starter" (javaSource "oop-vk/begrenzen-start")) }}
 <details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p>
 <pre class="java-example"><code data-java >{{ template "components/oop-vk/begrenzen-loesung" }}</code></pre></details>
@@ -88,21 +118,20 @@ while (wert &lt; 10) {
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-endlosschleife" "Einen Fehler begründen") }}
 {{ define "task/oop-vk-uebung-endlosschleife" -}}
-<p>Alice erwartet fünf Ausgaben. Erkläre den Fehler und korrigiere den Schleifenrumpf.</p>
+<p>Alice erwartet, dass das Programm die Zahlen von 1 bis 5 ausgibt und anschließend endet. Begründe, weshalb der vorgegebene Code das nicht leistet. Ergänze den Schleifenrumpf so, dass die erwartete Ausgabe entsteht.</p>
 <pre class="java-example"><code data-java>int i = 1;
 while (i &lt;= 5) {
-  System.out.println(i);
+  println(i);
 }</code></pre>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "i bleibt immer 1, daher bleibt die Bedingung wahr. Ergänze nach der Ausgabe i = i + 1; im Schleifenrumpf. Dann erscheinen 1, 2, 3, 4 und 5.") }}
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-signale" "Signale unterscheiden") }}
 {{ define "task/oop-vk-uebung-signale" -}}
-<p>Erzeuge die Helligkeitswerte 20, 40, 60, 80 und 100 mit einer Schleife. Gib hinter jedem Wert bis einschließlich 40 „schwach“, ab 80 „stark“ und sonst „mittel“ aus.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" "// Erzeuge die Werte und wähle jeweils die passende Meldung." "Solution" "for (int wert = 20; wert <= 100; wert = wert + 20) {\n  System.out.println(wert);\n  if (wert <= 40) {\n    System.out.println(\"schwach\");\n  } else {\n    if (wert >= 80) {\n      System.out.println(\"stark\");\n    } else {\n      System.out.println(\"mittel\");\n    }\n  }\n}") }}
+<p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“.</p>
+{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" "// Erzeuge die Werte und wähle jeweils die passende Meldung." "Solution" "for (int wert = 20; wert <= 100; wert = wert + 20) {\n  println(wert);\n  if (wert <= 40) {\n    println(\"schwach\");\n  } else {\n    if (wert >= 80) {\n      println(\"stark\");\n    } else {\n      println(\"mittel\");\n    }\n  }\n}") }}
 {{- end }}
 
 </section>
 
-<p class="sql-note">Java-Programme speicherst du über die Dateifunktionen im jeweiligen Editor. Der Arbeitsstand enthält deine übrigen Eingaben aus Unterricht und Übung.</p>
 {{ template "components/work-transfer" . }}
