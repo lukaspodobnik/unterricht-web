@@ -12,6 +12,8 @@ import (
 )
 
 const lessonSource = "content/informatik/09/datenbanken/einfuehrung.html"
+const practiceSource = "content/informatik/09/datenbanken/einfuehrung/uebung.html"
+const practiceOutput = "web/informatik/09/datenbanken/einfuehrung/uebung/index.html"
 const lessonOutput = "web/informatik/09/datenbanken/einfuehrung/index.html"
 
 // Die echte Beispielseite prüft das Zusammenspiel aus HTML-Inhalt, Daten
@@ -22,7 +24,7 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 19 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != 20 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
@@ -75,8 +77,8 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 20 {
-		t.Fatalf("20 Dateien erwartet, erhalten: %d", len(files))
+	if len(files) != 21 {
+		t.Fatalf("21 Dateien erwartet, erhalten: %d", len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{
@@ -196,7 +198,7 @@ func exampleProject(t *testing.T) string {
 	root := t.TempDir()
 	// Die Tests verändern gezielt das Datenbankbeispiel und zählen dessen Seiten.
 	// Weitere echte Unterrichtsinhalte dürfen diesen Testbestand nicht verändern.
-	for _, dir := range []string{"content/courses.yaml", lessonSource, theorySource, summarySource, presentationSource, "templates", "data", "web/css", "web/js", "web/vendor"} {
+	for _, dir := range []string{"content/courses.yaml", lessonSource, theorySource, summarySource, presentationSource, practiceSource, "templates", "data", "web/css", "web/js", "web/vendor"} {
 		err := filepath.WalkDir(filepath.Join("../..", dir), func(file string, entry fs.DirEntry, err error) error {
 			if err != nil {
 				return err

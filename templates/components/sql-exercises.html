@@ -1,12 +1,12 @@
 {{ define "components/sql-exercises" }}
-<section id="sql-uebungen" class="lesson-section sql-workbench" aria-labelledby="sql-uebungen-titel" data-sql-workbench data-database-url="{{ .SQL.DatabaseURL }}" data-checks-url="{{ .SQL.ChecksURL }}" data-worker-url="{{ .SQL.WorkerURL }}">
-  <p class="task-label">Üben</p>
-  <h2 id="sql-uebungen-titel">SQL-Abfragen schreiben</h2>
+{{ range .SQL.Levels }}
+<section id="{{ .ID }}" class="lesson-section sql-workbench" aria-labelledby="{{ .ID }}-titel" data-sql-workbench data-database-key="{{ $.SQL.DatabaseKey }}" data-checks-key="{{ $.SQL.ChecksKey }}" data-database-url="{{ $.SQL.DatabaseURL }}" data-checks-url="{{ $.SQL.ChecksURL }}" data-worker-url="{{ $.SQL.WorkerURL }}">
+  <h2 id="{{ .ID }}-titel">{{ .Title }}</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
-    <label for="sql-aufgabenauswahl">Aufgabe</label>
-    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl" data-sql-select>{{ range .SQL.Groups }}<optgroup label="{{ .Title }}">{{ range .Tasks }}<option value="{{ .ID }}">{{ .Number }} · {{ .Title }}</option>{{ end }}</optgroup>{{ end }}</select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+    <label for="sql-aufgabenauswahl-{{ .ID }}">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-{{ .ID }}" data-sql-select>{{ range .Groups }}<optgroup label="{{ .Title }}">{{ range .Tasks }}<option value="{{ .ID }}">{{ .Number }} · {{ .Title }}</option>{{ end }}</optgroup>{{ end }}</select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
   </div>
-{{ range .SQL.Groups }}{{ $group := .Title }}{{ range .Tasks }}
+{{ range .Groups }}{{ $group := .Title }}{{ range .Tasks }}
   <article class="sql-task" id="{{ .ID }}" data-sql-task data-task-id="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}" aria-labelledby="{{ .ID }}-titel">
     <p class="sql-task-group">{{ $group }} · Aufgabe {{ .Number }}</p>
     <h3 id="{{ .ID }}-titel">{{ .Title }}</h3>
@@ -17,4 +17,5 @@
 {{ end }}{{ end }}
   <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
 </section>
+{{ end }}
 {{ end }}

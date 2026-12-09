@@ -110,9 +110,10 @@ func validateReferences(documents []document) error {
 	}
 	summaries := make(map[string]string)
 	presentations := make(map[string]string)
+	practices := make(map[string]string)
 	for _, doc := range documents {
 		id, kind := doc.Metadata.Theory, "theory"
-		if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" {
+		if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" || doc.Metadata.Type == "practice" {
 			id, kind = doc.Metadata.Lesson, "lesson"
 		}
 		if id == "" {
@@ -132,6 +133,15 @@ func validateReferences(documents []document) error {
 			summaries[id] = doc.Source
 			if doc.OutputDir != target.OutputDir+"/sicherung" {
 				return fmt.Errorf("%s: Sicherung muss unter content/%s/sicherung.md oder .html liegen", doc.Source, target.OutputDir)
+			}
+		}
+		if doc.Metadata.Type == "practice" {
+			if previous, exists := practices[id]; exists {
+				return fmt.Errorf("%s: mehrere Übungsseiten für %q (auch in %s)", doc.Source, id, previous)
+			}
+			practices[id] = doc.Source
+			if doc.OutputDir != target.OutputDir+"/uebung" {
+				return fmt.Errorf("%s: Übung muss unter content/%s/uebung.md oder .html liegen", doc.Source, target.OutputDir)
 			}
 		}
 		if doc.Metadata.Type == "presentation" {

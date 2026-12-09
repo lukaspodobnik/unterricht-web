@@ -1,0 +1,62 @@
+---
+id: db-umsetzen-uebung
+type: practice
+title: Datenbanken umsetzen
+description: Aufgaben zum selbstständigen Festigen und Vertiefen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-umsetzen
+context: Übung
+styles:
+  - css/lesson-work.css
+  - css/sql-workbench.css
+  - css/database-work.css
+  - css/practice.css
+scripts:
+  - js/work-state.js
+  - js/sql-highlight.js
+  - js/sql-result.js
+  - js/sql-lab.js
+  - js/work-transfer.js
+navigation:
+  - {id: basis, label: Basis}
+  - {id: standard, label: Standard}
+  - {id: vertiefung, label: Vertiefung}
+---
+
+<div data-sql-lab data-lab-storage-key="sql-lab:practice">
+<script type="application/json" data-lab-config>{"version":1,"tables":{}}</script>
+<p>Die Aufgaben bauen innerhalb dieser Übung aufeinander auf. Beginne mit Aufgabe 1. Diese Übungsdatenbank ist von deiner Datenbank unter Unterricht getrennt. Führe immer einen Befehl aus.</p>
+<details class="lab-inspector"><summary>Deine Übungsdatenbank</summary><div data-lab-tables></div><div class="sql-actions"><button type="button" class="quiet-button" data-lab-undo disabled>Letzten Änderungsbefehl zurücknehmen</button><button type="button" class="quiet-button" data-lab-reset disabled>Übungsdatenbank zurücksetzen</button><button type="button" class="quiet-button" data-lab-cancel hidden>Abbrechen</button></div><p class="lab-error" data-lab-status role="status"></p></details>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<article class="practice-task" id="db-u-uebung-typen" data-task-id="db-u-uebung-typen"><p class="task-label">Aufgabe 1</p><h3>Datentypen wählen</h3><p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand. Notiere passende Datentypen und begründe, welches Attribut der Primärschlüssel sein sollte.</p>{{ template "components/practice-response" (dict "ID" "db-u-uebung-typen" "Solution" "Materialnummer und Bezeichnung: TEXT. Bestand: INTEGER. Materialnummer ist der Primärschlüssel; Bezeichnungen können mehrfach vorkommen.") }}</article>
+<article class="practice-task" id="db-u-uebung-anlegen" data-task-id="db-u-uebung-anlegen"><p class="task-label">Aufgabe 2</p><h3>Die Tabelle anlegen</h3><p>Lege die Tabelle Material mit Materialnummer, Bezeichnung und Bestand an. Alle Angaben sind erforderlich. Verwende Materialnummer als Primärschlüssel. Prüfe anschließend die Spalten unter „Deine Übungsdatenbank“.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-anlegen" "Number" 2 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>CREATE TABLE Material (
+  Materialnummer TEXT PRIMARY KEY NOT NULL,
+  Bezeichnung TEXT NOT NULL,
+  Bestand INTEGER NOT NULL
+);</code></pre><p>Die Tabelle ist zunächst leer und besitzt genau die drei angegebenen Spalten.</p></details></article>
+<article class="practice-task" id="db-u-uebung-einfuegen" data-task-id="db-u-uebung-einfuegen"><p class="task-label">Aufgabe 3</p><h3>Material erfassen</h3><p>Füge die drei Datensätze ein und kontrolliere anschließend die gespeicherte Tabelle.</p><div class="table-scroll"><table><thead><tr><th>Materialnummer</th><th>Bezeichnung</th><th>Bestand</th></tr></thead><tbody><tr><td>M01</td><td>Papier</td><td>20</td></tr><tr><td>M02</td><td>Stifte</td><td>12</td></tr><tr><td>M03</td><td>Kleber</td><td>5</td></tr></tbody></table></div>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-einfuegen" "Number" 3 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>INSERT INTO Material (Materialnummer, Bezeichnung, Bestand)
+VALUES (&#x27;M01&#x27;, &#x27;Papier&#x27;, 20), (&#x27;M02&#x27;, &#x27;Stifte&#x27;, 12), (&#x27;M03&#x27;, &#x27;Kleber&#x27;, 5);</code></pre><p>Die Tabelle enthält drei Datensätze mit den Beständen 20, 12 und 5.</p></details></article>
+</section>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<article class="practice-task" id="db-u-uebung-berichtigen" data-task-id="db-u-uebung-berichtigen"><p class="task-label">Aufgabe 4</p><h3>Einen Bestand berichtigen</h3><p>Der Bestand von Kleber beträgt tatsächlich 8. Ändere ausschließlich M03 und prüfe, ob die übrigen Datensätze unverändert sind.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-berichtigen" "Number" 4 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>UPDATE Material SET Bestand = 8
+WHERE Materialnummer = &#x27;M03&#x27;;</code></pre><p>Nur M03 hat jetzt Bestand 8; M01 bleibt bei 20 und M02 bei 12.</p></details></article>
+<article class="practice-task" id="db-u-uebung-suchen" data-task-id="db-u-uebung-suchen"><p class="task-label">Aufgabe 5</p><h3>Kleine Bestände finden</h3><p>Gib Bezeichnung und Bestand aller Materialien mit weniger als 15 Stück aus. Vergleiche dein Ergebnis mit der Lösung.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-suchen" "Number" 5 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>SELECT Bezeichnung, Bestand
+FROM Material
+WHERE Bestand &lt; 15;</code></pre><p>Ergebnis: Stifte mit 12 und Kleber mit 8. Die Reihenfolge ist nicht festgelegt.</p></details></article>
+<article class="practice-task" id="db-u-uebung-fehler" data-task-id="db-u-uebung-fehler"><p class="task-label">Aufgabe 6</p><h3>Fehlerhafte Angaben prüfen</h3><p>Erkläre zuerst, warum die folgenden Befehle scheitern müssen. Führe sie danach einzeln aus und kontrolliere, ob die drei Datensätze erhalten bleiben.</p><pre class="work-query"><code data-sql-code>INSERT INTO Material VALUES ('M01', 'Lineal', 3);
+UPDATE Material SET Bestand = 'viel' WHERE Materialnummer = 'M02';</code></pre>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-fehler" "Number" 6 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>INSERT INTO Material VALUES (&#x27;M01&#x27;, &#x27;Lineal&#x27;, 3);</code></pre><p>M01 ist bereits vergeben. „viel“ ist keine ganze Zahl; die Werkstatt setzt die Datentypen durch. Beide Befehle werden zurückgewiesen und ändern den Datenbestand nicht.</p></details></article>
+</section>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<article class="practice-task" id="db-u-uebung-entnahme" data-task-id="db-u-uebung-entnahme"><p class="task-label">Aufgabe 7</p><h3>Eine Entnahme verbuchen</h3><p>Zwei Stifte werden entnommen. Verringere den gespeicherten Bestand von M02 um 2. Verwende dafür in SET den bisherigen Attributwert und eine Subtraktion. Prüfe das Ergebnis.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-entnahme" "Number" 7 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>UPDATE Material SET Bestand = Bestand - 2
+WHERE Materialnummer = &#x27;M02&#x27;;</code></pre><p>M02 hat danach Bestand 10. Wiederholtes Ausführen würde erneut 2 abziehen.</p></details></article>
+<article class="practice-task" id="db-u-uebung-kisten" data-task-id="db-u-uebung-kisten"><p class="task-label">Aufgabe 8</p><h3>Eine weitere Tabelle umsetzen</h3><p>Lege Kiste mit Kistennummer als Primärschlüssel und Ort an. Beide Angaben sind erforderlich und vom Typ TEXT. Füge K01 am Ort „Schrank links“ und K02 am Ort „Schrank rechts“ ein. Führe CREATE und INSERT einzeln aus.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-uebung-kisten" "Number" 8 "Goal" "" "Starter" "" "Rows" 5) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>CREATE TABLE Kiste (
+  Kistennummer TEXT PRIMARY KEY NOT NULL,
+  Ort TEXT NOT NULL
+);
+INSERT INTO Kiste (Kistennummer, Ort)
+VALUES (&#x27;K01&#x27;, &#x27;Schrank links&#x27;), (&#x27;K02&#x27;, &#x27;Schrank rechts&#x27;);</code></pre><p>Die neue Tabelle enthält zwei Kisten. Die Tabelle Material bleibt erhalten. Eine Verknüpfung der Tabellen ist hier nicht erforderlich.</p></details></article>
+<article class="practice-task" id="db-u-uebung-where" data-task-id="db-u-uebung-where"><p class="task-label">Aufgabe 9</p><h3>Eine ungezielte Änderung erkennen</h3><p>Alice möchte ausschließlich M01 auf Bestand 0 setzen und schreibt UPDATE Material SET Bestand = 0;. Erkläre ohne Ausführung, welche Datensätze geändert würden, und gib die korrigierte Anweisung an.</p>{{ template "components/practice-response" (dict "ID" "db-u-uebung-where" "Solution" "Ohne WHERE würden alle drei Bestände auf 0 gesetzt. Richtig ist: UPDATE Material SET Bestand = 0 WHERE Materialnummer = 'M01';") }}</article>
+</section>
+</div>
+{{ template "components/work-transfer" . }}

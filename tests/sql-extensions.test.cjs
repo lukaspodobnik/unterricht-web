@@ -19,7 +19,7 @@ after(() => Object.values(units).forEach(unit => unit.db.close()));
 
 test('Alle 36 angezeigten Musterlösungen stimmen auch in der Browser-Engine mit den Go-Prüfdaten überein', () => {
   for (const [name, { db, checks }] of Object.entries(units)) {
-    const html = fs.readFileSync(path.join(web, `informatik/09/datenbanken/sql-${name}/index.html`), 'utf8');
+    const html = fs.readFileSync(path.join(web, `informatik/09/datenbanken/sql-${name}/uebung/index.html`), 'utf8');
     const tasks = [...html.matchAll(/<article class="sql-task"[^>]*data-task-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
     assert.equal(tasks.length, 18);
     for (const [, id, body] of tasks) {

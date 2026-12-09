@@ -1,0 +1,46 @@
+# Unterricht und Übung
+
+Stand: 9. Dezember 2026.
+
+Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Unterricht und Übung teilen sich einen dezenten Hintergrund und bleiben getrennt auswählbar. Unterricht enthält den geführten Lernweg einschließlich der Aufgaben mit Präsentationsbezug. Übung bietet mehr Aufgaben zur selbstständigen Bearbeitung, als jeder Schüler vollständig lösen muss.
+
+Die Abschnittsnavigation der Übungsseite führt zu **Basis**, **Standard** und **Vertiefung**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Bestehende Aufgaben behalten ihre IDs; die SQL-Übungen behalten auch ihre bisherigen Nummern. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
+
+## Eine Übungsseite anlegen
+
+Die Quelle liegt unter `<Einheit>/uebung.html` oder `uebung.md`. Ein minimaler Dateikopf:
+
+```yaml
+id: beispiel-uebung
+type: practice
+title: Titel der Einheit
+description: Aufgaben zum selbstständigen Festigen und Vertiefen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: beispiel
+context: Übung
+navigation:
+  - {id: basis, label: Basis}
+  - {id: standard, label: Standard}
+  - {id: vertiefung, label: Vertiefung}
+```
+
+Kurs und Lernbereich müssen zur referenzierten Einheit passen. Pro Einheit ist eine Übungsseite vorgesehen. Sie erhält kein `order`, keinen eigenen Eintrag in der Kursübersicht und keine eigene `theory`-Referenz. Der Generator erzeugt die Verknüpfungen zur Einheit, zu deren Theorie und gegebenenfalls Sicherung. Bei einem gemeinsamen Theoriekapitel erhält jede Einheit ihre eigene Gruppe aus Unterricht und Übung.
+
+Benötigte Werkzeuge werden wie bisher über `scripts` und `styles` geladen. Einfache Antwortfelder und Java-Aufgaben verwenden die gemeinsamen Vorlagen `components/practice-response` und `components/practice-program`; ihre Gestaltung liegt in `web/css/practice.css`. Die drei Abschnitte tragen die IDs `basis`, `standard` und `vertiefung`.
+
+## SQL-Aufgaben
+
+Die Unterrichtsdatei bleibt die gemeinsame Quelle für `data` und `sql_exercises`. Die Übungsseite übernimmt diese Angaben. Aufgaben stehen weiterhin in derselben YAML-Datei; jede Übungsgruppe besitzt `difficulty: basis`, `standard` oder `vertiefung`. Ohne Angabe gilt `standard`. Der Baustein `components/sql-exercises` erzeugt daraus die drei Abschnitte mit jeweils eigener Aufgabenauswahl. Geführte Aufgaben werden weiterhin gesondert in Unterricht und Präsentation verwendet.
+
+Der Generator passt die Ladepfade an den tieferen Ausgabeordner an. Die Schlüssel für gespeicherte SQL-Prüfmarkierungen bleiben diejenigen der Unterrichtsseite. So bleiben vorhandene geprüfte Lösungen auch nach dem Verschieben für die Sicherung verwendbar. Aufgaben, Prüfdaten und Datenbank werden nicht dupliziert.
+
+## Arbeitsstände und Export
+
+Unterricht und Übung verwenden dieselbe stabile Einheiten-ID und dasselbe versionierte Arbeitsstandsformat. Der Arbeitsstand umfasst die vom jeweiligen Lernwerkzeug angebundenen Eingaben beider Ansichten. Java-Quelltexte werden weiterhin von der Online-IDE selbst gespeichert und exportiert; sie sind nicht Teil dieser JSON-Datei. Vor dem Speichern einzelner Eingaben wird der letzte gespeicherte Stand eingelesen, damit zwei offene Ansichten nicht gegenseitig die Antworten der jeweils anderen überschreiben. Gleichzeitiges Bearbeiten desselben Felds verwendet weiterhin den zuletzt gespeicherten Wert.
+
+Die veränderbare SQL-Werkstatt der Übungsseite „Datenbanken umsetzen“ verwendet innerhalb desselben Arbeitsstands den separaten Schlüssel `sql-lab:practice`. Änderungen und Zurücksetzen dieser Datenbank betreffen deshalb nicht die Datenbank des Unterrichts. Die Sicherung und ihr ausgewählter Aufgabenumfang bleiben unverändert.
+
+## Aktueller Inhalt und Prüfung
+
+Alle sieben vorhandenen Einheiten besitzen eine Übungsseite: insgesamt 48 bereits vorhandene SQL-Aufgaben und 36 Aufgaben in Modellierung, Datenbankumsetzung und OOP. Vier der OOP-Aufgaben stammen aus den bisherigen Zusatzaufgaben; 32 Aufgaben wurden ergänzt. Die zusätzlichen Aufgaben und ihre Schwierigkeitszuordnung sind didaktische Entwürfe. Technische Tests ersetzen die Durchsicht durch den Lehrer nicht. Der Datenbank-Prüfstand bleibt in `docs/planung/datenbanken-09-pruefstand.md` dokumentiert.

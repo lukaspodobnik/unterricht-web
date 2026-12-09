@@ -6,14 +6,14 @@
     <meta name="description" content="Java-Grundlagen an kleinen Programmen zur Lichtshow wiederholen.">
     <title>Variablen und Kontrollstrukturen · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a788fde77fcb">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=b5cf6418a3bf">
     <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=e89c777d3033">
-    <script src="../../../../js/work-state.js?v=48cc664b08bb" defer></script>
+    <script src="../../../../js/work-state.js?v=2999e23c9519" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
     <script src="../../../../js/java-workspaces.js?v=264509733406" defer></script>
-    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
+    <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -41,7 +41,6 @@
             <li><a href="#wiederholen">Aufgabe 4</a></li>
             <li><a href="#zaehlen">Aufgabe 5</a></li>
             <li><a href="#kombinieren">Aufgabe 6</a></li>
-            <li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li>
           </ol>
         </nav>
       </aside>
@@ -50,15 +49,19 @@
         <header class="page-header"><p class="page-context">Wiederholung</p>
           <h1>Variablen und Kontrollstrukturen</h1>
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
-            <a href="./" aria-current="page">Unterricht</a>
-            <a href="../../theorie/variablen-kontrollstrukturen/">Theorie</a>
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../theorie/variablen-kontrollstrukturen/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="./" aria-current="page">Unterricht</a><a href="uebung/">Übung</a></div>
+            </div>
             <button type="button" class="summary-link" data-print-summary="sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
           </nav>
           <p class="print-feedback" data-print-feedback role="status" hidden></p>
         </header>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#werte-veraendern">Aufgabe 1</a></li><li><a href="#variablen-anlegen">Aufgabe 2</a></li><li><a href="#entscheiden">Aufgabe 3</a></li><li><a href="#wiederholen">Aufgabe 4</a></li><li><a href="#zaehlen">Aufgabe 5</a></li><li><a href="#kombinieren">Aufgabe 6</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#werte-veraendern">Aufgabe 1</a></li><li><a href="#variablen-anlegen">Aufgabe 2</a></li><li><a href="#entscheiden">Aufgabe 3</a></li><li><a href="#wiederholen">Aufgabe 4</a></li><li><a href="#zaehlen">Aufgabe 5</a></li><li><a href="#kombinieren">Aufgabe 6</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -167,27 +170,7 @@ for (int i = 1; i &lt;= 5; i++) {
 }</code></pre></details>
 </section>
 
-<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel"><p class="task-label">Zusatzaufgaben</p><h2 id="zusatzaufgaben-titel">Weiterüben</h2>
-<article class="program-extra" data-task-id="oop-vk-dimmen"><h3>1 · Das Licht dimmen</h3><p>Die Helligkeit beginnt bei 90. Verringere sie mit einer <code>while</code>-Schleife jeweils um 20, bis sie höchstens 30 beträgt. Gib nach jeder Änderung den neuen Wert aus. Prüfe anschließend auch den Startwert 25.</p><div class="java-task" data-java-task="oop-vk-dimmen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 90;
-
-// Ergänze die bedingte Wiederholung.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 90;
-while (helligkeit &gt; 30) {
-    helligkeit = helligkeit - 20;
-    System.out.println(helligkeit);
-}</code></pre></details></article>
-<article class="program-extra" data-task-id="oop-vk-begrenzen"><h3>2 · Den Zielwert genau treffen</h3><p>Erhöhe die Helligkeit wie in Aufgabe 4 um jeweils 15, bis sie 80 erreicht. Sorge dafür, dass ein Wert über 80 sofort auf 80 gesetzt wird. Gib nach jedem Durchlauf den begrenzten Wert aus. Prüfe die Startwerte 20, 75 und 80.</p><div class="java-task" data-java-task="oop-vk-begrenzen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 75;
-while (helligkeit &lt; 80) {
-    helligkeit = helligkeit + 15;
-    // Begrenze den Wert auf höchstens 80.
-    System.out.println(helligkeit);
-}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 75;
-while (helligkeit &lt; 80) {
-    helligkeit = helligkeit + 15;
-    if (helligkeit &gt; 80) {
-        helligkeit = 80;
-    }
-    System.out.println(helligkeit);
-}</code></pre></details></article></section>
+<p id="zusatzaufgaben"><a href="uebung/">Weitere Aufgaben findest du unter Übung.</a></p>
 <noscript><p>Zum Bearbeiten und Ausführen der Programme benötigst du JavaScript. Aufgaben, Vorlagen und Musterlösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">

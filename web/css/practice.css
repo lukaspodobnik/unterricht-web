@@ -1,0 +1,8 @@
+/* Aufgaben innerhalb der drei Übungsstufen. */
+.practice-task + .practice-task { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.practice-task h3 { margin-top: 0; }
+.practice-answer { display: block; margin-block: 1rem; font-size: .9375rem; }
+.practice-answer textarea { margin-top: .4rem; min-height: 5rem; }
+.practice-solution { margin-top: 1rem; }
+.practice-solution summary { min-height: 44px; align-content: center; }
+.practice-solution > :last-child { margin-bottom: 0; }

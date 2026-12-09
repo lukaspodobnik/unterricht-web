@@ -6,16 +6,16 @@
     <meta name="description" content="Klassen und Objekte an kleinen Programmen zur Lichtshow wiederholen.">
     <title>Klassen und Objekte · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e4d76a3a5bf1">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=c0a81c14b0c4">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a788fde77fcb">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=b5cf6418a3bf">
     <link rel="stylesheet" href="../../../../css/model-cards.css?v=a4863758e1b8">
     <link rel="stylesheet" href="../../../../css/object-theory.css?v=bd12548db9ee">
     <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=e89c777d3033">
-    <script src="../../../../js/work-state.js?v=48cc664b08bb" defer></script>
+    <script src="../../../../js/work-state.js?v=2999e23c9519" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
     <script src="../../../../js/java-workspaces.js?v=264509733406" defer></script>
-    <script src="../../../../js/summary-print.js?v=efa1b0ea8774" defer></script>
+    <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
   <body class="preview-page lesson-page">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -43,7 +43,6 @@
             <li><a href="#methode-ergaenzen">Aufgabe 4</a></li>
             <li><a href="#werte-zuordnen">Aufgabe 5</a></li>
             <li><a href="#eigene-klasse">Aufgabe 6</a></li>
-            <li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li>
           </ol>
         </nav>
       </aside>
@@ -52,15 +51,19 @@
         <header class="page-header"><p class="page-context">Wiederholung</p>
           <h1>Klassen und Objekte</h1>
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
-            <a href="./" aria-current="page">Unterricht</a>
-            <a href="../../theorie/klassen-objekte/">Theorie</a>
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../theorie/klassen-objekte/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="./" aria-current="page">Unterricht</a><a href="uebung/">Übung</a></div>
+            </div>
             <button type="button" class="summary-link" data-print-summary="sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
           </nav>
           <p class="print-feedback" data-print-feedback role="status" hidden></p>
         </header>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#modell-lesen">Aufgabe 1</a></li><li><a href="#objekte-verwenden">Aufgabe 2</a></li><li><a href="#klasse-ergaenzen">Aufgabe 3</a></li><li><a href="#methode-ergaenzen">Aufgabe 4</a></li><li><a href="#werte-zuordnen">Aufgabe 5</a></li><li><a href="#eigene-klasse">Aufgabe 6</a></li><li><a href="#zusatzaufgaben">Zusatzaufgaben</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#modell-lesen">Aufgabe 1</a></li><li><a href="#objekte-verwenden">Aufgabe 2</a></li><li><a href="#klasse-ergaenzen">Aufgabe 3</a></li><li><a href="#methode-ergaenzen">Aufgabe 4</a></li><li><a href="#werte-zuordnen">Aufgabe 5</a></li><li><a href="#eigene-klasse">Aufgabe 6</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -278,108 +281,7 @@ class Nebelmaschine {
 }</code></pre><p>Nur <code>buehne</code> verändert seinen Zustand. <code>eingang</code> behält den Füllstand 50.</p></details>
 </section>
 
-<section id="zusatzaufgaben" class="lesson-section extra-section" aria-labelledby="zusatzaufgaben-titel">
-<p class="task-label">Zusatzaufgaben</p><h2 id="zusatzaufgaben-titel">Weiterüben</h2>
-
-<article class="program-extra" data-task-id="oop-ko-hell-genug"><h3>1 · Einen Wahrheitswert zurückgeben</h3><p>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>. Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</p><div class="java-task" data-java-task="oop-ko-hell-genug-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(60);
-// Prüfe die Grenzen 50, 60 und 70.
-
-class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    // Ergänze hier istHellGenug(int grenze).
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p><pre class="java-example"><code data-java>class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    public boolean istHellGenug(int grenze) {
-        return helligkeit &gt;= grenze;
-    }
-}</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
-System.out.println(links.istHellGenug(50));
-System.out.println(links.istHellGenug(60));
-System.out.println(links.istHellGenug(70));</code></pre></details></article>
-<article class="program-extra" data-task-id="oop-ko-begrenzen"><h3>2 · Die Helligkeit begrenzen</h3><p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p><div class="java-task" data-java-task="oop-ko-begrenzen-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
-links.dunkler(15);
-System.out.println(links.gibHelligkeit());
-// Prüfe danach auch helligkeit = 30 mit schritt = 10.
-// Erzeuge dafür ein weiteres Objekt.
-
-class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    public void dunkler(int schritt) {
-        int neuerWert = helligkeit - schritt;
-        helligkeit = neuerWert;
-    }
-}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p><pre class="java-example"><code data-java>class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    public void dunkler(int schritt) {
-        int neuerWert = helligkeit - schritt;
-        if (neuerWert &lt; 0) {
-            neuerWert = 0;
-        }
-        helligkeit = neuerWert;
-    }
-}</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(10);
-links.dunkler(15);
-System.out.println(links.gibHelligkeit());
-Scheinwerfer rechts = new Scheinwerfer(30);
-rechts.dunkler(10);
-System.out.println(rechts.gibHelligkeit());</code></pre></details></article>
-</section>
+<p id="zusatzaufgaben"><a href="uebung/">Weitere Aufgaben findest du unter Übung.</a></p>
 <noscript><p>Zum Bearbeiten und Ausführen der Programme benötigst du JavaScript. Aufgaben, Vorlagen und Musterlösungen bleiben lesbar.</p></noscript>
 
         <footer class="page-footer">

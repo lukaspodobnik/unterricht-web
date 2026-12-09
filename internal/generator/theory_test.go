@@ -109,7 +109,7 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	if strings.Contains(readTestFile(t, root, "web/informatik/09/index.html"), `href="theorie/datenbanken/"`) {
 		t.Fatal("Mit Unterrichtseinheiten verknüpfte Theorie soll keinen zusätzlichen Kurseintrag erhalten")
 	}
-	for _, file := range []string{lessonSource, summarySource, presentationSource, "content/informatik/09/datenbanken/uebung.md"} {
+	for _, file := range []string{lessonSource, summarySource, presentationSource, practiceSource, "content/informatik/09/datenbanken/uebung.md"} {
 		if err := os.Remove(filepath.Join(root, file)); err != nil {
 			t.Fatal(err)
 		}

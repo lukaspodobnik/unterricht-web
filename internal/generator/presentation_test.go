@@ -83,19 +83,15 @@ func TestGuidedSQLTaskUsesSharedSourceOutsideExercisePicker(t *testing.T) {
 	if strings.Contains(guided, `class="sql-solution"`) || !strings.Contains(guided, `aria-label="Lösungsbeispiel"`) || !strings.Contains(guided, "NOT Kategorie") {
 		t.Fatal("Schreibaufgabe braucht ein separates Beispiel statt ihrer eigenen Lösung")
 	}
-	if strings.Count(lesson, `class="sql-solution"`) != 12 {
+	practice := readTestFile(t, root, practiceOutput)
+	if strings.Count(practice, `class="sql-solution"`) != 12 {
 		t.Fatal("Die zwölf Übungen müssen ihre aufklappbaren Lösungen behalten")
 	}
 	if strings.Contains(presentation, `id="spalten-beispiel"`) || strings.Count(presentation, "data-function-flow") != 1 {
 		t.Fatal("Es muss genau ein zentrales Funktionsbeispiel geben")
 	}
-	pickerStart := strings.Index(lesson, `<select id="sql-aufgabenauswahl"`)
-	if pickerStart < 0 {
-		t.Fatal("SQL-Aufgabenpicker fehlt")
-	}
-	picker := strings.SplitN(lesson[pickerStart:], "</select>", 2)[0]
-	if strings.Contains(picker, "db-sql-erarbeitung-not") || strings.Count(picker, "<option ") != 12 {
-		t.Fatal("Erarbeitung muss außerhalb der zwölf Übungen stehen")
+	if strings.Count(practice, `data-sql-select`) != 3 || strings.Count(practice, "<option ") != 12 || strings.Contains(practice, `data-task-id="db-sql-erarbeitung-not"`) {
+		t.Fatal("Erarbeitung muss außerhalb der zwölf Übungen in drei Stufen stehen")
 	}
 }
 

@@ -49,3 +49,26 @@ test('Fehlgeschlagener Import bei vollem Speicher bewahrt den bisherigen Stand',
   assert.equal(target.store.export(), before);
   assert.deepEqual(JSON.parse(open('db-umsetzen', 'student', target.memory).store.export()), JSON.parse(before));
 });
+
+test('Unterricht und Übung erhalten bei paralleler Bearbeitung die Antworten der anderen Ansicht', () => {
+  const memory = new Map();
+  const lesson = open('db', 'student', memory).store;
+  const practice = open('db', 'student', memory).store;
+  lesson.set('unterricht', 'Erklärung');
+  practice.set('uebung', 'SELECT Titel FROM Buch;');
+  lesson.set('unterricht', 'Überarbeitete Erklärung');
+  assert.deepEqual(JSON.parse(practice.export()).answers, {
+    unterricht: 'Überarbeitete Erklärung', uebung: 'SELECT Titel FROM Buch;'
+  });
+  assert.equal(lesson.get('uebung'), 'SELECT Titel FROM Buch;');
+});
+
+test('Ungespeicherte Eingaben bleiben bis zum nächsten erfolgreichen Speichern erhalten', () => {
+  const view = open();
+  view.storage.fail = true;
+  view.store.set('eins', 'Behalten');
+  view.storage.fail = false;
+  view.store.set('zwei', 'Auch behalten');
+  assert.deepEqual(JSON.parse(open('db-umsetzen', 'student', view.memory).store.export()).answers,
+    {eins:'Behalten', zwei:'Auch behalten'});
+});

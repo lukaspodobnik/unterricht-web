@@ -32,7 +32,6 @@ navigation:
   - {id: sortieren, label: Aufgabe 4}
   - {id: fehlende-werte, label: Aufgabe 5}
   - {id: spalten-benennen, label: Aufgabe 6}
-  - {id: sql-uebungen, label: SQL-Übungen}
 ---
 
 <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -91,6 +90,6 @@ WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Z
 <p><code>AS</code> vergibt einen Namen für eine Ergebnisspalte. Gib die beiden Spaltenüberschriften an, die diese Abfrage erzeugt.</p><pre class="work-query"><code data-sql-code>SELECT Titel AS Buchtitel, Seiten AS Umfang
 FROM Buch;</code></pre><div class="value-task" data-value-task><div class="value-fields"><label class="value-field" for="db-v-name-titel"><span>Erste Ergebnisspalte</span><input id="db-v-name-titel" data-answer="db-v-name-titel" data-expected="Buchtitel" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label><label class="value-field" for="db-v-name-seiten"><span>Zweite Ergebnisspalte</span><input id="db-v-name-seiten" data-answer="db-v-name-seiten" data-expected="Umfang" autocomplete="off"><span class="value-feedback" data-value-feedback aria-live="polite"></span></label></div><button type="button" data-value-check disabled>Prüfen</button></div><label for="db-v-as-quelle">Welche Spaltennamen müsstest du verwenden, wenn du anschließend erneut die Tabelle Buch abfragst?</label><textarea id="db-v-as-quelle" data-answer="db-v-as-quelle" rows="2"></textarea><details class="sql-solution"><summary>Lösung anzeigen</summary><p>Die Ergebnisspalten heißen <code>Buchtitel</code> und <code>Umfang</code>. In der Ausgangstabelle heißen die Spalten weiterhin <code>Titel</code> und <code>Seiten</code>.</p></details>
 </section>
-{{ template "components/sql-exercises" . }}
+<p id="sql-uebungen"><a href="{{ pageURL "db-sql-verfeinern-uebung" }}">Weitere Aufgaben findest du unter Übung.</a></p>
 <p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
 <noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>

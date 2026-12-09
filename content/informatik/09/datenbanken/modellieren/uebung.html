@@ -1,0 +1,41 @@
+---
+id: db-modellieren-uebung
+type: practice
+title: Datenbanken modellieren
+description: Aufgaben zum selbstständigen Festigen und Vertiefen.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-modellieren
+context: Übung
+styles:
+  - css/lesson-work.css
+  - css/model-cards.css
+  - css/database-work.css
+  - css/practice.css
+scripts:
+  - js/work-state.js
+  - js/model-work.js
+  - js/work-transfer.js
+navigation:
+  - {id: basis, label: Basis}
+  - {id: standard, label: Standard}
+  - {id: vertiefung, label: Vertiefung}
+---
+
+<p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<article class="practice-task" id="db-m-uebung-werte" data-task-id="db-m-uebung-werte"><p class="task-label">Aufgabe 1</p><h3>Attribute und Werte trennen</h3><p>Eine Objektkarte enthält Titel = „Schach“, SpielerMin = 2 und Dauer = 30. Notiere die Attributnamen und die Attributwerte getrennt. Welche Angaben gehören in die Klassenkarte?</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-werte" "Solution" "Attributnamen: Titel, SpielerMin, Dauer. Werte: Schach, 2, 30. Die Klassenkarte enthält die Namen; die konkreten Werte gehören zum Objekt.") }}</article>
+<article class="practice-task" id="db-m-uebung-exemplare" data-task-id="db-m-uebung-exemplare"><p class="task-label">Aufgabe 2</p><h3>Gleiche Werte, verschiedene Objekte</h3><p>Die Spiele-AG besitzt drei Exemplare desselben Spiels. Titel, Spielerzahl und Dauer stimmen überein. Begründe, wie viele Objekte und Datensätze benötigt werden, wenn jedes Exemplar einzeln ausgeliehen werden soll.</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-exemplare" "Solution" "Drei Objekte und drei Datensätze. Jedes Exemplar kann unabhängig von den anderen ausgeliehen werden und benötigt eine eigene dauerhafte Kennzeichnung.") }}</article>
+<article class="practice-task" id="db-m-uebung-schluessel" data-task-id="db-m-uebung-schluessel"><p class="task-label">Aufgabe 3</p><h3>Einen Schlüssel prüfen</h3><p>Drei Leihgeräte erhalten die Nummern G01, G02 und G02. Erkläre den Fehler und verbessere die Nummern. Wäre eine fehlende Nummer zulässig?</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-schluessel" "Solution" "G02 kommt doppelt vor. Beispielsweise G01, G02 und G03 sind eindeutig. Eine fehlende Nummer ist für einen Primärschlüssel nicht zulässig.") }}</article>
+</section>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<article class="practice-task" id="db-m-uebung-buecher" data-task-id="db-m-uebung-buecher"><p class="task-label">Aufgabe 4</p><h3>Bücher modellieren</h3><p>Eine Klassenbibliothek verwaltet jedes Exemplar einzeln. Gesucht werden soll nach Titel und Autor; für die Ausleihe erhält jedes Exemplar eine aufgeklebte Nummer. Entwickle eine Klassenkarte und ein Tabellenschema mit Primärschlüssel.</p>{{ template "components/model-editor" (dict "ID" "db-m-uebung-buecher" "Schema" true "Name" "" "Attributes" "") }}{{ template "components/practice-response" (dict "ID" "db-m-uebung-buecher" "Solution" "Ein mögliches Schema: Buch(Exemplarnummer, Titel, Autor). Exemplarnummer ist der Primärschlüssel. Titel und Autor reichen bei mehreren Exemplaren desselben Buchs nicht zur Unterscheidung aus.") }}</article>
+<article class="practice-task" id="db-m-uebung-fahrrad" data-task-id="db-m-uebung-fahrrad"><p class="task-label">Aufgabe 5</p><h3>Fahrräder modellieren</h3><p>Eine Fahrradwerkstatt erfasst Kundenfahrräder. Jedes erhält eine Auftragsnummer. Gespeichert werden sollen außerdem Marke, Farbe und der beschriebene Defekt. Entwickle Klasse, Attribute und Primärschlüssel für einen Datensatz pro Auftrag.</p>{{ template "components/model-editor" (dict "ID" "db-m-uebung-fahrrad" "Schema" true "Name" "" "Attributes" "") }}{{ template "components/practice-response" (dict "ID" "db-m-uebung-fahrrad" "Solution" "Ein mögliches Schema: Auftrag(Auftragsnummer, Marke, Farbe, Defekt). Die Auftragsnummer ist der Primärschlüssel. Sie unterscheidet auch gleichartige Fahrräder und mehrere Aufträge für dasselbe Fahrrad.") }}</article>
+<article class="practice-task" id="db-m-uebung-raum" data-task-id="db-m-uebung-raum"><p class="task-label">Aufgabe 6</p><h3>Räume modellieren</h3><p>Die Schule sucht Räume nach Sitzplatzzahl und vorhandenen Beamern. Jeder Raum hat eine eindeutige Raumnummer. Entwickle eine Klassenkarte und ein Tabellenschema.</p>{{ template "components/model-editor" (dict "ID" "db-m-uebung-raum" "Schema" true "Name" "" "Attributes" "") }}{{ template "components/practice-response" (dict "ID" "db-m-uebung-raum" "Solution" "Ein mögliches Schema: Raum(Raumnummer, Sitzplaetze, Beamer). Raumnummer ist der Primärschlüssel. Beamer kann beispielsweise die Werte ja oder nein annehmen.") }}</article>
+</section>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<article class="practice-task" id="db-m-uebung-zweck" data-task-id="db-m-uebung-zweck"><p class="task-label">Aufgabe 7</p><h3>Ein Modell an den Zweck anpassen</h3><p>Alice ergänzt im Raummodell Wandfarbe, Bodenbelag und das Datum der letzten Reinigung. Für die Raumsuche sind nur Sitzplätze und Beamer wichtig. Beurteile die Ergänzungen. Wann wären sie sinnvoll?</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-zweck" "Solution" "Für die beschriebene Raumsuche werden die Ergänzungen nicht benötigt. Für die Planung von Renovierung oder Reinigung könnten sie sinnvoll sein. Die Auswahl der Attribute richtet sich nach dem Zweck.") }}</article>
+<article class="practice-task" id="db-m-uebung-nummer" data-task-id="db-m-uebung-nummer"><p class="task-label">Aufgabe 8</p><h3>Schlüssel und Sortierung</h3><p>Bob nummeriert Datensätze nach ihrer Position in der alphabetisch sortierten Liste neu. Erkläre an zwei Geräten, warum diese Nummern keine zuverlässige dauerhafte Kennzeichnung bilden.</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-nummer" "Solution" "Beim Umbenennen oder Einfügen eines Geräts kann sich die Reihenfolge ändern. Dann bekäme dasselbe Gerät eine andere Nummer. Eine gespeicherte Inventarnummer bleibt dem Gerät unabhängig von der Sortierung zugeordnet.") }}</article>
+<article class="practice-task" id="db-m-uebung-modellfehler" data-task-id="db-m-uebung-modellfehler"><p class="task-label">Aufgabe 9</p><h3>Ein Modell verbessern</h3><p>Für einzelne Spieleschachteln wird das Schema Spiel(Titel, Anzahl, Dauer) vorgeschlagen; Titel soll der Primärschlüssel sein. Beurteile das Modell für die Ausleihe einzelner Exemplare und verbessere es.</p>{{ template "components/practice-response" (dict "ID" "db-m-uebung-modellfehler" "Solution" "Das Modell fasst gleiche Titel zusammen und kann einzelne Exemplare nicht unterscheiden. Ein mögliches Schema ist Spiel(Inventarnummer, Titel, Dauer) mit einem Datensatz pro Exemplar und Inventarnummer als Primärschlüssel. Anzahl ergibt sich aus der Zahl der Datensätze eines Titels.") }}</article>
+</section>
+{{ template "components/work-transfer" . }}

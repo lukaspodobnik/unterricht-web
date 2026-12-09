@@ -13,6 +13,7 @@ guided:
       WHERE Verfügbar = 'ja' AND NOT Sprache = 'Englisch';
 groups:
   - title: Einfache Abfragen
+    difficulty: basis
     tasks:
       - id: db-sql-buchtitel
         title: Buchtitel
@@ -29,6 +30,7 @@ groups:
           SELECT Titel, Thema
           FROM Zeitschrift;
   - title: Logische Verknüpfungen
+    difficulty: standard
     tasks:
       - id: db-sql-raum-beamer
         title: Räume für eine Klasse
@@ -83,6 +85,7 @@ groups:
           FROM Geraet
           WHERE Ausleihbar = 'ja' AND NOT Anschaffungsjahr < 2022;
   - title: Bedingungen mit Klammern
+    difficulty: vertiefung
     tasks:
       - id: db-sql-buecher-klammern
         title: Abenteuer oder Fantasy

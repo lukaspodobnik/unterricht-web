@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aufgaben zum selbstständigen Festigen und Vertiefen.">
+    <title>Datenbanken modellieren · Übung · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a788fde77fcb">
+    <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
+    <link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8">
+    <link rel="stylesheet" href="../../../../../css/database-work.css?v=25240b93c7e2">
+    <link rel="stylesheet" href="../../../../../css/practice.css?v=3822701b14d7">
+    <script src="../../../../../js/work-state.js?v=2999e23c9519" defer></script>
+    <script src="../../../../../js/model-work.js?v=062e451bbe64" defer></script>
+    <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
+  </head>
+  <body class="preview-page lesson-page practice-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#basis">Basis</a></li>
+            <li><a href="#standard">Standard</a></li>
+            <li><a href="#vertiefung">Vertiefung</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-modellieren-uebung" data-unit-id="db-modellieren" tabindex="-1">
+        <header class="page-header"><p class="page-context">Übung</p>
+          <h1>Datenbanken modellieren</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../../theorie/modellieren/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="../">Unterricht</a><a href="./" aria-current="page">Übung</a></div>
+            </div>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol><li><a href="#basis">Basis</a></li><li><a href="#standard">Standard</a></li><li><a href="#vertiefung">Vertiefung</a></li></ol>
+        </details>
+
+        <p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<article class="practice-task" id="db-m-uebung-werte" data-task-id="db-m-uebung-werte"><p class="task-label">Aufgabe 1</p><h3>Attribute und Werte trennen</h3><p>Eine Objektkarte enthält Titel = „Schach“, SpielerMin = 2 und Dauer = 30. Notiere die Attributnamen und die Attributwerte getrennt. Welche Angaben gehören in die Klassenkarte?</p><label class="practice-answer" for="db-m-uebung-werte-answer">Deine Antwort<textarea id="db-m-uebung-werte-answer" data-answer="db-m-uebung-werte:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Attributnamen: Titel, SpielerMin, Dauer. Werte: Schach, 2, 30. Die Klassenkarte enthält die Namen; die konkreten Werte gehören zum Objekt.</p></details></article>
+<article class="practice-task" id="db-m-uebung-exemplare" data-task-id="db-m-uebung-exemplare"><p class="task-label">Aufgabe 2</p><h3>Gleiche Werte, verschiedene Objekte</h3><p>Die Spiele-AG besitzt drei Exemplare desselben Spiels. Titel, Spielerzahl und Dauer stimmen überein. Begründe, wie viele Objekte und Datensätze benötigt werden, wenn jedes Exemplar einzeln ausgeliehen werden soll.</p><label class="practice-answer" for="db-m-uebung-exemplare-answer">Deine Antwort<textarea id="db-m-uebung-exemplare-answer" data-answer="db-m-uebung-exemplare:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Drei Objekte und drei Datensätze. Jedes Exemplar kann unabhängig von den anderen ausgeliehen werden und benötigt eine eigene dauerhafte Kennzeichnung.</p></details></article>
+<article class="practice-task" id="db-m-uebung-schluessel" data-task-id="db-m-uebung-schluessel"><p class="task-label">Aufgabe 3</p><h3>Einen Schlüssel prüfen</h3><p>Drei Leihgeräte erhalten die Nummern G01, G02 und G02. Erkläre den Fehler und verbessere die Nummern. Wäre eine fehlende Nummer zulässig?</p><label class="practice-answer" for="db-m-uebung-schluessel-answer">Deine Antwort<textarea id="db-m-uebung-schluessel-answer" data-answer="db-m-uebung-schluessel:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>G02 kommt doppelt vor. Beispielsweise G01, G02 und G03 sind eindeutig. Eine fehlende Nummer ist für einen Primärschlüssel nicht zulässig.</p></details></article>
+</section>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<article class="practice-task" id="db-m-uebung-buecher" data-task-id="db-m-uebung-buecher"><p class="task-label">Aufgabe 4</p><h3>Bücher modellieren</h3><p>Eine Klassenbibliothek verwaltet jedes Exemplar einzeln. Gesucht werden soll nach Titel und Autor; für die Ausleihe erhält jedes Exemplar eine aufgeklebte Nummer. Entwickle eine Klassenkarte und ein Tabellenschema mit Primärschlüssel.</p><div class="model-editor" data-model-editor>
+  <div class="model-editor-fields">
+    <label for="db-m-uebung-buecher-name">Klassenname<input id="db-m-uebung-buecher-name" data-answer="db-m-uebung-buecher:name" data-model-name value="" autocomplete="off"></label>
+    <label for="db-m-uebung-buecher-attributes">Attribute · eines pro Zeile<textarea id="db-m-uebung-buecher-attributes" data-answer="db-m-uebung-buecher:attributes" data-model-attributes rows="5" spellcheck="false"></textarea></label>
+    <label for="db-m-uebung-buecher-key">Primärschlüssel<select id="db-m-uebung-buecher-key" data-answer="db-m-uebung-buecher:key" data-model-key><option value="">Noch nicht festgelegt</option></select></label>
+  </div>
+  <div class="model-editor-preview" aria-label="Dein Modell">
+    <div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse …">
+  <strong class="model-card-title" data-class-name>…</strong>
+  <ul class="model-card-section"></ul>
+</div>
+    <p class="model-schema" data-model-schema><code></code></p>
+  </div>
+</div><label class="practice-answer" for="db-m-uebung-buecher-answer">Deine Antwort<textarea id="db-m-uebung-buecher-answer" data-answer="db-m-uebung-buecher:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ein mögliches Schema: Buch(Exemplarnummer, Titel, Autor). Exemplarnummer ist der Primärschlüssel. Titel und Autor reichen bei mehreren Exemplaren desselben Buchs nicht zur Unterscheidung aus.</p></details></article>
+<article class="practice-task" id="db-m-uebung-fahrrad" data-task-id="db-m-uebung-fahrrad"><p class="task-label">Aufgabe 5</p><h3>Fahrräder modellieren</h3><p>Eine Fahrradwerkstatt erfasst Kundenfahrräder. Jedes erhält eine Auftragsnummer. Gespeichert werden sollen außerdem Marke, Farbe und der beschriebene Defekt. Entwickle Klasse, Attribute und Primärschlüssel für einen Datensatz pro Auftrag.</p><div class="model-editor" data-model-editor>
+  <div class="model-editor-fields">
+    <label for="db-m-uebung-fahrrad-name">Klassenname<input id="db-m-uebung-fahrrad-name" data-answer="db-m-uebung-fahrrad:name" data-model-name value="" autocomplete="off"></label>
+    <label for="db-m-uebung-fahrrad-attributes">Attribute · eines pro Zeile<textarea id="db-m-uebung-fahrrad-attributes" data-answer="db-m-uebung-fahrrad:attributes" data-model-attributes rows="5" spellcheck="false"></textarea></label>
+    <label for="db-m-uebung-fahrrad-key">Primärschlüssel<select id="db-m-uebung-fahrrad-key" data-answer="db-m-uebung-fahrrad:key" data-model-key><option value="">Noch nicht festgelegt</option></select></label>
+  </div>
+  <div class="model-editor-preview" aria-label="Dein Modell">
+    <div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse …">
+  <strong class="model-card-title" data-class-name>…</strong>
+  <ul class="model-card-section"></ul>
+</div>
+    <p class="model-schema" data-model-schema><code></code></p>
+  </div>
+</div><label class="practice-answer" for="db-m-uebung-fahrrad-answer">Deine Antwort<textarea id="db-m-uebung-fahrrad-answer" data-answer="db-m-uebung-fahrrad:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ein mögliches Schema: Auftrag(Auftragsnummer, Marke, Farbe, Defekt). Die Auftragsnummer ist der Primärschlüssel. Sie unterscheidet auch gleichartige Fahrräder und mehrere Aufträge für dasselbe Fahrrad.</p></details></article>
+<article class="practice-task" id="db-m-uebung-raum" data-task-id="db-m-uebung-raum"><p class="task-label">Aufgabe 6</p><h3>Räume modellieren</h3><p>Die Schule sucht Räume nach Sitzplatzzahl und vorhandenen Beamern. Jeder Raum hat eine eindeutige Raumnummer. Entwickle eine Klassenkarte und ein Tabellenschema.</p><div class="model-editor" data-model-editor>
+  <div class="model-editor-fields">
+    <label for="db-m-uebung-raum-name">Klassenname<input id="db-m-uebung-raum-name" data-answer="db-m-uebung-raum:name" data-model-name value="" autocomplete="off"></label>
+    <label for="db-m-uebung-raum-attributes">Attribute · eines pro Zeile<textarea id="db-m-uebung-raum-attributes" data-answer="db-m-uebung-raum:attributes" data-model-attributes rows="5" spellcheck="false"></textarea></label>
+    <label for="db-m-uebung-raum-key">Primärschlüssel<select id="db-m-uebung-raum-key" data-answer="db-m-uebung-raum:key" data-model-key><option value="">Noch nicht festgelegt</option></select></label>
+  </div>
+  <div class="model-editor-preview" aria-label="Dein Modell">
+    <div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse …">
+  <strong class="model-card-title" data-class-name>…</strong>
+  <ul class="model-card-section"></ul>
+</div>
+    <p class="model-schema" data-model-schema><code></code></p>
+  </div>
+</div><label class="practice-answer" for="db-m-uebung-raum-answer">Deine Antwort<textarea id="db-m-uebung-raum-answer" data-answer="db-m-uebung-raum:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ein mögliches Schema: Raum(Raumnummer, Sitzplaetze, Beamer). Raumnummer ist der Primärschlüssel. Beamer kann beispielsweise die Werte ja oder nein annehmen.</p></details></article>
+</section>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<article class="practice-task" id="db-m-uebung-zweck" data-task-id="db-m-uebung-zweck"><p class="task-label">Aufgabe 7</p><h3>Ein Modell an den Zweck anpassen</h3><p>Alice ergänzt im Raummodell Wandfarbe, Bodenbelag und das Datum der letzten Reinigung. Für die Raumsuche sind nur Sitzplätze und Beamer wichtig. Beurteile die Ergänzungen. Wann wären sie sinnvoll?</p><label class="practice-answer" for="db-m-uebung-zweck-answer">Deine Antwort<textarea id="db-m-uebung-zweck-answer" data-answer="db-m-uebung-zweck:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Für die beschriebene Raumsuche werden die Ergänzungen nicht benötigt. Für die Planung von Renovierung oder Reinigung könnten sie sinnvoll sein. Die Auswahl der Attribute richtet sich nach dem Zweck.</p></details></article>
+<article class="practice-task" id="db-m-uebung-nummer" data-task-id="db-m-uebung-nummer"><p class="task-label">Aufgabe 8</p><h3>Schlüssel und Sortierung</h3><p>Bob nummeriert Datensätze nach ihrer Position in der alphabetisch sortierten Liste neu. Erkläre an zwei Geräten, warum diese Nummern keine zuverlässige dauerhafte Kennzeichnung bilden.</p><label class="practice-answer" for="db-m-uebung-nummer-answer">Deine Antwort<textarea id="db-m-uebung-nummer-answer" data-answer="db-m-uebung-nummer:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Beim Umbenennen oder Einfügen eines Geräts kann sich die Reihenfolge ändern. Dann bekäme dasselbe Gerät eine andere Nummer. Eine gespeicherte Inventarnummer bleibt dem Gerät unabhängig von der Sortierung zugeordnet.</p></details></article>
+<article class="practice-task" id="db-m-uebung-modellfehler" data-task-id="db-m-uebung-modellfehler"><p class="task-label">Aufgabe 9</p><h3>Ein Modell verbessern</h3><p>Für einzelne Spieleschachteln wird das Schema Spiel(Titel, Anzahl, Dauer) vorgeschlagen; Titel soll der Primärschlüssel sein. Beurteile das Modell für die Ausleihe einzelner Exemplare und verbessere es.</p><label class="practice-answer" for="db-m-uebung-modellfehler-answer">Deine Antwort<textarea id="db-m-uebung-modellfehler-answer" data-answer="db-m-uebung-modellfehler:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Das Modell fasst gleiche Titel zusammen und kann einzelne Exemplare nicht unterscheiden. Ein mögliches Schema ist Spiel(Inventarnummer, Titel, Dauer) mit einem Datensatz pro Exemplar und Inventarnummer als Primärschlüssel. Anzahl ergibt sich aus der Zahl der Datensätze eines Titels.</p></details></article>
+</section>
+<details class="work-transfer" data-work-transfer>
+  <summary>Arbeitsstand mitnehmen</summary>
+  <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>
+  <p data-work-transfer-status role="status"></p>
+</details>
+
+        <footer class="page-footer">
+          <a href="../../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

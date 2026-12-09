@@ -21,7 +21,7 @@ type navigationItem struct {
 // Die yaml-Tags ordnen die Namen im Dateikopf den Go-Feldern zu.
 type pageMetadata struct {
 	ID           string           `yaml:"id"`
-	Type         string           `yaml:"type"` // lesson (Standard), theory, summary oder presentation
+	Type         string           `yaml:"type"` // lesson (Standard), practice, theory, summary oder presentation
 	Title        string           `yaml:"title"`
 	Description  string           `yaml:"description"`
 	Summary      string           `yaml:"summary"`
@@ -30,7 +30,7 @@ type pageMetadata struct {
 	Order        int              `yaml:"order"`
 	Context      string           `yaml:"context"`
 	Theory       string           `yaml:"theory"`        // stabile ID des zugehörigen Theoriekapitels
-	Lesson       string           `yaml:"lesson"`        // Einheit einer Sicherung oder Präsentation
+	Lesson       string           `yaml:"lesson"`        // Einheit einer Übung, Sicherung oder Präsentation
 	Data         string           `yaml:"data"`          // JSON-Datei relativ zu data/
 	SQLExercises string           `yaml:"sql_exercises"` // Aufgaben relativ zu data/; Daten stammen aus data.
 	Styles       []string         `yaml:"styles"`
@@ -105,7 +105,7 @@ func (meta pageMetadata) validate() error {
 	switch meta.Type {
 	case "lesson":
 		if meta.Lesson != "" {
-			return errors.New("lesson ist nur bei einer Sicherung oder Präsentation erlaubt")
+			return errors.New("lesson ist nur bei einer Übung, Sicherung oder Präsentation erlaubt")
 		}
 	case "theory":
 		if meta.Lesson != "" || meta.Theory != "" {
@@ -117,6 +117,13 @@ func (meta pageMetadata) validate() error {
 		}
 		if meta.Order != 0 {
 			return errors.New("Sicherungen benötigen kein order")
+		}
+	case "practice":
+		if !idPattern.MatchString(meta.Lesson) || meta.Theory != "" {
+			return errors.New("Übung benötigt lesson als Einheiten-ID; theory wird aus dieser Einheit übernommen")
+		}
+		if meta.Order != 0 || meta.SQLExercises != "" {
+			return errors.New("Übung übernimmt Reihenfolge und SQL-Aufgaben aus ihrer Einheit")
 		}
 	case "presentation":
 		if !idPattern.MatchString(meta.Lesson) || meta.Theory != "" {

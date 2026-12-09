@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SQL-Abfragen selbstständig üben und prüfen.">
+    <title>Daten mit SQL auswerten · Übung · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a788fde77fcb">
+    <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
+    <link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23">
+    <link rel="stylesheet" href="../../../../../css/database-work.css?v=25240b93c7e2">
+    <script src="../../../../../js/work-state.js?v=2999e23c9519" defer></script>
+    <script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../../js/sql-workbench.js?v=2cb6b62374a1" defer></script>
+    <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
+  </head>
+  <body class="preview-page lesson-page practice-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#basis">Basis</a></li>
+            <li><a href="#standard">Standard</a></li>
+            <li><a href="#vertiefung">Vertiefung</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-sql-auswerten-uebung" data-unit-id="db-sql-auswerten" tabindex="-1">
+        <header class="page-header"><p class="page-context">Übung</p>
+          <h1>Daten mit SQL auswerten</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../../theorie/sql-auswerten/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="../">Unterricht</a><a href="./" aria-current="page">Übung</a></div>
+            </div>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol><li><a href="#basis">Basis</a></li><li><a href="#standard">Standard</a></li><li><a href="#vertiefung">Vertiefung</a></li></ol>
+        </details>
+
+        <p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+
+
+<section id="basis" class="lesson-section sql-workbench" aria-labelledby="basis-titel" data-sql-workbench data-database-key="../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-database-url="../../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="basis-titel">Basis</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-basis">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-basis" data-sql-select><optgroup label="Eine Aggregatfunktion anwenden"><option value="db-auswerten-anzahl">5 · Bücher zählen</option><option value="db-auswerten-summe">6 · Eingetragene Sitzplätze</option><option value="db-auswerten-durchschnitt">7 · Durchschnittlicher Buchumfang</option><option value="db-auswerten-minimum">8 · Das kürzeste Buch</option><option value="db-auswerten-maximum">9 · Das längste Buch</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-auswerten-anzahl" data-sql-task data-task-id="db-auswerten-anzahl" data-requires="" aria-labelledby="db-auswerten-anzahl-titel">
+    <p class="sql-task-group">Eine Aggregatfunktion anwenden · Aufgabe 5</p>
+    <h3 id="db-auswerten-anzahl-titel">Bücher zählen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-anzahl-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-anzahl-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-anzahl:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 5" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-summe" data-sql-task data-task-id="db-auswerten-summe" data-requires="" aria-labelledby="db-auswerten-summe-titel">
+    <p class="sql-task-group">Eine Aggregatfunktion anwenden · Aufgabe 6</p>
+    <h3 id="db-auswerten-summe-titel">Eingetragene Sitzplätze</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe aller eingetragenen Sitzplätze ermittelt. Nenne die Ergebnisspalte Gesamt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-summe-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-summe-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-summe:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 6" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT SUM(Sitzplaetze) AS Gesamt
+FROM Raum;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-durchschnitt" data-sql-task data-task-id="db-auswerten-durchschnitt" data-requires="" aria-labelledby="db-auswerten-durchschnitt-titel">
+    <p class="sql-task-group">Eine Aggregatfunktion anwenden · Aufgabe 7</p>
+    <h3 id="db-auswerten-durchschnitt-titel">Durchschnittlicher Buchumfang</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche Seitenzahl aller Bücher ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-durchschnitt-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-durchschnitt-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-durchschnitt:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 7" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT AVG(Seiten) AS Durchschnitt
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-minimum" data-sql-task data-task-id="db-auswerten-minimum" data-requires="" aria-labelledby="db-auswerten-minimum-titel">
+    <p class="sql-task-group">Eine Aggregatfunktion anwenden · Aufgabe 8</p>
+    <h3 id="db-auswerten-minimum-titel">Das kürzeste Buch</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die kleinste Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Minimum.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-minimum-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-minimum-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-minimum:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 8" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT MIN(Seiten) AS Minimum
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-maximum" data-sql-task data-task-id="db-auswerten-maximum" data-requires="" aria-labelledby="db-auswerten-maximum-titel">
+    <p class="sql-task-group">Eine Aggregatfunktion anwenden · Aufgabe 9</p>
+    <h3 id="db-auswerten-maximum-titel">Das längste Buch</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die größte Seitenzahl im Bücherbestand ermittelt. Nenne die Ergebnisspalte Maximum.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-maximum-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-maximum-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-maximum:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 9" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT MAX(Seiten) AS Maximum
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+<section id="standard" class="lesson-section sql-workbench" aria-labelledby="standard-titel" data-sql-workbench data-database-key="../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-database-url="../../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="standard-titel">Standard</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-standard">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-standard" data-sql-select><optgroup label="Zuerst auswählen, dann zusammenfassen"><option value="db-auswerten-beamer">10 · Räume mit Beamer</option><option value="db-auswerten-dienstag">11 · AG-Plätze am Dienstag</option><option value="db-auswerten-durchschnitt-beamer">12 · Durchschnittliche Raumgröße</option><option value="db-auswerten-abenteuer-fantasy">13 · Abenteuer und Fantasy</option><option value="db-auswerten-spanne">14 · Umfang der Sachbücher</option></optgroup><optgroup label="Fehlende Angaben berücksichtigen"><option value="db-auswerten-vollstaendigkeit">15 · Räume und bekannte Platzzahlen</option><option value="db-auswerten-fehlende-frist">16 · Wie viele Fristen fehlen?</option><option value="db-auswerten-frist-durchschnitt">17 · Mittlere eingetragene Frist</option><option value="db-auswerten-frist-positiv">18 · Mittlere positive Frist</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-auswerten-beamer" data-sql-task data-task-id="db-auswerten-beamer" data-requires="" aria-labelledby="db-auswerten-beamer-titel">
+    <p class="sql-task-group">Zuerst auswählen, dann zusammenfassen · Aufgabe 10</p>
+    <h3 id="db-auswerten-beamer-titel">Räume mit Beamer</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-beamer-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-beamer-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-beamer:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 10" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-dienstag" data-sql-task data-task-id="db-auswerten-dienstag" data-requires="" aria-labelledby="db-auswerten-dienstag-titel">
+    <p class="sql-task-group">Zuerst auswählen, dann zusammenfassen · Aufgabe 11</p>
+    <h3 id="db-auswerten-dienstag-titel">AG-Plätze am Dienstag</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs am Dienstag ermittelt. Nenne die Ergebnisspalte FreiePlaetze.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-dienstag-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-dienstag-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-dienstag:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 11" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT SUM(FreiePlaetze) AS FreiePlaetze
+FROM AG
+WHERE Wochentag = &#39;Dienstag&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-durchschnitt-beamer" data-sql-task data-task-id="db-auswerten-durchschnitt-beamer" data-requires="" aria-labelledby="db-auswerten-durchschnitt-beamer-titel">
+    <p class="sql-task-group">Zuerst auswählen, dann zusammenfassen · Aufgabe 12</p>
+    <h3 id="db-auswerten-durchschnitt-beamer-titel">Durchschnittliche Raumgröße</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche eingetragene Platzzahl der Räume mit Beamer ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-durchschnitt-beamer-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-durchschnitt-beamer-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-durchschnitt-beamer:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 12" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT AVG(Sitzplaetze) AS Durchschnitt
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-abenteuer-fantasy" data-sql-task data-task-id="db-auswerten-abenteuer-fantasy" data-requires="" aria-labelledby="db-auswerten-abenteuer-fantasy-titel">
+    <p class="sql-task-group">Zuerst auswählen, dann zusammenfassen · Aufgabe 13</p>
+    <h3 id="db-auswerten-abenteuer-fantasy-titel">Abenteuer und Fantasy</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Bücher aus den Kategorien Abenteuer oder Fantasy mit mindestens 120 Seiten ermittelt. Die Seitenbedingung gilt für beide Kategorien. Nenne die Ergebnisspalte Anzahl.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-abenteuer-fantasy-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-abenteuer-fantasy-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-abenteuer-fantasy:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 13" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Buch
+WHERE (Kategorie = &#39;Abenteuer&#39; OR Kategorie = &#39;Fantasy&#39;)
+  AND Seiten &gt;= 120;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-spanne" data-sql-task data-task-id="db-auswerten-spanne" data-requires="" aria-labelledby="db-auswerten-spanne-titel">
+    <p class="sql-task-group">Zuerst auswählen, dann zusammenfassen · Aufgabe 14</p>
+    <h3 id="db-auswerten-spanne-titel">Umfang der Sachbücher</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die kleinste und die größte Seitenzahl der Sachbücher ermittelt. Nenne die Ergebnisspalten Minimum und Maximum.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-spanne-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-spanne-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-spanne:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 14" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT MIN(Seiten) AS Minimum, MAX(Seiten) AS Maximum
+FROM Buch
+WHERE Kategorie = &#39;Sachbuch&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-vollstaendigkeit" data-sql-task data-task-id="db-auswerten-vollstaendigkeit" data-requires="" aria-labelledby="db-auswerten-vollstaendigkeit-titel">
+    <p class="sql-task-group">Fehlende Angaben berücksichtigen · Aufgabe 15</p>
+    <h3 id="db-auswerten-vollstaendigkeit-titel">Räume und bekannte Platzzahlen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl aller Räume und die Anzahl der Räume mit eingetragener Platzzahl ermittelt. Nenne die Ergebnisspalten Raeume und MitAngabe.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-vollstaendigkeit-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-vollstaendigkeit-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-vollstaendigkeit:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 15" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Raeume, COUNT(Sitzplaetze) AS MitAngabe
+FROM Raum;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-fehlende-frist" data-sql-task data-task-id="db-auswerten-fehlende-frist" data-requires="" aria-labelledby="db-auswerten-fehlende-frist-titel">
+    <p class="sql-task-group">Fehlende Angaben berücksichtigen · Aufgabe 16</p>
+    <h3 id="db-auswerten-fehlende-frist-titel">Wie viele Fristen fehlen?</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl der Zeitschriften ohne eingetragene Ausleihfrist ermittelt. Nenne die Ergebnisspalte Anzahl.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-fehlende-frist-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-fehlende-frist-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-fehlende-frist:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 16" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Anzahl
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-frist-durchschnitt" data-sql-task data-task-id="db-auswerten-frist-durchschnitt" data-requires="" aria-labelledby="db-auswerten-frist-durchschnitt-titel">
+    <p class="sql-task-group">Fehlende Angaben berücksichtigen · Aufgabe 17</p>
+    <h3 id="db-auswerten-frist-durchschnitt-titel">Mittlere eingetragene Frist</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die den Durchschnitt der eingetragenen Ausleihfristen ermittelt. Eingetragene Nullen sollen mitgezählt werden, fehlende Angaben nicht. Nenne die Ergebnisspalte Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-frist-durchschnitt-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-frist-durchschnitt-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-frist-durchschnitt:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 17" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT AVG(Ausleihfrist) AS Durchschnitt
+FROM Zeitschrift;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-frist-positiv" data-sql-task data-task-id="db-auswerten-frist-positiv" data-requires="" aria-labelledby="db-auswerten-frist-positiv-titel">
+    <p class="sql-task-group">Fehlende Angaben berücksichtigen · Aufgabe 18</p>
+    <h3 id="db-auswerten-frist-positiv-titel">Mittlere positive Frist</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die durchschnittliche Ausleihfrist der Zeitschriften mit einer Frist größer als 0 ermittelt. Nenne die Ergebnisspalte Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-frist-positiv-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-frist-positiv-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-frist-positiv:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 18" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT AVG(Ausleihfrist) AS Durchschnitt
+FROM Zeitschrift
+WHERE Ausleihfrist &gt; 0;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+<section id="vertiefung" class="lesson-section sql-workbench" aria-labelledby="vertiefung-titel" data-sql-workbench data-database-key="../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-database-url="../../../../../data/db-sql-auswerten.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-auswerten-sql.json?v=d6770e604aa4" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="vertiefung-titel">Vertiefung</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-vertiefung">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-vertiefung" data-sql-select><optgroup label="Mehrere Erweiterungen verbinden"><option value="db-auswerten-suche">19 · Bücher mit „Meer“ im Titel</option><option value="db-auswerten-ag-mitte">20 · AG-Plätze an drei Tagen</option><option value="db-auswerten-kategorien">21 · Unterschiedliche Kategorien zählen</option><option value="db-auswerten-planung">22 · Eine Übersicht für die Raumplanung</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-auswerten-suche" data-sql-task data-task-id="db-auswerten-suche" data-requires="" aria-labelledby="db-auswerten-suche-titel">
+    <p class="sql-task-group">Mehrere Erweiterungen verbinden · Aufgabe 19</p>
+    <h3 id="db-auswerten-suche-titel">Bücher mit „Meer“ im Titel</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl und die durchschnittliche Seitenzahl der Bücher mit „Meer“ im Titel ermittelt. Nenne die Ergebnisspalten Anzahl und Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-suche-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-suche-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-suche:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 19" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Anzahl, AVG(Seiten) AS Durchschnitt
+FROM Buch
+WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-ag-mitte" data-sql-task data-task-id="db-auswerten-ag-mitte" data-requires="NOT OR " aria-labelledby="db-auswerten-ag-mitte-titel">
+    <p class="sql-task-group">Mehrere Erweiterungen verbinden · Aufgabe 20</p>
+    <h3 id="db-auswerten-ag-mitte-titel">AG-Plätze an drei Tagen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Summe der freien Plätze in den AGs ermittelt, die weder am Montag noch am Freitag stattfinden. Verwende NOT und OR. Nenne die Ergebnisspalte Gesamt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-ag-mitte-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-ag-mitte-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-ag-mitte:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 20" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT SUM(FreiePlaetze) AS Gesamt
+FROM AG
+WHERE NOT (Wochentag = &#39;Montag&#39; OR Wochentag = &#39;Freitag&#39;);</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-kategorien" data-sql-task data-task-id="db-auswerten-kategorien" data-requires="" aria-labelledby="db-auswerten-kategorien-titel">
+    <p class="sql-task-group">Mehrere Erweiterungen verbinden · Aufgabe 21</p>
+    <h3 id="db-auswerten-kategorien-titel">Unterschiedliche Kategorien zählen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Anzahl unterschiedlicher Buchkategorien ermittelt. Nenne die Ergebnisspalte Kategorien.</p>
+<p class="sql-note">Mit COUNT(DISTINCT Spalte) kannst du unterschiedliche vorhandene Werte zählen.</p>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-kategorien-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-kategorien-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-kategorien:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 21" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(DISTINCT Kategorie) AS Kategorien
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-auswerten-planung" data-sql-task data-task-id="db-auswerten-planung" data-requires="" aria-labelledby="db-auswerten-planung-titel">
+    <p class="sql-task-group">Mehrere Erweiterungen verbinden · Aufgabe 22</p>
+    <h3 id="db-auswerten-planung-titel">Eine Übersicht für die Raumplanung</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die für Räume mit Beamer vier Werte ermittelt: die Anzahl der Räume, die Anzahl bekannter Platzzahlen, die Summe und den Durchschnitt der bekannten Platzzahlen. Nenne die Ergebnisspalten Raeume, MitAngabe, Gesamt und Durchschnitt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-auswerten-planung-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-auswerten-planung-sql" class="sql-editor" data-sql-editor data-answer="db-auswerten-planung:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 22" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT COUNT(*) AS Raeume, COUNT(Sitzplaetze) AS MitAngabe,
+  SUM(Sitzplaetze) AS Gesamt, AVG(Sitzplaetze) AS Durchschnitt
+FROM Raum
+WHERE Beamer = &#39;ja&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+
+<details class="work-transfer" data-work-transfer>
+  <summary>Arbeitsstand mitnehmen</summary>
+  <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>
+  <p data-work-transfer-status role="status"></p>
+</details>
+<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
+
+        <footer class="page-footer">
+          <a href="../../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 start_number: 7
 groups:
   - title: "Spalten und Suchmuster"
+    difficulty: basis
     tasks:
       - id: "db-verfeinern-alle"
         title: "Der gesamte Bücherbestand"
@@ -48,6 +49,7 @@ groups:
           FROM Buch
           WHERE Titel LIKE '____';
   - title: "Ausgabe und fehlende Werte"
+    difficulty: standard
     tasks:
       - id: "db-verfeinern-kategorien"
         title: "Kategorien im Bestand"
@@ -116,6 +118,7 @@ groups:
           FROM Zeitschrift
           WHERE Ausleihfrist = 0;
   - title: "Erweiterungen kombinieren"
+    difficulty: vertiefung
     tasks:
       - id: "db-verfeinern-kategorien-sortieren"
         title: "Kategorien längerer Bücher"

@@ -3,8 +3,13 @@
 .page-context { margin-bottom: .75rem; color: var(--muted); font-size: .875rem; }
 .page-context a { color: inherit; }
 .lesson-contents { display: none; }
-.view-navigation { display: flex; align-items: center; gap: .25rem 1.75rem; margin-top: 2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.view-navigation { display: flex; align-items: center; gap: .25rem 1rem; margin-top: 2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.view-group { min-width: 0; }
+.view-group-links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.view-group--work .view-group-links { background: var(--sidebar); border-radius: .35rem .35rem 0 0; }
+.view-group + .view-group { border-left: 1px solid var(--line); padding-left: 1rem; }
 .view-navigation a { padding: .8rem 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); text-decoration: none; font-size: .9375rem; }
+.view-navigation .view-group--work a { padding-inline: .8rem; }
 .view-navigation a:hover { color: var(--accent-hover); }
 .view-navigation a[aria-current="page"] { border-color: var(--accent); color: var(--accent-hover); font-weight: 650; }
 .view-navigation .summary-link { margin-left: auto; }

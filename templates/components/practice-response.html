@@ -1,0 +1,9 @@
+{{ define "components/practice-response" -}}
+<label class="practice-answer" for="{{ .ID }}-answer">Deine Antwort<textarea id="{{ .ID }}-answer" data-answer="{{ .ID }}:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>{{ .Solution }}</p></details>
+{{- end }}
+
+{{ define "components/practice-program" -}}
+<div class="java-task" data-java-task="{{ .ID }}"><pre class="java-example"><code data-java data-java-initial>{{ .Starter }}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>{{ .Solution }}</code></pre></details>
+{{- end }}

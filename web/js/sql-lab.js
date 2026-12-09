@@ -7,7 +7,7 @@
   const config = JSON.parse(lab.querySelector("[data-lab-config]").textContent);
   const store = window.UWWorkState;
   store?.bindFields();
-  const key = "sql-lab:state";
+  const key = lab.dataset.labStorageKey || "sql-lab:state";
   let checkpoint = { version: 1, database: "", previous: null };
   let savedError = "";
   try {

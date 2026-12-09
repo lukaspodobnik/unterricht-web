@@ -31,8 +31,9 @@ type sqlTask struct {
 	Preview     dataTable `yaml:"-"`
 }
 type sqlGroup struct {
-	Title string    `yaml:"title"`
-	Tasks []sqlTask `yaml:"tasks"`
+	Title      string    `yaml:"title"`
+	Difficulty string    `yaml:"difficulty"`
+	Tasks      []sqlTask `yaml:"tasks"`
 }
 type sqlExercises struct {
 	StartNumber int        `yaml:"start_number"`
@@ -41,7 +42,31 @@ type sqlExercises struct {
 	DatabaseURL string     `yaml:"-"`
 	ChecksURL   string     `yaml:"-"`
 	WorkerURL   string     `yaml:"-"`
+	DatabaseKey string     `yaml:"-"`
+	ChecksKey   string     `yaml:"-"`
 }
+
+type sqlLevel struct {
+	ID     string
+	Title  string
+	Groups []sqlGroup
+}
+
+func (exercises *sqlExercises) Levels() []sqlLevel {
+	var result []sqlLevel
+	for _, level := range []sqlLevel{{ID: "basis", Title: "Basis"}, {ID: "standard", Title: "Standard"}, {ID: "vertiefung", Title: "Vertiefung"}} {
+		for _, group := range exercises.Groups {
+			if group.Difficulty == level.ID || (group.Difficulty == "" && level.ID == "standard") {
+				level.Groups = append(level.Groups, group)
+			}
+		}
+		if len(level.Groups) > 0 {
+			result = append(result, level)
+		}
+	}
+	return result
+}
+
 type sqlResult struct {
 	Columns []string `json:"columns"`
 	Values  [][]any  `json:"values"`
@@ -154,6 +179,9 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 		if group.Title == "" || len(group.Tasks) == 0 {
 			return nil, fmt.Errorf("%s: leere Aufgabengruppe", filename)
 		}
+		if !slices.Contains([]string{"", "basis", "standard", "vertiefung"}, group.Difficulty) {
+			return nil, fmt.Errorf("%s: unbekannte Schwierigkeitsstufe %q", filename, group.Difficulty)
+		}
 		for ti := range group.Tasks {
 			task := &group.Tasks[ti]
 			task.Number = number
@@ -233,6 +261,8 @@ func prepareSQL(root string, doc *document) ([]outputFile, error) {
 	checksName := "data/" + doc.Metadata.ID + "-sql.json"
 	exercises.DatabaseURL = rootURL + versionedBytes(databaseName, database)
 	exercises.ChecksURL = rootURL + versionedBytes(checksName, checkData)
+	exercises.DatabaseKey = exercises.DatabaseURL
+	exercises.ChecksKey = exercises.ChecksURL
 	workerURL, err := assetVersions(webDir)("js/sql-worker.js")
 	if err != nil {
 		return nil, err

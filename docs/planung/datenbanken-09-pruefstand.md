@@ -10,6 +10,19 @@ Stand: 9. Dezember 2026. Dieser Stand wird nach Rückmeldungen des Nutzers aktua
 | 4 · Datenbanken modellieren | Überarbeitet; die letzte Fassung mit Objekt-Klassen-Übergang und stärker betontem Primärschlüssel noch abschließend durchzusehen | Neuer Entwurf, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
 | 5 · Datenbanken umsetzen | Freigegeben nach Entfernung des Satzteils über doppelte Schlüsselwerte | Neuer Entwurf samt veränderbarer SQL-Arbeitsumgebung, noch durchzusehen | Neuer Entwurf, noch durchzusehen | Noch auszuarbeiten |
 
+## Übungsansichten
+
+Die Trennung in Theorie, Unterricht und Übung sowie die drei Schwierigkeitsstufen sind beauftragt. Die konkrete Zuordnung und die neuen Aufgaben sind noch nicht didaktisch freigegeben.
+
+| Einheit | Übung |
+| --- | --- |
+| 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in Basis, Standard und Vertiefung durchzusehen. |
+| 2 und 3 | Je 18 bestehende SQL-Aufgaben verschoben; Umfang und Einteilung weiterhin durchzusehen. |
+| 4 | Neun neue Aufgaben zu Attributen, Schlüsseln und Modellen: Entwurf, noch durchzusehen. |
+| 5 | Neun neue Aufgaben mit einer eigenen Übungsdatenbank: Entwurf, noch durchzusehen. |
+
+Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und Sicherungsfreigaben ändern sich durch die Navigation nicht.
+
 ## Offene Durchsicht
 
 - Block 1: Aufgabe 2 mit AND und NOT ohne eigene Lösung, das separate Lösungsbeispiel, die hervorgehobenen Tabellennamen und die neue Funktionsfolie einschließlich Übergängen. Theorie und Sicherung bleiben freigegeben.

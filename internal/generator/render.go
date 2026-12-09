@@ -23,6 +23,7 @@ type contentPage struct {
 	TheoryOverviewURL string
 	UnitID            string
 	Views             []viewLink
+	ViewGroups        []viewGroup
 	PresentationURL   string
 	LessonURL         string
 }
@@ -39,6 +40,31 @@ type viewLink struct {
 	URL     string
 	Current bool
 	Summary bool
+	Group   string
+}
+
+type viewGroup struct {
+	Work  bool
+	Label string
+	Links []viewLink
+}
+
+func groupViews(views []viewLink) []viewGroup {
+	var groups []viewGroup
+	for _, link := range views {
+		if link.Summary {
+			continue
+		}
+		if len(groups) == 0 || groups[len(groups)-1].Links[0].Group != link.Group {
+			label := "Theorie"
+			if link.Group != "theory" {
+				label = "Unterricht und Übung"
+			}
+			groups = append(groups, viewGroup{Work: link.Group != "theory", Label: label})
+		}
+		groups[len(groups)-1].Links = append(groups[len(groups)-1].Links, link)
+	}
+	return groups
 }
 
 func loadTemplates(root string) (*template.Template, error) {
@@ -178,12 +204,25 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 func renderDocument(tmpl *template.Template, doc document, contents courseContents, site site) ([]byte, error) {
 	// Sicherungen und Präsentationen wählen Aufgaben aus der zugehörigen Einheit. Musterlösungen
 	// und Prüfdaten werden nicht als zweite Quelle gepflegt.
-	if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" {
+	if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" || doc.Metadata.Type == "practice" {
 		doc.SQL = site.ByID[doc.Metadata.Lesson].SQL
+		if doc.Metadata.Type == "practice" && len(doc.Data) == 0 {
+			doc.Data = site.ByID[doc.Metadata.Lesson].Data
+		}
 	}
 	rootURL, err := relativeDirectoryURL(doc.OutputDir, ".")
 	if err != nil {
 		return nil, err
+	}
+	if doc.Metadata.Type == "practice" && doc.SQL != nil {
+		// Die neue Seite liegt tiefer, verwendet aber dieselben Prüfdaten und
+		// unveränderten Speicherkennungen wie die bisherige Unterrichtsseite.
+		shared := *doc.SQL
+		parentRoot, _ := relativeDirectoryURL(site.ByID[doc.Metadata.Lesson].OutputDir, ".")
+		shared.DatabaseURL = rootURL + strings.TrimPrefix(shared.DatabaseURL, parentRoot)
+		shared.ChecksURL = rootURL + strings.TrimPrefix(shared.ChecksURL, parentRoot)
+		shared.WorkerURL = rootURL + strings.TrimPrefix(shared.WorkerURL, parentRoot)
+		doc.SQL = &shared
 	}
 	courseURL, err := relativeDirectoryURL(doc.OutputDir, contents.Course.Path)
 	if err != nil {
@@ -207,7 +246,7 @@ func renderDocument(tmpl *template.Template, doc document, contents courseConten
 			URL: courseURL, YearURL: fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
 		},
 		OverviewURL: courseURL + "#" + doc.Metadata.Area,
-		UnitID:      unitID, Views: views,
+		UnitID:      unitID, Views: views, ViewGroups: groupViews(views),
 	}
 	if contents.HasTheory {
 		page.TheoryOverviewURL = courseURL + "theorie/"

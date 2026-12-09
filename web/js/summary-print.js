@@ -1,4 +1,4 @@
-// Die Sicherung ist eine Druckaktion, keine dritte Ansicht der Einheit.
+// Die Sicherung ist eine Druckaktion, keine eigene Ansicht der Einheit.
 (() => {
   "use strict";
   let frame, busy = false;

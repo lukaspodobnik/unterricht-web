@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SQL-Abfragen selbstständig üben und prüfen.">
+    <title>SQL-Abfragen verfeinern · Übung · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a788fde77fcb">
+    <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
+    <link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=30b805bb7a23">
+    <link rel="stylesheet" href="../../../../../css/database-work.css?v=25240b93c7e2">
+    <script src="../../../../../js/work-state.js?v=2999e23c9519" defer></script>
+    <script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script>
+    <script src="../../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../../js/sql-workbench.js?v=2cb6b62374a1" defer></script>
+    <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
+  </head>
+  <body class="preview-page lesson-page practice-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../../#jahrgang-9">Jahrgang wechseln</a></li>
+            <li><a href="../../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#basis">Basis</a></li>
+            <li><a href="#standard">Standard</a></li>
+            <li><a href="#vertiefung">Vertiefung</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="db-sql-verfeinern-uebung" data-unit-id="db-sql-verfeinern" tabindex="-1">
+        <header class="page-header"><p class="page-context">Übung</p>
+          <h1>SQL-Abfragen verfeinern</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../../theorie/sql-verfeinern/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="../">Unterricht</a><a href="./" aria-current="page">Übung</a></div>
+            </div>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol><li><a href="#basis">Basis</a></li><li><a href="#standard">Standard</a></li><li><a href="#vertiefung">Vertiefung</a></li></ol>
+        </details>
+
+        <p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+
+
+<section id="basis" class="lesson-section sql-workbench" aria-labelledby="basis-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="basis-titel">Basis</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-basis">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-basis" data-sql-select><optgroup label="Spalten und Suchmuster"><option value="db-verfeinern-alle">7 · Der gesamte Bücherbestand</option><option value="db-verfeinern-anfang">8 · Titel mit „Nacht“ am Anfang</option><option value="db-verfeinern-enthalten">9 · Bücher über das Meer</option><option value="db-verfeinern-zeichen">10 · Das zweite Zeichen</option><option value="db-verfeinern-vier">11 · Vier Zeichen</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-verfeinern-alle" data-sql-task data-task-id="db-verfeinern-alle" data-requires="* " aria-labelledby="db-verfeinern-alle-titel">
+    <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 7</p>
+    <h3 id="db-verfeinern-alle-titel">Der gesamte Bücherbestand</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt. Verwende SELECT *.</p>
+<p class="sql-note">Der Stern in SELECT * wählt alle Spalten aus.</p>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-alle-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-alle-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-alle:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 7" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT *
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-anfang" data-sql-task data-task-id="db-verfeinern-anfang" data-requires="LIKE " aria-labelledby="db-verfeinern-anfang-titel">
+    <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 8</p>
+    <h3 id="db-verfeinern-anfang-titel">Titel mit „Nacht“ am Anfang</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel mit „Nacht“ beginnt. Verwende LIKE.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-anfang-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-anfang-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-anfang:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 8" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-enthalten" data-sql-task data-task-id="db-verfeinern-enthalten" data-requires="LIKE " aria-labelledby="db-verfeinern-enthalten-titel">
+    <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 9</p>
+    <h3 id="db-verfeinern-enthalten-titel">Bücher über das Meer</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält. Verwende LIKE.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-enthalten-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-enthalten-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-enthalten:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 9" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Kategorie
+FROM Buch
+WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-zeichen" data-sql-task data-task-id="db-verfeinern-zeichen" data-requires="LIKE " aria-labelledby="db-verfeinern-zeichen-titel">
+    <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 10</p>
+    <h3 id="db-verfeinern-zeichen-titel">Das zweite Zeichen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren zweites Zeichen ein „a“ ist. Danach dürfen beliebig viele weitere Zeichen folgen. Verwende LIKE.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-zeichen-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-zeichen-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-zeichen:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 10" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;_a%&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-vier" data-sql-task data-task-id="db-verfeinern-vier" data-requires="LIKE " aria-labelledby="db-verfeinern-vier-titel">
+    <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 11</p>
+    <h3 id="db-verfeinern-vier-titel">Vier Zeichen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel aus genau vier Zeichen besteht. Verwende LIKE.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-vier-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-vier-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-vier:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 11" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;____&#39;;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+<section id="standard" class="lesson-section sql-workbench" aria-labelledby="standard-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="standard-titel">Standard</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-standard">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-standard" data-sql-select><optgroup label="Ausgabe und fehlende Werte"><option value="db-verfeinern-kategorien">12 · Kategorien im Bestand</option><option value="db-verfeinern-kombinationen">13 · Wochentage und Jahrgangsstufen</option><option value="db-verfeinern-titel-sortieren">14 · Alphabetische Bücherliste</option><option value="db-verfeinern-umfang">15 · Die umfangreichsten Bücher zuerst</option><option value="db-verfeinern-fehlende-frist">16 · Frist noch offen</option><option value="db-verfeinern-bekannte-frist">17 · Frist eingetragen</option><option value="db-verfeinern-namen">18 · Passende Spaltennamen</option><option value="db-verfeinern-praesenz">19 · Nur in der Bibliothek lesen</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-verfeinern-kategorien" data-sql-task data-task-id="db-verfeinern-kategorien" data-requires="" aria-labelledby="db-verfeinern-kategorien-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 12</p>
+    <h3 id="db-verfeinern-kategorien-titel">Kategorien im Bestand</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle vorkommenden Kategorien ermittelt. Jede Kategorie soll nur einmal erscheinen.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-kategorien-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-kategorien-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-kategorien:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 12" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT DISTINCT Kategorie
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-kombinationen" data-sql-task data-task-id="db-verfeinern-kombinationen" data-requires="" aria-labelledby="db-verfeinern-kombinationen-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 13</p>
+    <h3 id="db-verfeinern-kombinationen-titel">Wochentage und Jahrgangsstufen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Kombinationen aus Wochentag und Mindestjahrgang der AGs ermittelt. Jede Kombination soll nur einmal erscheinen.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-kombinationen-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-kombinationen-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-kombinationen:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 13" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT DISTINCT Wochentag, Mindestjahrgang
+FROM AG;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-titel-sortieren" data-sql-task data-task-id="db-verfeinern-titel-sortieren" data-requires="" aria-labelledby="db-verfeinern-titel-sortieren-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 14</p>
+    <h3 id="db-verfeinern-titel-sortieren-titel">Alphabetische Bücherliste</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel aller Bücher ermittelt und alphabetisch aufsteigend sortiert.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-titel-sortieren-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-titel-sortieren-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-titel-sortieren:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 14" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Buch
+ORDER BY Titel ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-umfang" data-sql-task data-task-id="db-verfeinern-umfang" data-requires="" aria-labelledby="db-verfeinern-umfang-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 15</p>
+    <h3 id="db-verfeinern-umfang-titel">Die umfangreichsten Bücher zuerst</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Sortiere absteigend nach Seitenzahl, bei gleicher Seitenzahl alphabetisch aufsteigend nach Titel.</p>
+<p class="sql-note">Mehrere Sortierkriterien stehen hinter ORDER BY, durch Kommas getrennt. Das zweite entscheidet bei Gleichstand im ersten.</p>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-umfang-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-umfang-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-umfang:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 15" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Seiten
+FROM Buch
+ORDER BY Seiten DESC, Titel ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-fehlende-frist" data-sql-task data-task-id="db-verfeinern-fehlende-frist" data-requires="" aria-labelledby="db-verfeinern-fehlende-frist-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 16</p>
+    <h3 id="db-verfeinern-fehlende-frist-titel">Frist noch offen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Zeitschriften ohne eingetragene Ausleihfrist ermittelt.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-fehlende-frist-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-fehlende-frist-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-fehlende-frist:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 16" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-bekannte-frist" data-sql-task data-task-id="db-verfeinern-bekannte-frist" data-requires="" aria-labelledby="db-verfeinern-bekannte-frist-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 17</p>
+    <h3 id="db-verfeinern-bekannte-frist-titel">Frist eingetragen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt. Auch 0 ist eine eingetragene Frist.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-bekannte-frist-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-bekannte-frist-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-bekannte-frist:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 17" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Ausleihfrist
+FROM Zeitschrift
+WHERE Ausleihfrist IS NOT NULL;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-namen" data-sql-task data-task-id="db-verfeinern-namen" data-requires="" aria-labelledby="db-verfeinern-namen-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 18</p>
+    <h3 id="db-verfeinern-namen-titel">Passende Spaltennamen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Die Ergebnisspalten sollen Buchtitel und Umfang heißen.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-namen-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-namen-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-namen:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 18" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel AS Buchtitel, Seiten AS Umfang
+FROM Buch;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-praesenz" data-sql-task data-task-id="db-verfeinern-praesenz" data-requires="* " aria-labelledby="db-verfeinern-praesenz-titel">
+    <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 19</p>
+    <h3 id="db-verfeinern-praesenz-titel">Nur in der Bibliothek lesen</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit der Ausleihfrist 0 ermittelt. Verwende SELECT *.</p>
+<p class="sql-note">Eine Ausleihfrist von 0 Tagen bedeutet: Diese Zeitschrift wird nicht ausgeliehen. NULL bedeutet dagegen, dass noch keine Frist eingetragen wurde.</p>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-praesenz-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-praesenz-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-praesenz:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 19" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT *
+FROM Zeitschrift
+WHERE Ausleihfrist = 0;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+<section id="vertiefung" class="lesson-section sql-workbench" aria-labelledby="vertiefung-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
+  <h2 id="vertiefung-titel">Vertiefung</h2>
+  <div class="sql-task-navigation" data-sql-navigation hidden>
+    <label for="sql-aufgabenauswahl-vertiefung">Aufgabe</label>
+    <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-vertiefung" data-sql-select><optgroup label="Erweiterungen kombinieren"><option value="db-verfeinern-kategorien-sortieren">20 · Kategorien längerer Bücher</option><option value="db-verfeinern-suche-sortieren">21 · Eine kombinierte Suche</option><option value="db-verfeinern-raeume">22 · Geeignete Projekträume</option><option value="db-verfeinern-ag">23 · Freie Plätze am Dienstag oder Donnerstag</option><option value="db-verfeinern-null-oder-null">24 · Keine bekannte positive Frist</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
+  </div>
+
+  <article class="sql-task" id="db-verfeinern-kategorien-sortieren" data-sql-task data-task-id="db-verfeinern-kategorien-sortieren" data-requires="" aria-labelledby="db-verfeinern-kategorien-sortieren-titel">
+    <p class="sql-task-group">Erweiterungen kombinieren · Aufgabe 20</p>
+    <h3 id="db-verfeinern-kategorien-sortieren-titel">Kategorien längerer Bücher</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Kategorien von Büchern mit mindestens 120 Seiten ermittelt. Jede Kategorie soll nur einmal erscheinen; sortiere alphabetisch aufsteigend.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-kategorien-sortieren-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-kategorien-sortieren-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-kategorien-sortieren:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 20" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT DISTINCT Kategorie
+FROM Buch
+WHERE Seiten &gt;= 120
+ORDER BY Kategorie ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-suche-sortieren" data-sql-task data-task-id="db-verfeinern-suche-sortieren" data-requires="" aria-labelledby="db-verfeinern-suche-sortieren-titel">
+    <p class="sql-task-group">Erweiterungen kombinieren · Aufgabe 21</p>
+    <h3 id="db-verfeinern-suche-sortieren-titel">Eine kombinierte Suche</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl der Bücher ermittelt, deren Titel „Nacht“ oder „Meer“ enthält und die höchstens 160 Seiten haben. Sortiere alphabetisch aufsteigend nach Titel.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-suche-sortieren-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-suche-sortieren-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-suche-sortieren:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 21" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Seiten
+FROM Buch
+WHERE (Titel LIKE &#39;%Nacht%&#39; OR Titel LIKE &#39;%Meer%&#39;)
+  AND Seiten &lt;= 160
+ORDER BY Titel ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-raeume" data-sql-task data-task-id="db-verfeinern-raeume" data-requires="" aria-labelledby="db-verfeinern-raeume-titel">
+    <p class="sql-task-group">Erweiterungen kombinieren · Aufgabe 22</p>
+    <h3 id="db-verfeinern-raeume-titel">Geeignete Projekträume</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Raumnummer und Sitzplätze der Räume mit Beamer und mindestens 24 Sitzplätzen ermittelt. Die Ergebnisspalten sollen Raum und Plaetze heißen. Sortiere absteigend nach Platzzahl, bei Gleichstand aufsteigend nach Raumnummer.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Raum</code></strong></span><span class="sql-table-count">3 von 12 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+<tr><td>101</td><td>30</td><td>ja</td></tr>
+<tr><td>102</td><td>24</td><td>nein</td></tr>
+<tr><td>103</td><td>18</td><td>ja</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-raeume-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-raeume-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-raeume:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 22" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT RaumNr AS Raum, Sitzplaetze AS Plaetze
+FROM Raum
+WHERE Beamer = &#39;ja&#39; AND Sitzplaetze &gt;= 24
+ORDER BY Sitzplaetze DESC, RaumNr ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-ag" data-sql-task data-task-id="db-verfeinern-ag" data-requires="" aria-labelledby="db-verfeinern-ag-titel">
+    <p class="sql-task-group">Erweiterungen kombinieren · Aufgabe 23</p>
+    <h3 id="db-verfeinern-ag-titel">Freie Plätze am Dienstag oder Donnerstag</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Name, Wochentag und FreiePlaetze der AGs am Dienstag oder Donnerstag mit mindestens einem freien Platz ermittelt. Sortiere absteigend nach freien Plätzen, bei Gleichstand alphabetisch aufsteigend nach Name.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>AG</code></strong></span><span class="sql-table-count">3 von 18 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus AG" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Wochentag</th><th scope="col">Mindestjahrgang</th><th scope="col">Hoechstjahrgang</th><th scope="col">FreiePlaetze</th></tr></thead><tbody>
+<tr><td>Robotik</td><td>Dienstag</td><td>8</td><td>12</td><td>4</td></tr>
+<tr><td>Schulchor</td><td>Montag</td><td>5</td><td>13</td><td>12</td></tr>
+<tr><td>Theater</td><td>Donnerstag</td><td>7</td><td>10</td><td>0</td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-ag-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-ag-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-ag:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 23" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Name, Wochentag, FreiePlaetze
+FROM AG
+WHERE (Wochentag = &#39;Dienstag&#39; OR Wochentag = &#39;Donnerstag&#39;)
+  AND FreiePlaetze &gt; 0
+ORDER BY FreiePlaetze DESC, Name ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <article class="sql-task" id="db-verfeinern-null-oder-null" data-sql-task data-task-id="db-verfeinern-null-oder-null" data-requires="" aria-labelledby="db-verfeinern-null-oder-null-titel">
+    <p class="sql-task-group">Erweiterungen kombinieren · Aufgabe 24</p>
+    <h3 id="db-verfeinern-null-oder-null-titel">Keine bekannte positive Frist</h3>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist der Zeitschriften ermittelt, deren Frist fehlt oder 0 beträgt. Sortiere alphabetisch aufsteigend nach Titel.</p>
+
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
+      <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<tr><td>Schulblick</td><td>0</td></tr>
+<tr><td>Wissen heute</td><td>14</td></tr>
+<tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
+</tbody>
+</table></div>
+    </details>
+    <label for="db-verfeinern-null-oder-null-sql">Deine SQL-Abfrage</label>
+    <div class="sql-code-editor">
+      <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="db-verfeinern-null-oder-null-sql" class="sql-editor" data-sql-editor data-answer="db-verfeinern-null-oder-null:sql" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Abfrage zu Aufgabe 24" placeholder="SELECT …&#10;FROM …;" disabled></textarea>
+    </div>
+    <div class="sql-actions"><button type="button" data-sql-run disabled>Ausführen</button><button type="button" class="quiet-button" data-sql-check disabled>Prüfen</button><button type="button" class="quiet-button" data-sql-cancel hidden>Abbrechen</button></div>
+    <p class="work-feedback" data-sql-feedback role="status" aria-live="polite"></p>
+    <details class="sql-solution"><summary>Lösung anzeigen</summary><pre><code data-sql-code>SELECT Titel, Ausleihfrist
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL OR Ausleihfrist = 0
+ORDER BY Titel ASC;</code></pre></details>
+    <div class="sql-output" data-sql-output hidden></div>
+  </article>
+
+  <noscript><p>Zum Ausführen und Prüfen der SQL-Abfragen benötigst du JavaScript.</p></noscript>
+</section>
+
+
+<details class="work-transfer" data-work-transfer>
+  <summary>Arbeitsstand mitnehmen</summary>
+  <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>
+  <p data-work-transfer-status role="status"></p>
+</details>
+<p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
+
+        <footer class="page-footer">
+          <a href="../../../#datenbanken">Zur Übersicht Informatik 9</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

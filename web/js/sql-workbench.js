@@ -73,7 +73,7 @@
     function verification(task) {
       // Bei veränderten Übungsdaten oder Anforderungen gilt ein alter Haken
       // nicht mehr. Die SQL-Eingabe selbst bleibt weiterhin erhalten.
-      return JSON.stringify([workbench.dataset.databaseUrl, workbench.dataset.checksUrl,
+      return JSON.stringify([workbench.dataset.databaseKey || workbench.dataset.databaseUrl, workbench.dataset.checksKey || workbench.dataset.checksUrl,
         task.dataset.requires, task.querySelector("[data-sql-editor]").value]);
     }
     function markVerified(task, correct, save = true) {

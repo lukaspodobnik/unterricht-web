@@ -28,7 +28,6 @@ navigation:
   - {id: zaehlen, label: Aufgabe 2}
   - {id: abfragen-erklaeren, label: Aufgabe 3}
   - {id: fehler-korrigieren, label: Aufgabe 4}
-  - {id: sql-uebungen, label: SQL-Übungen}
 ---
 
 <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -75,6 +74,6 @@ WHERE Beamer = &#x27;ja&#x27;;</code></pre><p>Bob muss mit <code>IS NULL</code> 
 FROM Raum
 WHERE Sitzplaetze IS NULL;</code></pre></details>
 </section>
-{{ template "components/sql-exercises" . }}
+<p id="sql-uebungen"><a href="{{ pageURL "db-sql-auswerten-uebung" }}">Weitere Aufgaben findest du unter Übung.</a></p>
 <p class="storage-note" data-storage-note data-storage-errors-only role="status" hidden></p>
 <noscript><p>Für die interaktiven Aufgaben und das Ausführen von SQL-Abfragen benötigst du JavaScript. Aufgaben, Tabellen und Lösungen bleiben lesbar.</p></noscript>

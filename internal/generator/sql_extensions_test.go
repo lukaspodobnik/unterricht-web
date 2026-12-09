@@ -33,6 +33,8 @@ func TestSQLExtensionsUseTheoryExamplesAndGenerateLinkedLessons(t *testing.T) {
 		}
 		file := "content/informatik/09/datenbanken/" + unit + "/praesentation.html"
 		writeTestFile(t, root, file, readTestFile(t, "../..", file))
+		file = "content/informatik/09/datenbanken/" + unit + "/uebung.html"
+		writeTestFile(t, root, file, readTestFile(t, "../..", file))
 	}
 	files, err := Build(root)
 	if err != nil {
@@ -40,7 +42,8 @@ func TestSQLExtensionsUseTheoryExamplesAndGenerateLinkedLessons(t *testing.T) {
 	}
 	for _, unit := range units {
 		lesson := readTestFile(t, root, "web/informatik/09/datenbanken/"+unit+"/index.html")
-		if (strings.HasPrefix(unit, "sql-") && strings.Count(lesson, `class="sql-task"`) != 18) || !strings.Contains(lesson, `href="../../theorie/`+unit+`/"`) {
+		practice := readTestFile(t, root, "web/informatik/09/datenbanken/"+unit+"/uebung/index.html")
+		if (strings.HasPrefix(unit, "sql-") && strings.Count(practice, `class="sql-task"`) != 18) || !strings.Contains(lesson, `href="../../theorie/`+unit+`/"`) {
 			t.Errorf("%s: Übungen oder Theorieverweis fehlen", unit)
 		}
 		course := readTestFile(t, root, "web/informatik/09/index.html")

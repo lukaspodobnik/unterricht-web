@@ -1,0 +1,48 @@
+---
+id: oop-klassen-objekte-uebung
+type: practice
+title: Klassen und Objekte
+description: Aufgaben zum selbstständigen Festigen und Vertiefen.
+course: informatik-10-ntg
+area: programmierung
+lesson: oop-klassen-objekte
+context: Übung
+styles:
+  - css/lesson-work.css
+  - css/program-theory.css
+  - css/java-workspaces.css
+  - css/practice.css
+scripts:
+  - js/work-state.js
+  - js/java-highlight.js
+  - js/java-workspaces.js
+  - js/work-transfer.js
+navigation:
+  - {id: basis, label: Basis}
+  - {id: standard, label: Standard}
+  - {id: vertiefung, label: Vertiefung}
+---
+
+<p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<article class="practice-task" id="oop-ko-uebung-zustaende" data-task-id="oop-ko-uebung-zustaende"><p class="task-label">Aufgabe 1</p><h3>Zustände auseinanderhalten</h3><p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p>{{ template "components/practice-response" (dict "ID" "oop-ko-uebung-zustaende" "Solution" "Nach dem ersten Aufruf: links = 30, rechts = 70. Danach: links = 30, rechts = 75. Am Ende: links = 40, rechts = 75.") }}</article>
+<article class="practice-task" id="oop-ko-uebung-begriffe" data-task-id="oop-ko-uebung-begriffe"><p class="task-label">Aufgabe 2</p><h3>Attribut und Parameter unterscheiden</h3><p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;. Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu. Welche Werte bleiben nach dem Methodenaufruf erhalten?</p>{{ template "components/practice-response" (dict "ID" "oop-ko-uebung-begriffe" "Solution" "helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.") }}</article>
+<article class="practice-task" id="oop-ko-uebung-methoden" data-task-id="oop-ko-uebung-methoden"><p class="task-label">Aufgabe 3</p><h3>Methodenköpfe lesen</h3><p>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp. Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</p>{{ template "components/practice-response" (dict "ID" "oop-ko-uebung-methoden" "Solution" "heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();") }}</article>
+</section>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<article class="practice-task" id="oop-ko-hell-genug" data-task-id="oop-ko-hell-genug"><p class="task-label">Aufgabe 4</p><h3>Einen Wahrheitswert zurückgeben</h3><p>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>. Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</p><div class="java-task" data-java-task="oop-ko-hell-genug-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>{{ template "components/oop-ko/hell-genug-test-start" }}
+
+{{ template "components/oop-ko/hell-genug-start" }}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-test" }}</code></pre></details></article>
+<article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler"><p class="task-label">Aufgabe 5</p><h3>Eine kleine Klasse ergänzen</h3><p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p>{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Starter" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nSystem.out.println(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() {\n    // Ergänzen.\n  }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nSystem.out.println(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}</article>
+<article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor"><p class="task-label">Aufgabe 6</p><h3>Einen Konstruktor untersuchen</h3><p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;. Erkläre den Fehler und korrigiere die Anweisung.</p>{{ template "components/practice-response" (dict "ID" "oop-ko-uebung-konstruktor" "Solution" "Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.") }}</article>
+</section>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<article class="practice-task" id="oop-ko-begrenzen" data-task-id="oop-ko-begrenzen"><p class="task-label">Aufgabe 7</p><h3>Die Helligkeit begrenzen</h3><p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p><div class="java-task" data-java-task="oop-ko-begrenzen-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>{{ template "components/oop-ko/begrenzen-test-start" }}
+
+{{ template "components/oop-ko/scheinwerfer-dimmen" }}</code></pre></details><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-test" }}</code></pre></details></article>
+<article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe"><p class="task-label">Aufgabe 8</p><h3>Lesen ohne Nebenwirkung</h3><p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;. Erkläre, weshalb sie ihren Namen nicht erfüllt. Gib einen passenden Methodenrumpf an.</p>{{ template "components/practice-response" (dict "ID" "oop-ko-uebung-rueckgabe" "Solution" "Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.") }}</article>
+<article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler"><p class="task-label">Aufgabe 9</p><h3>Zwei Objekte testen</h3><p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p>{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zwei-zaehler-v1" "Starter" "// Ergänze das Hauptprogramm.\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler alice = new Zaehler();\nZaehler bob = new Zaehler();\nalice.erhoehen();\nalice.erhoehen();\nalice.erhoehen();\nbob.erhoehen();\nSystem.out.println(alice.gibWert());\nSystem.out.println(bob.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}</article>
+</section>
+
+<p class="sql-note">Java-Programme speicherst du über die Dateifunktionen im jeweiligen Editor. Der Arbeitsstand enthält deine übrigen Eingaben aus Unterricht und Übung.</p>
+{{ template "components/work-transfer" . }}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aufgaben zum selbstständigen Festigen und Vertiefen.">
+    <title>Variablen und Kontrollstrukturen · Übung · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=e4d76a3a5bf1">
+    <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=a788fde77fcb">
+    <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3">
+    <link rel="stylesheet" href="../../../../../css/program-theory.css?v=b5cf6418a3bf">
+    <link rel="stylesheet" href="../../../../../css/java-workspaces.css?v=e89c777d3033">
+    <link rel="stylesheet" href="../../../../../css/practice.css?v=3822701b14d7">
+    <script src="../../../../../js/work-state.js?v=2999e23c9519" defer></script>
+    <script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
+    <script src="../../../../../js/java-workspaces.js?v=264509733406" defer></script>
+    <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
+    <script src="../../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
+  </head>
+  <body class="preview-page lesson-page practice-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <a class="brand" href="../../../../../" aria-label="unterricht-web · Startseite">
+          <span>unterricht<span class="brand-suffix">-web</span></span>
+        </a>
+
+        <nav class="site-navigation" aria-label="Hauptnavigation">
+          <ul class="site-links">
+            <li><a href="../../../../../#jahrgang-10">Jahrgang wechseln</a></li>
+            <li><a href="../../../">Informatik 10<span class="site-course-context">NTG</span></a></li>
+            <li><a href="../../../theorie/">Theorieübersicht</a></li>
+          </ul>
+        </nav>
+        <nav class="section-navigation" aria-label="Auf dieser Seite">
+          <p class="nav-title">Auf dieser Seite</p>
+          <ol class="section-links">
+            <li><a href="#basis">Basis</a></li>
+            <li><a href="#standard">Standard</a></li>
+            <li><a href="#vertiefung">Vertiefung</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main id="inhalt" class="page-content" data-page-id="oop-variablen-kontrollstrukturen-uebung" data-unit-id="oop-variablen-kontrollstrukturen" tabindex="-1">
+        <header class="page-header"><p class="page-context">Übung</p>
+          <h1>Variablen und Kontrollstrukturen</h1>
+          <nav class="view-navigation" aria-label="Unterrichtseinheit">
+            <div class="view-group" role="group" aria-label="Theorie">
+              <div class="view-group-links"><a href="../../../theorie/variablen-kontrollstrukturen/">Theorie</a></div>
+            </div>
+            <div class="view-group view-group--work" role="group" aria-label="Unterricht und Übung">
+              <div class="view-group-links"><a href="../">Unterricht</a><a href="./" aria-current="page">Übung</a></div>
+            </div>
+            <button type="button" class="summary-link" data-print-summary="../sicherung/" title="Sicherung drucken oder als PDF speichern" disabled>Sicherung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></button>
+          </nav>
+          <p class="print-feedback" data-print-feedback role="status" hidden></p>
+        </header>
+        <details class="lesson-contents">
+          <summary>Auf dieser Seite</summary>
+          <ol><li><a href="#basis">Basis</a></li><li><a href="#standard">Standard</a></li><li><a href="#vertiefung">Vertiefung</a></li></ol>
+        </details>
+
+        <p>Beginne mit Basisaufgaben. Wähle anschließend passende Aufgaben aus Standard und Vertiefung; du musst nicht alle Aufgaben bearbeiten.</p>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<article class="practice-task" id="oop-vk-uebung-ausgaben" data-task-id="oop-vk-uebung-ausgaben"><p class="task-label">Aufgabe 1</p><h3>Werte verfolgen</h3><p>Notiere die drei Ausgaben und die Werte von a und b nach jeder Zuweisung.</p><pre class="java-example"><code data-java>int a = 4;
+int b = a + 3;
+a = 10;
+System.out.println(a);
+System.out.println(b);
+System.out.println(a + b);</code></pre><label class="practice-answer" for="oop-vk-uebung-ausgaben-answer">Deine Antwort<textarea id="oop-vk-uebung-ausgaben-answer" data-answer="oop-vk-uebung-ausgaben:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ausgaben: 10, 7, 17. Nach der ersten Zuweisung: a = 4. Danach: a = 4 und b = 7. Anschließend: a = 10 und b = 7. Die spätere Änderung von a berechnet b nicht neu.</p></details></article>
+<article class="practice-task" id="oop-vk-uebung-grenze" data-task-id="oop-vk-uebung-grenze"><p class="task-label">Aufgabe 2</p><h3>Eine Grenze prüfen</h3><p>Für welche der Werte 49, 50 und 51 ist die Bedingung helligkeit &gt;= 50 wahr? Wie ändern sich die Ergebnisse bei helligkeit &gt; 50?</p><label class="practice-answer" for="oop-vk-uebung-grenze-answer">Deine Antwort<textarea id="oop-vk-uebung-grenze-answer" data-answer="oop-vk-uebung-grenze:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Bei &gt;= 50: falsch, wahr, wahr. Bei &gt; 50: falsch, falsch, wahr.</p></details></article>
+<article class="practice-task" id="oop-vk-uebung-durchlaeufe" data-task-id="oop-vk-uebung-durchlaeufe"><p class="task-label">Aufgabe 3</p><h3>Wiederholungen zählen</h3><p>Notiere die Ausgabe und begründe, warum die Schleife endet.</p><pre class="java-example"><code data-java>int wert = 3;
+while (wert &lt; 10) {
+  System.out.println(wert);
+  wert = wert + 3;
+}</code></pre><label class="practice-answer" for="oop-vk-uebung-durchlaeufe-answer">Deine Antwort<textarea id="oop-vk-uebung-durchlaeufe-answer" data-answer="oop-vk-uebung-durchlaeufe:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Ausgaben: 3, 6, 9. Danach ist wert = 12; 12 &lt; 10 ist falsch. Es gibt drei Durchläufe.</p></details></article>
+</section>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<article class="practice-task" id="oop-vk-dimmen" data-task-id="oop-vk-dimmen"><p class="task-label">Aufgabe 4</p><h3>Das Licht dimmen</h3><p>Die Helligkeit beginnt bei 90. Verringere sie mit einer <code>while</code>-Schleife jeweils um 20, bis sie höchstens 30 beträgt. Gib nach jeder Änderung den neuen Wert aus. Prüfe anschließend auch den Startwert 25.</p><div class="java-task" data-java-task="oop-vk-dimmen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 90;
+
+// Ergänze die bedingte Wiederholung.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben. Bei Startwert 25 läuft die Schleife nicht; es gibt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 90;
+while (helligkeit &gt; 30) {
+    helligkeit = helligkeit - 20;
+    System.out.println(helligkeit);
+}</code></pre></details></article>
+<article class="practice-task" id="oop-vk-uebung-countdown" data-task-id="oop-vk-uebung-countdown"><p class="task-label">Aufgabe 5</p><h3>Einen Countdown schreiben</h3><p>Gib mit einer for-Schleife die Zahlen 5 bis 1 absteigend aus. Danach soll genau einmal „Start“ erscheinen.</p><div class="java-task" data-java-task="oop-vk-uebung-countdown-v1"><pre class="java-example"><code data-java data-java-initial>// Schreibe hier deinen Countdown.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>for (int i = 5; i &gt;= 1; i = i - 1) {
+  System.out.println(i);
+}
+System.out.println(&#34;Start&#34;);</code></pre></details></article>
+<article class="practice-task" id="oop-vk-uebung-pausen" data-task-id="oop-vk-uebung-pausen"><p class="task-label">Aufgabe 6</p><h3>Zeiten addieren</h3><p>Ein Lichtsignal leuchtet viermal. Jeder Durchlauf verlängert die Gesamtzeit um 3 Sekunden. Gib nach jedem Durchlauf die bisherige Gesamtzeit aus: 3, 6, 9 und 12.</p><div class="java-task" data-java-task="oop-vk-uebung-pausen-v1"><pre class="java-example"><code data-java data-java-initial>int gesamtzeit = 0;
+// Ergänze eine Schleife.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>int gesamtzeit = 0;
+for (int i = 1; i &lt;= 4; i = i &#43; 1) {
+  gesamtzeit = gesamtzeit &#43; 3;
+  System.out.println(gesamtzeit);
+}</code></pre></details></article>
+</section>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<article class="practice-task" id="oop-vk-begrenzen" data-task-id="oop-vk-begrenzen"><p class="task-label">Aufgabe 7</p><h3>Den Zielwert genau treffen</h3><p>Erhöhe die Helligkeit wie in Aufgabe 4 im Unterricht um jeweils 15, bis sie 80 erreicht. Sorge dafür, dass ein Wert über 80 sofort auf 80 gesetzt wird. Gib nach jedem Durchlauf den begrenzten Wert aus. Prüfe die Startwerte 20, 75 und 80.</p><div class="java-task" data-java-task="oop-vk-begrenzen-v1"><pre class="java-example"><code data-java data-java-initial>int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    // Begrenze den Wert auf höchstens 80.
+    System.out.println(helligkeit);
+}</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div><details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p><pre class="java-example"><code data-java >int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    if (helligkeit &gt; 80) {
+        helligkeit = 80;
+    }
+    System.out.println(helligkeit);
+}</code></pre></details></article>
+<article class="practice-task" id="oop-vk-uebung-endlosschleife" data-task-id="oop-vk-uebung-endlosschleife"><p class="task-label">Aufgabe 8</p><h3>Einen Fehler begründen</h3><p>Alice erwartet fünf Ausgaben. Erkläre den Fehler und korrigiere den Schleifenrumpf.</p><pre class="java-example"><code data-java>int i = 1;
+while (i &lt;= 5) {
+  System.out.println(i);
+}</code></pre><label class="practice-answer" for="oop-vk-uebung-endlosschleife-answer">Deine Antwort<textarea id="oop-vk-uebung-endlosschleife-answer" data-answer="oop-vk-uebung-endlosschleife:antwort" rows="3"></textarea></label>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>i bleibt immer 1, daher bleibt die Bedingung wahr. Ergänze nach der Ausgabe i = i &#43; 1; im Schleifenrumpf. Dann erscheinen 1, 2, 3, 4 und 5.</p></details></article>
+<article class="practice-task" id="oop-vk-uebung-signale" data-task-id="oop-vk-uebung-signale"><p class="task-label">Aufgabe 9</p><h3>Signale unterscheiden</h3><p>Erzeuge die Helligkeitswerte 20, 40, 60, 80 und 100 mit einer Schleife. Gib hinter jedem Wert bis einschließlich 40 „schwach“, ab 80 „stark“ und sonst „mittel“ aus.</p><div class="java-task" data-java-task="oop-vk-uebung-signale-v1"><pre class="java-example"><code data-java data-java-initial>// Erzeuge die Werte und wähle jeweils die passende Meldung.</code></pre><button type="button" data-java-open disabled>Programm bearbeiten</button><div data-java-frame></div><p class="work-feedback" data-java-status role="status"></p></div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>for (int wert = 20; wert &lt;= 100; wert = wert &#43; 20) {
+  System.out.println(wert);
+  if (wert &lt;= 40) {
+    System.out.println(&#34;schwach&#34;);
+  } else {
+    if (wert &gt;= 80) {
+      System.out.println(&#34;stark&#34;);
+    } else {
+      System.out.println(&#34;mittel&#34;);
+    }
+  }
+}</code></pre></details></article>
+</section>
+
+<p class="sql-note">Java-Programme speicherst du über die Dateifunktionen im jeweiligen Editor. Der Arbeitsstand enthält deine übrigen Eingaben aus Unterricht und Übung.</p>
+<details class="work-transfer" data-work-transfer>
+  <summary>Arbeitsstand mitnehmen</summary>
+  <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>
+  <p data-work-transfer-status role="status"></p>
+</details>
+
+        <footer class="page-footer">
+          <a href="../../../#programmierung">Zur Übersicht Informatik 10</a>
+          <a href="#inhalt">Zum Anfang</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

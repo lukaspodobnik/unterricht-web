@@ -10,7 +10,7 @@ func documentViews(doc document, course courseContents, byID map[string]document
 	case "lesson":
 		units = append(units, doc)
 		unitID = doc.Metadata.ID
-	case "summary":
+	case "summary", "practice":
 		unit := byID[doc.Metadata.Lesson]
 		units = append(units, unit)
 		unitID = unit.Metadata.ID
@@ -26,29 +26,41 @@ func documentViews(doc document, course courseContents, byID map[string]document
 		}
 	}
 	var links []viewLink
-	appendLink := func(target document, label string) error {
+	appendLink := func(target document, label, group string) error {
 		url, err := relativeDirectoryURL(doc.OutputDir, target.OutputDir)
 		if err != nil {
 			return err
 		}
 		links = append(links, viewLink{
 			Label: label, URL: url, Current: target.Metadata.ID == doc.Metadata.ID,
-			Summary: target.Metadata.Type == "summary",
+			Summary: target.Metadata.Type == "summary", Group: group,
 		})
 		return nil
+	}
+	if theoryID != "" {
+		if err := appendLink(byID[theoryID], "Theorie", "theory"); err != nil {
+			return nil, "", err
+		}
 	}
 	for _, unit := range units {
 		label := "Unterricht"
 		if len(units) > 1 {
 			label += " · " + unit.Metadata.Title
 		}
-		if err := appendLink(unit, label); err != nil {
+		if err := appendLink(unit, label, unit.Metadata.ID); err != nil {
 			return nil, "", err
 		}
-	}
-	if theoryID != "" {
-		if err := appendLink(byID[theoryID], "Theorie"); err != nil {
-			return nil, "", err
+		for _, candidate := range course.Documents {
+			if candidate.Metadata.Type != "practice" || candidate.Metadata.Lesson != unit.Metadata.ID {
+				continue
+			}
+			label := "Übung"
+			if len(units) > 1 {
+				label += " · " + unit.Metadata.Title
+			}
+			if err := appendLink(candidate, label, unit.Metadata.ID); err != nil {
+				return nil, "", err
+			}
 		}
 	}
 	for _, unit := range units {
@@ -60,7 +72,7 @@ func documentViews(doc document, course courseContents, byID map[string]document
 			if len(units) > 1 {
 				label += " · " + unit.Metadata.Title
 			}
-			if err := appendLink(candidate, label); err != nil {
+			if err := appendLink(candidate, label, ""); err != nil {
 				return nil, "", err
 			}
 		}

@@ -1,6 +1,7 @@
 start_number: 5
 groups:
   - title: "Eine Aggregatfunktion anwenden"
+    difficulty: basis
     tasks:
       - id: "db-auswerten-anzahl"
         title: "Bücher zählen"
@@ -38,6 +39,7 @@ groups:
           SELECT MAX(Seiten) AS Maximum
           FROM Buch;
   - title: "Zuerst auswählen, dann zusammenfassen"
+    difficulty: standard
     tasks:
       - id: "db-auswerten-beamer"
         title: "Räume mit Beamer"
@@ -81,6 +83,7 @@ groups:
           FROM Buch
           WHERE Kategorie = 'Sachbuch';
   - title: "Fehlende Angaben berücksichtigen"
+    difficulty: standard
     tasks:
       - id: "db-auswerten-vollstaendigkeit"
         title: "Räume und bekannte Platzzahlen"
@@ -113,6 +116,7 @@ groups:
           FROM Zeitschrift
           WHERE Ausleihfrist > 0;
   - title: "Mehrere Erweiterungen verbinden"
+    difficulty: vertiefung
     tasks:
       - id: "db-auswerten-suche"
         title: "Bücher mit „Meer“ im Titel"
