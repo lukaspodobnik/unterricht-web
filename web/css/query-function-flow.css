@@ -1,12 +1,11 @@
 /* Gleiche Positionen vom allgemeinen Funktionsbild bis zum fertigen Ergebnis. */
 .deck-ready .function-flow-slide { height: 100%; display: flex; flex-direction: column; }
-.function-flow-slide h2 { margin-bottom: .35rem; }
-.slide .flow-introduction { margin: 0 0 .45rem; font-size: clamp(1.05rem, 1.5vw, 1.45rem); line-height: 1.4; transition: opacity 450ms ease; }
-.flow-showing-sql .flow-introduction { opacity: 0; }
-.query-function-flow { flex: 1; min-height: 29rem; width: min(100%, 74rem); margin-inline: auto; display: grid; grid-template-rows: minmax(0, 1.78fr) 1rem minmax(0, 1fr) 1rem minmax(0, .82fr); gap: .2rem; }
+.function-flow-slide h2 { margin-bottom: .6rem; }
+.query-function-flow { flex: 1; min-height: 30.5rem; width: min(100%, 74rem); margin-inline: auto; display: grid; grid-template-rows: minmax(0, 1.78fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, .82fr); gap: .45rem; }
 .flow-stage { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: stretch; min-height: 0; }
 .flow-label { align-self: center; font-size: clamp(.95rem, 1.2vw, 1.15rem); color: var(--muted); }
-.flow-surface { display: grid; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; }
+.flow-surface { display: grid; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; transition: border-color 500ms ease, border-radius 500ms ease; }
+.flow-surface.flow-has-table { border-color: transparent; border-radius: 0; }
 .flow-surface > *, .flow-function-box > * { grid-area: 1 / 1; min-width: 0; }
 .flow-placeholder { align-self: center; justify-self: center; font-size: clamp(1.2rem, 1.8vw, 1.8rem); font-weight: 500; }
 .flow-concrete-source { align-self: center; }
@@ -48,7 +47,7 @@
   .flow-table-name { font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .query-function-flow *, .slide .flow-introduction { transition: none !important; }
+  .query-function-flow * { transition: none !important; }
 }
 @media print {
   .deck-ready .function-flow-slide { height: auto; }

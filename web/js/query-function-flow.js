@@ -53,7 +53,6 @@
       const oldPositions = new Map([...table.querySelectorAll("th, td")].filter(cell => !cell.hidden).map(cell => [cell, cell.getBoundingClientRect()]));
       flow.dataset.phase = state.phase;
       flow.dataset.step = state.step;
-      flow.closest(".slide").classList.toggle("flow-showing-sql", step >= 4);
       flow.querySelectorAll('[data-flow-part="input"]').forEach(part => visible(part, step >= 1));
       flow.querySelectorAll('[data-flow-part="output"]').forEach(part => visible(part, step >= 2));
       visible(flow.querySelector("[data-flow-abstract-input]"), step < 3);
@@ -64,6 +63,8 @@
       visible(flow.querySelector("[data-flow-sql-label]"), step >= 4);
       visible(flow.querySelector("[data-flow-abstract-output]"), step < 5);
       visible(output, step >= 5);
+      flow.querySelector(".flow-source-surface").classList.toggle("flow-has-table", step >= 3);
+      flow.querySelector(".flow-output-surface").classList.toggle("flow-has-table", step >= 5);
       source.classList.toggle("flow-table-active", state.phase === "FROM");
       flow.querySelectorAll("[data-flow-clause]").forEach(clause => clause.classList.toggle("flow-clause-active", clause.dataset.flowClause === state.phase));
       headers.forEach((cell, j) => {

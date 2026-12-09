@@ -56,6 +56,24 @@
     return track;
   });
 
+  // Die bewegten Kästen behalten ihr Aussehen auch außerhalb der Folienhülle.
+  // Es sind nur visuelle Kopien; Formulare und gespeicherte Antworten bleiben im Original.
+  function visualCopy(element) {
+    const copy = element.cloneNode(true);
+    const originals = [element, ...element.querySelectorAll("*")];
+    const copies = [copy, ...copy.querySelectorAll("*")];
+    originals.forEach((original, i) => {
+      const style = getComputedStyle(original);
+      for (const property of style) copies[i].style.setProperty(property, style.getPropertyValue(property));
+      copies[i].removeAttribute("id");
+      copies[i].style.transition = "none";
+      copies[i].style.animation = "none";
+    });
+    copy.inert = true;
+    copy.setAttribute("aria-hidden", "true");
+    return copy;
+  }
+
   // Für die Überblendung bleibt die ausgehende Folie als rein visuelle Kopie stehen.
   // Der tatsächliche Folienzustand wird weiterhin sofort und eindeutig gesetzt.
   function captureSlide(slide) {
@@ -71,7 +89,12 @@
       left: `${bounds.left - frame.left}px`, top: `${bounds.top - frame.top}px`,
       width: `${bounds.width}px`, height: `${bounds.height}px`
     });
-    return { copy, frame };
+    const morphs = [...slide.querySelectorAll("[data-morph-key]")].flatMap(element => {
+      const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height || getComputedStyle(element).visibility === "hidden") return [];
+      return [{ key: element.dataset.morphKey, rect, copy: visualCopy(element) }];
+    });
+    return { copy, frame, group: slide.dataset.morphGroup, morphs };
   }
 
   function transitionSlides(snapshot, incoming, direction) {
@@ -84,13 +107,64 @@
     overlay.append(copy);
     document.body.append(overlay);
     deck.classList.add("deck-transitioning");
-    const options = { duration: 650, easing: "cubic-bezier(.22,.65,.25,1)" };
+    const targets = [...incoming.querySelectorAll("[data-morph-key]")];
+    const pairs = snapshot.group && snapshot.group === incoming.dataset.morphGroup
+      ? snapshot.morphs.flatMap(source => {
+          const target = targets.find(element => element.dataset.morphKey === source.key);
+          if (!target || getComputedStyle(target).visibility === "hidden") return [];
+          const rect = target.getBoundingClientRect();
+          return rect.width && rect.height ? [{ source, target, rect }] : [];
+        }) : [];
+    const options = { duration: pairs.length ? 1250 : 650, easing: "cubic-bezier(.22,.65,.25,1)" };
+    const offset = pairs.length ? 0 : direction * 18;
     const animations = [
-      copy.animate([{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-direction * 18}px)` }], options),
-      incoming.animate([{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: "translateX(0)" }], options)
+      copy.animate([{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-offset}px)` }], options),
+      incoming.animate([{ opacity: 0, transform: `translateX(${offset}px)` }, { opacity: 1, transform: "translateX(0)" }], options)
     ];
+    const hiddenTargets = [];
+    for (const { source, target, rect } of pairs) {
+      const destinationCopy = visualCopy(target);
+      const sourceOnSlide = [...copy.querySelectorAll("[data-morph-key]")].find(element => element.dataset.morphKey === source.key);
+      if (sourceOnSlide) sourceOnSlide.style.opacity = "0";
+      hiddenTargets.push([target, target.style.opacity]);
+      target.style.opacity = "0";
+      const shell = document.createElement("div");
+      const box = (bounds, node) => ({
+        left: `${bounds.left - frame.left}px`, top: `${bounds.top - frame.top}px`,
+        width: `${bounds.width}px`, height: `${bounds.height}px`,
+        backgroundColor: node.style.backgroundColor, borderColor: node.style.borderRightColor,
+        borderTopWidth: node.style.borderTopWidth, borderRadius: node.style.borderTopLeftRadius
+      });
+      const start = box(source.rect, source.copy);
+      const end = box(rect, destinationCopy);
+      Object.assign(shell.style, { position: "absolute", boxSizing: "border-box", borderStyle: "solid", borderWidth: "1px", overflow: "hidden", ...start });
+      overlay.append(shell);
+      const place = (node, bounds) => {
+        Object.assign(node.style, {
+          position: "absolute", margin: "0", left: "0", top: "0",
+          width: `${bounds.width}px`, height: `${bounds.height}px`, minWidth: "0", minHeight: "0",
+          transformOrigin: "0 0", pointerEvents: "none", background: "transparent", borderColor: "transparent", boxShadow: "none"
+        });
+        shell.append(node);
+      };
+      place(source.copy, source.rect);
+      place(destinationCopy, rect);
+      // Kästen ändern ihre Proportionen, Schrift wird dagegen gleichmäßig skaliert.
+      const fit = (from, to) => {
+        const scale = Math.min(to.width / from.width, to.height / from.height);
+        return `translate(${(to.width - from.width * scale) / 2}px, ${(to.height - from.height * scale) / 2}px) scale(${scale})`;
+      };
+      animations.push(
+        shell.animate([start, end], options),
+        source.copy.animate([{ transform: "none" }, { transform: fit(source.rect, rect) }], options),
+        destinationCopy.animate([{ transform: fit(rect, source.rect) }, { transform: "none" }], options),
+        source.copy.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .35 }, { opacity: 0, offset: .8 }, { opacity: 0, offset: 1 }], { duration: options.duration, easing: "linear" }),
+        destinationCopy.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .35 }, { opacity: 1, offset: .8 }, { opacity: 1, offset: 1 }], { duration: options.duration, easing: "linear" })
+      );
+    }
     const effect = { cancel() {
       animations.forEach(animation => animation.cancel());
+      hiddenTargets.forEach(([element, opacity]) => { element.style.opacity = opacity; });
       overlay.remove();
       deck.classList.remove("deck-transitioning");
       if (transition === effect) transition = null;

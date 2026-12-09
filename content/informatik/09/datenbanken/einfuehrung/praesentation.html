@@ -56,19 +56,27 @@ scripts:
 
 <section class="slide function-flow-slide" id="funktion" aria-labelledby="funktion-titel">
   <h2 id="funktion-titel">Daten mit SQL auswählen</h2>
-  <p class="flow-introduction">Für die Filterung brauchen wir eine Funktion.</p>
   {{ template "components/database-filter-example" (dict "Data" .Data "Presentation" true) }}
 </section>
 
 <section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
   <header class="slide-heading"><h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2><p class="slide-task-reference">Aufgabe 1</p></header>
   <p class="slide-statement">Bestimme die Ergebnistabelle auf der Unterrichtsseite.</p>
+{{ $example := sqlExample (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) "Buch" "SELECT Titel, Autor FROM Buch WHERE Kategorie = 'Abenteuer';" }}
   <div class="sql-writing-example">
     <pre class="work-query"><code>SELECT Titel, Autor
 FROM Buch
 WHERE Kategorie = 'Abenteuer';</code></pre>
-    <p class="table-name">Buch</p>
-    <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) }}</table></div>
+    <div class="slide-answer-stage">
+      <div data-reveal="0" data-hide-at="1">
+        <p class="table-name">Buch</p>
+        <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table>{{ template "components/table-content" $example.Source }}</table></div>
+      </div>
+      <div data-reveal="1" class="slide-answer">
+        <h3>Ergebnistabelle</h3>
+        <div class="table-scroll" role="region" aria-label="Lösung zu Aufgabe 1" tabindex="0"><table>{{ template "components/table-content" $example.Result }}</table></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -78,32 +86,41 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
   <header class="slide-heading"><h2 id="abfrage-schreiben-titel">{{ .Title }}</h2><p class="slide-task-reference"><a href="{{ $lessonURL }}#abfrage-schreiben" aria-label="Aufgabe {{ .Number }} · {{ .Title }}">Aufgabe {{ .Number }}</a></p></header>
   <p class="slide-statement">{{ .Prompt }}</p>
   <div class="sql-writing-example">
-    <p class="table-name">{{ .Table }}</p>
-    <div class="table-scroll" role="region" aria-label="Tabelle {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" (table .Preview "Titel,Autor,Sprache,Verfügbar" 5) }}</table></div>
+    <div class="slide-answer-stage">
+      <div data-reveal="0" data-hide-at="1">
+        <p class="table-name">{{ .Table }}</p>
+        <div class="table-scroll" role="region" aria-label="Tabelle {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" (table .Preview "Titel,Autor,Sprache,Verfügbar" 5) }}</table></div>
+      </div>
+      <div data-reveal="1" class="slide-answer">
+        <h3>Lösung</h3>
+        <pre class="work-query"><code>{{ .Solution }}</code></pre>
+      </div>
+    </div>
   </div>
 {{ end }}
 </section>
 
-<section class="slide" id="bedeutung" aria-labelledby="bedeutung-titel">
+<section class="slide meaning-slide" id="bedeutung" aria-labelledby="bedeutung-titel">
   <header class="slide-heading"><h2 id="bedeutung-titel">Bedeutung von SELECT, FROM und WHERE</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#festhalten" aria-label="Aufgabe 3 · Bedeutung von SELECT, FROM und WHERE">Aufgabe 3</a></p></header>
-  {{ template "components/sql-meaning" . }}
+  <p class="slide-statement">Beschreibe die Bedeutung von SELECT, FROM und WHERE jeweils in einem kurzen Satz.</p>
+  <div class="meaning-workspace">{{ template "components/sql-meaning" . }}</div>
 </section>
 
-<section class="slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel">
-  <h2 id="datenbank-und-dbms-titel">Wer führt die Abfrage aus?</h2>
+<section class="slide database-definitions-slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel" data-morph-group="database-system">
+  <h2 id="datenbank-und-dbms-titel">Datenbank und DBMS</h2>
   <div class="database-definitions">
-    <div data-reveal="1">
+    <div data-reveal="1" data-morph-key="database">
       <header><h3>Datenbank</h3></header>
       <p>Die gespeicherten, zusammengehörigen Daten.</p>
     </div>
-    <div data-reveal="2">
+    <div data-reveal="2" data-morph-key="dbms">
       <header><h3>DBMS</h3><p class="definition-expansion">Datenbankmanagementsystem</p></header>
       <p>Das Programm, das die Datenbank verwaltet und SQL-Abfragen ausführt.</p>
     </div>
   </div>
 </section>
 
-<section class="slide" id="datenbanksystem" aria-labelledby="datenbanksystem-titel">
+<section class="slide database-system-slide" id="datenbanksystem" aria-labelledby="datenbanksystem-titel" data-morph-group="database-system">
   <header class="slide-heading"><h2 id="datenbanksystem-titel">Wie funktioniert also dieser Filter?</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#filterablauf" aria-label="Aufgabe 4 · Wie funktioniert also dieser Filter?">Aufgabe 4</a></p></header>
   {{ template "components/database-system" true }}
 </section>
