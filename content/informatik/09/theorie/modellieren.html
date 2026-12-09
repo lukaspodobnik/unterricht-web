@@ -10,6 +10,7 @@ context: Theorie · Datenbanken
 data: datenbanken-theorie.json
 styles:
   - css/database-theory.css
+  - css/model-cards.css
   - css/database-reference.css
 scripts:
   - js/sql-highlight.js
@@ -42,35 +43,13 @@ navigation:
 </div>
 <div class="object-inspection">
 <div class="object-inspector-cards">
-{{ with index .Data.Spiel.Rows 0 }}
-<article class="object-card" data-object-card="0"><h3>spiel1</h3>
-<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
-<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>{{ index . "Titel" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>{{ index . "SpielerMin" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>{{ index . "SpielerMax" }}</span></button>
-<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>{{ index . "Dauer" }}</span></button>
-</article>
-{{ end }}
-{{ with index .Data.Spiel.Rows 1 }}
-<article class="object-card" data-object-card="1" hidden><h3>spiel2</h3>
-<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
-<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>{{ index . "Titel" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>{{ index . "SpielerMin" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>{{ index . "SpielerMax" }}</span></button>
-<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>{{ index . "Dauer" }}</span></button>
-</article>
-{{ end }}
-{{ with index .Data.Spiel.Rows 2 }}
-<article class="object-card" data-object-card="2" hidden><h3>spiel3</h3>
-<div class="object-card-labels"><span>Attribut</span><span>Attributwert</span></div>
-<button type="button" class="object-property" data-object-property="Titel" aria-pressed="false"><span>Titel</span><span>{{ index . "Titel" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMin" aria-pressed="false"><span>SpielerMin</span><span>{{ index . "SpielerMin" }}</span></button>
-<button type="button" class="object-property" data-object-property="SpielerMax" aria-pressed="false"><span>SpielerMax</span><span>{{ index . "SpielerMax" }}</span></button>
-<button type="button" class="object-property" data-object-property="Dauer" aria-pressed="false"><span>Dauer</span><span>{{ index . "Dauer" }}</span></button>
-</article>
+{{ $attributes := (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}
+{{ $objectNames := list "spiel1" "spiel2" "spiel3" }}
+{{ range $i, $object := .Data.Spiel.Rows }}
+{{ template "components/database-object-card" (dict "Name" (index $objectNames $i) "Attributes" $attributes "Values" $object "InspectorID" (printf "%d" $i)) }}
 {{ end }}
 </div>
-<div class="object-explanation" aria-live="polite" data-object-explanation><p>Die Objektkarte hält die Attribute und ihre Werte für <strong>spiel1</strong> fest.</p><p><code>SpielerMin</code> und <code>SpielerMax</code> geben die kleinste und größte mögliche Spielerzahl an; <code>Dauer</code> die Spieldauer in Minuten.</p></div>
+<div class="database-object-explanation" aria-live="polite" data-object-explanation><p>Die Objektkarte hält die Attribute und ihre Werte für <strong>spiel1</strong> fest.</p><p><code>SpielerMin</code> und <code>SpielerMax</code> geben die kleinste und größte mögliche Spielerzahl an; <code>Dauer</code> die Spieldauer in Minuten.</p></div>
 </div></div>
 <p>Die beiden Schachspiele haben dieselben Attributwerte. Trotzdem sind es zwei verschiedene Objekte. Die Namen <code>spiel1</code> und <code>spiel2</code> unterscheiden sie in unserer Darstellung.</p>
 <p>Welche Attribute wir erfassen, hängt vom Zweck des Modells ab. Für unsere Suche brauchen wir Titel, Spielerzahlen und Dauer. Die Farbe der Schachtel spielt dafür keine Rolle.</p>
@@ -85,15 +64,12 @@ navigation:
 <p class="model-step-note" data-model-note aria-live="polite">Drei Objekte mit denselben Attributen, aber eigenen Attributwerten.</p>
 <div class="model-stage">
 <div class="model-objects" data-model-objects role="group" aria-label="Drei Objekte der Klasse Spiel">
-{{ $attributes := (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}
 {{ range $i, $object := .Data.Spiel.Rows }}
-<article class="object-card model-object"><h3 data-model-object-value>spiel{{ if eq $i 0 }}1{{ else if eq $i 1 }}2{{ else }}3{{ end }}</h3>
-<ul>{{ range $attributes }}<li><span>{{ . }}</span><span data-model-object-value> = {{ index $object . }}</span></li>{{ end }}</ul>
-</article>
+{{ template "components/database-object-card" (dict "Name" (index $objectNames $i) "Attributes" $attributes "Values" $object "Model" true) }}
 {{ end }}
 </div>
 <div class="model-overview" data-model-overview data-model-reveal="1">
-<div class="class-diagram" data-model-class><strong data-class-name>Spiel</strong><ul>{{ range (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}<li data-class-attribute>{{ . }}</li>{{ end }}</ul></div>
+{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" $attributes "Model" true) }}
 <span class="model-conversion-arrow" data-model-reveal="2" aria-hidden="true">→</span>
 <div class="model-schema" id="tabellenschema" data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
 </div>
@@ -117,7 +93,7 @@ navigation:
 </div>
 <p>Im Tabellenschema <strong>unterstreichen</strong> wir den Primärschlüssel. Die Klassenkarte erhält ebenfalls das zusätzliche Attribut:</p>
 <div class="model-overview final-model">
-<div class="class-diagram"><strong>Spiel</strong><ul>{{ range .Data.Spiel.Columns }}<li>{{ . }}</li>{{ end }}</ul></div>
+{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" .Data.Spiel.Columns) }}
 <span class="model-conversion-arrow" aria-hidden="true">→</span>
 <div class="model-schema key-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
 </div>

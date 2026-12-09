@@ -9,6 +9,7 @@ order: 20
 context: Theorie · Wiederholung
 styles:
   - css/program-theory.css
+  - css/model-cards.css
   - css/object-theory.css
 scripts:
   - js/java-highlight.js
@@ -34,23 +35,13 @@ navigation:
   <div class="object-models">
     <figure>
       <figcaption>Klassendiagramm</figcaption>
-      <div class="class-diagram" role="group" aria-label="Klasse Scheinwerfer">
-        <div class="diagram-title">Scheinwerfer</div>
-        <div class="diagram-compartment"><code>helligkeit: int</code></div>
-        <div class="diagram-compartment"><code>heller(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
-      </div>
+      {{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "helligkeit: int") "Methods" (list "heller(schritt: int): void" "gibHelligkeit(): int")) }}
     </figure>
     <figure>
       <figcaption>Zwei Objekte mit unterschiedlichen Zuständen</figcaption>
       <div class="object-pair">
-        <div class="object-diagram" role="group" aria-label="Objekt links der Klasse Scheinwerfer">
-          <div class="diagram-title"><code>links : Scheinwerfer</code></div>
-          <div class="diagram-compartment"><code>helligkeit = 20</code></div>
-        </div>
-        <div class="object-diagram" role="group" aria-label="Objekt rechts der Klasse Scheinwerfer">
-          <div class="diagram-title"><code>rechts : Scheinwerfer</code></div>
-          <div class="diagram-compartment"><code>helligkeit = 80</code></div>
-        </div>
+        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
+        {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
       </div>
     </figure>
   </div>
@@ -60,9 +51,9 @@ navigation:
 <section id="klassendefinition" class="lesson-section" aria-labelledby="klassendefinition-titel">
   <p class="task-label">02 · Implementierung</p>
   <h2 id="klassendefinition-titel">Eine Klasse definieren</h2>
-  <div class="object-explanation">
+  <div class="oop-object-explanation">
     <figure><figcaption>Java · Klasse Scheinwerfer</figcaption><pre class="trace-code"><code data-java data-example="scheinwerfer-class"><span class="trace-line">class Scheinwerfer {</span><span class="trace-line">    private int helligkeit;</span><span class="trace-line"></span><span class="trace-line">    public Scheinwerfer(int startwert) {</span><span class="trace-line">        helligkeit = startwert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public void heller(int schritt) {</span><span class="trace-line">        int neuerWert = helligkeit + schritt;</span><span class="trace-line">        helligkeit = neuerWert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public int gibHelligkeit() {</span><span class="trace-line">        return helligkeit;</span><span class="trace-line">    }</span><span class="trace-line">}</span></code></pre></figure>
-    <div class="object-explanation-text">
+    <div class="oop-object-explanation-text">
       <p><strong>Attribut:</strong> <code>helligkeit</code> gehört zum einzelnen Objekt. Es ist <code data-java>private</code>; von außen wird sein Wert über die öffentlichen Methoden (<code data-java>public</code>) abgefragt oder verändert.</p>
       <p><strong>Konstruktor:</strong> <code>Scheinwerfer(int startwert)</code> wird beim Erzeugen eines Objekts ausgeführt. Er legt hier dessen Anfangshelligkeit fest. Ein Konstruktor trägt den Namen der Klasse und hat keinen Rückgabetyp.</p>
       <p><strong>Methode mit Parameter:</strong> <code>heller(int schritt)</code> erhöht die Helligkeit um den übergebenen Wert. <code data-java>void</code> bedeutet, dass die Methode keinen Wert zurückgibt.</p>
@@ -82,17 +73,11 @@ navigation:
         <div class="object-pair object-trace-pair">
           <div class="object-slot">
             <p class="object-pending" data-trace-absent="links.helligkeit"><code>links</code> · noch nicht erzeugt</p>
-            <div class="object-diagram" data-trace-present="links.helligkeit" role="group" aria-label="Zustand des Objekts links" hidden>
-              <div class="diagram-title"><code>links : Scheinwerfer</code></div>
-              <div class="diagram-compartment"><code>helligkeit = <span data-trace-value="links.helligkeit">—</span></code></div>
-            </div>
+            {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Present" "links.helligkeit" "Attributes" (list (dict "Name" "helligkeit" "Trace" "links.helligkeit"))) }}
           </div>
           <div class="object-slot">
             <p class="object-pending" data-trace-absent="rechts.helligkeit"><code>rechts</code> · noch nicht erzeugt</p>
-            <div class="object-diagram" data-trace-present="rechts.helligkeit" role="group" aria-label="Zustand des Objekts rechts" hidden>
-              <div class="diagram-title"><code>rechts : Scheinwerfer</code></div>
-              <div class="diagram-compartment"><code>helligkeit = <span data-trace-value="rechts.helligkeit">—</span></code></div>
-            </div>
+            {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Present" "rechts.helligkeit" "Attributes" (list (dict "Name" "helligkeit" "Trace" "rechts.helligkeit"))) }}
           </div>
         </div>
       </figure>

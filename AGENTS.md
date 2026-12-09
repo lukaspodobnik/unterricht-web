@@ -4,6 +4,7 @@
 - Der Nutzer hat Informatik studiert und unterrichtet Informatik und Mathematik am bayerischen Gymnasium. Programmierkenntnisse voraussetzen; Webarchitektur bei Bedarf erklären.
 - Die Website beschränkt sich zunächst auf Informatik. Mathematik erst auf ausdrücklichen Wunsch ergänzen; bis dahin auch keine Platzhalter dafür anzeigen.
 - Klassenkarten mit rechteckigen Ecken darstellen; keine deutlich abgerundeten Karten verwenden. Objektkarten erhalten dagegen abgerundete Ecken.
+- Klassen- und Objektkarten über die gemeinsamen Vorlagen für Datenbank- bzw. OOP-Notation erzeugen; Gestaltung zentral in `web/css/model-cards.css` pflegen. Verwendung und Datenanbindung stehen in [docs/modellkarten.md](docs/modellkarten.md).
 - Keine CSS-Erklärungen oder CSS-Lernaufgaben anbieten. Der Nutzer beschreibt die Gestaltung; der Agent setzt sie um.
 - Die Gestaltung soll einfach, dezent und gut lesbar sein. Zunächst ein helles Layout entwickeln; Darkmode folgt später. AnuPpuccin ist eine mögliche lose Anregung, keine verbindliche Designvorlage.
 - Die verbindlichen Darstellungsregeln für Sicherungsblätter stehen in [docs/sicherungsblaetter.md](docs/sicherungsblaetter.md): DIN A4 mit 17 mm Rand, Fachbegriffe in Medium (500), Überschriften in Halbfett (600), rechtsbündige Kopfzeile mit Fach, Jahrgangsstufe und gekürztem Lehrplan-Lernbereich; Fußzeile mit „L. Podobnik“, feiner Trennlinie und ohne Seitenzahlen.

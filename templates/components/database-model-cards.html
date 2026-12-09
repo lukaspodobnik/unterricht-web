@@ -1,0 +1,25 @@
+{{/* Datenbanknotation: Attributnamen ohne Typen oder Methoden. */}}
+{{ define "components/database-class-card" -}}
+<div class="model-card model-card--class model-card--database" role="group" aria-label="Klasse {{ .Name }}"{{ if index . "Model" }} data-model-class{{ end }}>
+  <strong class="model-card-title" data-class-name>{{ .Name }}</strong>
+  <ul class="model-card-section">{{ range .Attributes }}<li data-class-attribute>{{ . }}</li>{{ end }}</ul>
+</div>
+{{- end }}
+
+{{ define "components/database-object-card" -}}
+{{- $inspector := index . "InspectorID" -}}
+{{- $model := index . "Model" -}}
+<article class="model-card model-card--object model-card--database{{ if $model }} model-card--compact model-object{{ end }}" aria-label="Objekt {{ .Name }}"{{ with $inspector }} data-object-card="{{ . }}"{{ if ne . "0" }} hidden{{ end }}{{ end }}>
+  <h3 class="model-card-title"{{ if $model }} data-model-object-value{{ end }}>{{ .Name }}</h3>
+  {{- if $inspector }}
+  <div class="model-card-section model-card-section--properties">
+    <div class="model-card-labels"><span>Attribut</span><span>Attributwert</span></div>
+    {{- range .Attributes }}
+    <button type="button" class="model-card-property" data-object-property="{{ . }}" aria-pressed="false"><span>{{ . }}</span><span>{{ index $.Values . }}</span></button>
+    {{- end }}
+  </div>
+  {{- else }}
+  <ul class="model-card-section model-card-values">{{ range .Attributes }}<li><span>{{ . }}</span><span{{ if $model }} data-model-object-value{{ end }}> = {{ index $.Values . }}</span></li>{{ end }}</ul>
+  {{- end }}
+</article>
+{{- end }}

@@ -54,6 +54,8 @@ func loadTemplates(root string) (*template.Template, error) {
 	return template.New("document.html").Funcs(template.FuncMap{
 		"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) },
 		"asset":         assetVersions(filepath.Join(root, "web")),
+		"dict":          templateDict,
+		"list":          templateList,
 	}).Option("missingkey=error").ParseFiles(files...)
 }
 
@@ -238,6 +240,8 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 		// Jede HTML-Quelle bekommt einen eigenen Namensraum. Gemeinsame Bausteine
 		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
 		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
+			"dict":        templateDict,
+			"list":        templateList,
 			"table":       tableExcerpt,
 			"query":       queryTable,
 			"sqlExample":  makeSQLExample,

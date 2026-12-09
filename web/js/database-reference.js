@@ -131,11 +131,13 @@
         direction: backwards ? "reverse" : "normal", fill: "both" };
       for (const card of objects.querySelectorAll(".model-object")) {
         const source = card.getBoundingClientRect();
+        const sourceRadius = getComputedStyle(card).borderRadius;
+        const targetRadius = getComputedStyle(classCard).borderRadius;
         const destination = `translate(${target.left - source.left}px, ${target.top - source.top}px) scale(${target.width / source.width}, ${target.height / source.height})`;
         animations.push(card.animate([
-          { transform: "none", opacity: 1, borderRadius: ".75rem", offset: 0 },
-          { transform: destination, opacity: .8, borderRadius: "0", offset: .75 },
-          { transform: destination, opacity: 0, borderRadius: "0", offset: 1 }
+          { transform: "none", opacity: 1, borderRadius: sourceRadius, offset: 0 },
+          { transform: destination, opacity: .8, borderRadius: targetRadius, offset: .75 },
+          { transform: destination, opacity: 0, borderRadius: targetRadius, offset: 1 }
         ], timing));
         for (const value of card.querySelectorAll("[data-model-object-value]")) {
           animations.push(value.animate([

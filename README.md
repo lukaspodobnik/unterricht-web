@@ -107,6 +107,9 @@ Ein Kurs erhält eine Theorieübersicht, sobald mindestens ein Theoriekapitel vo
 
 ## HTML-Bausteine und Beispieldaten
 
+Klassen- und Objektkarten verwenden die [gemeinsamen Modellkarten](docs/modellkarten.md):
+getrennte Vorlagen für Datenbank- und OOP-Notation mit zentraler Gestaltung.
+
 Die aufwendig gestalteten Beispielseiten verwenden `.html`-Quellen mit YAML-Dateikopf. Sie enthalten **nur den eigentlichen Inhalt**, nicht `<html>`, Seitenkopf, Seitenleiste oder Fußzeile. Diese stehen gemeinsam in `templates/document.html`, der Nachfolgerin von `lesson.html`. Präsentationen verwenden stattdessen `templates/presentation.html` ohne Seitenleiste; ihre einzelnen Folien sind Abschnitte mit `class="slide"` und stabiler HTML-ID. Für einfache Texte bleibt Markdown verfügbar; HTML kann auch darin eingebettet sein. Go-Vorlagenbefehle werden ausschließlich in `.html`-Quellen ausgeführt.
 
 Für die weitere Inhaltserstellung bleibt das Ziel: Texte und Arbeitsaufträge in Markdown schreiben und interaktive Bausteine darin auswählen und konfigurieren. Diese Einbindung ist noch nicht umgesetzt. Die aktuellen HTML-Inhaltsdateien sind die Übernahme der bestätigten Vorschau, keine Festlegung darauf, künftige Unterrichtstexte grundsätzlich in HTML zu verfassen.

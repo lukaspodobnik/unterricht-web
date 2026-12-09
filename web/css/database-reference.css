@@ -28,10 +28,7 @@
 .reference-definitions > div:last-child { border-bottom: 0; }
 .aggregate-path { display: flex; justify-content: center; gap: 2rem; align-items: center; margin: 1.5rem 0; padding: .9rem; background: var(--mint); border-radius: .5rem; text-align: center; font-size: .9375rem; }
 .reference-detail { margin-top: 1.5rem; }
-.class-diagram { border: 1px solid #a9a0b7; border-radius: 0; overflow: hidden; }
-.class-diagram > strong { display: block; padding: .6rem 1rem; border-bottom: 1px solid #a9a0b7; background: var(--lavender); text-align: center; font-size: .95rem; }
 .model-overview { display: grid; grid-template-columns: 11rem 1.5rem minmax(0, 1fr); align-items: center; gap: 1rem; margin: 1.5rem 0; }
-.class-diagram ul { list-style: none; padding: .7rem 1rem; margin: 0; font-size: .9375rem; }
 .model-schema { min-width: 0; }
 .model-schema > span { display: block; margin-bottom: .35rem; font-size: .8125rem; color: var(--muted); }
 .model-schema > code { display: block; padding: .75rem 1rem; background: var(--lavender); }
@@ -61,7 +58,7 @@
   .reference-arrow { transform: rotate(90deg); }
   .reference-definitions > div { grid-template-columns: 1fr; gap: .25rem; }
   .model-overview { grid-template-columns: 1fr; gap: 1rem; }
- .class-diagram { max-width: 14rem; width: 100%; }
+  .model-overview > .model-card { max-width: 14rem; width: 100%; }
   .aggregate-path { gap: .75rem; }
   .verification-example { grid-template-columns: minmax(0, 1fr); }
   .database-sequence pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -89,26 +86,17 @@
 .dice-face { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; color: #34685a; font-size: 4rem; line-height: 1; }
 .object-inspection { display: grid; grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; margin: 1.5rem 0; }
 .object-inspector-cards { display: grid; min-width: 0; }
-.object-card { grid-area: 1 / 1; min-width: 0; border: 1px solid #a9a0b7; border-radius: .75rem; overflow: hidden; background: white; }
-.object-inspector.is-enhanced .object-card:not(.is-active) { visibility: hidden; pointer-events: none; }
-.object-card h3 { margin: 0; padding: .65rem 1rem; border-bottom: 1px solid #a9a0b7; background: var(--lavender); text-align: center; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
-.object-card-labels, .object-property { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; padding: .55rem 1rem; text-align: left; }
-.object-card-labels { color: var(--muted); font-size: .75rem; padding-block: .6rem .25rem; }
-.object-property { min-height: 44px; border: 0; border-radius: 0; color: var(--text); background: white; font-size: .9375rem; font-weight: 400; }
-.object-property:hover { background: var(--sidebar); }
-.object-property[aria-pressed="true"] { color: var(--teal); background: var(--mint); box-shadow: inset 3px 0 #75a797; }
-.object-explanation { min-height: 9rem; }
-.object-explanation p { font-size: 1rem; }
-.object-explanation p + p { color: var(--muted); font-size: .9375rem; }
+.object-inspector-cards > .model-card { grid-area: 1 / 1; }
+.object-inspector.is-enhanced [data-object-card]:not(.is-active) { visibility: hidden; pointer-events: none; }
+.database-object-explanation { min-height: 9rem; }
+.database-object-explanation p { font-size: 1rem; }
+.database-object-explanation p + p { color: var(--muted); font-size: .9375rem; }
 .model-build { margin-block: 1.5rem; }
 .model-stage { display: grid; margin: 1.5rem 0; }
 .model-objects, .model-stage > .model-overview { grid-area: 1 / 1; align-self: start; }
 .model-stage > .model-overview { margin: 0; }
 .model-objects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .model-object { grid-area: auto; transform-origin: top left; }
-.model-object ul { list-style: none; margin: 0; padding: .7rem 1rem; font-size: .9375rem; }
-.model-object li { display: flex; padding: .2rem 0; }
-.model-object [data-model-object-value] { white-space: pre; }
 .model-build:not(.is-enhanced) .model-stage { display: block; }
 .model-build:not(.is-enhanced) .model-overview { margin-top: 1.5rem; }
 .model-step-note { min-height: 3.5em; font-size: .9375rem; color: var(--teal); }
@@ -127,15 +115,11 @@
 .key-comparison .primary-key-table tr.is-marked td { background: #dceee7; color: #20584f; }
 @container (max-width: 40rem) {
   .object-inspection { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .object-explanation { min-height: 10rem; }
+  .database-object-explanation { min-height: 10rem; }
   .model-step-note { min-height: 7em; }
   .model-overview { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .model-conversion-arrow { transform: rotate(90deg); }
   .model-objects { gap: .5rem; }
-  .model-object h3 { padding-inline: .5rem; font-size: .875rem; }
-  .model-object ul { padding: .5rem; font-size: .8125rem; }
-  .model-object li { display: block; }
-  .model-object li > span { display: block; }
   .primary-key-definition dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
@@ -147,6 +131,6 @@
   .dice-face { font-size: 3rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .object-card.is-active { animation: reference-reveal 160ms ease-out; }
+  [data-object-card].is-active { animation: reference-reveal 160ms ease-out; }
   .model-build [data-model-reveal]:not([data-model-overview]):not(.is-unrevealed) { animation: reference-reveal 220ms ease-out; }
 }

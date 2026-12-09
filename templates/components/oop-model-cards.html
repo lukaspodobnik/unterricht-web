@@ -1,0 +1,17 @@
+{{/* OOP-Notation: typisierte Attribute und ein optionaler Methodenbereich. */}}
+{{ define "components/oop-class-card" -}}
+<div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse {{ .Name }}">
+  <div class="model-card-title">{{ .Name }}</div>
+  <div class="model-card-section">{{ range .Attributes }}<code>{{ . }}</code>{{ end }}</div>
+  {{- with index . "Methods" }}
+  <div class="model-card-section">{{ range . }}<code>{{ . }}</code>{{ end }}</div>
+  {{- end }}
+</div>
+{{- end }}
+
+{{ define "components/oop-object-card" -}}
+<div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt {{ .Name }} der Klasse {{ .Class }}"{{ with index . "Present" }} data-trace-present="{{ . }}" hidden{{ end }}>
+  <div class="model-card-title"><code>{{ .Name }} : {{ .Class }}</code></div>
+  <div class="model-card-section">{{ range .Attributes }}<code>{{ .Name }} = {{ with index . "Trace" }}<span data-trace-value="{{ . }}">—</span>{{ else }}{{ .Value }}{{ end }}</code>{{ end }}</div>
+</div>
+{{- end }}

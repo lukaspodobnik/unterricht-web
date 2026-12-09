@@ -1,0 +1,69 @@
+/* Gemeinsame Karten in Unterricht, Theorie und Präsentation.
+   Fachliche Notationen unterscheiden sich durch Inhalt und Kompaktheit. */
+.model-card {
+  --model-card-border: #a9a0b7;
+  --model-card-heading: var(--lavender, #f2eef7);
+  --model-card-radius: .75rem;
+  --model-card-padding-block: .6rem;
+  --model-card-padding-inline: 1rem;
+  min-width: 0;
+  border: 1px solid var(--model-card-border);
+  border-radius: 0;
+  overflow: hidden;
+  background: white;
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.model-card--object { border-radius: var(--model-card-radius); }
+.model-card[hidden] { display: none; }
+.model-card .model-card-title {
+  display: block;
+  margin: 0;
+  padding: var(--model-card-padding-block) var(--model-card-padding-inline);
+  background: var(--model-card-heading);
+  text-align: center;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: inherit;
+}
+.model-card--object .model-card-title {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.model-card .model-card-section {
+  margin: 0;
+  padding: var(--model-card-padding-block) var(--model-card-padding-inline);
+  border-top: 1px solid var(--model-card-border);
+  list-style: none;
+  font-size: inherit;
+}
+.model-card code { background: transparent; padding: 0; font-size: 1em; overflow-wrap: anywhere; }
+.model-card-section > code { display: block; }
+.model-card--oop { --model-card-padding-block: .4rem; --model-card-padding-inline: .7rem; font-size: .875rem; }
+.model-card-values li { display: flex; padding-block: .2rem; }
+.model-card-values li > span { min-width: 0; }
+.model-card-values li > span + span { white-space: pre-wrap; }
+.model-card .model-card-section--properties { padding: 0; }
+.model-card-labels, .model-card-property {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  padding: .55rem var(--model-card-padding-inline);
+  text-align: left;
+}
+.model-card-labels { color: var(--muted); font-size: .75rem; padding-block: .6rem .25rem; }
+.model-card-property { min-height: 44px; border: 0; border-radius: 0; color: inherit; background: transparent; font: inherit; }
+.model-card-property:hover { background: var(--sidebar); }
+.model-card-property[aria-pressed="true"] { color: var(--teal); background: var(--mint); box-shadow: inset 3px 0 #75a797; }
+.model-card [data-trace-value] { display: inline-block; min-width: 2ch; text-align: right; }
+@container (max-width: 40rem) {
+  .model-card--compact { --model-card-padding-block: .5rem; --model-card-padding-inline: .5rem; font-size: .8125rem; }
+  .model-card--compact .model-card-title { font-size: .875rem; }
+  .model-card--compact .model-card-values li { display: block; }
+  .model-card--compact .model-card-values li > span { display: block; }
+}
