@@ -1,0 +1,115 @@
+{{/* Gemeinsame Programme für Unterricht und Präsentation der ersten OOP-Wiederholung. */}}
+{{ define "components/oop-vk/werte-start" }}int helligkeit = 20;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 15;
+System.out.println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk/werte-loesung" }}int helligkeit = 10;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 5;
+System.out.println(helligkeit);
+helligkeit = helligkeit + 5;
+System.out.println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk/typen-start" }}// Lege hier die vier Variablen an.
+
+// Gib ihre Werte aus.
+
+// Erhöhe die Helligkeit und gib den neuen Wert aus.{{ end }}
+
+{{ define "components/oop-vk/typen-loesung" }}int helligkeit = 30;
+double dauer = 0.5;
+String farbe = &quot;Violett&quot;;
+boolean lichtAn = true;
+System.out.println(helligkeit);
+System.out.println(dauer);
+System.out.println(farbe);
+System.out.println(lichtAn);
+helligkeit = helligkeit + 20;
+System.out.println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk/if-start" }}int helligkeit = 79;
+if (helligkeit &gt;= 80) {
+    System.out.println(&quot;Spot an!&quot;);
+}
+System.out.println(&quot;Fertig.&quot;);{{ end }}
+
+{{ define "components/oop-vk/else-zweig" }}else {
+    System.out.println(&quot;Mehr Licht!&quot;);
+}{{ end }}
+
+{{ define "components/oop-vk/and-loesung" }}int helligkeit = 80;
+boolean lichtAn = true;
+if (lichtAn &amp;&amp; helligkeit &gt;= 80) {
+    System.out.println(&quot;Spot an!&quot;);
+} else {
+    System.out.println(&quot;Noch nicht bereit.&quot;);
+}
+System.out.println(&quot;Fertig.&quot;);{{ end }}
+
+{{ define "components/oop-vk/while-start" }}int helligkeit = 20;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+}
+System.out.println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk/while-loesung" }}int helligkeit = 20;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    System.out.println(helligkeit);
+}
+System.out.println(helligkeit);{{ end }}
+
+{{ define "components/oop-vk/for-start" }}int helligkeit = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    helligkeit = helligkeit + 15;
+    System.out.println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk/for-loesung" }}int helligkeit = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 10;
+    System.out.println(helligkeit);
+}
+System.out.println(&quot;Lichtwechsel beendet.&quot;);{{ end }}
+
+{{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;
+
+// Ergänze den Ablauf.{{ end }}
+
+{{ define "components/oop-vk/kombination-loesung" }}int helligkeit = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 20;
+    System.out.println(helligkeit);
+    if (helligkeit &gt;= 60) {
+        System.out.println(&quot;Spot an!&quot;);
+    } else {
+        System.out.println(&quot;Mehr Licht!&quot;);
+    }
+}{{ end }}
+
+{{ define "components/oop-vk/dimmen-start" }}int helligkeit = 90;
+
+// Ergänze die bedingte Wiederholung.{{ end }}
+
+{{ define "components/oop-vk/dimmen-loesung" }}int helligkeit = 90;
+while (helligkeit &gt; 30) {
+    helligkeit = helligkeit - 20;
+    System.out.println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk/begrenzen-start" }}int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    // Begrenze den Wert auf höchstens 80.
+    System.out.println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk/begrenzen-loesung" }}int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    if (helligkeit &gt; 80) {
+        helligkeit = 80;
+    }
+    System.out.println(helligkeit);
+}{{ end }}

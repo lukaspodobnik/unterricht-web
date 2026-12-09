@@ -1,0 +1,164 @@
+{{ define "components/oop-ko/scheinwerfer-rumpf" }}class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public void heller(int schritt) {
+        int neuerWert = helligkeit + schritt;
+        helligkeit = neuerWert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+{{ end }}
+
+{{/* Programme der zweiten OOP-Wiederholung: gemeinsame Klassenvorlagen, eigene Aufgabenstände. */}}
+
+{{ define "components/oop-ko/scheinwerfer" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}}{{ end }}
+
+{{ define "components/oop-ko/scheinwerfer-dimmen" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
+    public void dunkler(int schritt) {
+        int neuerWert = helligkeit - schritt;
+        helligkeit = neuerWert;
+    }
+}{{ end }}
+
+{{ define "components/oop-ko/verwenden-start" }}Scheinwerfer links = new Scheinwerfer(20);
+Scheinwerfer rechts = new Scheinwerfer(80);
+links.heller(15);
+System.out.println(links.gibHelligkeit());
+System.out.println(rechts.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/verwenden-loesung" }}Scheinwerfer links = new Scheinwerfer(20);
+Scheinwerfer rechts = new Scheinwerfer(80);
+links.heller(15);
+System.out.println(links.gibHelligkeit());
+System.out.println(rechts.gibHelligkeit());
+rechts.heller(5);
+System.out.println(rechts.gibHelligkeit());
+Scheinwerfer mitte = new Scheinwerfer(40);
+mitte.heller(10);
+System.out.println(mitte.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/klasse-test" }}Scheinwerfer probe = new Scheinwerfer(30);
+System.out.println(probe.gibHelligkeit());
+probe.heller(10);
+System.out.println(probe.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/klasse-start" }}class Scheinwerfer {
+    // Deklariere hier das private Attribut.
+
+    public Scheinwerfer(int startwert) {
+        // Lege die Anfangshelligkeit fest.
+    }
+
+    public void heller(int schritt) {
+        // Erhöhe die Helligkeit um schritt.
+    }
+
+    public int gibHelligkeit() {
+        return 0; // Ersetze die vorläufige Rückgabe.
+    }
+}{{ end }}
+
+{{ define "components/oop-ko/dimmen-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
+    // Ergänze hier die Methode dunkler.
+}{{ end }}
+
+{{ define "components/oop-ko/dimmen-test-start" }}Scheinwerfer links = new Scheinwerfer(30);
+// Rufe dunkler zuerst mit 10, danach mit 15 auf.
+// Gib nach jedem Aufruf die Helligkeit aus.{{ end }}
+
+{{ define "components/oop-ko/dimmen-test" }}Scheinwerfer links = new Scheinwerfer(30);
+links.dunkler(10);
+System.out.println(links.gibHelligkeit());
+links.dunkler(15);
+System.out.println(links.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/dimmen-methode" }}    public void dunkler(int schritt) {
+        int neuerWert = helligkeit - schritt;
+        helligkeit = neuerWert;
+    }{{ end }}
+
+{{ define "components/oop-ko/werte-test" }}Scheinwerfer links = new Scheinwerfer(25);
+links.dunkler(5);
+System.out.println(links.gibHelligkeit());
+links.dunkler(10);
+System.out.println(links.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/werte-methode" }}    public void dunkler(int betrag) {
+        int neuerWert = helligkeit - betrag;
+        helligkeit = neuerWert;
+    }{{ end }}
+
+{{ define "components/oop-ko/nebel-start" }}// Erzeuge hier die zwei Objekte und teste ihre Methoden.
+
+class Nebelmaschine {
+    // Ergänze Attribut, Konstruktor und Methoden.
+}{{ end }}
+
+{{ define "components/oop-ko/nebel-loesung" }}Nebelmaschine buehne = new Nebelmaschine(80);
+Nebelmaschine eingang = new Nebelmaschine(50);
+buehne.spruehen(15);
+System.out.println(buehne.gibFuellstand());
+System.out.println(eingang.gibFuellstand());
+
+class Nebelmaschine {
+    private int fuellstand;
+
+    public Nebelmaschine(int startwert) {
+        fuellstand = startwert;
+    }
+
+    public void spruehen(int menge) {
+        fuellstand = fuellstand - menge;
+    }
+
+    public int gibFuellstand() {
+        return fuellstand;
+    }
+}{{ end }}
+
+{{ define "components/oop-ko/hell-genug-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
+    // Ergänze hier istHellGenug(int grenze).
+}{{ end }}
+
+{{ define "components/oop-ko/hell-genug-test-start" }}Scheinwerfer links = new Scheinwerfer(60);
+// Prüfe die Grenzen 50, 60 und 70.{{ end }}
+
+{{ define "components/oop-ko/hell-genug-test" }}Scheinwerfer links = new Scheinwerfer(60);
+System.out.println(links.istHellGenug(50));
+System.out.println(links.istHellGenug(60));
+System.out.println(links.istHellGenug(70));{{ end }}
+
+{{ define "components/oop-ko/hell-genug-loesung" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
+    public boolean istHellGenug(int grenze) {
+        return helligkeit &gt;= grenze;
+    }
+}{{ end }}
+
+{{ define "components/oop-ko/begrenzen-test-start" }}Scheinwerfer links = new Scheinwerfer(10);
+links.dunkler(15);
+System.out.println(links.gibHelligkeit());
+// Prüfe danach auch helligkeit = 30 mit schritt = 10.
+// Erzeuge dafür ein weiteres Objekt.{{ end }}
+
+{{ define "components/oop-ko/begrenzen-test" }}Scheinwerfer links = new Scheinwerfer(10);
+links.dunkler(15);
+System.out.println(links.gibHelligkeit());
+Scheinwerfer rechts = new Scheinwerfer(30);
+rechts.dunkler(10);
+System.out.println(rechts.gibHelligkeit());{{ end }}
+
+{{ define "components/oop-ko/begrenzen-loesung" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
+    public void dunkler(int schritt) {
+        int neuerWert = helligkeit - schritt;
+        if (neuerWert &lt; 0) {
+            neuerWert = 0;
+        }
+        helligkeit = neuerWert;
+    }
+}{{ end }}

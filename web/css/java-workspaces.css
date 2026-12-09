@@ -6,6 +6,7 @@
 .java-example { margin: 1rem 0 .65rem; padding: .75rem 1rem; background: var(--code); border-radius: .25rem; overflow-x: auto; font-size: .875rem; line-height: 1.8; }
 .java-example code { padding: 0; background: transparent; font-size: inherit; }
 .java-task { margin-block: 1.25rem; }
+.java-task > details:has(pre[hidden]) { display: none; }
 .java-task [data-java-open] { margin-bottom: .65rem; min-height: 44px; }
 .java-task .work-feedback:empty { display: none; }
 .java-workspace { display: block; width: 100%; height: 30rem; border: 1px solid var(--line); border-radius: .25rem; }

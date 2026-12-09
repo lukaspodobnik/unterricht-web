@@ -1,6 +1,6 @@
 # Wiederholung: Variablen und Kontrollstrukturen
 
-Stand: 8. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
+Stand: 9. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
 
 ## Bestätigter Rahmen
 
@@ -99,6 +99,19 @@ Als erste zeitliche Orientierung: Aufgaben 1–2, Aufgaben 3–4 und Aufgaben 5�
 - **Technische Grenze des Prototyps:** Beim direkten Laden der fremdgehosteten Laufzeit kann Monaco seinen Editor-Worker wegen der anderen Herkunft nicht starten und weicht auf den Hauptthread aus. Die kurzen Programme liefen im Test; Performance und mehrere gleichzeitig geöffnete Editoren sind damit noch nicht belastbar geprüft. Vor dem Unterrichtseinsatz eine festgehaltene, lokal ausgelieferte Runtime-Version mit korrekten Worker-Pfaden einrichten oder eine geeignete offizielle iframe-Bereitstellung verwenden. Dabei auch Tabletbedienung und erneuten Datei-Export/Import prüfen.
 - Das ursprünglich verlinkte Paket unter `embed1.learnj.de` hatte beim Abruf einen Zertifikatsfehler. Es wurde keine Zertifikatsprüfung umgangen. Unter `www.embed.learnj.de` war das Paket erreichbar, umfasste aber etwa 105 MiB; es wurde für diesen Entwurf nicht in das Projekt übernommen.
 
+## Präsentationsentwurf vom 9. Dezember 2026
+
+**Entwurf zur gemeinsamen Durchsicht, noch nicht didaktisch bestätigt.** Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html`. Die Präsentation ist im Fuß der Unterrichtsseite verlinkt.
+
+Zwölf Folien: Titelfolie; Ausgabevorhersage zu Aufgabe 1; Datentypen zu Aufgabe 2; einseitig und zweiseitig bedingte Anweisung sowie verknüpfte Bedingungen zu Aufgabe 3; Ablauf und Grenzfälle der bedingten Wiederholung zu Aufgabe 4; Zählwiederholung und veränderter Ablauf zu Aufgabe 5; eigener Ablauf und Besprechung der verschachtelten Anweisung zu Aufgabe 6.
+
+- Aufgabenbezüge stehen im Folienkopf und verlinken den vollständigen Auftrag auf der Unterrichtsseite.
+- Zunächst Vermutungen sammeln beziehungsweise bearbeiten lassen. Die Pfeile geben anschließend Ausgaben, Datentypen, Tabellenwerte und Lösungscode frei. Keine automatische Wiedergabe. Bei Aufgabe 3 und 5 können die Teilaufgaben einzeln bearbeitet und besprochen werden.
+- Code steht links, Struktogramme oder Ergebnisse rechts bzw. direkt darunter. Die letzte Folie ergänzt die bedingte Anweisung innerhalb des Schleifenrumpfs.
+- Die bestehende Foliensteuerung übernimmt Einblendungen, Rückwärtsschritte und Folienwechsel. Dieser erste Entwurf zeigt schrittweise Ergebnisse, noch keine synchron zur Theorie markierte Ausführung einzelner Codezeilen.
+- Gleiche Programmvorlagen und Lösungen für Unterricht und Präsentation liegen einmal unter `templates/components/oop-basics-code.html`. Die Unterrichtsaufträge bleiben unverändert. Keine Änderung am Generator, an der gemeinsamen Foliensteuerung oder der Seitenhülle.
+- Im Browser geprüft: alle zwölf Folien, Einblendungen, ein Rückwärtsschritt per Pfeiltaste, die Verknüpfung Unterricht → Präsentation und die Rückverweise auf Aufgaben. Prüfgröße 1280 × 720, alle Folien ohne notwendiges Scrollen lesbar.
+
 ## Nächster Vorbereitungsschritt
 
-Den Unterrichtsentwurf des ersten Blocks hinsichtlich Einstieg, Hilfen, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt. Präsentation und Sicherung sind weiterhin nicht ausgearbeitet; die Sicherung enthält nur den gemeinsamen A4-Rahmen. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
+Präsentationsentwurf und zugehörigen Unterricht hinsichtlich Einstieg, Hilfen, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt. Die Sicherung enthält weiterhin nur den gemeinsamen A4-Rahmen. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
