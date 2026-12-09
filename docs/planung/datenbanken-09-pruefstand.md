@@ -16,7 +16,7 @@ Die Trennung in Theorie, Unterricht und Übung sowie die drei Schwierigkeitsstuf
 
 | Einheit | Übung |
 | --- | --- |
-| 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in Basis, Standard und Vertiefung durchzusehen. |
+| 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in die Stufen I bis III durchzusehen. |
 | 2 und 3 | Je 18 bestehende SQL-Aufgaben verschoben; Umfang und Einteilung weiterhin durchzusehen. |
 | 4 | Neun neue Aufgaben zu Attributen, Schlüsseln und Modellen: Entwurf, noch durchzusehen. |
 | 5 | Neun neue Aufgaben mit einer eigenen Übungsdatenbank: Entwurf, noch durchzusehen. |

@@ -54,7 +54,8 @@ type sqlLevel struct {
 
 func (exercises *sqlExercises) Levels() []sqlLevel {
 	var result []sqlLevel
-	for _, level := range []sqlLevel{{ID: "basis", Title: "Basis"}, {ID: "standard", Title: "Standard"}, {ID: "vertiefung", Title: "Vertiefung"}} {
+	for _, item := range practiceLevels {
+		level := sqlLevel{ID: item.ID, Title: item.Label}
 		for _, group := range exercises.Groups {
 			if group.Difficulty == level.ID || (group.Difficulty == "" && level.ID == "standard") {
 				level.Groups = append(level.Groups, group)

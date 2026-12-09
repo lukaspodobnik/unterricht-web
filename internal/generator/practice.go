@@ -7,6 +7,21 @@ import (
 	"strings"
 )
 
+var practiceLevels = []navigationItem{
+	{ID: "basis", Label: "Stufe I"},
+	{ID: "standard", Label: "Stufe II"},
+	{ID: "vertiefung", Label: "Stufe III"},
+}
+
+func practiceLevelLabel(id string) (string, error) {
+	for _, level := range practiceLevels {
+		if level.ID == id {
+			return level.Label, nil
+		}
+	}
+	return "", fmt.Errorf("unbekannte Übungsstufe %q", id)
+}
+
 type practiceTask struct {
 	ID     string
 	Title  string

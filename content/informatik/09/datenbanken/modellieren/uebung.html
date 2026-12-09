@@ -17,12 +17,12 @@ scripts:
   - js/model-work.js
   - js/work-transfer.js
 navigation:
-  - {id: basis, label: Basis}
-  - {id: standard, label: Standard}
-  - {id: vertiefung, label: Vertiefung}
+  - {id: basis}
+  - {id: standard}
+  - {id: vertiefung}
 ---
 
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-m-uebung-werte" "Attribute und Werte trennen") }}
 {{ define "task/db-m-uebung-werte" -}}
 <p>Eine Objektkarte enthält Titel = „Schach“, SpielerMin = 2 und Dauer = 30.</p>
@@ -50,7 +50,7 @@ navigation:
 {{- end }}
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-m-uebung-buecher" "Bücher modellieren") }}
 {{ define "task/db-m-uebung-buecher" -}}
 <p>Eine Klassenbibliothek verwaltet jedes Exemplar einzeln. Gesucht werden soll nach Titel und Autor; für die Ausleihe erhält jedes Exemplar eine aufgeklebte Nummer.</p>
@@ -81,7 +81,7 @@ navigation:
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-m-uebung-zweck" "Ein Modell an den Zweck anpassen") }}
 {{ define "task/db-m-uebung-zweck" -}}
 <p>Alice ergänzt im Raummodell Wandfarbe, Bodenbelag und das Datum der letzten Reinigung. Für die Raumsuche sind nur Sitzplätze und Beamer wichtig.</p>

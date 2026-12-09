@@ -22,12 +22,12 @@ scripts:
   - js/boolean-table.js
   - js/output-exercise.js
 navigation:
-  - {id: basis, label: Basis}
-  - {id: standard, label: Standard}
-  - {id: vertiefung, label: Vertiefung}
+  - {id: basis}
+  - {id: standard}
+  - {id: vertiefung}
 ---
 
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-ausgaben" "Werte verfolgen") }}
 {{ define "task/oop-vk-uebung-ausgaben" -}}
 <p>Bestimme die Ausgaben des Programms. Trage neben jeder <code>println</code>-Anweisung den ausgegebenen Wert ein.</p>
@@ -76,7 +76,7 @@ boolean lichtAn = true;</code></pre>
 {{- end }}
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-dimmen" "Das Licht dimmen") }}
 {{ define "task/oop-vk-dimmen" -}}
 <p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus.</p>
@@ -98,7 +98,7 @@ boolean lichtAn = true;</code></pre>
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-begrenzen" "Den Zielwert genau treffen") }}
 {{ define "task/oop-vk-begrenzen" -}}
 <ol class="subtasks" type="a">

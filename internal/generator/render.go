@@ -284,16 +284,17 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 		// werden aus den Vorlagen übernommen, Inhalte können einander nicht ändern.
 		tasks := practiceTasks{seen: make(map[string]bool)}
 		tmpl := template.New("content").Option("missingkey=error").Funcs(template.FuncMap{
-			"dict":         templateDict,
-			"list":         templateList,
-			"table":        tableExcerpt,
-			"query":        queryTable,
-			"sqlExample":   makeSQLExample,
-			"sqlSequence":  makeSQLSequence,
-			"insertSQL":    insertSQL,
-			"createSQL":    createSQL,
-			"practiceTask": tasks.next,
-			"javaSource":   func(names ...string) (string, error) { return javaSource(shared, names...) },
+			"dict":               templateDict,
+			"list":               templateList,
+			"table":              tableExcerpt,
+			"query":              queryTable,
+			"sqlExample":         makeSQLExample,
+			"sqlSequence":        makeSQLSequence,
+			"insertSQL":          insertSQL,
+			"createSQL":          createSQL,
+			"practiceTask":       tasks.next,
+			"practiceLevelLabel": practiceLevelLabel,
+			"javaSource":         func(names ...string) (string, error) { return javaSource(shared, names...) },
 			"pageURL": func(id string) (string, error) {
 				target, ok := byID[id]
 				if !ok {

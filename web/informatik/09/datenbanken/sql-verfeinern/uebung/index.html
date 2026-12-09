@@ -35,9 +35,9 @@
   <nav class="section-navigation" aria-label="Auf dieser Seite">
     <p class="nav-title">Auf dieser Seite</p>
     <ol class="section-links">
-      <li><a href="#basis">Basis</a></li>
-      <li><a href="#standard">Standard</a></li>
-      <li><a href="#vertiefung">Vertiefung</a></li>
+      <li><a href="#basis">Stufe I</a></li>
+      <li><a href="#standard">Stufe II</a></li>
+      <li><a href="#vertiefung">Stufe III</a></li>
     </ol>
   </nav>
 </aside>
@@ -58,11 +58,11 @@
         <div class="storage-note" role="status"><span data-storage-warning hidden>Deine Eingaben können gerade nicht gespeichert werden. Kopiere sie, bevor du die Seite verlässt.</span></div>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#basis">Basis</a></li><li><a href="#standard">Standard</a></li><li><a href="#vertiefung">Vertiefung</a></li></ol>
+          <ol><li><a href="#basis">Stufe I</a></li><li><a href="#standard">Stufe II</a></li><li><a href="#vertiefung">Stufe III</a></li></ol>
         </details>
 
         <section id="basis" class="lesson-section sql-workbench" aria-labelledby="basis-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
-  <h2 id="basis-titel">Basis</h2>
+  <h2 id="basis-titel">Stufe I</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
     <label for="sql-aufgabenauswahl-basis">Aufgabe</label>
     <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-basis" data-sql-select><optgroup label="Spalten und Suchmuster"><option value="db-verfeinern-alle">1 · Der gesamte Bücherbestand</option><option value="db-verfeinern-anfang">2 · Titel mit „Nacht“ am Anfang</option><option value="db-verfeinern-enthalten">3 · Bücher über das Meer</option><option value="db-verfeinern-zeichen">4 · Das zweite Zeichen</option><option value="db-verfeinern-vier">5 · Vier Zeichen</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
@@ -201,7 +201,7 @@ WHERE Titel LIKE &#39;____&#39;;</code></pre></details>
 </section>
 
 <section id="standard" class="lesson-section sql-workbench" aria-labelledby="standard-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
-  <h2 id="standard-titel">Standard</h2>
+  <h2 id="standard-titel">Stufe II</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
     <label for="sql-aufgabenauswahl-standard">Aufgabe</label>
     <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-standard" data-sql-select><optgroup label="Ausgabe und fehlende Werte"><option value="db-verfeinern-kategorien">6 · Kategorien im Bestand</option><option value="db-verfeinern-kombinationen">7 · Wochentage und Jahrgangsstufen</option><option value="db-verfeinern-titel-sortieren">8 · Alphabetische Bücherliste</option><option value="db-verfeinern-umfang">9 · Die umfangreichsten Bücher zuerst</option><option value="db-verfeinern-fehlende-frist">10 · Frist noch offen</option><option value="db-verfeinern-bekannte-frist">11 · Frist eingetragen</option><option value="db-verfeinern-namen">12 · Passende Spaltennamen</option><option value="db-verfeinern-praesenz">13 · Nur in der Bibliothek lesen</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
@@ -416,7 +416,7 @@ WHERE Ausleihfrist = 0;</code></pre></details>
 </section>
 
 <section id="vertiefung" class="lesson-section sql-workbench" aria-labelledby="vertiefung-titel" data-sql-workbench data-database-key="../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-key="../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-database-url="../../../../../data/db-sql-verfeinern.sqlite?v=31a436b82874" data-checks-url="../../../../../data/db-sql-verfeinern-sql.json?v=af96669364fe" data-worker-url="../../../../../js/sql-worker.js?v=68742ca3ab6d">
-  <h2 id="vertiefung-titel">Vertiefung</h2>
+  <h2 id="vertiefung-titel">Stufe III</h2>
   <div class="sql-task-navigation" data-sql-navigation hidden>
     <label for="sql-aufgabenauswahl-vertiefung">Aufgabe</label>
     <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-vertiefung" data-sql-select><optgroup label="Erweiterungen kombinieren"><option value="db-verfeinern-kategorien-sortieren">14 · Kategorien längerer Bücher</option><option value="db-verfeinern-suche-sortieren">15 · Eine kombinierte Suche</option><option value="db-verfeinern-raeume">16 · Geeignete Projekträume</option><option value="db-verfeinern-ag">17 · Freie Plätze am Dienstag oder Donnerstag</option><option value="db-verfeinern-null-oder-null">18 · Keine bekannte positive Frist</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>

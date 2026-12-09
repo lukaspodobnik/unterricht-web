@@ -4,7 +4,7 @@ Stand: 9. Dezember 2026.
 
 Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Eine kurze senkrechte Linie trennt Theorie von den benachbarten Links für Unterricht und Übung. Die aktuelle Ansicht ist unterstrichen. Unterricht enthält den geführten Lernweg einschließlich der Aufgaben mit Präsentationsbezug. Übung bietet mehr Aufgaben zur selbstständigen Bearbeitung, als jeder Schüler vollständig lösen muss.
 
-Die Abschnittsnavigation der Übungsseite führt zu **Basis**, **Standard** und **Vertiefung**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Die Übungsaufgaben beginnen je Einheit bei 1 und zählen über alle drei Stufen fort. Ihre IDs bleiben von der Nummerierung unabhängig. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
+Die Abschnittsnavigation der Übungsseite führt zu **Stufe I**, **Stufe II** und **Stufe III**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Die Übungsaufgaben beginnen je Einheit bei 1 und zählen über alle drei Stufen fort. Ihre IDs bleiben von der Nummerierung unabhängig. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
 
 ## Eine Übungsseite anlegen
 
@@ -20,14 +20,14 @@ area: datenbanken
 lesson: beispiel
 context: Übung
 navigation:
-  - {id: basis, label: Basis}
-  - {id: standard, label: Standard}
-  - {id: vertiefung, label: Vertiefung}
+  - {id: basis}
+  - {id: standard}
+  - {id: vertiefung}
 ```
 
 Kurs und Lernbereich müssen zur referenzierten Einheit passen. Pro Einheit ist eine Übungsseite vorgesehen. Sie erhält kein `order`, keinen eigenen Eintrag in der Kursübersicht und keine eigene `theory`-Referenz. Der Generator erzeugt die Verknüpfungen zur Einheit, zu deren Theorie und gegebenenfalls Sicherung. Bei einem gemeinsamen Theoriekapitel erhält jede Einheit ihre eigene Gruppe aus Unterricht und Übung.
 
-Benötigte Werkzeuge werden wie bisher über `scripts` und `styles` geladen. Einfache Antwortfelder und Java-Aufgaben verwenden die gemeinsamen Vorlagen `components/practice-response` und `components/practice-program`; ihre Gestaltung liegt in `web/css/practice.css`. Die drei Abschnitte tragen die IDs `basis`, `standard` und `vertiefung`.
+Benötigte Werkzeuge werden wie bisher über `scripts` und `styles` geladen. Einfache Antwortfelder und Java-Aufgaben verwenden die gemeinsamen Vorlagen `components/practice-response` und `components/practice-program`; ihre Gestaltung liegt in `web/css/practice.css`. Die drei Abschnitte tragen die IDs `basis`, `standard` und `vertiefung`. Der Generator setzt ihre Navigationsbeschriftungen. Für eine Überschrift im HTML-Inhalt liefert etwa `{{ practiceLevelLabel "basis" }}` dieselbe Bezeichnung.
 
 ## Aufgaben mit eigenem Material
 

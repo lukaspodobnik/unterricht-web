@@ -2,7 +2,7 @@
 
 Interaktive Unterrichtsmaterialien für Informatik am bayerischen Gymnasium.
 
-Die Website ist der Arbeitsort für die Schüler. **Unterricht** enthält Einstieg, Erarbeitung und die Aufgaben mit Präsentationsbezug. **Übung** bietet selbstständiges Festigen in den Stufen Basis, Standard und Vertiefung. Die Navigation gruppiert Unterricht und Übung neben der getrennten Theorie. **Theorie** dient als eigenständige Referenz mit Erklärungen und bedienbaren Darstellungen. Die **Sicherung** soll ausgewählte Arbeitsergebnisse in einer kompakten, vorbereiteten Struktur zusammenführen. Exporte dienen der Mitnahme; Papierausdrucke oder das Austeilen digitaler Arbeitsblätter sind kein notwendiger Teil des Ablaufs.
+Die Website ist der Arbeitsort für die Schüler. **Unterricht** enthält Einstieg, Erarbeitung und die Aufgaben mit Präsentationsbezug. **Übung** bietet selbstständiges Festigen in den Stufen I bis III. Die Navigation gruppiert Unterricht und Übung neben der getrennten Theorie. **Theorie** dient als eigenständige Referenz mit Erklärungen und bedienbaren Darstellungen. Die **Sicherung** soll ausgewählte Arbeitsergebnisse in einer kompakten, vorbereiteten Struktur zusammenführen. Exporte dienen der Mitnahme; Papierausdrucke oder das Austeilen digitaler Arbeitsblätter sind kein notwendiger Teil des Ablaufs.
 
 ## Starten
 

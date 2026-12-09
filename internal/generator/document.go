@@ -78,6 +78,17 @@ func parseDocument(source []byte) (document, error) {
 		if result.Metadata.Type == "" {
 			result.Metadata.Type = "lesson"
 		}
+		if result.Metadata.Type == "practice" {
+			for i, item := range result.Metadata.Navigation {
+				if item.Label == "" {
+					label, err := practiceLevelLabel(item.ID)
+					if err != nil {
+						return document{}, err
+					}
+					result.Metadata.Navigation[i].Label = label
+				}
+			}
+		}
 		if err := result.Metadata.validate(); err != nil {
 			return document{}, err
 		}

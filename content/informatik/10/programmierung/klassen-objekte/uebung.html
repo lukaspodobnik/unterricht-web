@@ -18,12 +18,12 @@ scripts:
   - js/java-workspaces.js
   - js/work-transfer.js
 navigation:
-  - {id: basis, label: Basis}
-  - {id: standard, label: Standard}
-  - {id: vertiefung, label: Vertiefung}
+  - {id: basis}
+  - {id: standard}
+  - {id: vertiefung}
 ---
 
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zustaende" "Zustände auseinanderhalten") }}
 {{ define "task/oop-ko-uebung-zustaende" -}}
 <p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p>
@@ -50,7 +50,7 @@ navigation:
 {{- end }}
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-ko-hell-genug" "Einen Wahrheitswert zurückgeben") }}
 {{ define "task/oop-ko-hell-genug" -}}
 <ol class="subtasks" type="a">
@@ -79,7 +79,7 @@ navigation:
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-ko-begrenzen" "Die Helligkeit begrenzen") }}
 {{ define "task/oop-ko-begrenzen" -}}
 <p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen.</p>

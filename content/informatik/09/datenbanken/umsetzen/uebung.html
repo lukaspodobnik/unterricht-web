@@ -19,16 +19,16 @@ scripts:
   - js/sql-lab.js
   - js/work-transfer.js
 navigation:
-  - {id: basis, label: Basis}
-  - {id: standard, label: Standard}
-  - {id: vertiefung, label: Vertiefung}
+  - {id: basis}
+  - {id: standard}
+  - {id: vertiefung}
 ---
 
 <div data-sql-lab data-lab-storage-key="sql-lab:practice">
 <script type="application/json" data-lab-config>{"version":1,"tables":{}}</script>
 <p>Die Aufgaben bauen innerhalb dieser Übung aufeinander auf. Beginne mit Aufgabe 1. Diese Übungsdatenbank ist von deiner Datenbank unter Unterricht getrennt. Führe immer einen Befehl aus.</p>
 <details class="lab-inspector"><summary>Deine Übungsdatenbank</summary><div data-lab-tables></div><div class="sql-actions"><button type="button" class="quiet-button" data-lab-undo disabled>Letzten Änderungsbefehl zurücknehmen</button><button type="button" class="quiet-button" data-lab-reset disabled>Übungsdatenbank zurücksetzen</button><button type="button" class="quiet-button" data-lab-cancel hidden>Abbrechen</button></div><p class="lab-error" data-lab-status role="status"></p></details>
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Basis</h2>
+<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-u-uebung-typen" "Datentypen wählen") }}
 {{ define "task/db-u-uebung-typen" -}}
 <p>Eine Materialliste speichert Materialnummern wie M01, eine Bezeichnung und den ganzzahligen Bestand.</p>
@@ -60,7 +60,7 @@ VALUES (&#x27;M01&#x27;, &#x27;Papier&#x27;, 20), (&#x27;M02&#x27;, &#x27;Stifte
 {{- end }}
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Standard</h2>
+<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-u-uebung-berichtigen" "Einen Bestand berichtigen") }}
 {{ define "task/db-u-uebung-berichtigen" -}}
 <p>Der Bestand von Kleber beträgt tatsächlich 8. Ändere ausschließlich M03 und prüfe, ob die übrigen Datensätze unverändert sind.</p>
@@ -91,7 +91,7 @@ UPDATE Material SET Bestand = 'viel' WHERE Materialnummer = 'M02';</code></pre>
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
+<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
 {{ template "components/practice-task" (practiceTask "db-u-uebung-entnahme" "Eine Entnahme verbuchen") }}
 {{ define "task/db-u-uebung-entnahme" -}}
 <p>Zwei Stifte werden entnommen. Verringere den gespeicherten Bestand von M02 um 2. Verwende dafür in SET den bisherigen Attributwert und eine Subtraktion. Prüfe das Ergebnis.</p>
