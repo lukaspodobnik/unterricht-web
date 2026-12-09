@@ -1,0 +1,34 @@
+{{/* Zeilen und Eingabefelder werden vom Inhalt konfiguriert; kein Code wird ausgeführt. */}}
+{{ define "components/output-exercise" -}}
+{{ $id := .ID }}
+<div class="output-exercise" data-output-exercise>
+  <div class="output-scroll">
+    <div class="output-grid">
+      <span class="output-heading">Java</span><span class="output-heading">Ausgabe</span>
+      <div class="output-lines">
+        {{ range .Lines }}<code class="output-code-line" data-java style="grid-row: {{ .Row }};">{{ .Code }}</code>{{ end }}
+        {{ range .Outputs }}<div class="output-slot" style="grid-row: {{ .Row }} / span {{ .Span }};">
+          {{ template "components/output-field" (dict "ID" (printf "%s:%s" $id .ID) "Label" .Label "Expected" .Expected "Multiline" .Multiline "Inline" true) }}
+        </div>{{ end }}
+      </div>
+    </div>
+  </div>
+  {{- with index . "Values" }}<div class="output-values">{{ range . }}
+    {{ template "components/output-field" (dict "ID" (printf "%s:%s" $id .ID) "Label" .Label "Expected" .Expected "Multiline" false "Inline" false) }}
+  {{- end }}</div>{{ end }}
+  <button type="button" data-output-check disabled>Antworten prüfen</button>
+  <p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
+  <details class="practice-solution"><summary>Lösung anzeigen</summary><p>{{ .Solution }}</p></details>
+</div>
+{{- end }}
+
+{{ define "components/output-field" -}}
+<div class="output-answer" data-output-answer>
+  <label for="{{ .ID }}"{{ if .Inline }} class="sr-only"{{ end }}>{{ .Label }}</label>
+  <div class="output-entry">
+    {{ if .Multiline }}<textarea id="{{ .ID }}" data-answer="{{ .ID }}" data-expected="{{ .Expected }}" rows="3" spellcheck="false" autocomplete="off" aria-describedby="{{ .ID }}-result"></textarea>
+    {{- else }}<input id="{{ .ID }}" type="text" inputmode="numeric" data-answer="{{ .ID }}" data-expected="{{ .Expected }}" autocomplete="off" aria-describedby="{{ .ID }}-result">{{ end }}
+    <span class="output-result" id="{{ .ID }}-result" data-output-result></span>
+  </div>
+</div>
+{{- end }}

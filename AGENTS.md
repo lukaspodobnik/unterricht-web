@@ -16,6 +16,7 @@
 - Im Singular „der Variable“ und „einer Variable“ verwenden, nicht „der Variablen“ bzw. „einer Variablen“. Der Plural bleibt „Variablen“.
 - In kleinen Beispielen bevorzugt Alice, Bob und weitere Namen aus dieser Beispieltradition verwenden. Für größere Datenbestände, etwa ganze Beispieldatenbanken, dürfen Namen frei erfunden werden; dort besteht keine Bindung an Alice, Bob usw.
 - Bei JavaScript vor allem Aufgaben im Browser, Schnittstellen und das Zusammenspiel der Projektteile erklären. Syntaxdetails nur bei konkretem Bedarf oder auf Nachfrage erläutern.
+- In Java-Beispielen für die Online-IDE Ausgaben mit `println(...)` statt `System.out.println(...)` schreiben. Dies gilt einheitlich für Unterricht, Übung, Theorie, Präsentation und Sicherung. Die Kurzform ist eine Funktion der Online-IDE; sie nicht als allgemeine Java-Standardfunktion darstellen.
 - Go und die Architektur in kleinen, nachvollziehbaren und lauffähigen Etappen entwickeln. Keine vollständige Plattform vorab implementieren.
 - Das benachbarte Projekt PULT bleibt eigenständig und unverändert, sofern der Nutzer keine Änderung daran ausdrücklich beauftragt.
 - Die persönlichen PULT-Unterrichtsmaterialien liegen unter `/Users/lukaspodobnik/Pult/sequences`, getrennt vom PULT-Quellcode. Angeforderte Referenzmaterialien dort nur lesen.

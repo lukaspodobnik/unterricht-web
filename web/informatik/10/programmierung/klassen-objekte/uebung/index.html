@@ -112,13 +112,13 @@ class Scheinwerfer {
         return helligkeit &gt;= grenze;
     }
 }</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
-System.out.println(links.istHellGenug(50));
-System.out.println(links.istHellGenug(60));
-System.out.println(links.istHellGenug(70));</code></pre></details></article>
+println(links.istHellGenug(50));
+println(links.istHellGenug(60));
+println(links.istHellGenug(70));</code></pre></details></article>
 <article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler"><p class="task-label">Aufgabe 5</p><h3>Eine kleine Klasse ergänzen</h3><p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p><div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1"><pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
-System.out.println(z.gibWert());
+println(z.gibWert());
 
 class Zaehler {
   private int wert = 0;
@@ -130,7 +130,7 @@ class Zaehler {
 <details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
-System.out.println(z.gibWert());
+println(z.gibWert());
 
 class Zaehler {
   private int wert = 0;
@@ -143,7 +143,7 @@ class Zaehler {
 <section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Vertiefung</h2>
 <article class="practice-task" id="oop-ko-begrenzen" data-task-id="oop-ko-begrenzen"><p class="task-label">Aufgabe 7</p><h3>Die Helligkeit begrenzen</h3><p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen. Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt. Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</p><div class="java-task" data-java-task="oop-ko-begrenzen-v1"><details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 // Prüfe danach auch helligkeit = 30 mit schritt = 10.
 // Erzeuge dafür ein weiteres Objekt.
 
@@ -192,10 +192,10 @@ class Scheinwerfer {
     }
 }</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
-System.out.println(links.gibHelligkeit());
+println(links.gibHelligkeit());
 Scheinwerfer rechts = new Scheinwerfer(30);
 rechts.dunkler(10);
-System.out.println(rechts.gibHelligkeit());</code></pre></details></article>
+println(rechts.gibHelligkeit());</code></pre></details></article>
 <article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe"><p class="task-label">Aufgabe 8</p><h3>Lesen ohne Nebenwirkung</h3><p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;. Erkläre, weshalb sie ihren Namen nicht erfüllt. Gib einen passenden Methodenrumpf an.</p><label class="practice-answer" for="oop-ko-uebung-rueckgabe-answer">Deine Antwort<textarea id="oop-ko-uebung-rueckgabe-answer" data-answer="oop-ko-uebung-rueckgabe:antwort" rows="3"></textarea></label>
 <details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.</p></details></article>
 <article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler"><p class="task-label">Aufgabe 9</p><h3>Zwei Objekte testen</h3><p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p><div class="java-task" data-java-task="oop-ko-uebung-zwei-zaehler-v1"><pre class="java-example"><code data-java data-java-initial>// Ergänze das Hauptprogramm.
@@ -211,8 +211,8 @@ alice.erhoehen();
 alice.erhoehen();
 alice.erhoehen();
 bob.erhoehen();
-System.out.println(alice.gibWert());
-System.out.println(bob.gibWert());
+println(alice.gibWert());
+println(bob.gibWert());
 
 class Zaehler {
   private int wert = 0;

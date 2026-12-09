@@ -1,0 +1,18 @@
+/* Wahr/Falsch-Tabelle mit ausreichend großen Auswahlflächen für Touch. */
+.boolean-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.boolean-table th, .boolean-table td { padding: .3rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.boolean-table th[scope="row"] { font-weight: 400; text-align: left; }
+.boolean-table th[scope="col"]:not(:first-child) { text-align: center; }
+.boolean-table code { padding: 0; background: transparent; font-size: .875rem; white-space: normal; }
+.boolean-choice { display: flex; justify-content: center; align-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+.boolean-choice input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.boolean-table td:has(.boolean-choice) { width: 4.5rem; padding: 0 .25rem; }
+.boolean-result { width: 7rem; text-align: center; color: var(--muted); font-size: .8125rem; }
+.boolean-table [data-result="correct"] .boolean-result { color: #226b4f; }
+.boolean-table [data-result="incorrect"] .boolean-result { color: #9c3d3d; }
+.boolean-exercise > button { margin-top: .8rem; min-height: 44px; }
+.boolean-exercise .work-feedback:empty { display: none; }
+@media (max-width: 600px) {
+  .boolean-table th, .boolean-table td { padding-inline: .2rem; }
+  .boolean-result { width: 5rem; }
+}
