@@ -82,7 +82,7 @@ boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><t
 if (helligkeit &gt;= 80) {
     println(&quot;Spot an!&quot;);
 }
-println(&quot;Fertig.&quot;);</code></pre></div><div><ul class="oop-slide-orders"><li>Die Startwerte 79, 80 und 81 untersuchen.</li><li>Den Fall unter 80 ergänzen.</li><li>„Spot an!“ nur bei eingeschaltetem Licht und mindestens 80 ausgeben.</li></ul></div></div>
+println(&quot;Fertig.&quot;);</code></pre></div><div><ul class="oop-slide-orders"><li>Meldungen für 79, 80 und 81 bestimmen und prüfen.</li><li>Struktogramme A und B in Java umsetzen.</li><li><code>lichtAn</code> ergänzen und die Bedingung erweitern.</li></ul></div></div>
 </section>
 
 <section class="slide oop-slide" id="while" aria-labelledby="while-titel" data-oop-example-slide>
@@ -96,11 +96,15 @@ println(helligkeit);</code></pre></div><div><div class="structogram"><div class=
 
 <section class="slide oop-slide" id="grenzen" aria-labelledby="grenzen-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="../#wiederholen">Aufgabe 4</a></p><h2 id="grenzen-titel">Bis zum Ziel wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 20;
+<div class="oop-slide-columns"><div><p class="oop-slide-caption">4.1 · Startprogramm</p><pre class="oop-slide-code"><code data-java>int helligkeit = 20;
 while (helligkeit &lt; 80) {
     helligkeit = helligkeit + 15;
 }
-println(helligkeit);</code></pre></div><div><ul class="oop-slide-orders"><li>Für 20, 80 und 75 die Durchlaufzahl und den Endwert bestimmen.</li><li>Eine Ausgabe im Schleifenrumpf ergänzen.</li><li>Den Endwert beim Start mit 75 begründen.</li></ul></div></div>
+println(helligkeit);</code></pre></div><div><p class="oop-slide-caption">4.2 · In Java umsetzen</p><div class="structogram">
+  <div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
+  <div class="ns-statement">Helligkeit ausgeben</div>
+</div></div></div>
+<ul class="oop-slide-orders oop-slide-takeaway"><li>Im Startprogramm: Durchlaufanzahl und Endwert für 20, 80 und 75 bestimmen.</li><li>Das Struktogramm mit <code>while</code> implementieren.</li></ul>
 </section>
 
 <section class="slide oop-slide" id="for" aria-labelledby="for-titel" data-oop-example-slide>
@@ -114,11 +118,10 @@ for (int i = 1; i &lt;= 3; i++) {
 
 <section class="slide oop-slide" id="for-aendern" aria-labelledby="for-aendern-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="../#zaehlen">Aufgabe 5</a></p><h2 id="for-aendern-titel">Eine feste Anzahl wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 0;
-for (int i = 1; i &lt;= 4; i++) {
-    helligkeit = helligkeit + 15;
-    println(helligkeit);
-}</code></pre></div><div><ul class="oop-slide-orders"><li>Ausgaben des vorgegebenen Programms bestimmen.</li><li>Von 0 aus fünfmal um 10 erhöhen.</li><li>Jeden neuen Wert ausgeben.</li><li>Am Ende einmal „Lichtwechsel beendet.“ ausgeben.</li></ul></div></div>
+<div class="oop-slide-columns"><div><div class="structogram">
+  <div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 10 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
+  <div class="ns-statement">„Lichtwechsel beendet.“ ausgeben</div>
+</div></div><div><p class="oop-slide-prompt">Implementiere den Ablauf mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel" data-oop-example-slide>
@@ -145,7 +148,18 @@ if (helligkeit &lt;= 40) {
 
 <section class="slide oop-slide" id="kombinieren" aria-labelledby="kombinieren-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="../#kombinieren">Aufgabe 6</a></p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2></header>
-<ul class="oop-slide-orders"><li>Helligkeit von 0 aus fünfmal um 20 erhöhen.</li><li>In jedem Durchlauf den Wert und genau eine Meldung ausgeben.</li></ul><table class="oop-slide-table"><thead><tr><th scope="col">Helligkeit</th><th scope="col">Meldung</th></tr></thead><tbody><tr><td>unter 60</td><td>Mehr Licht!</td></tr><tr><td>ab 60 bis unter 100</td><td>Spot an!</td></tr><tr><td>ab 100</td><td>Volle Helligkeit!</td></tr></tbody></table>
+<div class="oop-slide-columns"><div><div class="structogram">
+<div class="ns-statement">Helligkeit auf 0 setzen</div>
+<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
+<div class="ns-statement">Helligkeit um 20 erhöhen</div>
+<div class="ns-statement">Helligkeit ausgeben</div>
+<div class="ns-selection">
+  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+  <div class="ns-branches ns-branches-multiple"><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div><div class="ns-selection">
+    <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 100</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+    <div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Volle Helligkeit!“<br>ausgeben</div></div>
+  </div></div>
+</div></div></div></div></div><div><p class="oop-slide-prompt">Implementiere den dargestellten Ablauf in Java.</p><p class="oop-slide-prompt">Verwende <code>for</code>, <code>if</code>, <code>else if</code> und <code>else</code>.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="ueben" aria-labelledby="ueben-titel" data-oop-example-slide>

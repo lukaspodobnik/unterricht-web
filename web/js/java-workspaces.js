@@ -55,6 +55,7 @@
       button.textContent = open ? "Editor einklappen" : "Programm bearbeiten";
       button.setAttribute("aria-expanded", String(open));
       status.hidden = !open;
+      if (open) task.closest(".oop-code-workspace")?.scrollIntoView({ block: "start" });
     });
   }
   window.addEventListener("message", (event) => {

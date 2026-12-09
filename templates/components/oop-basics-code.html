@@ -11,7 +11,19 @@ println(helligkeit);
 helligkeit = helligkeit + 5;
 println(helligkeit);{{ end }}
 
-{{ define "components/oop-vk/typen-start" }}// Aufgabe 2{{ end }}
+{{ define "components/oop-vk/werte-bearbeiten" }}// 1.2: Ändere Anfangswert und Erhöhung.
+int helligkeit = 20;
+println(helligkeit);
+helligkeit = helligkeit + 15;
+println(helligkeit);
+
+// 1.3: Erhöhe noch einmal um 5 und gib den neuen Wert aus.{{ end }}
+
+{{ define "components/oop-vk/typen-start" }}// 2.1: Deklariere und initialisiere die vier Variablen.
+
+// 2.2: Gib jeden Wert in einer eigenen Zeile aus.
+
+// 2.3: Erhöhe helligkeit um 20 und gib den neuen Wert aus.{{ end }}
 
 {{ define "components/oop-vk/typen-loesung" }}int helligkeit = 30;
 double dauer = 0.5;
@@ -33,6 +45,17 @@ println(&quot;Fertig.&quot;);{{ end }}
 {{ define "components/oop-vk/else-zweig" }}else {
     println(&quot;Mehr Licht!&quot;);
 }{{ end }}
+
+{{ define "components/oop-vk/if-bearbeiten" }}int helligkeit = 79;
+// 3.4: Deklariere hier zusätzlich lichtAn.
+
+// 3.2: Ergänze den if-Block passend zu Struktogramm A.
+if (helligkeit &gt;= 80) {
+
+}
+// 3.3: Ergänze den else-Zweig aus Struktogramm B.
+
+println(&quot;Fertig.&quot;);{{ end }}
 
 {{ define "components/oop-vk/and-loesung" }}int helligkeit = 80;
 boolean lichtAn = true;
@@ -56,6 +79,13 @@ while (helligkeit &lt; 80) {
 }
 println(helligkeit);{{ end }}
 
+{{ define "components/oop-vk/while-bearbeiten" }}int helligkeit = 20;
+
+// 4.2: Implementiere hier die Schleife aus dem Struktogramm.
+
+// Ausgabe nach der Schleife
+println(helligkeit);{{ end }}
+
 {{ define "components/oop-vk/for-start" }}int helligkeit = 0;
 for (int i = 1; i &lt;= 4; i++) {
     helligkeit = helligkeit + 15;
@@ -69,18 +99,28 @@ for (int i = 1; i &lt;= 5; i++) {
 }
 println(&quot;Lichtwechsel beendet.&quot;);{{ end }}
 
-{{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;{{ end }}
+{{ define "components/oop-vk/for-bearbeiten" }}int helligkeit = 0;
+
+// Implementiere hier die Zählwiederholung aus dem Struktogramm.
+
+// Gib nach der Schleife die Abschlussmeldung aus.{{ end }}
+
+{{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;
+
+// Implementiere hier die for-Schleife aus dem Struktogramm.
+// Ergänze im Schleifenrumpf die Erhöhung, die Ausgabe
+// und die Fallunterscheidung mit if, else if und else.{{ end }}
 
 {{ define "components/oop-vk/kombination-loesung" }}int helligkeit = 0;
 for (int i = 1; i &lt;= 5; i++) {
     helligkeit = helligkeit + 20;
     println(helligkeit);
-    if (helligkeit &gt;= 100) {
-        println(&quot;Volle Helligkeit!&quot;);
-    } else if (helligkeit &gt;= 60) {
+    if (helligkeit &lt; 60) {
+        println(&quot;Mehr Licht!&quot;);
+    } else if (helligkeit &lt; 100) {
         println(&quot;Spot an!&quot;);
     } else {
-        println(&quot;Mehr Licht!&quot;);
+        println(&quot;Volle Helligkeit!&quot;);
     }
 }{{ end }}
 

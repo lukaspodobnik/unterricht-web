@@ -64,7 +64,7 @@ boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><t
 
 <section class="slide oop-slide" id="entscheiden" aria-labelledby="entscheiden-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden">Aufgabe 3</a></p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Die Startwerte 79, 80 und 81 untersuchen.</li><li>Den Fall unter 80 ergänzen.</li><li>„Spot an!“ nur bei eingeschaltetem Licht und mindestens 80 ausgeben.</li></ul></div></div>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Meldungen für 79, 80 und 81 bestimmen und prüfen.</li><li>Struktogramme A und B in Java umsetzen.</li><li><code>lichtAn</code> ergänzen und die Bedingung erweitern.</li></ul></div></div>
 </section>
 
 <section class="slide oop-slide" id="while" aria-labelledby="while-titel" data-oop-example-slide>
@@ -74,7 +74,8 @@ boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><t
 
 <section class="slide oop-slide" id="grenzen" aria-labelledby="grenzen-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#wiederholen">Aufgabe 4</a></p><h2 id="grenzen-titel">Bis zum Ziel wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Für 20, 80 und 75 die Durchlaufzahl und den Endwert bestimmen.</li><li>Eine Ausgabe im Schleifenrumpf ergänzen.</li><li>Den Endwert beim Start mit 75 begründen.</li></ul></div></div>
+<div class="oop-slide-columns"><div><p class="oop-slide-caption">4.1 · Startprogramm</p><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre></div><div><p class="oop-slide-caption">4.2 · In Java umsetzen</p>{{ template "components/oop-vk/diagramm-while" }}</div></div>
+<ul class="oop-slide-orders oop-slide-takeaway"><li>Im Startprogramm: Durchlaufanzahl und Endwert für 20, 80 und 75 bestimmen.</li><li>Das Struktogramm mit <code>while</code> implementieren.</li></ul>
 </section>
 
 <section class="slide oop-slide" id="for" aria-labelledby="for-titel" data-oop-example-slide>
@@ -84,7 +85,7 @@ boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><t
 
 <section class="slide oop-slide" id="for-aendern" aria-labelledby="for-aendern-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#zaehlen">Aufgabe 5</a></p><h2 id="for-aendern-titel">Eine feste Anzahl wiederholen</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>{{ template "components/oop-vk/for-start" }}</code></pre></div><div><ul class="oop-slide-orders"><li>Ausgaben des vorgegebenen Programms bestimmen.</li><li>Von 0 aus fünfmal um 10 erhöhen.</li><li>Jeden neuen Wert ausgeben.</li><li>Am Ende einmal „Lichtwechsel beendet.“ ausgeben.</li></ul></div></div>
+<div class="oop-slide-columns"><div>{{ template "components/oop-vk/diagramm-for" }}</div><div><p class="oop-slide-prompt">Implementiere den Ablauf mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel" data-oop-example-slide>
@@ -99,7 +100,7 @@ boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><t
 
 <section class="slide oop-slide" id="kombinieren" aria-labelledby="kombinieren-titel" data-oop-task-slide>
 <header class="slide-heading"><p class="slide-task-reference"><a href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#kombinieren">Aufgabe 6</a></p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2></header>
-<ul class="oop-slide-orders"><li>Helligkeit von 0 aus fünfmal um 20 erhöhen.</li><li>In jedem Durchlauf den Wert und genau eine Meldung ausgeben.</li></ul><table class="oop-slide-table"><thead><tr><th scope="col">Helligkeit</th><th scope="col">Meldung</th></tr></thead><tbody><tr><td>unter 60</td><td>Mehr Licht!</td></tr><tr><td>ab 60 bis unter 100</td><td>Spot an!</td></tr><tr><td>ab 100</td><td>Volle Helligkeit!</td></tr></tbody></table>
+<div class="oop-slide-columns"><div>{{ template "components/oop-vk/diagramm-kombination" }}</div><div><p class="oop-slide-prompt">Implementiere den dargestellten Ablauf in Java.</p><p class="oop-slide-prompt">Verwende <code>for</code>, <code>if</code>, <code>else if</code> und <code>else</code>.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="ueben" aria-labelledby="ueben-titel" data-oop-example-slide>
