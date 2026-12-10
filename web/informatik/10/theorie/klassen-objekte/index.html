@@ -11,8 +11,10 @@
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=e4fe30fb2cac">
     <link rel="stylesheet" href="../../../../css/model-cards.css?v=a4863758e1b8">
     <link rel="stylesheet" href="../../../../css/object-theory.css?v=bd12548db9ee">
+    <link rel="stylesheet" href="../../../../css/code-explorer.css?v=47d4205abf41">
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
-    <script src="../../../../js/program-trace.js?v=e1dcfae45d82" defer></script>
+    <script src="../../../../js/code-explorer.js?v=e3cf40060641" defer></script>
+    <script src="../../../../js/program-trace.js?v=654f50684c3d" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
   <body class="preview-page reading-page theory-page">
@@ -36,7 +38,6 @@
       <li><a href="#klasse-objekt">Klassen und Objekte</a></li>
       <li><a href="#klassendefinition">Eine Klasse definieren</a></li>
       <li><a href="#objekte-verwenden">Objekte verwenden</a></li>
-      <li><a href="#lokale-variablen">Parameter und lokale Variablen</a></li>
     </ol>
   </nav>
 </aside>
@@ -57,11 +58,11 @@
         </header>
         <details class="mobile-contents">
           <summary>In diesem Kapitel</summary>
-          <ol><li><a href="#klasse-objekt">Klassen und Objekte</a></li><li><a href="#klassendefinition">Eine Klasse definieren</a></li><li><a href="#objekte-verwenden">Objekte verwenden</a></li><li><a href="#lokale-variablen">Parameter und lokale Variablen</a></li></ol>
+          <ol><li><a href="#klasse-objekt">Klassen und Objekte</a></li><li><a href="#klassendefinition">Eine Klasse definieren</a></li><li><a href="#objekte-verwenden">Objekte verwenden</a></li></ol>
         </details>
 
         <p class="program-intro">Für die Lichtshow auf der Klassenparty sollen mehrere Scheinwerfer unabhängig voneinander gesteuert werden. Jeder Scheinwerfer hat eine eigene Helligkeit, aber alle können auf dieselbe Weise bedient werden. Im Programm modellieren wir sie als Objekte der Klasse <code>Scheinwerfer</code>.</p>
-<noscript><p class="callout">Die Beispiele sind vollständig lesbar. Für die schrittweise Ausführung muss JavaScript eingeschaltet sein.</p></noscript>
+<noscript><p class="callout">Die Beispiele sind vollständig lesbar. Für die interaktiven Hervorhebungen und die schrittweise Ausführung muss JavaScript eingeschaltet sein.</p></noscript>
 
 <section id="klasse-objekt" class="lesson-section" aria-labelledby="klasse-objekt-titel">
   <p class="task-label">01 · Grundlagen</p>
@@ -100,13 +101,110 @@
 <section id="klassendefinition" class="lesson-section" aria-labelledby="klassendefinition-titel">
   <p class="task-label">02 · Implementierung</p>
   <h2 id="klassendefinition-titel">Eine Klasse definieren</h2>
-  <div class="oop-object-explanation">
-    <figure><figcaption>Java · Klasse Scheinwerfer</figcaption><pre class="trace-code"><code data-java data-example="scheinwerfer-class"><span class="trace-line">class Scheinwerfer {</span><span class="trace-line">    private int helligkeit;</span><span class="trace-line"></span><span class="trace-line">    public Scheinwerfer(int startwert) {</span><span class="trace-line">        helligkeit = startwert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public void heller(int schritt) {</span><span class="trace-line">        int neuerWert = helligkeit + schritt;</span><span class="trace-line">        helligkeit = neuerWert;</span><span class="trace-line">    }</span><span class="trace-line"></span><span class="trace-line">    public int gibHelligkeit() {</span><span class="trace-line">        return helligkeit;</span><span class="trace-line">    }</span><span class="trace-line">}</span></code></pre></figure>
-    <div class="oop-object-explanation-text">
-      <p><strong>Attribut:</strong> <code>helligkeit</code> gehört zum einzelnen Objekt. Es ist <code data-java>private</code>; von außen wird sein Wert über die öffentlichen Methoden (<code data-java>public</code>) abgefragt oder verändert.</p>
-      <p><strong>Konstruktor:</strong> <code>Scheinwerfer(int startwert)</code> wird beim Erzeugen eines Objekts ausgeführt. Er legt hier dessen Anfangshelligkeit fest. Ein Konstruktor trägt den Namen der Klasse und hat keinen Rückgabetyp.</p>
-      <p><strong>Methode mit Parameter:</strong> <code>heller(int schritt)</code> erhöht die Helligkeit um den übergebenen Wert. <code data-java>void</code> bedeutet, dass die Methode keinen Wert zurückgibt.</p>
-      <p><strong>Methode mit Rückgabewert:</strong> <code>gibHelligkeit()</code> liefert mit <code data-java>return</code> den aktuellen Wert des Attributs zurück. Der Rückgabetyp ist <code data-java>int</code>.</p>
+  <div class="code-explorer" data-code-explorer data-code-initial="klasse">
+    <div class="code-explorer-controls" data-code-controls hidden>
+      <div class="code-explorer-topics" role="group" aria-label="Klassenaufbau">
+        <button type="button" class="secondary-button" data-code-choice="klasse" aria-controls="scheinwerfer-erklaerungen">Klasse</button>
+        <button type="button" class="secondary-button" data-code-choice="attribut" aria-controls="scheinwerfer-erklaerungen">Attribut</button>
+        <button type="button" class="secondary-button" data-code-choice="konstruktor" aria-controls="scheinwerfer-erklaerungen">Konstruktor</button>
+        <button type="button" class="secondary-button" data-code-choice="methoden" aria-controls="scheinwerfer-erklaerungen">Methoden</button>
+        <button type="button" class="secondary-button" data-code-choice="variablen" aria-controls="scheinwerfer-erklaerungen">Variablen vergleichen</button>
+      </div>
+    </div>
+    <div class="code-explorer-layout">
+      <figure><figcaption>Java · Klasse Scheinwerfer</figcaption><pre class="trace-code"><code data-java data-example="scheinwerfer-class" id="scheinwerfer-quelltext"><span class="trace-line" data-code-mark="klasse">class Scheinwerfer {</span><span class="trace-line" data-code-mark="attribut">    private int <span data-code-mark="variable-attribut">helligkeit</span>;</span><span class="trace-line"></span><span class="trace-line" data-code-mark="konstruktor">    public Scheinwerfer(int startwert) {</span><span class="trace-line" data-code-mark="konstruktor">        <span data-code-mark="variable-attribut">helligkeit</span> = startwert;</span><span class="trace-line" data-code-mark="konstruktor">    }</span><span class="trace-line"></span><span class="trace-line" data-code-mark="methoden">    <span data-code-mark="sichtbarkeit">public</span> <span data-code-mark="rueckgabetyp">void</span> <span data-code-mark="methodenname">heller</span><span data-code-mark="parameterliste">(int <span data-code-mark="variable-parameter">schritt</span>)</span> <span data-code-mark="methodenrumpf">{</span></span><span class="trace-line" data-code-mark="methoden methodenrumpf">        int <span data-code-mark="variable-lokal">neuerWert</span> = <span data-code-mark="variable-attribut">helligkeit</span> + <span data-code-mark="variable-parameter">schritt</span>;</span><span class="trace-line" data-code-mark="methoden methodenrumpf">        <span data-code-mark="variable-attribut">helligkeit</span> = <span data-code-mark="variable-lokal">neuerWert</span>;</span><span class="trace-line" data-code-mark="methoden methodenrumpf">    }</span><span class="trace-line"></span><span class="trace-line" data-code-mark="methoden">    <span data-code-mark="sichtbarkeit">public</span> <span data-code-mark="rueckgabetyp">int</span> <span data-code-mark="methodenname">gibHelligkeit</span><span data-code-mark="parameterliste">()</span> <span data-code-mark="methodenrumpf">{</span></span><span class="trace-line" data-code-mark="methoden methodenrumpf rueckgabe">        return <span data-code-mark="variable-attribut">helligkeit</span>;</span><span class="trace-line" data-code-mark="methoden methodenrumpf">    }</span><span class="trace-line" data-code-mark="klasse">}</span></code></pre></figure>
+      <div class="code-explorer-aside">
+        <div class="code-explorer-detail" data-code-detail-group="methoden" hidden>
+          <label for="scheinwerfer-methodendetail">Methoden im Detail</label>
+          <select id="scheinwerfer-methodendetail" data-code-detail="methoden" aria-controls="scheinwerfer-erklaerungen">
+            <option value="methoden">Überblick</option>
+            <option value="sichtbarkeit">Methodenkopf: Sichtbarkeit</option>
+            <option value="rueckgabetyp">Methodenkopf: Rückgabetyp</option>
+            <option value="methodenname">Methodenkopf: Name</option>
+            <option value="parameterliste">Methodenkopf: Parameterliste</option>
+            <option value="methodenrumpf">Methodenrumpf</option>
+            <option value="rueckgabe">Rückgabe mit return</option>
+          </select>
+        </div>
+        <div class="code-explorer-notes" id="scheinwerfer-erklaerungen" aria-live="polite" aria-atomic="true">
+        <section data-code-note="klasse" aria-labelledby="erklaerung-klasse">
+          <h3 id="erklaerung-klasse">Die Klasse</h3>
+          <p><code data-java>class</code> leitet die Definition der Klasse <code>Scheinwerfer</code> ein. Zwischen ihren geschweiften Klammern stehen das Attribut, der Konstruktor und die Methoden.</p>
+        </section>
+        <section data-code-note="attribut" aria-labelledby="erklaerung-attribut">
+          <h3 id="erklaerung-attribut">Das Attribut</h3>
+          <p><code>helligkeit</code> speichert eine ganze Zahl. Jedes Objekt besitzt seinen eigenen Wert.</p>
+          <p><code data-java>private</code> beschränkt den direkten Zugriff auf die Klasse. Von außen wird die Helligkeit über die öffentlichen Methoden abgefragt oder verändert.</p>
+        </section>
+        <section data-code-note="konstruktor" aria-labelledby="erklaerung-konstruktor">
+          <h3 id="erklaerung-konstruktor">Der Konstruktor</h3>
+          <p>Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt. Er trägt den Namen der Klasse und hat keinen Rückgabetyp.</p>
+          <p>Bei <code data-java>new Scheinwerfer(20)</code> erhält <code>startwert</code> den Wert <code>20</code>. Die Zuweisung setzt damit die Anfangshelligkeit des neuen Objekts.</p>
+        </section>
+        <section data-code-note="methoden" aria-labelledby="erklaerung-methoden">
+          <h3 id="erklaerung-methoden">Die Methoden</h3>
+          <p>Eine Methode besteht aus <strong>Methodenkopf</strong> und <strong>Methodenrumpf</strong>. Ihre Anweisungen werden bei einem Methodenaufruf ausgeführt.</p>
+          <ul class="program-points">
+            <li><code>heller</code> erhöht die Helligkeit um den übergebenen Wert.</li>
+            <li><code>gibHelligkeit</code> liefert die aktuelle Helligkeit zurück.</li>
+          </ul>
+        </section>
+        <section data-code-note="sichtbarkeit" aria-labelledby="erklaerung-sichtbarkeit">
+          <h3 id="erklaerung-sichtbarkeit">Sichtbarkeit</h3>
+          <p><code data-java>public</code> erlaubt es, die Methode von außerhalb der Klasse aufzurufen.</p>
+          <p>So kann das Hauptprogramm mit <code>links.heller(15)</code> die Helligkeit des Objekts <code>links</code> verändern.</p>
+        </section>
+        <section data-code-note="rueckgabetyp" aria-labelledby="erklaerung-rueckgabetyp">
+          <h3 id="erklaerung-rueckgabetyp">Rückgabetyp</h3>
+          <p>Der Rückgabetyp steht vor dem Methodennamen.</p>
+          <ul class="program-points">
+            <li><code data-java>void</code>: <code>heller</code> gibt keinen Wert an den Aufrufer zurück.</li>
+            <li><code data-java>int</code>: <code>gibHelligkeit</code> gibt eine ganze Zahl zurück.</li>
+          </ul>
+        </section>
+        <section data-code-note="methodenname" aria-labelledby="erklaerung-methodenname">
+          <h3 id="erklaerung-methodenname">Methodenname</h3>
+          <p>Der Name bezeichnet die Methode. Er wird beim Aufruf verwendet, etwa in <code>links.heller(15)</code>.</p>
+          <p>Name und Parametertypen bilden hier die <strong>Signatur</strong>: <code>heller(int)</code> und <code>gibHelligkeit()</code>.</p>
+        </section>
+        <section data-code-note="parameterliste" aria-labelledby="erklaerung-parameterliste">
+          <h3 id="erklaerung-parameterliste">Parameterliste</h3>
+          <p>In den runden Klammern stehen die Parameter mit Datentyp und Namen. In <code>int schritt</code> ist <code data-java>int</code> der Datentyp und <code>schritt</code> der Name.</p>
+          <p>Bei <code>links.heller(15)</code> erhält <code>schritt</code> den Wert <code>15</code>. Die leere Liste <code>()</code> bei <code>gibHelligkeit</code> bedeutet: kein Parameter.</p>
+        </section>
+        <section data-code-note="methodenrumpf" aria-labelledby="erklaerung-methodenrumpf">
+          <h3 id="erklaerung-methodenrumpf">Methodenrumpf</h3>
+          <p>Zwischen den geschweiften Klammern stehen die Anweisungen der Methode.</p>
+          <p><code>heller</code> berechnet den neuen Wert und speichert ihn im Attribut. <code>gibHelligkeit</code> enthält eine Rückgabeanweisung.</p>
+        </section>
+        <section data-code-note="rueckgabe" aria-labelledby="erklaerung-rueckgabe">
+          <h3 id="erklaerung-rueckgabe">Rückgabe mit <code>return</code></h3>
+          <p><code data-java>return helligkeit;</code> beendet den Methodenaufruf und liefert den aktuellen Wert an den Aufrufer zurück. Er muss zum Rückgabetyp <code data-java>int</code> passen.</p>
+          <p>Mit <code>int aktuell = links.gibHelligkeit();</code> wird der Wert gespeichert. Eine Bildschirmausgabe entsteht erst durch einen Aufruf wie <code>println(aktuell);</code>.</p>
+        </section>
+        <section data-code-note="variablen" aria-labelledby="erklaerung-variablen">
+          <h3 id="erklaerung-variablen">Variablen vergleichen</h3>
+          <table class="code-explorer-comparison" aria-label="Attribut, Parameter und lokale Variable vergleichen">
+            <thead><tr><th scope="col">Variable</th><th scope="col">Zugehörigkeit und Dauer</th></tr></thead>
+            <tbody>
+              <tr data-code-focus-row>
+                <th scope="row"><button type="button" data-code-focus="variable-attribut" aria-controls="scheinwerfer-quelltext"><code>helligkeit</code><span>Attribut</span></button></th>
+                <td>Zum Objekt; bleibt nach dem Methodenaufruf erhalten.</td>
+              </tr>
+              <tr data-code-focus-row>
+                <th scope="row"><button type="button" data-code-focus="variable-parameter" aria-controls="scheinwerfer-quelltext"><code>schritt</code><span>Parameter</span></button></th>
+                <td>Zum Aufruf; erhält seinen Anfangswert beim Aufruf.</td>
+              </tr>
+              <tr data-code-focus-row>
+                <th scope="row"><button type="button" data-code-focus="variable-lokal" aria-controls="scheinwerfer-quelltext"><code>neuerWert</code><span>Lokale Variable</span></button></th>
+                <td>Zum Aufruf; wird im Methodenrumpf deklariert.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><code>schritt</code> und <code>neuerWert</code> sind nur während des jeweiligen Aufrufs von <code>heller</code> verfügbar.</p>
+        </section>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -166,20 +264,6 @@
     <li>Ein Methodenaufruf auf <code>links</code> verändert hier nur den linken Scheinwerfer. Der Zustand von <code>rechts</code> bleibt dabei erhalten.</li>
     <li>Der Aufruf <code>links.gibHelligkeit()</code> liefert einen Wert zurück. Dieser wird in <code>aktuell</code> gespeichert und anschließend ausgegeben.</li>
   </ul>
-</section>
-
-<section id="lokale-variablen" class="lesson-section" aria-labelledby="lokale-variablen-titel">
-  <p class="task-label">04 · Gültigkeitsbereiche</p>
-  <h2 id="lokale-variablen-titel">Parameter und lokale Variablen</h2>
-  <p>Nicht jede Variable in einer Klasse ist ein Attribut. Beim Aufruf <code>links.heller(15)</code> erhält der <strong>Parameter</strong> <code>schritt</code> den Wert <code>15</code>. Die Methode speichert das Ergebnis der Addition zunächst in der <strong>lokalen Variable</strong> <code>neuerWert</code> und weist es anschließend dem Attribut zu.</p>
-  <div class="table-scroll program-reference object-reference" role="region" aria-label="Attribute, Parameter und lokale Variablen" tabindex="0">
-    <table><thead><tr><th scope="col">Art</th><th scope="col">Beispiel</th><th scope="col">Wozu gehört der Wert?</th></tr></thead><tbody>
-      <tr><th scope="row">Attribut</th><td><code>helligkeit</code></td><td>Zum Objekt. Sein Wert bleibt auch nach dem Methodenaufruf erhalten.</td></tr>
-      <tr><th scope="row">Parameter</th><td><code>schritt</code></td><td>Zum Methodenaufruf. Er erhält seinen Anfangswert beim Aufruf.</td></tr>
-      <tr><th scope="row">Lokale Variable</th><td><code>neuerWert</code></td><td>Zum Methodenaufruf. Sie wird hier innerhalb der Methode angelegt.</td></tr>
-    </tbody></table>
-  </div>
-  <p>Nach dem Ende von <code>heller</code> sind <code>schritt</code> und <code>neuerWert</code> nicht mehr verfügbar. Bei einem weiteren Aufruf werden sie neu angelegt.</p>
 </section>
 
         <footer class="page-footer">

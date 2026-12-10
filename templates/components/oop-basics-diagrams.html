@@ -18,7 +18,7 @@
 {{- end }}
 
 {{ define "components/oop-vk/diagramm-for" -}}
-<div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-for" }}<div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
+<div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-for" . }}<div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
 {{- end }}
 
 {{ define "components/oop-vk/diagramm-kombination" -}}
@@ -72,5 +72,5 @@
 {{- end }}
 
 {{ define "components/oop-vk/kontrollstruktur-for" -}}
-<div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div>
+<div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole {{ if . }}{{ .Count }}{{ else }}4{{ end }}-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div>
 {{- end }}

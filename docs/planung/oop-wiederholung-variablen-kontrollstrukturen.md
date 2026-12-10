@@ -1,6 +1,6 @@
 # Wiederholung: Variablen und Kontrollstrukturen
 
-Stand: 9. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
+Stand: 10. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
 
 ## Bestätigter Rahmen
 
@@ -10,6 +10,7 @@ Stand: 9. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für In
 - Keine zusätzliche Diagnosephase planen. Kleine Einstiegsaufgaben dienen der Wiederholung selbst.
 - Die Wiederholung ist unabhängig vom späteren Lerntrainer. Die Speicherfunktionen der vorhandenen Online-IDE-Konten werden erst für das Karteikartenprojekt untersucht.
 - Auf der Unterrichtsseite keine Musterlösungen oder separaten Tippblöcke anbieten. Eindeutig prüfbare Antworten erhalten eine direkte Prüfung; kurze strukturierende Kommentare in den Programmvorlagen sind ausdrücklich erwünscht. Die zusätzlichen Aufgaben in der Ansicht „Übung“ behalten unmittelbar zugängliche Lösungen; bei der Wahr/Falsch-Tabelle ersetzt die Prüfung eine separate Musterlösung. Der Hinweis „Programme speichern und mitnehmen“ entfällt.
+- **Beschluss zur Programmprüfung:** Im ersten Wiederholungsblock keine Unit-Tests und keinen automatischen Vergleich der Programmausgaben einführen. Klassen und Methoden sollen nicht allein für einen Testrahmen hinzukommen. Die Schüler führen ihre Programme aus, probieren die vorgegebenen Anfangswerte und vergleichen die Ergebnisse mit dem Struktogramm. Vorhandene automatische Prüfungen eingetragener Antworten (Ausgaben, Wahrheitswerte, Durchlaufanzahl und Endwert) bleiben bestehen. Der Einsatz vorgegebener Unit-Tests ab Klassen und Methoden ist eine spätere Möglichkeit, noch kein ausgearbeiteter Bestandteil.
 - Die Präsentation soll vor den Aufgaben auch erklärende Folien mit kleinen Beispielen enthalten. Die konkreten Beispiele und die neue Abfolge bleiben bis zur gemeinsamen Durchsicht ein Entwurf.
 - Arbeitsaufträge mit passenden Operatoren formulieren: beispielsweise „Deklariere … und initialisiere …“, „Bestimme …“, „Implementiere …“ und „Überprüfe …“. Anfangswerte, erwartete Ausgaben und konkrete Testfälle nennen, wo sie zur Aufgabenanforderung gehören.
 - Ausgaben in allen Online-IDE-Materialien mit `println(...)` schreiben. Die allgemeine Regel steht in `AGENTS.md`; die Kurzform ist IDE-spezifisch.
@@ -150,26 +151,30 @@ Die frühere Zeitaufteilung über sechs Unterrichtsaufgaben ist durch die Kürzu
 - **Technische Grenze des Prototyps:** Beim direkten Laden der fremdgehosteten Laufzeit kann Monaco seinen Editor-Worker wegen der anderen Herkunft nicht starten und weicht auf den Hauptthread aus. Die kurzen Programme liefen im Test; Performance und mehrere gleichzeitig geöffnete Editoren sind damit noch nicht belastbar geprüft. Vor dem Unterrichtseinsatz eine festgehaltene, lokal ausgelieferte Runtime-Version mit korrekten Worker-Pfaden einrichten oder eine geeignete offizielle iframe-Bereitstellung verwenden. Dabei auch Tabletbedienung und erneuten Datei-Export/Import prüfen.
 - Das ursprünglich verlinkte Paket unter `embed1.learnj.de` hatte beim Abruf einen Zertifikatsfehler. Es wurde keine Zertifikatsprüfung umgangen. Unter `www.embed.learnj.de` war das Paket erreichbar, umfasste aber etwa 105 MiB; es wurde für diesen Entwurf nicht in das Projekt übernommen.
 
-## Präsentationsentwurf vom 9. Dezember 2026
+## Präsentation: kurze Abläufe statt Ergebniseinblendungen
 
-**Entwurf zur gemeinsamen Durchsicht, noch nicht didaktisch bestätigt.** Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html`. Die Präsentation ist im Fuß der Unterrichtsseite verlinkt.
+**Neufassung vom 10. Dezember 2026 zur gemeinsamen Durchsicht.** Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html`. Die Präsentation bleibt im Fuß der Unterrichtsseite verlinkt. Der Nutzer wünscht eine knappe Wiederholung mit raschem Übergang zum Üben und sichtbaren Programmabläufen. Die bisherige Fassung mit 17 Folien ist ersetzt.
 
-17 Folien nach der Überarbeitung vom 10. Dezember 2026: Die Aufgabenfolie zur entfernten Aufgabe 1 und der Block zur Kombination von Schleife und Bedingung entfallen. Zur neuen Aufgabe 2 gibt es drei eigene Aufgabenfolien; die Erklärung zu `else if` steht davor. Vor jeder Arbeitsphase steht mindestens ein Erklärbeispiel:
+Acht Folien:
 
-| Vor Aufgabe | Erklärfolien |
+| Folie | Inhalt und Anschluss |
 | --- | --- |
-| 1 | Eine Variable verändern und Datentypen. |
-| 2 | Vergleiche; einseitig und zweiseitig bedingte Anweisung; logische Operatoren; mehrere Fälle mit `else if`. |
-| 3 | Bedingte Wiederholung mit drei Durchläufen. |
-| 4 | Zählwiederholung mit Zählvariable und Ausgaben. |
+| 1 | Titelfolie. |
+| 2 | Deklaration, Initialisierung und Zuweisung als kurze Sequenz; drei weitere Datentypen kompakt daneben. Link zu Aufgabe 1. |
+| 3 | Einseitig bedingte Anweisung: Bedingung prüfen, Block ausführen oder überspringen, danach fortsetzen. Link zu Aufgabe 2a). |
+| 4 | Zweiseitig bedingte Anweisung: genau einen Zweig ausführen. Link zu Aufgabe 2b). |
+| 5 | `else if`: weitere Bedingung nur nach falscher erster Bedingung prüfen. Link zu Aufgabe 2c). |
+| 6 | `while`: vor jedem Durchlauf erneut prüfen; kurzer Ablauf von 50 auf 80 in zwei Durchläufen. Mit Startwert 80 lässt sich das vollständige Überspringen zeigen. Link zu Aufgabe 3. |
+| 7 | `for`: Initialisierung einmal, Bedingung vor jedem Durchlauf, Fortschaltung nach dem Rumpf; zwei Durchläufe. Link zu Aufgabe 4. |
+| 8 | Direkte Links zu den drei Übungsstufen. |
 
-- Die Erklärbeispiele bleiben erhalten; Ergebnisse und Wahrheitswerte lassen sich schrittweise einblenden.
-- Die drei Aufgabenfolien 2a)–c) zeigen die jeweiligen Theorie-Struktogramme und Testwerte. Aufgabe 3 zeigt das Ausgangsprogramm und das umzusetzende Struktogramm, Aufgabe 4 die Zählwiederholung. Aufgabenbezüge und Links folgen der neuen Nummerierung.
-- Code steht links, Struktogramme oder Ergebnisse rechts bzw. direkt darunter. Ein kurzer Kernsatz erklärt jeweils den Ablauf der Kontrollstruktur.
-- Die bestehende Foliensteuerung übernimmt Einblendungen, Rückwärtsschritte und Folienwechsel. Der Entwurf zeigt schrittweise Ergebnisse, noch keine synchron zur Theorie markierte Ausführung einzelner Codezeilen.
-- Gemeinsame Programmvorlagen liegen unter `templates/components/oop-basics-code.html`, die Erklärbeispiele unter `templates/components/oop-basics-examples.html` und Aufgaben-Struktogramme unter `templates/components/oop-basics-diagrams.html`. Keine Änderung am Generator, an der gemeinsamen Foliensteuerung oder der Seitenhülle.
-- Im früheren Stand im Browser geprüft: alle 18 Folien bei 1280 × 720 ohne notwendiges Scrollen, Einblendungen, Vor- und Rückwärtsschritte per Pfeiltaste sowie der Zugang über die Unterrichtsseite. Alle sieben ausführbaren Erklärprogramme wurden in der eingebetteten Online-IDE fehlerfrei ausgeführt; die Ausgaben entsprechen den Folien. Anschließend wurde der vorherige Quelltext wiederhergestellt.
+- Code und vollständiges Struktogramm werden synchron markiert. Variablenwerte und die konkrete Bedingungsprüfung unterstützen das Verfolgen des Ablaufs; Ausgaben bleiben klein und ergänzend.
+- Folienpfeile und Pfeiltasten durchlaufen dieselben umkehrbaren Ausführungsschritte. Bei `for` werden die drei Bestandteile des Schleifenkopfs getrennt hervorgehoben. Keine zusätzlichen Schritt- oder Zurücksetzen-Buttons auf den Folien.
+- Anfangswerte bei bedingten Anweisungen und `while` sind optional wechselbar. Ein Wechsel setzt den Ablauf auf den Anfang zurück und passt die Länge der Folien-Schrittfolge an.
+- Keine separaten Aufgabenfolien, Ergebnistabellen oder Folien zu einzelnen Vergleichs- und Logikoperatoren. Diese bleiben in der Theorie nachschlagbar; die vollständigen Arbeitsaufträge stehen auf der Unterrichtsseite. Der Lehrer kann direkt nach dem Beispiel zur verlinkten Aufgabe wechseln.
+- Die Steuerung aus `program-trace.js` wird auch auf den Folien verwendet. `presentation.js` erhält dafür die kleine Anbindung an deren Schrittfolge; der Generator und die Seitenhülle bleiben unverändert. Die gemeinsamen Struktogramme werden wiederverwendet, die Wiederholungszahl im `for`-Diagramm ist für das kurze Folienbeispiel konfigurierbar. Erklärbeispiele samt Ablaufdaten liegen unter `templates/components/oop-basics-examples.html`.
+- Technisch geprüft: 13 Tests für Theorie- und Folienabläufe, Syntaxfarben, Objektzustände und Unteraufgabenbezeichnungen; Browserprüfung der synchronen Markierungen, beider Wege bei `if`, des Überspringens weiterer Bedingungen bei `else if`, der Rücksprünge und Null-Durchläufe bei `while` sowie sämtlicher Phasen von `for`. Vor- und Rückwärtsschritte per Pfeiltaste und geänderte Anfangswerte geprüft. Die bestehende Theoriebedienung mit ihren eigenen Buttons funktioniert weiterhin.
 
 ## Nächster Vorbereitungsschritt
 
-Präsentationsentwurf und zugehörigen Unterricht hinsichtlich Erklärung vor der Aufgabe, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
+Die neue kurze Präsentation hinsichtlich Tempo, Verständlichkeit der Abläufe und Übergang zu den Aufgaben gemeinsam sichten. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.

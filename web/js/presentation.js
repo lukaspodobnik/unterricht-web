@@ -43,8 +43,12 @@
       const controller = window.UWFunctionFlows?.get(demo);
       if (controller) parts.push(controller);
     }
+    for (const demo of slide.querySelectorAll("[data-program-trace]")) {
+      const controller = window.UWProgramTraces?.get(demo);
+      if (controller) parts.push(controller);
+    }
     const track = {
-      length: parts.reduce((sum, part) => sum + part.length, 0),
+      get length() { return parts.reduce((sum, part) => sum + part.length, 0); },
       render(step) {
         for (const part of parts) {
           part.render(Math.max(0, Math.min(step, part.length)));
@@ -203,6 +207,9 @@
   }
   previous.addEventListener("click", backward);
   next.addEventListener("click", forward);
+  deck.addEventListener("programtracechange", event => {
+    if (slides[current].contains(event.target)) show(current, 0);
+  });
   document.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
         event.target.closest("input, textarea, select, [contenteditable], [role=textbox], .table-scroll")) return;

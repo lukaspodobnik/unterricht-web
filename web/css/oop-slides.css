@@ -1,32 +1,44 @@
-/* Folien der OOP-Wiederholung; Seitenhülle und Schrittsteuerung bleiben gemeinsam. */
-.oop-slide .slide-heading { margin-bottom: 1.5rem; }
-.oop-slide .slide-task-reference { margin-bottom: .35rem; }
-.oop-slide .slide-task-reference a { color: inherit; text-decoration: none; }
-.oop-slide-columns { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
-.oop-slide-columns > div { min-width: 0; }
-.oop-slide-code, .oop-slide-output { margin: 0; padding: 1rem 1.15rem; background: var(--code); border-radius: .25rem; overflow-x: auto; font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.65; }
-.oop-slide-code code, .oop-slide-output code { font-size: inherit; padding: 0; background: transparent; }
-.oop-slide-output { background: transparent; padding-left: 0; }
-.oop-slide-caption, .oop-slide-kicker { color: var(--muted); font-size: 1.1rem; margin: 0 0 .6rem; }
-.oop-slide-prompt, .oop-slide-takeaway, .oop-slide .subtasks { font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 1.5; margin: 0 0 1.2rem; max-width: none; }
-.oop-slide-takeaway { margin-top: 1.4rem; }
-.oop-slide .structogram { font-size: clamp(1rem, 1.45vw, 1.4rem); }
-.oop-slide .ns-statement { padding: .8rem; }
-.oop-slide-table { border-collapse: collapse; width: 100%; font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.5; margin-top: 1.4rem; }
-.oop-slide-table th, .oop-slide-table td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+/* Knapp geführte OOP-Wiederholung: Programm und Ablauf stehen im Mittelpunkt. */
+.oop-slide .slide-heading { margin-bottom: 1.2rem; }
+.oop-slide-kicker { color: var(--muted); font-size: 1.1rem; margin: 0 0 .6rem; }
+.oop-flow-slide .program-trace { margin: 0; }
+.oop-flow-slide .trace-views { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.8rem; }
+.oop-flow-slide .trace-views figcaption { font-size: .9rem; margin-bottom: .5rem; }
+.oop-flow-slide .trace-code { font-size: clamp(1rem, 1.5vw, 1.4rem); line-height: 1.65; margin: 0; }
+.oop-flow-slide .trace-line { min-height: 1.65em; }
+.oop-flow-slide .structogram { font-size: clamp(.95rem, 1.35vw, 1.25rem); }
+.oop-flow-slide .ns-statement { padding: .5rem; }
+.oop-flow-slide .ns-decision { min-height: 4.3rem; }
+.oop-flow-slide .trace-choice { justify-content: flex-end; margin-bottom: .6rem; }
+.oop-flow-slide .trace-choice select { padding-block: .35rem; }
+.oop-flow-slide .trace-active, .oop-flow-slide .trace-branch-active { transition: background-color 140ms ease, box-shadow 140ms ease; }
+.oop-flow-state { display: grid; grid-template-columns: 1fr 1.15fr .85fr; gap: 1.4rem; margin-top: 1.1rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: clamp(1rem, 1.45vw, 1.35rem); }
+.oop-flow-state dl { margin: 0; display: flex; flex-wrap: wrap; align-content: start; gap: .35rem 1.25rem; }
+.oop-flow-state dl > div { display: flex; align-items: baseline; gap: .65rem; }
+.oop-flow-state dd { min-width: 2ch; margin: 0; font-variant-numeric: tabular-nums; }
+.oop-flow-state dt code { padding: 0; background: none; font-size: inherit; }
+.oop-flow-state > div > span { display: block; color: var(--muted); font-size: .8125rem; margin-bottom: .2rem; }
+.oop-flow-state output { display: block; min-height: 1.5em; white-space: nowrap; }
+.oop-flow-state pre { margin: 0; background: none; padding: 0; font-size: 1rem; line-height: 1.4; min-height: 2.8em; }
+.oop-flow-slide:has([data-example="variable"]) .oop-flow-state { grid-template-columns: 1fr 1fr; }
+.oop-flow-slide:has([data-example="variable"]) .oop-flow-condition { display: none; }
+.oop-slide-table { border-collapse: collapse; width: 100%; margin: 0; font-size: clamp(1rem, 1.5vw, 1.4rem); }
+.oop-slide-table th, .oop-slide-table td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
 .oop-slide-table th { font-weight: 500; color: var(--muted); }
-.oop-slide-table code { padding: 0; background: transparent; font-size: inherit; }
-.oop-slide-columns .oop-slide-table { margin-top: 0; }
-.oop-slide-columns .structogram + .oop-slide-caption { margin-top: 1.1rem; }
-.oop-slide-result { font-size: clamp(1.1rem, 1.6vw, 1.5rem); margin: .8rem 0 0; }
-.oop-slide-result code { margin-right: .4rem; }
+.oop-slide-table code { padding: 0; background: none; font-size: inherit; }
+.oop-flow-slide .slide-task-link { margin-top: .6rem; padding-top: 0; border-top: 0; font-size: 1.05rem; color: var(--accent); }
 .oop-practice-links { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
 @media (max-width: 850px) {
-  .oop-slide-columns { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .oop-slide-table th, .oop-slide-table td { padding: .5rem .35rem; }
+  .oop-flow-slide .trace-views { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .oop-flow-state { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .oop-flow-state dl { grid-column: 1 / -1; }
 }
 @media (max-height: 820px) and (min-width: 1000px) {
-  .oop-slide .slide-heading { margin-bottom: 1.1rem; }
-  .oop-slide-code, .oop-slide-output { line-height: 1.55; padding-block: .8rem; }
-  .oop-slide-table th, .oop-slide-table td { padding-block: .45rem; }
+  .oop-slide .slide-heading { margin-bottom: .75rem; }
+  .oop-flow-slide .trace-choice { margin-bottom: .4rem; }
+  .oop-flow-state { margin-top: .5rem; padding-top: .4rem; }
+  .oop-flow-slide .slide-task-link { margin-top: .4rem; }
+}
+@media print {
+  .oop-flow-slide .trace-views { grid-template-columns: 1.25fr 1fr; }
 }
