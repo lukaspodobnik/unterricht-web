@@ -1,16 +1,53 @@
 {{/* Vollständige Struktogramme für Theorie, Unterricht und Aufgabenfolien. */}}
 
 {{ define "components/oop-vk/diagramm-einseitig" -}}
-<div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
+<div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-einseitig" }}<div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
 {{- end }}
 
 {{ define "components/oop-vk/diagramm-zweiseitig" -}}
-<div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
+<div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-zweiseitig" }}<div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
 {{- end }}
 
 {{ define "components/oop-vk/diagramm-mehrere-faelle" -}}
 <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>
-          <div class="ns-selection ns-control">
+          {{ template "components/oop-vk/kontrollstruktur-mehrere-faelle" }}</div>
+{{- end }}
+
+{{ define "components/oop-vk/diagramm-while" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-while" }}<div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
+{{- end }}
+
+{{ define "components/oop-vk/diagramm-for" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div>{{ template "components/oop-vk/kontrollstruktur-for" }}<div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
+{{- end }}
+
+{{ define "components/oop-vk/diagramm-kombination" -}}
+<div class="structogram">
+<div class="ns-statement">Helligkeit auf 0 setzen</div>
+<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
+<div class="ns-statement">Helligkeit um 20 erhöhen</div>
+<div class="ns-statement">Helligkeit ausgeben</div>
+<div class="ns-selection">
+  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+  <div class="ns-branches ns-branches-multiple"><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div><div class="ns-selection">
+    <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 100</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+    <div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Volle Helligkeit!“<br>ausgeben</div></div>
+  </div></div>
+</div></div></div></div>
+{{- end }}
+
+{{/* Dieselben Kontrollstrukturen ohne umgebende Sequenz für die Drucksicherung. */}}
+
+{{ define "components/oop-vk/kontrollstruktur-einseitig" -}}
+<div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div>
+{{- end }}
+
+{{ define "components/oop-vk/kontrollstruktur-zweiseitig" -}}
+<div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div>
+{{- end }}
+
+{{ define "components/oop-vk/kontrollstruktur-mehrere-faelle" -}}
+<div class="ns-selection ns-control">
             <div class="ns-decision" data-trace-id="check-low">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
               <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
@@ -28,28 +65,12 @@
               </div>
             </div>
           </div>
-        </div>
 {{- end }}
 
-{{ define "components/oop-vk/diagramm-while" -}}
-<div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
+{{ define "components/oop-vk/kontrollstruktur-while" -}}
+<div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div>
 {{- end }}
 
-{{ define "components/oop-vk/diagramm-for" -}}
-<div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div>
-{{- end }}
-
-{{ define "components/oop-vk/diagramm-kombination" -}}
-<div class="structogram">
-<div class="ns-statement">Helligkeit auf 0 setzen</div>
-<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
-<div class="ns-statement">Helligkeit um 20 erhöhen</div>
-<div class="ns-statement">Helligkeit ausgeben</div>
-<div class="ns-selection">
-  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-  <div class="ns-branches ns-branches-multiple"><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div><div class="ns-selection">
-    <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 100</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-    <div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Volle Helligkeit!“<br>ausgeben</div></div>
-  </div></div>
-</div></div></div></div>
+{{ define "components/oop-vk/kontrollstruktur-for" -}}
+<div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div>
 {{- end }}

@@ -63,9 +63,15 @@ Die beiden letzten Abschnitte verwenden möglichst dieselbe einfache Aktion. So 
 - Das Lesen und Verändern von Variablenwerten, Schleifengrenzen und die Reihenfolge der Schleifenschritte erklären. Keine zusätzlichen Syntaxerklärungen in die Theorie aufnehmen; bei tatsächlichen Schwierigkeiten in der Aufgabenbearbeitung gezielt unterstützen.
 - Einen ausführbaren Programmrahmen vorgeben. Klassenaufbau, Methodendefinitionen und Eingabeverarbeitung sind hier keine zusätzliche Anforderung.
 
-## Vorschlag für die Sicherung
+## Sicherungsentwurf
 
-Eine kompakte Referenz mit Zuweisung, Bedingungen, `if`/`else`, `while` und `for` sowie jeweils einem sehr kleinen Beispiel vorsehen. Einen Zustandsverlauf aufnehmen, wenn er auf der vorgesehenen A4-Seite ausreichend lesbar bleibt. Die ausführlichen Ablaufdarstellungen gehören in die Theorie. Die endgültige Auswahl folgt bei deren Ausarbeitung.
+**Entwurf vom 10. Dezember 2026, zur Durchsicht:** Eine DIN-A4-Seite im Stil der Sicherung „Grundlagen von Datenbanken“ mit gemeinsamem Seitenrahmen, 17 mm Rand, rechtsbündiger Kopfzeile und Fußzeile „L. Podobnik“. Keine Übernahme eigener Schülerergebnisse.
+
+Etwa das obere Viertel des Inhaltsbereichs fasst Variablen und Anweisungen zusammen: Variable und Sequenz, Deklaration mit Initialisierung, Zuweisung, Ausgabe sowie die vier Datentypen `int`, `double`, `boolean` und `String`. Der übrige Platz gehört den fünf Kontrollstrukturen: einseitig und zweiseitig bedingte Anweisung, mehrere Fälle mit `else if`, bedingte Wiederholung und Zählwiederholung. Jeweils ein kurzer Satz, links ein einfaches Struktogramm, rechts der passende Java-Code mit Syntaxfarben. Diagramm und Code zeigen auf ausdrücklichen Wunsch nur die Kontrollstruktur; Deklarationen davor und Ausgaben danach entfallen. Kein Zustandsverlauf und keine zusätzliche Operatorentabelle.
+
+Die Kontrollstrukturen sind als Teilvorlagen aus `templates/components/oop-basics-diagrams.html` wiederverwendbar. Theorie, Unterricht und Präsentation behalten ihre vollständigen Abläufe; die Sicherung bindet nur die Kontrollstruktur ein. Der Inhalt liegt in `content/informatik/10/programmierung/variablen-kontrollstrukturen/sicherung.html`, die Ergänzungen für den Druck in `web/css/oop-summary.css`. Generator und allgemeine Drucklogik bleiben unverändert.
+
+**Geprüft:** Generierte Druckfassung als PDF gerendert und visuell kontrolliert: genau eine A4-Seite, keine überlagerten Inhalte, freie Fußzeile. Im Browser fünf nebeneinander angeordnete Diagramm-Code-Paare ohne zusätzlichen Sequenzteil oder horizontalen Codeüberlauf; etwa 4,5 mm Abstand zur Fußzeile. Zugang über den vorhandenen Button „Sicherung“ geprüft. Die bestehenden Ablauf- und Syntaxhervorhebungstests bestehen. Die didaktische Durchsicht steht aus.
 
 ## Prüfung der Online-IDE-Kompatibilität
 
@@ -166,4 +172,4 @@ Die frühere Zeitaufteilung über sechs Unterrichtsaufgaben ist durch die Kürzu
 
 ## Nächster Vorbereitungsschritt
 
-Präsentationsentwurf und zugehörigen Unterricht hinsichtlich Erklärung vor der Aufgabe, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die Sicherung enthält weiterhin nur den gemeinsamen A4-Rahmen. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
+Präsentationsentwurf und zugehörigen Unterricht hinsichtlich Erklärung vor der Aufgabe, Umfang und Schwierigkeitsanstieg gemeinsam besprechen. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.

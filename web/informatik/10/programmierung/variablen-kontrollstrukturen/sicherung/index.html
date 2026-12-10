@@ -6,14 +6,106 @@
   <meta name="robots" content="noindex">
   <title>Variablen und Kontrollstrukturen · Sicherung</title>
   <link rel="stylesheet" href="../../../../../css/summary-print.css?v=8333e7e2df1e">
-  <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47">
+  <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/oop-summary.css?v=8c6b9f10d8d4">
   <script src="../../../../../js/work-state.js?v=295251c1c125" defer></script>
-  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script>
+  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
 </head>
 <body data-unit-id="oop-variablen-kontrollstrukturen" data-work-role="student">
-  <main data-summary-document><article class="print-page" aria-label="Sicherung">
+  <main data-summary-document><article class="print-page oop-summary" aria-label="Sicherung, eine DIN-A4-Seite">
   <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>Variablen und Kontrollstrukturen</h1></header>
-  
+
+  <section class="oop-summary-basics" aria-labelledby="variablen-titel">
+    <h2 id="variablen-titel">Variablen und Anweisungen</h2>
+    <p>Eine <strong>Variable</strong> speichert einen Wert und besitzt einen Namen und einen Datentyp.<br>In einer <strong>Sequenz</strong> werden Anweisungen nacheinander ausgeführt.</p>
+    <table class="oop-summary-statements" aria-label="Anweisungen mit Variablen"><tbody>
+      <tr><th scope="row"><strong>Deklaration und Initialisierung</strong></th><td><code data-java>int helligkeit = 20;</code></td></tr>
+      <tr><th scope="row"><strong>Zuweisung</strong> eines neuen Werts</th><td><code data-java>helligkeit = helligkeit + 15;</code></td></tr>
+      <tr><th scope="row"><strong>Ausgabe</strong> mit Zeilenumbruch</th><td><code data-java>println(helligkeit);</code></td></tr>
+    </tbody></table>
+    <dl class="oop-summary-types" aria-label="Datentypen">
+      <div><dt><code data-java>int</code></dt><dd>Ganze Zahlen</dd></div>
+      <div><dt><code data-java>double</code></dt><dd>Gleitkommazahlen</dd></div>
+      <div><dt><code data-java>boolean</code></dt><dd><code data-java>true</code> oder <code data-java>false</code></dd></div>
+      <div><dt><code data-java>String</code></dt><dd>Zeichenketten</dd></div>
+    </dl>
+  </section>
+
+  <section class="oop-summary-controls" aria-labelledby="kontrollstrukturen-titel">
+    <h2 id="kontrollstrukturen-titel">Kontrollstrukturen</h2>
+    <section class="oop-summary-control" aria-labelledby="einseitig-titel">
+      <h3 id="einseitig-titel">Einseitig bedingte Anweisung</h3>
+      <p>Der Anweisungsblock wird nur ausgeführt, wenn die Bedingung wahr ist.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div></div>
+        <pre><code data-java>if (helligkeit &gt;= 80) {
+    println("Spot an!");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="zweiseitig-titel">
+      <h3 id="zweiseitig-titel">Zweiseitig bedingte Anweisung</h3>
+      <p>Je nach Wahrheitswert der Bedingung wird genau einer der beiden Blöcke ausgeführt.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div></div>
+        <pre><code data-java>if (helligkeit &gt;= 80) {
+    println("Spot an!");
+} else {
+    println("Mehr Licht!");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="mehrere-titel">
+      <h3 id="mehrere-titel">Mehrere Fälle mit <code>else if</code></h3>
+      <p>Der erste zutreffende Fall wird ausgeführt; trifft keiner zu, folgt der <code>else</code>-Block.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-selection ns-control">
+            <div class="ns-decision" data-trace-id="check-low">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
+              <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
+              <div class="ns-branch-labels"><span data-for-step="check-low" data-trace-branch="true">wahr</span><span data-for-step="check-low" data-trace-branch="false">falsch</span></div>
+            </div>
+            <div class="ns-branches ns-branches-multiple">
+              <div class="ns-statement" data-trace-id="low">„schwach“<br>ausgeben</div>
+              <div class="ns-selection">
+                <div class="ns-decision" data-trace-id="check-high">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg>
+                  <div class="ns-condition"><code>helligkeit &gt;= 80</code></div>
+                  <div class="ns-branch-labels"><span data-for-step="check-high" data-trace-branch="true">wahr</span><span data-for-step="check-high" data-trace-branch="false">falsch</span></div>
+                </div>
+                <div class="ns-branches"><div class="ns-statement" data-trace-id="high">„stark“<br>ausgeben</div><div class="ns-statement" data-trace-id="middle">„mittel“<br>ausgeben</div></div>
+              </div>
+            </div>
+          </div></div>
+        <pre><code data-java>if (helligkeit &lt;= 40) {
+    println("schwach");
+} else if (helligkeit &gt;= 80) {
+    println("stark");
+} else {
+    println("mittel");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="while-titel">
+      <h3 id="while-titel">Bedingte Wiederholung · <code>while</code></h3>
+      <p>Solange die Bedingung wahr ist, wird der Schleifenrumpf erneut ausgeführt.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div>
+        <pre><code data-java>while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="for-titel">
+      <h3 id="for-titel">Zählwiederholung · <code>for</code></h3>
+      <p>Eine Zählvariable steuert die Anzahl der Wiederholungen; hier sind es vier.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div>
+        <pre><code data-java>for (int i = 0; i &lt; 4; i++) {
+    helligkeit = helligkeit + 15;
+}</code></pre>
+      </div>
+    </section>
+  </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article></main>
 </body>

@@ -6,10 +6,89 @@ description: 'Sicherung zur Wiederholung: Variablen und Kontrollstrukturen.'
 course: informatik-10-ntg
 area: programmierung
 lesson: oop-variablen-kontrollstrukturen
+styles:
+  - css/oop-summary.css
+scripts:
+  - js/java-highlight.js
 ---
 
-<article class="print-page" aria-label="Sicherung">
+<article class="print-page oop-summary" aria-label="Sicherung, eine DIN-A4-Seite">
   <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>{{ .Metadata.Title }}</h1></header>
-  <!-- Sicherungsinhalte werden später ausgearbeitet. -->
+
+  <section class="oop-summary-basics" aria-labelledby="variablen-titel">
+    <h2 id="variablen-titel">Variablen und Anweisungen</h2>
+    <p>Eine <strong>Variable</strong> speichert einen Wert und besitzt einen Namen und einen Datentyp.<br>In einer <strong>Sequenz</strong> werden Anweisungen nacheinander ausgeführt.</p>
+    <table class="oop-summary-statements" aria-label="Anweisungen mit Variablen"><tbody>
+      <tr><th scope="row"><strong>Deklaration und Initialisierung</strong></th><td><code data-java>int helligkeit = 20;</code></td></tr>
+      <tr><th scope="row"><strong>Zuweisung</strong> eines neuen Werts</th><td><code data-java>helligkeit = helligkeit + 15;</code></td></tr>
+      <tr><th scope="row"><strong>Ausgabe</strong> mit Zeilenumbruch</th><td><code data-java>println(helligkeit);</code></td></tr>
+    </tbody></table>
+    <dl class="oop-summary-types" aria-label="Datentypen">
+      <div><dt><code data-java>int</code></dt><dd>Ganze Zahlen</dd></div>
+      <div><dt><code data-java>double</code></dt><dd>Gleitkommazahlen</dd></div>
+      <div><dt><code data-java>boolean</code></dt><dd><code data-java>true</code> oder <code data-java>false</code></dd></div>
+      <div><dt><code data-java>String</code></dt><dd>Zeichenketten</dd></div>
+    </dl>
+  </section>
+
+  <section class="oop-summary-controls" aria-labelledby="kontrollstrukturen-titel">
+    <h2 id="kontrollstrukturen-titel">Kontrollstrukturen</h2>
+    <section class="oop-summary-control" aria-labelledby="einseitig-titel">
+      <h3 id="einseitig-titel">Einseitig bedingte Anweisung</h3>
+      <p>Der Anweisungsblock wird nur ausgeführt, wenn die Bedingung wahr ist.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung">{{ template "components/oop-vk/kontrollstruktur-einseitig" }}</div>
+        <pre><code data-java>if (helligkeit &gt;= 80) {
+    println("Spot an!");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="zweiseitig-titel">
+      <h3 id="zweiseitig-titel">Zweiseitig bedingte Anweisung</h3>
+      <p>Je nach Wahrheitswert der Bedingung wird genau einer der beiden Blöcke ausgeführt.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung">{{ template "components/oop-vk/kontrollstruktur-zweiseitig" }}</div>
+        <pre><code data-java>if (helligkeit &gt;= 80) {
+    println("Spot an!");
+} else {
+    println("Mehr Licht!");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="mehrere-titel">
+      <h3 id="mehrere-titel">Mehrere Fälle mit <code>else if</code></h3>
+      <p>Der erste zutreffende Fall wird ausgeführt; trifft keiner zu, folgt der <code>else</code>-Block.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle">{{ template "components/oop-vk/kontrollstruktur-mehrere-faelle" }}</div>
+        <pre><code data-java>if (helligkeit &lt;= 40) {
+    println("schwach");
+} else if (helligkeit &gt;= 80) {
+    println("stark");
+} else {
+    println("mittel");
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="while-titel">
+      <h3 id="while-titel">Bedingte Wiederholung · <code>while</code></h3>
+      <p>Solange die Bedingung wahr ist, wird der Schleifenrumpf erneut ausgeführt.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung">{{ template "components/oop-vk/kontrollstruktur-while" }}</div>
+        <pre><code data-java>while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+}</code></pre>
+      </div>
+    </section>
+    <section class="oop-summary-control" aria-labelledby="for-titel">
+      <h3 id="for-titel">Zählwiederholung · <code>for</code></h3>
+      <p>Eine Zählvariable steuert die Anzahl der Wiederholungen; hier sind es vier.</p>
+      <div class="oop-summary-pair">
+        <div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung">{{ template "components/oop-vk/kontrollstruktur-for" }}</div>
+        <pre><code data-java>for (int i = 0; i &lt; 4; i++) {
+    helligkeit = helligkeit + 15;
+}</code></pre>
+      </div>
+    </section>
+  </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article>
