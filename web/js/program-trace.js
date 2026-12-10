@@ -54,6 +54,8 @@
   // Node-Tests verwenden denselben Ablauf wie die Browserdarstellung.
   if (typeof module !== "undefined" && module.exports) module.exports = { createTrace };
   if (typeof document === "undefined") return;
+  const controllers = new WeakMap();
+  window.UWProgramTraces = { get: root => controllers.get(root) };
 
   function mount(root) {
     const program = JSON.parse(root.querySelector("[data-trace-program]").textContent);
@@ -63,6 +65,7 @@
     const counter = root.querySelector("[data-trace-counter]");
     const variableList = root.querySelector("[data-trace-variables]");
     const output = root.querySelector("[data-trace-output]");
+    const condition = root.querySelector("[data-trace-condition]");
     let start = program.starts?.[0]?.value;
     let steps = createTrace(program, start);
     let index = 0;
@@ -110,11 +113,17 @@
       for (const item of root.querySelectorAll("[data-trace-absent]")) {
         item.hidden = Object.hasOwn(current.values, item.dataset.traceAbsent);
       }
-      output.textContent = current.output.length ? current.output.join("\n") : "—";
-      counter.textContent = `Schritt ${index} von ${steps.length - 1}`;
-      next.disabled = index === steps.length - 1;
-      back.disabled = index === 0;
-      reset.disabled = index === 0;
+      if (output) output.textContent = current.output.length ? current.output.join("\n") : "—";
+      if (condition) {
+        const step = program.steps.find(step => step.id === current.id);
+        condition.textContent = step?.kind === "condition"
+          ? `${valueOf(step.left, current.values, start)} ${step.operator} ${valueOf(step.right, current.values, start)} → ${current.result ? "wahr" : "falsch"}`
+          : "—";
+      }
+      if (counter) counter.textContent = `Schritt ${index} von ${steps.length - 1}`;
+      if (next) next.disabled = index === steps.length - 1;
+      if (back) back.disabled = index === 0;
+      if (reset) reset.disabled = index === 0;
     }
 
     if (program.starts) {
@@ -132,18 +141,23 @@
         index = 0;
         root.querySelectorAll("[data-trace-start]").forEach((item) => { item.textContent = String(start); });
         render();
+        root.dispatchEvent(new CustomEvent("programtracechange", { bubbles: true }));
       });
       label.hidden = false;
+      root.querySelectorAll("[data-trace-start]").forEach(item => { item.textContent = String(start); });
     }
-    next.addEventListener("click", () => { if (index < steps.length - 1) index++; render(); });
-    back.addEventListener("click", () => { if (index > 0) index--; render(); });
-    reset.addEventListener("click", () => { index = 0; render(); });
-    root.querySelector(".trace-controls").hidden = false;
-    root.querySelector(".trace-feedback").hidden = false;
+    next?.addEventListener("click", () => { if (index < steps.length - 1) index++; render(); });
+    back?.addEventListener("click", () => { if (index > 0) index--; render(); });
+    reset?.addEventListener("click", () => { index = 0; render(); });
+    root.querySelectorAll(".trace-controls, .trace-feedback").forEach(item => { item.hidden = false; });
     render();
+    return {
+      get length() { return steps.length - 1; },
+      render(step) { index = Math.max(0, Math.min(step, steps.length - 1)); render(); }
+    };
   }
   document.querySelectorAll("[data-program-trace]").forEach((root) => {
-    try { mount(root); }
+    try { controllers.set(root, mount(root)); }
     catch (error) {
       // Code und Struktogramm bleiben auch bei einem Darstellungsfehler lesbar.
       root.querySelectorAll(".trace-controls, .trace-feedback, [data-trace-choice]").forEach((item) => { item.hidden = true; });

@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-Stand: 9. Dezember 2026. **Theorie bestätigt.** Der Nutzer hat die aktuelle Fassung ohne Änderungswünsche angenommen. Gliederung, Beispiele und Darstellung dienen damit als Grundlage für die weitere Vorbereitung.
+Stand: 10. Dezember 2026. **Grundfassung der Theorie bestätigt; interaktive Erweiterung zur Durchsicht.** Der Nutzer hatte Gliederung, Beispiele und Darstellung angenommen. Auf seinen anschließenden Wunsch wurde „Eine Klasse definieren“ um auswählbare Erklärungen und ausführlichere Methodendetails ergänzt; diese Änderung ist noch nicht bestätigt.
 
 ## Bestätigter Rahmen
 
@@ -16,11 +16,28 @@ Stand: 9. Dezember 2026. **Theorie bestätigt.** Der Nutzer hat die aktuelle Fas
 Der Lichtshow-Kontext wird fortgeführt. Eine kleine Klasse `Scheinwerfer` besitzt das Attribut `helligkeit`, einen Konstruktor mit Startwert sowie die Methoden `heller(int schritt)` und `gibHelligkeit()`.
 
 1. **Klassen und Objekte:** Attribut, Methode und Zustand; ein Klassendiagramm neben zwei Objektdiagrammen mit unterschiedlichen Werten.
-2. **Eine Klasse definieren:** vollständiger Quelltext neben knappen Erläuterungen zu Attribut, Konstruktor, Parameter und Rückgabewert. `private` und `public` nur im Zusammenhang mit dem Zugriff auf den Objektzustand.
+2. **Eine Klasse definieren:** vollständiger Quelltext neben knappen Erläuterungen zu Attribut, Konstruktor, Parameter und Rückgabewert. `private` und `public` nur im Zusammenhang mit dem Zugriff auf den Objektzustand. Die inzwischen interaktiv ergänzte Darstellung ist unten gesondert dokumentiert.
 3. **Objekte erzeugen und verwenden:** zwei Objekte erzeugen, getrennt verändern, Rückgabewert speichern und ausgeben. Die vorhandene Ablaufdarstellung zeigt nach jedem vollständigen Hauptprogrammschritt die Objektzustände, die Variable `aktuell` und die Ausgabe. Sie steigt nicht in Methoden ein.
-4. **Parameter und lokale Variablen:** `helligkeit`, `schritt` und `neuerWert` in einer kurzen Tabelle vergleichen. Die zusätzliche lokale Variable im Methodenrumpf macht diese Unterscheidung sichtbar; fachlich ließe sich die Berechnung auch direkt dem Attribut zuweisen.
+Der bisherige vierte Abschnitt **Parameter und lokale Variablen** wurde auf ausdrücklichen Nutzerwunsch in die interaktive Klassendefinition integriert (siehe unten). Die zusätzliche lokale Variable `neuerWert` im Methodenrumpf macht die Unterscheidung sichtbar; fachlich ließe sich die Berechnung auch direkt dem Attribut zuweisen.
 
 Die Helligkeitswerte der Beispiele bleiben im Bereich 0 bis 100. Eine Werteprüfung ist in dieser kleinen Wiederholungsklasse noch nicht eingebaut. Keine Objektbeziehungen, Arrays oder Vererbung ergänzen.
+
+## Interaktive Ergänzung vom 10. Dezember – zur Durchsicht
+
+- Auswahl zwischen Klasse, Attribut, Konstruktor und Methoden. Jeweils nur die zugehörige Erklärung anzeigen und die passenden Zeilen im festen Beispiel hervorheben.
+- Unter „Methoden“ zusätzlich Sichtbarkeit, Rückgabetyp, Name, Parameterliste, Methodenrumpf und `return` auswählen. Die Auswahl markiert die entsprechenden Bestandteile beider Methoden; andere Erklärungen verschwinden.
+- Fachlich zwischen Methodenkopf und Signatur unterscheiden: In diesen Beispielen bilden Name und Parametertypen die Signatur. Sichtbarkeit und Rückgabetyp sind weitere Bestandteile des Methodenkopfs.
+- Methodendetails im Abschnitt „Eine Klasse definieren“ integrieren; keine neue Hauptsektion. Bestehenden Java-Code beibehalten.
+- Kleine inhaltsgesteuerte Komponente in `web/js/code-explorer.js` und `web/css/code-explorer.css`. Inhalte und Markierungsziele stehen in der Theoriequelle. Native Schaltflächen und Auswahlfeld für Tastatur und Touch; ohne JavaScript bleiben sämtliche Erklärungen lesbar.
+- Browserprüfung bei 1280 und 820 Pixel Breite: genau eine Erklärung sichtbar, alle zehn Auswahlen mit passenden Markierungen, Methodendetails beim Wechsel zu anderen Bestandteilen verborgen, kein seitlicher Seitenüberlauf. Code und Erklärung stehen bei beiden geprüften Breiten nebeneinander; die Codeposition bleibt beim Wechsel stabil. Bei schmaleren Inhaltsbreiten werden sie untereinander angeordnet. Tastaturaktivierung geprüft, keine Browserfehler. Generatorlauf, JavaScript-Syntaxprüfung sowie vier bestehende Tests für Syntaxfarben und Objektablauf erfolgreich.
+
+### Variablenvergleich – Konzept bestätigt, Umsetzung zur Durchsicht
+
+- Die gewählte Variante 2 integriert den Vergleich in dieselbe Darstellung: zusätzliche Auswahl „Variablen vergleichen“, rechts eine kompakte Tabelle mit `helligkeit` (Attribut), `schritt` (Parameter) und `neuerWert` (lokale Variable).
+- Ein Klick auf eine Tabellenzeile hebt Deklaration und Verwendungen genau dieser Variable im links sichtbaren Klassenquelltext hervor. Die Variable ist auch über eine native Schaltfläche per Tastatur auswählbar. Die anderen Themen und das Auswahlfeld für Methodendetails sind während des Vergleichs ausgeblendet.
+- Die Tabelle konzentriert sich auf Zugehörigkeit, Entstehung und Dauer. Parameter und lokale Variable gehören zum jeweiligen Aufruf; der Attributwert bleibt am Objekt erhalten. Die drei Vergleichszeilen bleiben gemeinsam sichtbar.
+- Der bisherige eigenständige Abschnitt „Parameter und lokale Variablen“ und sein Navigationseintrag entfallen. Kein zusätzlicher Code und keine Erweiterung der Ablaufanimation.
+- Prüfung: alle drei Zeilen auswählen, auch über die Textzelle und per Tastatur; jeweils genau die Vorkommen der gewählten Variable markiert. Wechsel zu den Methodendetails entfernt die Vergleichsansicht und ihre Markierungen. Darstellung bei 1280 und 820 Pixel Breite nebeneinander, ohne seitlichen Seiten- oder Codeüberlauf. Generatorlauf, JavaScript-Syntaxprüfung und vier bestehende Tests für Syntaxfarben und Objektablauf erfolgreich.
 
 ## Angestrebte Ergebnisse – Entwurf
 
@@ -52,7 +69,7 @@ Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf ko
 | 5 · Attribut, Parameter und lokale Variable | Begriffe und Werte zuordnen, Gültigkeit erklären, Parameter in Definition und Rumpf umbenennen und unveränderte Aufrufe prüfen. |
 | 6 · Eine weitere Klasse umsetzen | Die ähnlich aufgebaute Klasse `Nebelmaschine` nach Klassenkarte umsetzen und zwei unabhängige Objekte verwenden. |
 
-Zusatzaufgaben stehen gesammelt am Ende: eine Methode mit booleschem Rückgabewert sowie das Begrenzen der Helligkeit auf mindestens 0. Beide bieten eine Vorlage und eine unmittelbar aufklappbare Musterlösung. Keine Arrays, Objektbeziehungen, Vererbung oder Datenbankanbindung.
+Die beiden früheren Zusatzaufgaben stehen inzwischen auf der eigenen Übungsseite: eine Methode mit booleschem Rückgabewert sowie das Begrenzen der Helligkeit auf mindestens 0. Beide bieten eine Vorlage und eine unmittelbar aufklappbare Musterlösung. Die Übungsseite enthält insgesamt neun Aufgaben, je drei in Stufe I, II und III, darunter weitere Aufgaben zu Objektzuständen, Begriffen, Methodenköpfen, Konstruktoren und Zählern. Dieser ältere Entwurf ist noch gemeinsam zu sichten und an den überarbeiteten Unterricht anzupassen; ein Aufgabenpicker ist hier noch nicht eingebaut. Keine Arrays, Objektbeziehungen, Vererbung oder Datenbankanbindung.
 
 Alle Programmieraufgaben beginnen unabhängig mit einem eigenen Stand. Die vollständige Vorlage ist aufklappbar, der eingebettete Editor direkt erreichbar. Wiederkehrende Klassenteile stehen einmal unter `templates/components/oop-objects-code.html`. Klassen- und Objektkarten verwenden die gemeinsamen Komponenten und `model-cards.css`.
 
@@ -68,4 +85,6 @@ Als Orientierung: Aufgabe 1–2, 3–4 und 5–6 jeweils etwa eine Schulstunde m
 
 ## Als Nächstes
 
-Zuerst den neuen Präsentationsentwurf zum ersten Block gemeinsam sichten, anschließend den Unterrichtsentwurf des zweiten Blocks. Die Sicherungen und die Präsentation des zweiten Blocks sind noch auszuarbeiten.
+Zuerst den ersten Wiederholungsblock einschließlich Präsentation, erweiterter Übung und neuer Sicherung abschließend sichten. Anschließend den Unterricht des zweiten Blocks überarbeiten: Er enthält noch sechs aufklappbare Aufgabenlösungen und vier Tippblöcke aus dem älteren Entwurf. Diese an die inzwischen vereinbarten Regeln anpassen; Lösungen gehören in die Übung bzw. die gemeinsame Besprechung, kurze strukturierende Kommentare in die Programmvorlagen. Eindeutig prüfbare Antworten auf direkte Eingabe und Prüfung umstellen, wo sinnvoll.
+
+Die vorhandene Übungsreihe mit neun Aufgaben gemeinsam sichten, überarbeiten und bei Bedarf erweitern. Präsentation und Sicherung dieses Blocks fehlen noch. Den Einsatz vorgegebener Unit-Tests ab Klassen und Methoden prüfen; er ist als Möglichkeit besprochen, aber noch nicht umgesetzt oder als Pflicht für alle Aufgaben beschlossen.
