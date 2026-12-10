@@ -12,25 +12,29 @@
   let position = 0;
   let transition = null;
 
+  function revealTrack(slide, attribute) {
+    const fragments = [...slide.querySelectorAll(`[${attribute}]`)];
+    if (!fragments.length) return null;
+    const decorative = new Set(fragments.filter((item) => item.getAttribute("aria-hidden") === "true"));
+    return {
+      length: Math.max(...fragments.map((item) => Number(item.getAttribute(attribute)))),
+      render(step) {
+        for (const fragment of fragments) {
+          const pending = Number(fragment.getAttribute(attribute)) > step ||
+            fragment.hasAttribute("data-hide-at") && step >= Number(fragment.dataset.hideAt);
+          fragment.classList.toggle("fragment-pending", pending);
+          fragment.inert = pending;
+          if (pending || decorative.has(fragment)) fragment.setAttribute("aria-hidden", "true");
+          else fragment.removeAttribute("aria-hidden");
+        }
+      }
+    };
+  }
+
   const tracks = slides.map((slide) => {
     const parts = [];
-    const fragments = [...slide.querySelectorAll("[data-reveal]")];
-    if (fragments.length) {
-      const decorative = new Set(fragments.filter((item) => item.getAttribute("aria-hidden") === "true"));
-      parts.push({
-        length: Math.max(...fragments.map((item) => Number(item.dataset.reveal))),
-        render(step) {
-          for (const fragment of fragments) {
-            const pending = Number(fragment.dataset.reveal) > step ||
-              fragment.hasAttribute("data-hide-at") && step >= Number(fragment.dataset.hideAt);
-            fragment.classList.toggle("fragment-pending", pending);
-            fragment.inert = pending;
-            if (pending || decorative.has(fragment)) fragment.setAttribute("aria-hidden", "true");
-            else fragment.removeAttribute("aria-hidden");
-          }
-        }
-      });
-    }
+    const before = revealTrack(slide, "data-reveal");
+    if (before) parts.push(before);
     for (const demo of slide.querySelectorAll("[data-query-demo], [data-term-demo]")) {
       const controller = window.UWLessonDemos?.get(demo);
       if (controller) parts.push(controller);
@@ -47,6 +51,9 @@
       const controller = window.UWProgramTraces?.get(demo);
       if (controller) parts.push(controller);
     }
+    // Arbeitsaufträge erscheinen erst nach sämtlichen Erklär- und Ablaufschritten.
+    const after = revealTrack(slide, "data-reveal-after");
+    if (after) parts.push(after);
     const track = {
       get length() { return parts.reduce((sum, part) => sum + part.length, 0); },
       render(step) {

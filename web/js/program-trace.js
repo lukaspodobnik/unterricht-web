@@ -33,6 +33,7 @@
           const left = valueOf(step.left, values, start);
           const right = valueOf(step.right, values, start);
           switch (step.operator) {
+            case ">": result = left > right; break;
             case ">=": result = left >= right; break;
             case "<": result = left < right; break;
             case "<=": result = left <= right; break;

@@ -1,4 +1,4 @@
-{{/* Kurze Erklärbeispiele: dieselbe Ablaufsteuerung wie in der Theorie. */}}
+{{/* Analoge Folienbeispiele; die Unterrichtsaufgaben verwenden weiterhin die Helligkeit. */}}
 {{ define "components/oop-vk-slide/state" }}
 <div class="oop-flow-state trace-feedback" hidden>
   <dl data-trace-variables aria-label="Aktuelle Variablenwerte"></dl>
@@ -9,30 +9,30 @@
 
 {{ define "components/oop-vk-slide/variable" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="variable">
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line" data-trace-id="add">helligkeit = helligkeit + 15;</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure><figure><figcaption>Weitere Datentypen</figcaption><table class="oop-slide-table oop-types"><thead><tr><th scope="col">Datentyp</th><th scope="col">Beispielwert</th></tr></thead><tbody><tr><td><code data-java>double</code></td><td><code data-java>0.5</code></td></tr><tr><td><code data-java>boolean</code></td><td><code data-java>true</code></td></tr><tr><td><code data-java>String</code></td><td><code data-java>"Blau"</code></td></tr></tbody></table></figure></div>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int sekunden = 5;</span><span class="trace-line" data-trace-id="add">sekunden = sekunden - 2;</span><span class="trace-line" data-trace-id="output">println(sekunden);</span></code></pre></figure><figure><figcaption>Weitere Datentypen</figcaption><table class="oop-slide-table oop-types"><thead><tr><th scope="col">Datentyp</th><th scope="col">Beispielwert</th></tr></thead><tbody><tr><td><code data-java>double</code></td><td><code data-java>0.5</code></td></tr><tr><td><code data-java>boolean</code></td><td><code data-java>true</code></td></tr><tr><td><code data-java>String</code></td><td><code data-java>"Blau"</code></td></tr></tbody></table></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit"
+    "sekunden"
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "helligkeit",
-      "value": 20
+      "name": "sekunden",
+      "value": 5
     },
     {
       "id": "add",
       "kind": "add",
-      "name": "helligkeit",
-      "value": 15
+      "name": "sekunden",
+      "value": -2
     },
     {
       "id": "output",
       "kind": "print",
       "value": {
-        "ref": "helligkeit"
+        "ref": "sekunden"
       }
     }
   ]
@@ -42,14 +42,18 @@
 
 {{ define "components/oop-vk-slide/if" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="if">
-<label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: if"></select></label>
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println(&quot;Spot an!&quot;);</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(&quot;Fertig.&quot;);</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-einseitig" }}</figure></div>
+<label class="trace-choice" data-trace-choice hidden>Akku (%) <select aria-label="Akku (%): if"></select></label>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int akku = <span class="java-number" data-trace-start>15</span>;</span><span class="trace-line" data-trace-id="check">if (akku &lt; 20) {</span><span class="trace-line" data-trace-id="yes">    println("Laden!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>akku</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>15</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>akku &lt; 20</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Laden!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit"
+    "akku"
   ],
   "starts": [
+    {
+      "value": 15,
+      "label": "15"
+    },
     {
       "value": 20,
       "label": "20"
@@ -57,17 +61,13 @@
     {
       "value": 80,
       "label": "80"
-    },
-    {
-      "value": 90,
-      "label": "90"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "helligkeit",
+      "name": "akku",
       "value": {
         "start": true
       }
@@ -76,17 +76,18 @@
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "helligkeit"
+        "ref": "akku"
       },
-      "operator": ">=",
-      "right": 80,
+      "operator": "<",
+      "right": 20,
       "yes": "yes",
       "no": "output"
     },
     {
       "id": "yes",
       "kind": "print",
-      "value": "Spot an!"
+      "value": "Laden!",
+      "next": "output"
     },
     {
       "id": "output",
@@ -100,14 +101,18 @@
 
 {{ define "components/oop-vk-slide/if-else" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="if-else">
-<label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: if-else"></select></label>
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println(&quot;Spot an!&quot;);</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    println(&quot;Mehr Licht!&quot;);</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(&quot;Fertig.&quot;);</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-zweiseitig" }}</figure></div>
+<label class="trace-choice" data-trace-choice hidden>Akku (%) <select aria-label="Akku (%): if-else"></select></label>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int akku = <span class="java-number" data-trace-start>15</span>;</span><span class="trace-line" data-trace-id="check">if (akku &lt; 20) {</span><span class="trace-line" data-trace-id="yes">    println("Laden!");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    println("Los!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>akku</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>15</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>akku &lt; 20</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Laden!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Los!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit"
+    "akku"
   ],
   "starts": [
+    {
+      "value": 15,
+      "label": "15"
+    },
     {
       "value": 20,
       "label": "20"
@@ -115,17 +120,13 @@
     {
       "value": 80,
       "label": "80"
-    },
-    {
-      "value": 90,
-      "label": "90"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "helligkeit",
+      "name": "akku",
       "value": {
         "start": true
       }
@@ -134,23 +135,23 @@
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "helligkeit"
+        "ref": "akku"
       },
-      "operator": ">=",
-      "right": 80,
+      "operator": "<",
+      "right": 20,
       "yes": "yes",
       "no": "no"
     },
     {
       "id": "yes",
       "kind": "print",
-      "value": "Spot an!",
+      "value": "Laden!",
       "next": "output"
     },
     {
       "id": "no",
       "kind": "print",
-      "value": "Mehr Licht!"
+      "value": "Los!"
     },
     {
       "id": "output",
@@ -164,21 +165,21 @@
 
 {{ define "components/oop-vk-slide/else-if" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="else-if">
-<label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: else-if"></select></label>
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check-low">if (helligkeit &lt;= 40) {</span><span class="trace-line" data-trace-id="low">    println(&quot;schwach&quot;);</span><span class="trace-line" data-trace-id="check-high">} else if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="high">    println(&quot;stark&quot;);</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="middle">    println(&quot;mittel&quot;);</span><span class="trace-line">}</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-mehrere-faelle" }}</figure></div>
+<label class="trace-choice" data-trace-choice hidden>Akku (%) <select aria-label="Akku (%): else-if"></select></label>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int akku = <span class="java-number" data-trace-start>35</span>;</span><span class="trace-line" data-trace-id="check-low">if (akku &lt; 20) {</span><span class="trace-line" data-trace-id="low">    println("Laden!");</span><span class="trace-line" data-trace-id="check-middle">} else if (akku &lt; 50) {</span><span class="trace-line" data-trace-id="middle">    println("Sparen!");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="high">    println("Los!");</span><span class="trace-line">}</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-statement" data-trace-id="start"><code>akku</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>35</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check-low"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>akku &lt; 20</code></div><div class="ns-branch-labels"><span data-for-step="check-low" data-trace-branch="true">wahr</span><span data-for-step="check-low" data-trace-branch="false">falsch</span></div></div><div class="ns-branches ns-branches-multiple"><div class="ns-statement" data-trace-id="low">„Laden!“<br>ausgeben</div><div class="ns-selection"><div class="ns-decision" data-trace-id="check-middle"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>akku &lt; 50</code></div><div class="ns-branch-labels"><span data-for-step="check-middle" data-trace-branch="true">wahr</span><span data-for-step="check-middle" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="middle">„Sparen!“<br>ausgeben</div><div class="ns-statement" data-trace-id="high">„Los!“<br>ausgeben</div></div></div></div></div></div></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit"
+    "akku"
   ],
   "starts": [
     {
-      "value": 60,
-      "label": "60"
+      "value": 35,
+      "label": "35"
     },
     {
-      "value": 20,
-      "label": "20"
+      "value": 10,
+      "label": "10"
     },
     {
       "value": 80,
@@ -189,7 +190,7 @@
     {
       "id": "start",
       "kind": "set",
-      "name": "helligkeit",
+      "name": "akku",
       "value": {
         "start": true
       }
@@ -198,40 +199,40 @@
       "id": "check-low",
       "kind": "condition",
       "left": {
-        "ref": "helligkeit"
+        "ref": "akku"
       },
-      "operator": "<=",
-      "right": 40,
+      "operator": "<",
+      "right": 20,
       "yes": "low",
-      "no": "check-high"
+      "no": "check-middle"
     },
     {
       "id": "low",
       "kind": "print",
-      "value": "schwach",
+      "value": "Laden!",
       "next": "end"
     },
     {
-      "id": "check-high",
+      "id": "check-middle",
       "kind": "condition",
       "left": {
-        "ref": "helligkeit"
+        "ref": "akku"
       },
-      "operator": ">=",
-      "right": 80,
-      "yes": "high",
-      "no": "middle"
-    },
-    {
-      "id": "high",
-      "kind": "print",
-      "value": "stark",
-      "next": "end"
+      "operator": "<",
+      "right": 50,
+      "yes": "middle",
+      "no": "high"
     },
     {
       "id": "middle",
       "kind": "print",
-      "value": "mittel"
+      "value": "Sparen!",
+      "next": "end"
+    },
+    {
+      "id": "high",
+      "kind": "print",
+      "value": "Los!"
     }
   ]
 }</script>
@@ -240,28 +241,28 @@
 
 {{ define "components/oop-vk-slide/while" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="while">
-<label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: while"></select></label>
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">while (helligkeit &lt; 80) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-while" }}</figure></div>
+<label class="trace-choice" data-trace-choice hidden>Startwert <select aria-label="Startwert: while"></select></label>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int sekunden = <span class="java-number" data-trace-start>3</span>;</span><span class="trace-line" data-trace-id="check">while (sekunden &gt; 0) {</span><span class="trace-line" data-trace-id="subtract">    sekunden = sekunden - 1;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Start!");</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>sekunden</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>3</span> initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>sekunden &gt; 0</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="subtract">Sekunden um 1 verringern</div></div></div><div class="ns-statement" data-trace-id="output">„Start!“ ausgeben</div></div></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit"
+    "sekunden"
   ],
   "starts": [
     {
-      "value": 50,
-      "label": "50"
+      "value": 3,
+      "label": "3"
     },
     {
-      "value": 80,
-      "label": "80"
+      "value": 0,
+      "label": "0"
     }
   ],
   "steps": [
     {
       "id": "start",
       "kind": "set",
-      "name": "helligkeit",
+      "name": "sekunden",
       "value": {
         "start": true
       }
@@ -270,26 +271,24 @@
       "id": "check",
       "kind": "condition",
       "left": {
-        "ref": "helligkeit"
+        "ref": "sekunden"
       },
-      "operator": "<",
-      "right": 80,
-      "yes": "add",
+      "operator": ">",
+      "right": 0,
+      "yes": "subtract",
       "no": "output"
     },
     {
-      "id": "add",
+      "id": "subtract",
       "kind": "add",
-      "name": "helligkeit",
-      "value": 15,
+      "name": "sekunden",
+      "value": -1,
       "next": "check"
     },
     {
       "id": "output",
       "kind": "print",
-      "value": {
-        "ref": "helligkeit"
-      }
+      "value": "Start!"
     }
   ]
 }</script>
@@ -298,20 +297,13 @@
 
 {{ define "components/oop-vk-slide/for" }}
 <div class="program-trace oop-slide-trace" data-program-trace data-example="for">
-<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line">for (<span data-trace-id="init">int i = 1</span>; <span data-trace-id="check">i &lt;= 2</span>; <span data-trace-id="increment">i++</span>) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-for" (dict "Count" 2) }}</figure></div>
+<div class="trace-views"><figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line">for (<span data-trace-id="init">int i = 1</span>; <span data-trace-id="check">i &lt;= 2</span>; <span data-trace-id="increment">i++</span>) {</span><span class="trace-line" data-trace-id="blink">    println("Blink!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure><figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 2-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="blink">„Blink!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></figure></div>
 {{ template "components/oop-vk-slide/state" }}
 <script type="application/json" data-trace-program>{
   "variables": [
-    "helligkeit",
     "i"
   ],
   "steps": [
-    {
-      "id": "start",
-      "kind": "set",
-      "name": "helligkeit",
-      "value": 20
-    },
     {
       "id": "init",
       "kind": "set",
@@ -326,14 +318,13 @@
       },
       "operator": "<=",
       "right": 2,
-      "yes": "add",
+      "yes": "blink",
       "no": "output"
     },
     {
-      "id": "add",
-      "kind": "add",
-      "name": "helligkeit",
-      "value": 15
+      "id": "blink",
+      "kind": "print",
+      "value": "Blink!"
     },
     {
       "id": "increment",
@@ -345,9 +336,7 @@
     {
       "id": "output",
       "kind": "print",
-      "value": {
-        "ref": "helligkeit"
-      },
+      "value": "Fertig.",
       "release": [
         "i"
       ]

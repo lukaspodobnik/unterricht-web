@@ -1,6 +1,6 @@
 # Unterrichtseinheiten vorbereiten
 
-Vereinbarter Arbeitsablauf, Stand 8. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
+Vereinbarter Arbeitsablauf, Stand 10. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
 
 ## Didaktische Orientierung
 
@@ -31,6 +31,19 @@ Im Unterrichtsbereich keine abrufbaren Musterlösungen zu den Arbeitsaufträgen 
 Auch die Übernahme ausgewählter Ergebnisse in die Sicherung konkret gestalten. Vorgegebene Erläuterungen und persönliche Ergebnisse sollen eine übersichtliche gemeinsame Struktur ergeben.
 
 Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite und Präsentationsfolie: Die Schüler formulieren eigene Einträge, der Lehrer hält im Gespräch Vorschläge beziehungsweise eine abgestimmte Formulierung fest. Die Schüler vergleichen und korrigieren eigenverantwortlich. Die Eingaben bleiben getrennt; eine automatische Synchronisation ist dafür nicht erforderlich. Geeignete eigene Ergebnisse fließen in die Sicherung ein. Deren Reihenfolge kann von der Reihenfolge der Erarbeitung abweichen.
+
+### Arbeitsphasen auf Folien
+
+**Bestätigt am 10. Dezember 2026.** Referenz ist die [Präsentation „Variablen und Kontrollstrukturen“](../content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html).
+
+- Wenn vor einer Aufgabe ein Lösungsweg erklärt wird, ein analoges Beispiel verwenden: gleiche Grundidee und vergleichbare Schwierigkeit, aber keine vorweggenommene Lösung der anschließenden Unterrichtsaufgabe. Lösungen dieser Aufgabe bleiben der späteren Besprechung vorbehalten. Bei Aufgaben zum eigenständigen Entdecken keine solche Voraberklärung erzwingen.
+- Den Arbeitsbeginn mit einem kurzen Hinweis wie „Bearbeitet jetzt Aufgabe 2a)“ anzeigen. Dafür oben rechts auf den betreffenden Folien einen festen Bereich freihalten; Position und Gestaltung bleiben gleich. Der Hinweis verlinkt auf die betreffende Unterrichtsaufgabe.
+- Den Hinweis nach den Erklär- oder Ablaufschritten mit einem eigenen Klick einblenden. Dabei das vollständige analoge Beispiel sichtbar lassen, Überschrift und übrigen Inhalt leicht abblenden und temporäre Ablaufmarkierungen entfernen. Keine Lösung der Unterrichtsaufgabe einblenden. Erst der nächste Klick wechselt die Folie.
+- Rückwärts nimmt genau diesen Schritt zurück: Hinweis ausblenden, Abblendung aufheben und letzte Ablaufmarkierung wiederherstellen. Ein Neustart des Beispiels setzt auch den Hinweis zurück. Verborgene Hinweise belegen bereits ihren Platz, sind aber weder fokussierbar noch für Hilfstechnologien als aktueller Arbeitsauftrag sichtbar. Reduzierte Bewegung respektieren.
+
+Die Beschreibung wird hier gepflegt; Einheitenplanungen verweisen darauf und halten nur konkrete Zuordnungen, Freigaben und Abweichungen fest. Die aktuelle Referenz verwendet `data-reveal-after="1"` für den abschließenden Schritt und `.oop-task-cue` für den Hinweis; die Gestaltung liegt noch in `web/css/oop-slides.css`.
+
+**Nach Zusammenführung der Worktrees offen:** Die bestätigte Gestaltung als kleinen gemeinsamen Baustein unter `templates/components/` und mit gemeinsamer Gestaltung in `web/css/presentation.css` bereitstellen. Aufgabenziel und Beschriftung je Folie konfigurieren; keine Kopien des Bausteins pro Präsentation anlegen. Anschließend bestehende Präsentationen gesammelt sichten und die Hinweise passend zum jeweiligen Lernweg einsetzen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators vorgesehen.
 
 ## 5. Übungen und Zusatzaufgaben ergänzen
 

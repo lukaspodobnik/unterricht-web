@@ -153,28 +153,30 @@ Die frühere Zeitaufteilung über sechs Unterrichtsaufgaben ist durch die Kürzu
 
 ## Präsentation: kurze Abläufe statt Ergebniseinblendungen
 
-**Neufassung vom 10. Dezember 2026 zur gemeinsamen Durchsicht.** Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html`. Die Präsentation bleibt im Fuß der Unterrichtsseite verlinkt. Der Nutzer wünscht eine knappe Wiederholung mit raschem Übergang zum Üben und sichtbaren Programmabläufen. Die bisherige Fassung mit 17 Folien ist ersetzt.
+**Stand 10. Dezember 2026:** Die analogen Beispiele und die Gestaltung des Arbeitsbeginns sind vom Nutzer bestätigt. Die anschließend angepasste Schlussfolie bleibt zur Durchsicht. Quelle: `content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html`. Die Präsentation bleibt im Fuß der Unterrichtsseite verlinkt. Der Nutzer wünscht eine knappe Wiederholung mit raschem Übergang zum Üben und sichtbaren Programmabläufen. Die bisherige Fassung mit 17 Folien ist ersetzt.
 
 Acht Folien:
 
 | Folie | Inhalt und Anschluss |
 | --- | --- |
 | 1 | Titelfolie. |
-| 2 | Deklaration, Initialisierung und Zuweisung als kurze Sequenz; drei weitere Datentypen kompakt daneben. Link zu Aufgabe 1. |
-| 3 | Einseitig bedingte Anweisung: Bedingung prüfen, Block ausführen oder überspringen, danach fortsetzen. Link zu Aufgabe 2a). |
-| 4 | Zweiseitig bedingte Anweisung: genau einen Zweig ausführen. Link zu Aufgabe 2b). |
-| 5 | `else if`: weitere Bedingung nur nach falscher erster Bedingung prüfen. Link zu Aufgabe 2c). |
-| 6 | `while`: vor jedem Durchlauf erneut prüfen; kurzer Ablauf von 50 auf 80 in zwei Durchläufen. Mit Startwert 80 lässt sich das vollständige Überspringen zeigen. Link zu Aufgabe 3. |
-| 7 | `for`: Initialisierung einmal, Bedingung vor jedem Durchlauf, Fortschaltung nach dem Rumpf; zwei Durchläufe. Link zu Aufgabe 4. |
-| 8 | Direkte Links zu den drei Übungsstufen. |
+| 2 | Sekunden von 5 um 2 verringern: Deklaration, Initialisierung und Zuweisung; drei weitere Datentypen kompakt daneben. Link zu Aufgabe 1. |
+| 3 | Einseitig bedingte Anweisung: bei weniger als 20 % Akku „Laden!“ ausgeben, danach unabhängig vom Zweig fortsetzen. Link zu Aufgabe 2a). |
+| 4 | Zweiseitig bedingte Anweisung: abhängig vom Akkustand „Laden!“ oder „Los!“ ausgeben. Link zu Aufgabe 2b). |
+| 5 | `else if`: Akkustand mit zwei aufsteigenden Grenzen prüfen; „Laden!“, „Sparen!“ oder „Los!“. Link zu Aufgabe 2c). |
+| 6 | `while`: Countdown von 3 auf 0, vor jedem Durchlauf erneut prüfen. Mit Startwert 0 lässt sich das vollständige Überspringen zeigen. Link zu Aufgabe 3. |
+| 7 | `for`: zweimal „Blink!“ ausgeben; Initialisierung einmal, Bedingung vor jedem Durchlauf, Fortschaltung nach dem Rumpf. Link zu Aufgabe 4. |
+| 8 | „Bearbeitet jetzt die Aufgaben auf der Übungsseite.“ Darunter ein dezenter Link „Übungsseite öffnen“; keine einzelnen Übungsstufen auf der Folie. |
 
 - Code und vollständiges Struktogramm werden synchron markiert. Variablenwerte und die konkrete Bedingungsprüfung unterstützen das Verfolgen des Ablaufs; Ausgaben bleiben klein und ergänzend.
 - Folienpfeile und Pfeiltasten durchlaufen dieselben umkehrbaren Ausführungsschritte. Bei `for` werden die drei Bestandteile des Schleifenkopfs getrennt hervorgehoben. Keine zusätzlichen Schritt- oder Zurücksetzen-Buttons auf den Folien.
+- Die bestätigte gemeinsame Konvention steht unter [Arbeitsphasen auf Folien](../unterricht-vorbereiten.md#arbeitsphasen-auf-folien). Zuordnung der sechs Hinweise hier: Aufgabe 1, 2a), 2b), 2c), 3 und 4. Diese Präsentation dient als Referenz für die spätere gemeinsame Umsetzung nach Zusammenführung der Worktrees.
+- Die sechs Arbeitsphasenhinweise sind im Browser geprüft: während des Ablaufs verborgen, eigener abschließender Klick, Rückwärtsschritt per Pfeiltaste und Neustart nach geändertem Anfangswert; auch bei verkürztem Ablauf bleibt die Reihenfolge korrekt. Alle Erklärfolien passen bei 1280 × 720 ohne Scrollen. Hinweisposition, Abblendung und Entfernung der Ablaufmarkierung geprüft. Keine Browserfehler.
 - Anfangswerte bei bedingten Anweisungen und `while` sind optional wechselbar. Ein Wechsel setzt den Ablauf auf den Anfang zurück und passt die Länge der Folien-Schrittfolge an.
 - Keine separaten Aufgabenfolien, Ergebnistabellen oder Folien zu einzelnen Vergleichs- und Logikoperatoren. Diese bleiben in der Theorie nachschlagbar; die vollständigen Arbeitsaufträge stehen auf der Unterrichtsseite. Der Lehrer kann direkt nach dem Beispiel zur verlinkten Aufgabe wechseln.
-- Die Steuerung aus `program-trace.js` wird auch auf den Folien verwendet. `presentation.js` erhält dafür die kleine Anbindung an deren Schrittfolge; der Generator und die Seitenhülle bleiben unverändert. Die gemeinsamen Struktogramme werden wiederverwendet, die Wiederholungszahl im `for`-Diagramm ist für das kurze Folienbeispiel konfigurierbar. Erklärbeispiele samt Ablaufdaten liegen unter `templates/components/oop-basics-examples.html`.
+- Die Steuerung aus `program-trace.js` wird auch auf den Folien verwendet. `presentation.js` bindet deren Schrittfolge an; der Generator und die Seitenhülle bleiben unverändert. Die Folien verwenden analoge Beispiele statt der Unterrichtslösungen: andere Vergleichsrichtung beim Akkustand, aufsteigende Grenzen bei `else if`, Verringern statt Erhöhen bei `while` und wiederholte Ausgabe statt Wertänderung bei `for`. Theorie und Unterricht behalten ihre bisherigen Helligkeitsbeispiele. Foliencode, passende Struktogramme und Ablaufdaten liegen gemeinsam unter `templates/components/oop-basics-examples.html`; Darstellung und Ablaufsteuerung bleiben wiederverwendet.
 - Technisch geprüft: 13 Tests für Theorie- und Folienabläufe, Syntaxfarben, Objektzustände und Unteraufgabenbezeichnungen; Browserprüfung der synchronen Markierungen, beider Wege bei `if`, des Überspringens weiterer Bedingungen bei `else if`, der Rücksprünge und Null-Durchläufe bei `while` sowie sämtlicher Phasen von `for`. Vor- und Rückwärtsschritte per Pfeiltaste und geänderte Anfangswerte geprüft. Die bestehende Theoriebedienung mit ihren eigenen Buttons funktioniert weiterhin.
 
 ## Nächster Vorbereitungsschritt
 
-Die neue kurze Präsentation hinsichtlich Tempo, Verständlichkeit der Abläufe und Übergang zu den Aufgaben gemeinsam sichten. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
+Die angepasste Schlussfolie der Präsentation gemeinsam sichten. Die analogen Erklärbeispiele und die Gestaltung des Übergangs zu den Aufgaben sind bestätigt. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.
