@@ -1,0 +1,8 @@
+{{ define "components/presentation-heading" -}}
+<header class="slide-heading{{ if index . "Task" }} slide-heading--task{{ end }}">
+  <h2 id="{{ .ID }}">{{ .Title }}</h2>
+  {{- with index . "Task" }}
+  {{ template "components/presentation-task-cue" . }}
+  {{- end }}
+</header>
+{{- end }}

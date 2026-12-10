@@ -22,44 +22,32 @@ scripts:
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="variablen-beispiel" aria-labelledby="variablen-beispiel-titel">
-  <header class="slide-heading"><h2 id="variablen-beispiel-titel">Anweisungen nacheinander ausführen</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#variablen-anlegen"><span>Bearbeitet jetzt</span><strong>Aufgabe 1</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "variablen-beispiel-titel" "Title" "Anweisungen nacheinander ausführen" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#variablen-anlegen" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/variable" }}
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="einseitig" aria-labelledby="einseitig-titel">
-  <header class="slide-heading"><h2 id="einseitig-titel">Einseitig bedingte Anweisung</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden-einseitig"><span>Bearbeitet jetzt</span><strong>Aufgabe 2a)</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "einseitig-titel" "Title" "Einseitig bedingte Anweisung" "Task" (dict "Label" "Aufgabe 2a)" "URL" (printf "%s#entscheiden-einseitig" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/if" }}
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="zweiseitig" aria-labelledby="zweiseitig-titel">
-  <header class="slide-heading"><h2 id="zweiseitig-titel">Zweiseitig bedingte Anweisung</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden-zweiseitig"><span>Bearbeitet jetzt</span><strong>Aufgabe 2b)</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "zweiseitig-titel" "Title" "Zweiseitig bedingte Anweisung" "Task" (dict "Label" "Aufgabe 2b)" "URL" (printf "%s#entscheiden-zweiseitig" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/if-else" }}
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel">
-  <header class="slide-heading"><h2 id="mehrere-faelle-titel">Mehrere Fälle unterscheiden</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#entscheiden-mehrere-faelle"><span>Bearbeitet jetzt</span><strong>Aufgabe 2c)</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "mehrere-faelle-titel" "Title" "Mehrere Fälle unterscheiden" "Task" (dict "Label" "Aufgabe 2c)" "URL" (printf "%s#entscheiden-mehrere-faelle" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/else-if" }}
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="while" aria-labelledby="while-titel">
-  <header class="slide-heading"><h2 id="while-titel">Bedingte Wiederholung</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#wiederholen"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "while-titel" "Title" "Bedingte Wiederholung" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#wiederholen" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/while" }}
 </section>
 
 <section class="slide oop-slide oop-flow-slide" id="for" aria-labelledby="for-titel">
-  <header class="slide-heading"><h2 id="for-titel">Zählwiederholung</h2>
-    <a class="slide-task-link oop-task-cue" data-reveal-after="1" href="{{ pageURL "oop-variablen-kontrollstrukturen" }}#zaehlen"><span>Bearbeitet jetzt</span><strong>Aufgabe 4</strong></a>
-  </header>
+  {{ template "components/presentation-heading" (dict "ID" "for-titel" "Title" "Zählwiederholung" "Task" (dict "Label" "Aufgabe 4" "URL" (printf "%s#zaehlen" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/for" }}
 </section>
 

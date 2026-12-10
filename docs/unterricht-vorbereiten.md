@@ -38,12 +38,29 @@ Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite u
 
 - Wenn vor einer Aufgabe ein Lösungsweg erklärt wird, ein analoges Beispiel verwenden: gleiche Grundidee und vergleichbare Schwierigkeit, aber keine vorweggenommene Lösung der anschließenden Unterrichtsaufgabe. Lösungen dieser Aufgabe bleiben der späteren Besprechung vorbehalten. Bei Aufgaben zum eigenständigen Entdecken keine solche Voraberklärung erzwingen.
 - Den Arbeitsbeginn mit einem kurzen Hinweis wie „Bearbeitet jetzt Aufgabe 2a)“ anzeigen. Dafür oben rechts auf den betreffenden Folien einen festen Bereich freihalten; Position und Gestaltung bleiben gleich. Der Hinweis verlinkt auf die betreffende Unterrichtsaufgabe.
-- Den Hinweis nach den Erklär- oder Ablaufschritten mit einem eigenen Klick einblenden. Dabei das vollständige analoge Beispiel sichtbar lassen, Überschrift und übrigen Inhalt leicht abblenden und temporäre Ablaufmarkierungen entfernen. Keine Lösung der Unterrichtsaufgabe einblenden. Erst der nächste Klick wechselt die Folie.
+- Den Hinweis nach den Erklär- oder Ablaufschritten mit einem eigenen Klick einblenden. Dabei das vollständige analoge Beispiel sichtbar lassen, Überschrift und übrigen Inhalt leicht abblenden und temporäre Ablaufmarkierungen entfernen. Keine Lösung der Unterrichtsaufgabe einblenden. Bei einer anschließenden Besprechung auf derselben Folie steht der Hinweis vor den Lösungsschritten und verschwindet mit deren Beginn; sonst wechselt erst der nächste Klick die Folie.
 - Rückwärts nimmt genau diesen Schritt zurück: Hinweis ausblenden, Abblendung aufheben und letzte Ablaufmarkierung wiederherstellen. Ein Neustart des Beispiels setzt auch den Hinweis zurück. Verborgene Hinweise belegen bereits ihren Platz, sind aber weder fokussierbar noch für Hilfstechnologien als aktueller Arbeitsauftrag sichtbar. Reduzierte Bewegung respektieren.
 
-Die Beschreibung wird hier gepflegt; Einheitenplanungen verweisen darauf und halten nur konkrete Zuordnungen, Freigaben und Abweichungen fest. Die aktuelle Referenz verwendet `data-reveal-after="1"` für den abschließenden Schritt und `.oop-task-cue` für den Hinweis; die Gestaltung liegt noch in `web/css/oop-slides.css`.
+Die Beschreibung wird hier gepflegt; Einheitenplanungen verweisen darauf und halten nur konkrete Zuordnungen, Freigaben und Abweichungen fest. Die gemeinsame Seitenhülle steht in `templates/presentation.html`, die Gestaltung in `web/css/presentation.css` und die umkehrbare Schrittsteuerung in `web/js/presentation.js`. Inhalte und fachliche Darstellungen bleiben in den Einheiten beziehungsweise ihren wiederverwendbaren Bausteinen.
 
-**Nach Zusammenführung der Worktrees offen:** Die bestätigte Gestaltung als kleinen gemeinsamen Baustein unter `templates/components/` und mit gemeinsamer Gestaltung in `web/css/presentation.css` bereitstellen. Aufgabenziel und Beschriftung je Folie konfigurieren; keine Kopien des Bausteins pro Präsentation anlegen. Anschließend bestehende Präsentationen gesammelt sichten und die Hinweise passend zum jeweiligen Lernweg einsetzen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators vorgesehen.
+Folien mit Arbeitsbeginn verwenden `components/presentation-heading` mit `ID` (bestehende Überschriften-ID), `Title` und `Task`. `Task` konfiguriert `components/presentation-task-cue`:
+
+| Angabe | Bedeutung |
+| --- | --- |
+| `Label`, `URL` | Kurzer Verweis wie „Aufgabe 2a)“ und Link zur Unterrichtsaufgabe; die URL mit `pageURL` bilden. |
+| `Step` | Einblendungsschritt, gewöhnlich `1`. |
+| `After: true` | Schritt nach allen bisherigen Erklär- und Animationsschritten; ohne `After` gehört er zur normalen `data-reveal`-Folge. |
+| `HideAt` (optional) | Schritt, mit dem die Besprechung beginnt und der Hinweis wieder verschwindet; zählt innerhalb derselben Folge wie `Step`. |
+
+Beispiel nach einem Programmablauf:
+
+```gotemplate
+{{ template "components/presentation-heading" (dict "ID" "beispiel-titel" "Title" "Ein Beispiel" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#aufgabe-1" (pageURL "einheit-id")) "Step" 1 "After" true)) }}
+```
+
+Für Auftrag → Arbeitsbeginn → Lösung auf derselben Folie: `Step: 1`, `HideAt: 2`, ohne `After`; die Lösung erhält `data-reveal="2"`. Vorhandene Ausgangsdaten bleiben bis Schritt 2 sichtbar. Der Folienkopf reserviert den Platz auch bei verborgenem Hinweis. Überschrift und übrige direkte Inhaltsblöcke werden während der Arbeitsphase gemeinsam abgeblendet; direkt an der Folie liegende Einblendungsfragmente bei Bedarf in einen Inhaltsblock legen, damit sich die beiden Sichtbarkeiten nicht überlagern. Die vorhandenen Programmablaufmarkierungen verschwinden nur optisch und werden beim Zurückschalten wieder sichtbar. Formulare bleiben bedienbar und ihre Eingaben erhalten.
+
+Keine Kopien von Gestaltung oder Verhalten pro Präsentation anlegen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators nötig. Die OOP-Wiederholung verwendet die gemeinsamen Vorlagen; weitere bestehende Präsentationen werden bei ihrer Durchsicht angepasst.
 
 ## 5. Übungen und Zusatzaufgaben ergänzen
 

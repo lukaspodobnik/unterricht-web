@@ -1,0 +1,3 @@
+{{ define "components/presentation-task-cue" -}}
+<a class="slide-task-link slide-task-cue" {{ if index . "After" }}data-reveal-after="{{ .Step }}"{{ else }}data-reveal="{{ .Step }}"{{ end }}{{ with index . "HideAt" }} data-hide-at="{{ . }}"{{ end }} href="{{ .URL }}"><span>Bearbeitet jetzt</span><strong>{{ .Label }}</strong></a>
+{{- end }}

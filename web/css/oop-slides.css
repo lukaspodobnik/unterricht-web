@@ -26,23 +26,9 @@
 .oop-slide-table th, .oop-slide-table td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
 .oop-slide-table th { font-weight: 500; color: var(--muted); }
 .oop-slide-table code { padding: 0; background: none; font-size: inherit; }
-/* Bestätigte Referenz für Arbeitsphasen; gemeinsame Umsetzung nach Worktree-Zusammenführung. */
-.oop-flow-slide .slide-heading { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; align-items: center; min-height: 4.5rem; }
-.oop-flow-slide .slide-heading h2 { margin: 0; }
-.oop-flow-slide .oop-task-cue { display: grid; gap: .1rem; width: 100%; margin: 0; padding: .5rem .85rem; border: 1px solid #d5c6e7; border-left: 3px solid var(--accent); border-radius: .25rem; background: var(--lavender); color: var(--accent-hover); line-height: 1.35; }
-.oop-task-cue > span { font-size: .9375rem; font-weight: 500; }
-.oop-task-cue > strong { font-size: 1.25rem; font-weight: 600; }
-.oop-flow-slide .oop-slide-trace, .oop-flow-slide .slide-heading h2 { opacity: var(--oop-example-opacity, 1); transition: opacity 180ms ease; }
-@media screen {
-  .deck-ready .oop-flow-slide:has(.oop-task-cue:not(.fragment-pending)) { --oop-example-opacity: .72; }
-  .deck-ready .oop-flow-slide:has(.oop-task-cue:not(.fragment-pending)) :is(.trace-active, .trace-branch-active, .trace-value-changed) { background: transparent; box-shadow: none; outline: none; }
-  .deck-ready .oop-flow-slide:has(.oop-task-cue:not(.fragment-pending)) :is(.trace-line.trace-active, .trace-line:has(.trace-active)) { border-left-color: transparent; }
-  .deck-ready .oop-flow-slide:has(.oop-task-cue:not(.fragment-pending)) .ns-loop:has(> .ns-loop-header.trace-active) { background: #f2eef7; box-shadow: none; }
-}
 .oop-practice-slide { display: grid; align-content: center; }
 .oop-practice-slide .oop-practice-link { margin-top: .5rem; padding-top: 0; border-top: 0; font-size: 1.1rem; }
 @media (max-width: 850px) {
-  .oop-flow-slide .slide-heading { grid-template-columns: minmax(0, 1fr) 11rem; gap: 1rem; }
   .oop-flow-slide .trace-views { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .oop-flow-state { grid-template-columns: 1fr 1fr; gap: .75rem; }
   .oop-flow-state dl { grid-column: 1 / -1; }
