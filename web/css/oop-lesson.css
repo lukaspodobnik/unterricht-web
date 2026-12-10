@@ -13,19 +13,26 @@
 .oop-code-workspace { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(17rem, 1fr); align-items: start; gap: 1.5rem; margin-block: 1.5rem; scroll-margin-top: 1rem; }
 .oop-code-workspace > .java-task { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
 .oop-code-reference { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; z-index: 2; min-width: 0; padding-block: .5rem; background: var(--page, white); }
-.oop-diagram-picker { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .75rem; padding: 0; border: 0; }
-.oop-diagram-picker legend { padding: 0; margin-bottom: .4rem; color: var(--muted); font-size: .875rem; }
-.oop-diagram-picker label { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .25rem; font-size: .875rem; cursor: pointer; }
-.oop-diagram-picker label:has(input:checked) { border-color: var(--accent); background: var(--code); }
-.oop-diagram-picker input { margin: 0; accent-color: var(--accent); }
-.oop-code-reference:has(input[value="a"]:checked) .oop-diagram-b,
-.oop-code-reference:has(input[value="b"]:checked) .oop-diagram-a { display: none; }
+/* Aufgabe 2: Die Vorlage nimmt dem Editor auch an breiten Fenstern keinen Platz. */
+.oop-code-workspace-stacked { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.oop-code-workspace-stacked > .oop-code-reference { grid-column: 1; grid-row: 1; top: 0; }
+.oop-code-workspace-stacked > .oop-code-reference > .structogram { max-width: 32rem; }
+.oop-code-workspace-stacked > .java-task { grid-row: 2; }
+.oop-code-workspace-stacked .java-workspace { height: clamp(16rem, calc(100dvh - 24rem), 30rem); }
+/* Die Listenbuchstaben wandern mit dem Teilauftrag im gemeinsamen Kopf mit. */
+.oop-code-subtasks > li::marker { content: ""; }
+.oop-code-briefing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: start; padding-inline-start: 1.65em; margin-inline-start: -1.65em; }
+.oop-code-briefing > .oop-code-prompt { position: relative; margin: 0; }
+.oop-code-prompt::before { content: counter(list-item, lower-alpha) ")"; position: absolute; inset-inline-start: -1.65em; }
 @media (max-width: 1440px) {
   .oop-code-workspace { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .oop-code-reference { grid-column: 1; grid-row: 1; top: 0; }
   .oop-code-reference > div { max-width: 32rem; }
   .oop-code-workspace > .java-task { grid-row: 2; }
-  .oop-code-workspace .java-workspace { height: clamp(16rem, calc(100dvh - 21rem), 30rem); }
+  .oop-code-workspace .java-workspace { height: clamp(16rem, calc(100dvh - 24rem), 30rem); }
+}
+@media (max-width: 640px) {
+  .oop-code-briefing { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 }
 @media print {
   .oop-code-workspace { display: block; }

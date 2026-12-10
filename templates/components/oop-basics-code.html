@@ -46,16 +46,21 @@ println(&quot;Fertig.&quot;);{{ end }}
     println(&quot;Mehr Licht!&quot;);
 }{{ end }}
 
-{{ define "components/oop-vk/if-bearbeiten" }}int helligkeit = 79;
-// d) Deklariere hier zusätzlich lichtAn.
+{{ define "components/oop-vk/if-bearbeiten" }}int helligkeit = 20;
 
-// b) Ergänze den if-Block passend zu Struktogramm A.
-if (helligkeit &gt;= 80) {
-
-}
-// c) Ergänze den else-Zweig aus Struktogramm B.
+// a) Ergänze die einseitig bedingte Anweisung.
 
 println(&quot;Fertig.&quot;);{{ end }}
+
+{{ define "components/oop-vk/if-else-bearbeiten" }}int helligkeit = 20;
+
+// b) Ergänze die zweiseitig bedingte Anweisung.
+
+println(&quot;Fertig.&quot;);{{ end }}
+
+{{ define "components/oop-vk/else-if-bearbeiten" }}int helligkeit = 20;
+
+// c) Ergänze die Fallunterscheidung mit if, else if und else.{{ end }}
 
 {{ define "components/oop-vk/and-loesung" }}int helligkeit = 80;
 boolean lichtAn = true;
@@ -75,7 +80,6 @@ println(helligkeit);{{ end }}
 {{ define "components/oop-vk/while-loesung" }}int helligkeit = 20;
 while (helligkeit &lt; 80) {
     helligkeit = helligkeit + 15;
-    println(helligkeit);
 }
 println(helligkeit);{{ end }}
 
@@ -92,18 +96,18 @@ for (int i = 1; i &lt;= 4; i++) {
     println(helligkeit);
 }{{ end }}
 
-{{ define "components/oop-vk/for-loesung" }}int helligkeit = 0;
-for (int i = 1; i &lt;= 5; i++) {
-    helligkeit = helligkeit + 10;
-    println(helligkeit);
+{{ define "components/oop-vk/for-loesung" }}int helligkeit = 20;
+for (int i = 1; i &lt;= 4; i++) {
+    helligkeit = helligkeit + 15;
 }
-println(&quot;Lichtwechsel beendet.&quot;);{{ end }}
+println(helligkeit);{{ end }}
 
-{{ define "components/oop-vk/for-bearbeiten" }}int helligkeit = 0;
+{{ define "components/oop-vk/for-bearbeiten" }}int helligkeit = 20;
 
 // Implementiere hier die Zählwiederholung aus dem Struktogramm.
 
-// Gib nach der Schleife die Abschlussmeldung aus.{{ end }}
+// Ausgabe nach der Schleife
+println(helligkeit);{{ end }}
 
 {{ define "components/oop-vk/kombination-start" }}int helligkeit = 0;
 

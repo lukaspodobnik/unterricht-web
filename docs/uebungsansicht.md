@@ -51,6 +51,12 @@ Der Aufgabenbaustein erhält `.ID` und `.Number`. Werkzeuge übernehmen daraus i
 
 `Starter` akzeptiert auch direkt Java-Text. `components/practice-program` kombiniert denselben Editor mit einer aufklappbaren Musterlösung.
 
+## Aufgabenauswahl für andere Lernwerkzeuge
+
+Für die OOP-Wiederholung gibt es eine optionale Aufgabenauswahl mit demselben Bedienablauf wie in der SQL-Werkstatt: eine Aufgabe je Stufe, Auswahlmenü und Vor-/Zurück-Pfeile. Dazu `data-practice-picker` an die Stufenabschnitte setzen und `css/practice-picker.css` sowie `js/practice-picker.js` laden. Die Aufgaben bleiben direkte Kinder des jeweiligen Abschnitts und werden wie bisher mit `components/practice-task` erzeugt.
+
+Der Baustein übernimmt IDs, Nummern und Titel aus den vorhandenen Aufgaben; es gibt keine zweite Aufgabenliste. Er blendet nur die nicht ausgewählten Artikel aus, damit Eingaben und geöffnete Editoren beim Wechsel erhalten bleiben. Direkte Aufgabenlinks werden berücksichtigt. Ohne JavaScript und beim Drucken bleiben alle Aufgaben sichtbar. Die Auswahl ist keine Bewertung und zeigt deshalb keine Erledigt- oder Korrekt-Markierungen. Sie verändert weder den Generator noch die SQL-Werkstatt.
+
 ## SQL-Aufgaben
 
 Die Unterrichtsdatei bleibt die gemeinsame Quelle für `data` und `sql_exercises`. Die Übungsseite übernimmt diese Angaben. Aufgaben stehen weiterhin in derselben YAML-Datei; jede Übungsgruppe besitzt `difficulty: basis`, `standard` oder `vertiefung`. Ohne Angabe gilt `standard`. Der Baustein `components/sql-exercises` erzeugt daraus die drei Abschnitte mit jeweils eigener Aufgabenauswahl. Geführte Aufgaben werden weiterhin gesondert in Unterricht und Präsentation verwendet.
@@ -65,4 +71,4 @@ Die veränderbare SQL-Werkstatt der Übungsseite „Datenbanken umsetzen“ verw
 
 ## Aktueller Inhalt und Prüfung
 
-Alle sieben vorhandenen Einheiten besitzen eine Übungsseite: insgesamt 48 bereits vorhandene SQL-Aufgaben und 36 Aufgaben in Modellierung, Datenbankumsetzung und OOP. Vier der OOP-Aufgaben stammen aus den bisherigen Zusatzaufgaben; 32 Aufgaben wurden ergänzt. Die zusätzlichen Aufgaben und ihre Schwierigkeitszuordnung sind didaktische Entwürfe. Technische Tests ersetzen die Durchsicht durch den Lehrer nicht. Der Datenbank-Prüfstand bleibt in `docs/planung/datenbanken-09-pruefstand.md` dokumentiert.
+Alle sieben vorhandenen Einheiten besitzen eine Übungsseite. Die ursprüngliche Ausbaustufe umfasste 48 SQL-Aufgaben und 36 Aufgaben in Modellierung, Datenbankumsetzung und OOP. Die konkrete Aufgabenfolge wird in den Einheitenplanungen fortgeführt; die erste OOP-Wiederholung enthält nach der Erweiterung vom 10. Dezember 2026 insgesamt 14 Aufgaben. Die zusätzlichen Aufgaben und ihre Schwierigkeitszuordnung sind didaktische Entwürfe. Technische Tests ersetzen die Durchsicht durch den Lehrer nicht. Der Datenbank-Prüfstand bleibt in `docs/planung/datenbanken-09-pruefstand.md` dokumentiert.

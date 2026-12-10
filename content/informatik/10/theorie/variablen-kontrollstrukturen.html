@@ -108,7 +108,7 @@ navigation:
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Einseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println("Spot an!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-einseitig" }}</figure>
   </div>
   {{ template "components/program-trace-controls" }}
   <script type="application/json" data-trace-program>{
@@ -169,7 +169,7 @@ navigation:
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Zweiseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println("Spot an!");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    println("Mehr Licht!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-zweiseitig" }}</figure>
   </div>
   {{ template "components/program-trace-controls" }}
   <script type="application/json" data-trace-program>{
@@ -236,26 +236,7 @@ navigation:
     <div class="trace-views">
       <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check-low">if (helligkeit &lt;= 40) {</span><span class="trace-line" data-trace-id="low">    println("schwach");</span><span class="trace-line" data-trace-id="check-high">} else if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="high">    println("stark");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="middle">    println("mittel");</span><span class="trace-line">}</span></code></pre></figure>
       <figure><figcaption>Struktogramm</figcaption>
-        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle">
-          <div class="ns-selection">
-            <div class="ns-decision" data-trace-id="check-low">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
-              <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
-              <div class="ns-branch-labels"><span data-for-step="check-low" data-trace-branch="true">wahr</span><span data-for-step="check-low" data-trace-branch="false">falsch</span></div>
-            </div>
-            <div class="ns-branches ns-branches-multiple">
-              <div class="ns-statement" data-trace-id="low">„schwach“<br>ausgeben</div>
-              <div class="ns-selection">
-                <div class="ns-decision" data-trace-id="check-high">
-                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg>
-                  <div class="ns-condition"><code>helligkeit &gt;= 80</code></div>
-                  <div class="ns-branch-labels"><span data-for-step="check-high" data-trace-branch="true">wahr</span><span data-for-step="check-high" data-trace-branch="false">falsch</span></div>
-                </div>
-                <div class="ns-branches"><div class="ns-statement" data-trace-id="high">„stark“<br>ausgeben</div><div class="ns-statement" data-trace-id="middle">„mittel“<br>ausgeben</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        {{ template "components/oop-vk/diagramm-mehrere-faelle" }}
       </figure>
     </div>
     {{ template "components/program-trace-controls" }}
@@ -282,7 +263,7 @@ navigation:
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Bedingte Wiederholung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">while (helligkeit &lt; 80) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-while" }}</figure>
   </div>
   {{ template "components/program-trace-controls" }}
   <script type="application/json" data-trace-program>{
@@ -349,7 +330,7 @@ navigation:
   <div class="program-trace" id="ablauf-for" data-program-trace>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line">for (<span data-trace-id="init">int i = 1</span>; <span data-trace-id="check">i &lt;= 4</span>; <span data-trace-id="increment">i++</span>) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption>{{ template "components/oop-vk/diagramm-for" }}</figure>
   </div>
   {{ template "components/program-trace-controls" }}
   <script type="application/json" data-trace-program>{

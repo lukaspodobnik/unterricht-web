@@ -1,0 +1,18 @@
+/* Struktogramm und Editor bleiben auch bei längeren Abläufen beieinander. */
+.oop-practice-workspace { --practice-diagram-height: min(40dvh, 26rem); }
+.oop-practice-workspace .oop-code-reference { overflow: auto; overscroll-behavior: contain; max-height: none; }
+.oop-practice-workspace:has([data-java-open][aria-expanded="true"]) .oop-code-reference { max-height: var(--practice-diagram-height); }
+.oop-practice-workspace .java-workspace { height: clamp(16rem, calc(60dvh - 7rem), 30rem); }
+.oop-practice-workspace .ns-statement { padding-block: .45rem; }
+.oop-practice-workspace .ns-loop-header { padding-block: .45rem; }
+.oop-practice-workspace .ns-loop .ns-statement { min-height: 2.5rem; }
+@media (min-width: 1200px) {
+  .oop-practice-workspace { --practice-diagram-height: calc(100dvh - 2rem); grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 1fr); gap: 1.5rem; }
+  .oop-practice-workspace > .java-task { grid-column: 1; grid-row: 1; }
+  .oop-practice-workspace > .oop-code-reference { grid-column: 2; grid-row: 1; top: 1rem; }
+  .oop-practice-workspace .java-workspace { height: 30rem; }
+}
+@media print {
+  .oop-practice-workspace { --practice-diagram-height: none; }
+  .oop-practice-workspace .oop-code-reference { max-height: none; overflow: visible; }
+}

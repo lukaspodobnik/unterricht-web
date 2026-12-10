@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../../../../css/site.css?v=7c3b85c65115">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
-    <link rel="stylesheet" href="../../../../css/program-theory.css?v=2743d888e254">
+    <link rel="stylesheet" href="../../../../css/program-theory.css?v=e4fe30fb2cac">
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
     <script src="../../../../js/program-trace.js?v=e1dcfae45d82" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
@@ -158,7 +158,7 @@
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Einseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println("Spot an!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
@@ -231,7 +231,7 @@
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Zweiseitig bedingte Anweisung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="yes">    println("Spot an!");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="no">    println("Mehr Licht!");</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println("Fertig.");</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-selection"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
@@ -310,8 +310,8 @@
     <div class="trace-views">
       <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check-low">if (helligkeit &lt;= 40) {</span><span class="trace-line" data-trace-id="low">    println("schwach");</span><span class="trace-line" data-trace-id="check-high">} else if (helligkeit &gt;= 80) {</span><span class="trace-line" data-trace-id="high">    println("stark");</span><span class="trace-line">} else {</span><span class="trace-line" data-trace-id="middle">    println("mittel");</span><span class="trace-line">}</span></code></pre></figure>
       <figure><figcaption>Struktogramm</figcaption>
-        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle">
-          <div class="ns-selection">
+        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>
+          <div class="ns-selection ns-control">
             <div class="ns-decision" data-trace-id="check-low">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
               <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
@@ -368,7 +368,7 @@
   <label class="trace-choice" data-trace-choice hidden>Starthelligkeit <select aria-label="Starthelligkeit: Bedingte Wiederholung"></select></label>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = <span class="java-number" data-trace-start>20</span>;</span><span class="trace-line" data-trace-id="check">while (helligkeit &lt; 80) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>
@@ -447,7 +447,7 @@
   <div class="program-trace" id="ablauf-for" data-program-trace>
   <div class="trace-views">
     <figure><figcaption>Java</figcaption><pre class="trace-code"><code data-java><span class="trace-line" data-trace-id="start">int helligkeit = 20;</span><span class="trace-line">for (<span data-trace-id="init">int i = 1</span>; <span data-trace-id="check">i &lt;= 4</span>; <span data-trace-id="increment">i++</span>) {</span><span class="trace-line" data-trace-id="add">    helligkeit = helligkeit + 15;</span><span class="trace-line">}</span><span class="trace-line" data-trace-id="output">println(helligkeit);</span></code></pre></figure>
-    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-loop"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div></div></figure>
+    <figure><figcaption>Struktogramm</figcaption><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></figure>
   </div>
   <div class="trace-controls" hidden>
   <button type="button" class="secondary-button" data-trace-back>Zurück</button>

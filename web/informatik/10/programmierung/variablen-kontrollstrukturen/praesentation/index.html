@@ -6,7 +6,7 @@
     <meta name="description" content="Erklärbeispiele und Arbeitsphasen zur Wiederholung von Variablen und Kontrollstrukturen.">
     <title>Variablen und Kontrollstrukturen · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=7c3b85c65115">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=2743d888e254"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=3739334f8518"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=e4fe30fb2cac"><link rel="stylesheet" href="../../../../../css/presentation.css?v=9af52478d2ad"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=3739334f8518"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=03bc3e0c736b" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="oop-variablen-kontrollstrukturen" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -26,21 +26,13 @@ helligkeit = helligkeit + 20;
 println(helligkeit);</code></pre></div><div><table class="oop-slide-table"><thead><tr><th scope="col">Anweisung</th><th scope="col">Ergebnis</th></tr></thead><tbody><tr><td>Deklaration und Initialisierung</td><td><span data-reveal="1"><code>helligkeit = 10</code></span></td></tr><tr><td>Zuweisung</td><td><span data-reveal="2"><code>helligkeit = 30</code></span></td></tr><tr><td>Ausgabe</td><td><span data-reveal="3"><code>30</code></span></td></tr></tbody></table></div></div>
 </section>
 
-<section class="slide oop-slide" id="werte" aria-labelledby="werte-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#werte-veraendern">Aufgabe 1</a></p><h2 id="werte-titel">Ein Programm verändern</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 20;
-println(helligkeit);
-helligkeit = helligkeit + 15;
-println(helligkeit);</code></pre></div><div><ol class="subtasks" type="a"><li>Ausgaben vorhersagen, eintragen und prüfen.</li><li>Mit 10 beginnen, um 5 erhöhen und beide Werte ausgeben.</li><li>Erneut um 5 erhöhen und den neuen Wert ausgeben.</li></ol></div></div>
-</section>
-
 <section class="slide oop-slide" id="datentypen" aria-labelledby="datentypen-titel" data-oop-example-slide>
 <header class="slide-heading"><h2 id="datentypen-titel">Datentypen</h2></header>
 <table class="oop-slide-table"><thead><tr><th scope="col">Datentyp</th><th scope="col">Werte</th><th scope="col">Beispiel</th></tr></thead><tbody><tr><td><code>int</code></td><td>Ganze Zahlen</td><td><code data-java>int helligkeit = 20;</code></td></tr><tr><td><code>double</code></td><td>Gleitkommazahlen</td><td><code data-java>double dauer = 1.5;</code></td></tr><tr><td><code>String</code></td><td>Zeichenketten</td><td><code data-java>String farbe = "Blau";</code></td></tr><tr><td><code>boolean</code></td><td>Wahrheitswerte</td><td><code data-java>boolean lichtAn = false;</code></td></tr></tbody></table>
 </section>
 
 <section class="slide oop-slide" id="typen" aria-labelledby="typen-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#variablen-anlegen">Aufgabe 2</a></p><h2 id="typen-titel">Variablen deklarieren und initialisieren</h2></header>
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#variablen-anlegen">Aufgabe 1</a></p><h2 id="typen-titel">Variablen deklarieren und initialisieren</h2></header>
 <div class="oop-slide-columns"><div><table class="oop-slide-table"><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td>30</td></tr><tr><td><code>dauer</code></td><td>0.5</td></tr><tr><td><code>farbe</code></td><td>"Violett"</td></tr><tr><td><code>lichtAn</code></td><td>true</td></tr></tbody></table></div><div><ol class="subtasks" type="a"><li>Passende Datentypen wählen.</li><li>Alle vier Werte ausgeben.</li><li>Helligkeit um 20 erhöhen und erneut ausgeben.</li></ol></div></div>
 </section>
 
@@ -77,13 +69,50 @@ println("Fertig.");</code></pre></div><div><div class="structogram"><div class="
 boolean lichtAn = true;</code></pre><table class="oop-slide-table"><thead><tr><th scope="col">Operator</th><th scope="col">Bedingung</th><th scope="col">Wahrheitswert</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code> (UND)</td><td><code>lichtAn &amp;&amp; helligkeit &gt;= 80</code></td><td><span data-reveal="1">falsch</span></td></tr><tr><td><code>||</code> (ODER)</td><td><code>lichtAn || helligkeit &gt;= 80</code></td><td><span data-reveal="2">wahr</span></td></tr><tr><td><code>!</code> (NICHT)</td><td><code>!lichtAn</code></td><td><span data-reveal="3">falsch</span></td></tr></tbody></table>
 </section>
 
+<section class="slide oop-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel" data-oop-example-slide>
+<header class="slide-heading"><h2 id="mehrere-faelle-titel">Mehrere Fälle unterscheiden</h2></header>
+<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 60;
+if (helligkeit &lt;= 40) {
+    println("schwach");
+} else if (helligkeit &gt;= 80) {
+    println("stark");
+} else {
+    println("mittel");
+}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt;= 40</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches ns-branches-multiple"><div class="ns-statement">„schwach“<br>ausgeben</div><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„stark“<br>ausgeben</div><div class="ns-statement">„mittel“<br>ausgeben</div></div></div></div></div></div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">mittel</span></pre></div></div><p class="oop-slide-takeaway">Der erste zutreffende Fall entscheidet. Sonst folgt <code>else</code>.</p>
+</section>
+
 <section class="slide oop-slide" id="entscheiden" aria-labelledby="entscheiden-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#entscheiden">Aufgabe 3</a></p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 79;
-if (helligkeit &gt;= 80) {
-    println(&quot;Spot an!&quot;);
-}
-println(&quot;Fertig.&quot;);</code></pre></div><div><ol class="subtasks" type="a"><li>Meldungen für 79, 80 und 81 bestimmen und prüfen.</li><li>Struktogramm A in Java umsetzen.</li><li>Den Zweig aus Struktogramm B ergänzen und testen.</li><li><code>lichtAn</code> ergänzen und die Bedingung erweitern.</li></ol></div></div>
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#entscheiden-einseitig">Aufgabe 2a)</a></p><h2 id="entscheiden-titel">Einseitig bedingte Anweisung</h2></header>
+<div class="oop-slide-columns"><div><div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></div><div><p class="oop-slide-prompt">Implementiere das Struktogramm in Java.</p><p class="oop-slide-prompt">Teste die Anfangswerte 20, 80 und 90.</p></div></div>
+</section>
+
+<section class="slide oop-slide" id="entscheiden-zweiseitig" aria-labelledby="entscheiden-zweiseitig-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#entscheiden-zweiseitig">Aufgabe 2b)</a></p><h2 id="entscheiden-zweiseitig-titel">Zweiseitig bedingte Anweisung</h2></header>
+<div class="oop-slide-columns"><div><div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div></div><div><p class="oop-slide-prompt">Implementiere das Struktogramm in Java.</p><p class="oop-slide-prompt">Teste die Anfangswerte 20, 80 und 90.</p></div></div>
+</section>
+
+<section class="slide oop-slide" id="entscheiden-mehrere-faelle" aria-labelledby="entscheiden-mehrere-faelle-titel" data-oop-task-slide>
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#entscheiden-mehrere-faelle">Aufgabe 2c)</a></p><h2 id="entscheiden-mehrere-faelle-titel">Mehrere Fälle unterscheiden</h2></header>
+<div class="oop-slide-columns"><div><div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>
+          <div class="ns-selection ns-control">
+            <div class="ns-decision" data-trace-id="check-low">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
+              <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
+              <div class="ns-branch-labels"><span data-for-step="check-low" data-trace-branch="true">wahr</span><span data-for-step="check-low" data-trace-branch="false">falsch</span></div>
+            </div>
+            <div class="ns-branches ns-branches-multiple">
+              <div class="ns-statement" data-trace-id="low">„schwach“<br>ausgeben</div>
+              <div class="ns-selection">
+                <div class="ns-decision" data-trace-id="check-high">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg>
+                  <div class="ns-condition"><code>helligkeit &gt;= 80</code></div>
+                  <div class="ns-branch-labels"><span data-for-step="check-high" data-trace-branch="true">wahr</span><span data-for-step="check-high" data-trace-branch="false">falsch</span></div>
+                </div>
+                <div class="ns-branches"><div class="ns-statement" data-trace-id="high">„stark“<br>ausgeben</div><div class="ns-statement" data-trace-id="middle">„mittel“<br>ausgeben</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div><div><p class="oop-slide-prompt">Implementiere das Struktogramm in Java.</p><p class="oop-slide-prompt">Teste die Anfangswerte 20, 40, 60, 79 und 80.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="while" aria-labelledby="while-titel" data-oop-example-slide>
@@ -96,15 +125,12 @@ println(helligkeit);</code></pre></div><div><div class="structogram"><div class=
 </section>
 
 <section class="slide oop-slide" id="grenzen" aria-labelledby="grenzen-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#wiederholen">Aufgabe 4</a></p><h2 id="grenzen-titel">Bis zum Ziel wiederholen</h2></header>
-<div class="oop-slide-columns"><div><p class="oop-slide-caption">4a) · Startprogramm</p><pre class="oop-slide-code"><code data-java>int helligkeit = 20;
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#wiederholen">Aufgabe 3</a></p><h2 id="grenzen-titel">Bis zum Ziel wiederholen</h2></header>
+<div class="oop-slide-columns"><div><p class="oop-slide-caption">3a) · Startprogramm</p><pre class="oop-slide-code"><code data-java>int helligkeit = 20;
 while (helligkeit &lt; 80) {
     helligkeit = helligkeit + 15;
 }
-println(helligkeit);</code></pre></div><div><p class="oop-slide-caption">4b) · In Java umsetzen</p><div class="structogram">
-  <div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
-  <div class="ns-statement">Helligkeit ausgeben</div>
-</div></div></div>
+println(helligkeit);</code></pre></div><div><p class="oop-slide-caption">3b) · In Java umsetzen</p><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></div></div>
 <ol class="subtasks" type="a"><li>Im Startprogramm: Durchlaufanzahl und Endwert für 20, 80 und 75 bestimmen.</li><li>Das Struktogramm mit <code>while</code> implementieren.</li></ol>
 </section>
 
@@ -118,49 +144,8 @@ for (int i = 1; i &lt;= 3; i++) {
 </section>
 
 <section class="slide oop-slide" id="for-aendern" aria-labelledby="for-aendern-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#zaehlen">Aufgabe 5</a></p><h2 id="for-aendern-titel">Eine feste Anzahl wiederholen</h2></header>
-<div class="oop-slide-columns"><div><div class="structogram">
-  <div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 10 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
-  <div class="ns-statement">„Lichtwechsel beendet.“ ausgeben</div>
-</div></div><div><p class="oop-slide-prompt">Implementiere den Ablauf mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p></div></div>
-</section>
-
-<section class="slide oop-slide" id="mehrere-faelle" aria-labelledby="mehrere-faelle-titel" data-oop-example-slide>
-<header class="slide-heading"><h2 id="mehrere-faelle-titel">Mehrere Fälle unterscheiden</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>int helligkeit = 60;
-if (helligkeit &lt;= 40) {
-    println("schwach");
-} else if (helligkeit &gt;= 80) {
-    println("stark");
-} else {
-    println("mittel");
-}</code></pre></div><div><div class="structogram"><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt;= 40</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches ns-branches-multiple"><div class="ns-statement">„schwach“<br>ausgeben</div><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„stark“<br>ausgeben</div><div class="ns-statement">„mittel“<br>ausgeben</div></div></div></div></div></div><p class="oop-slide-caption">Ausgabe</p><pre class="oop-slide-output"><span data-reveal="1">mittel</span></pre></div></div><p class="oop-slide-takeaway">Der erste zutreffende Fall entscheidet. Sonst folgt <code>else</code>.</p>
-</section>
-
-<section class="slide oop-slide" id="verschachteln" aria-labelledby="verschachteln-titel" data-oop-example-slide>
-<header class="slide-heading"><h2 id="verschachteln-titel">Eine Bedingung in der Schleife</h2></header>
-<div class="oop-slide-columns"><div><pre class="oop-slide-code"><code data-java>for (int i = 1; i &lt;= 3; i++) {
-    println(i);
-    if (i == 3) {
-        println("Letzter Durchlauf.");
-    }
-}</code></pre></div><div><div class="structogram"><div class="ns-loop"><div class="ns-loop-header">Wiederhole 3-mal</div><div class="ns-body"><div class="ns-statement">i ausgeben</div><div class="ns-selection"><div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>i == 3</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div><div class="ns-branches"><div class="ns-statement">„Letzter Durchlauf.“<br>ausgeben</div><div class="ns-statement">—</div></div></div></div></div></div></div></div><p class="oop-slide-takeaway">Die Bedingung wird in jedem Durchlauf geprüft.</p><p class="oop-slide-result">Ausgabe: <span data-reveal="1"><code>1</code></span> <span data-reveal="2"><code>2</code></span> <span data-reveal="3"><code>3</code> und „Letzter Durchlauf.“</span></p>
-</section>
-
-<section class="slide oop-slide" id="kombinieren" aria-labelledby="kombinieren-titel" data-oop-task-slide>
-<header class="slide-heading"><p class="slide-task-reference"><a href="../#kombinieren">Aufgabe 6</a></p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2></header>
-<div class="oop-slide-columns"><div><div class="structogram">
-<div class="ns-statement">Helligkeit auf 0 setzen</div>
-<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
-<div class="ns-statement">Helligkeit um 20 erhöhen</div>
-<div class="ns-statement">Helligkeit ausgeben</div>
-<div class="ns-selection">
-  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-  <div class="ns-branches ns-branches-multiple"><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div><div class="ns-selection">
-    <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 100</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-    <div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Volle Helligkeit!“<br>ausgeben</div></div>
-  </div></div>
-</div></div></div></div></div><div><p class="oop-slide-prompt">Implementiere den dargestellten Ablauf in Java.</p><p class="oop-slide-prompt">Verwende <code>for</code>, <code>if</code>, <code>else if</code> und <code>else</code>.</p></div></div>
+<header class="slide-heading"><p class="slide-task-reference"><a href="../#zaehlen">Aufgabe 4</a></p><h2 id="for-aendern-titel">Eine feste Anzahl wiederholen</h2></header>
+<div class="oop-slide-columns"><div><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></div><div><p class="oop-slide-prompt">Implementiere den Ablauf mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p></div></div>
 </section>
 
 <section class="slide oop-slide" id="ueben" aria-labelledby="ueben-titel" data-oop-example-slide>

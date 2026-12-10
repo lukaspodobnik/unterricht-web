@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
-    <link rel="stylesheet" href="../../../../css/program-theory.css?v=2743d888e254">
+    <link rel="stylesheet" href="../../../../css/program-theory.css?v=e4fe30fb2cac">
     <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=8877783c4f9c">
     <link rel="stylesheet" href="../../../../css/output-exercise.css?v=aa637194826b">
-    <link rel="stylesheet" href="../../../../css/oop-lesson.css?v=9cdff615c337">
+    <link rel="stylesheet" href="../../../../css/oop-lesson.css?v=c513e153bf58">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
     <script src="../../../../js/java-workspaces.js?v=5aa9ed3e1f35" defer></script>
@@ -38,12 +38,10 @@
     <p class="nav-title">Auf dieser Seite</p>
     <ol class="section-links">
       <li><a href="#einstieg">Einstieg</a></li>
-      <li><a href="#werte-veraendern">Aufgabe 1</a></li>
-      <li><a href="#variablen-anlegen">Aufgabe 2</a></li>
-      <li><a href="#entscheiden">Aufgabe 3</a></li>
-      <li><a href="#wiederholen">Aufgabe 4</a></li>
-      <li><a href="#zaehlen">Aufgabe 5</a></li>
-      <li><a href="#kombinieren">Aufgabe 6</a></li>
+      <li><a href="#variablen-anlegen">Aufgabe 1</a></li>
+      <li><a href="#entscheiden">Aufgabe 2</a></li>
+      <li><a href="#wiederholen">Aufgabe 3</a></li>
+      <li><a href="#zaehlen">Aufgabe 4</a></li>
     </ol>
   </nav>
 </aside>
@@ -65,7 +63,7 @@
         <div class="storage-note" role="status"><span data-storage-warning hidden>Deine Eingaben können gerade nicht gespeichert werden. Kopiere sie, bevor du die Seite verlässt.</span></div>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#werte-veraendern">Aufgabe 1</a></li><li><a href="#variablen-anlegen">Aufgabe 2</a></li><li><a href="#entscheiden">Aufgabe 3</a></li><li><a href="#wiederholen">Aufgabe 4</a></li><li><a href="#zaehlen">Aufgabe 5</a></li><li><a href="#kombinieren">Aufgabe 6</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#variablen-anlegen">Aufgabe 1</a></li><li><a href="#entscheiden">Aufgabe 2</a></li><li><a href="#wiederholen">Aufgabe 3</a></li><li><a href="#zaehlen">Aufgabe 4</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -73,51 +71,8 @@
   <p>Für die Klassenparty soll ein Scheinwerfer schrittweise heller werden und passende Meldungen ausgeben. Wir steuern zunächst seine Helligkeit als Zahl von 0 bis 100.</p>
 </section>
 
-<section id="werte-veraendern" class="lesson-section" data-task-id="oop-vk-werte-veraendern" aria-labelledby="werte-veraendern-titel">
-<p class="task-label">Aufgabe 1</p><h2 id="werte-veraendern-titel">Ein Programm verändern</h2>
-<ol class="subtasks" type="a">
-  <li>Bestimme die beiden Ausgaben. Trage sie ein und prüfe deine Antworten.
-    <div class="output-exercise" data-output-exercise><pre class="java-example"><code data-java>int helligkeit = 20;
-println(helligkeit);
-helligkeit = helligkeit &#43; 15;
-println(helligkeit);</code></pre><div class="output-values">
-    <div class="output-answer" data-output-answer>
-  <label for="oop-vk-werte:ausgabe-1">Erste Ausgabe</label>
-  <div class="output-entry">
-    <input id="oop-vk-werte:ausgabe-1" type="text" inputmode="numeric" data-answer="oop-vk-werte:ausgabe-1" data-expected="20" autocomplete="off" aria-describedby="oop-vk-werte:ausgabe-1-result">
-    <span class="output-result" id="oop-vk-werte:ausgabe-1-result" data-output-result></span>
-  </div>
-</div>
-    <div class="output-answer" data-output-answer>
-  <label for="oop-vk-werte:ausgabe-2">Zweite Ausgabe</label>
-  <div class="output-entry">
-    <input id="oop-vk-werte:ausgabe-2" type="text" inputmode="numeric" data-answer="oop-vk-werte:ausgabe-2" data-expected="35" autocomplete="off" aria-describedby="oop-vk-werte:ausgabe-2-result">
-    <span class="output-result" id="oop-vk-werte:ausgabe-2-result" data-output-result></span>
-  </div>
-</div></div>
-  <button type="button" data-output-check disabled>Antworten prüfen</button>
-  <p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
-</div>
-  </li>
-  <li>Ändere das Programm: Initialisiere <code>helligkeit</code> mit 10 und erhöhe den Wert um 5. Gib beide Werte aus.</li>
-  <li>Ergänze eine weitere Erhöhung um 5 mit anschließender Ausgabe. Überprüfe das veränderte Programm durch Ausführen.</li>
-</ol>
-<div class="java-task" data-java-task="oop-vk-werte-v1">
-  <pre class="java-example"><code data-java data-java-initial>// b) Ändere Anfangswert und Erhöhung.
-int helligkeit = 20;
-println(helligkeit);
-helligkeit = helligkeit &#43; 15;
-println(helligkeit);
-
-// c) Erhöhe noch einmal um 5 und gib den neuen Wert aus.</code></pre>
-  <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
-  <p class="work-feedback" data-java-status role="status"></p>
-</div>
-</section>
-
 <section id="variablen-anlegen" class="lesson-section" data-task-id="oop-vk-variablen-anlegen" aria-labelledby="variablen-anlegen-titel">
-<p class="task-label">Aufgabe 2</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
+<p class="task-label">Aufgabe 1</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
 <ol class="subtasks" type="a">
   <li>Deklariere die Variablen mit passendem Datentyp und initialisiere sie wie angegeben:
     <div class="table-scroll program-reference"><table><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td></tr><tr><td><code>farbe</code></td><td><code>"Violett"</code></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td></tr></tbody></table></div>
@@ -138,82 +93,85 @@ println(helligkeit);
 </section>
 
 <section id="entscheiden" class="lesson-section" data-task-id="oop-vk-entscheiden" aria-labelledby="entscheiden-titel">
-<p class="task-label">Aufgabe 3</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
-<ol class="subtasks" type="a">
-  <li>Bestimme für die Anfangswerte 79, 80 und 81, welche Meldungen jeweils ausgegeben werden. Trage sie zeilenweise in die Tabelle ein und prüfe deine Antworten.
-    <pre class="java-example"><code data-java>int helligkeit = 79;
-if (helligkeit &gt;= 80) {
-    println(&quot;Spot an!&quot;);
-}
-println(&quot;Fertig.&quot;);</code></pre>
-    <div class="output-exercise" data-output-exercise>
-      <div class="table-scroll oop-prediction-table"><table><thead><tr><th scope="col">Anfangswert</th><th scope="col">Ausgaben in ihrer Reihenfolge</th></tr></thead><tbody>
-        <tr><th scope="row">79</th><td><div class="output-answer" data-output-answer>
-  <label for="oop-vk-if:79:ausgaben" class="sr-only">Ausgaben bei Anfangswert 79</label>
-  <div class="output-entry">
-    <textarea id="oop-vk-if:79:ausgaben" data-answer="oop-vk-if:79:ausgaben" data-expected="Fertig." rows="3" spellcheck="false" autocomplete="off" aria-describedby="oop-vk-if:79:ausgaben-result"></textarea>
-    <span class="output-result" id="oop-vk-if:79:ausgaben-result" data-output-result></span>
-  </div>
-</div></td></tr>
-        <tr><th scope="row">80</th><td><div class="output-answer" data-output-answer>
-  <label for="oop-vk-if:80:ausgaben" class="sr-only">Ausgaben bei Anfangswert 80</label>
-  <div class="output-entry">
-    <textarea id="oop-vk-if:80:ausgaben" data-answer="oop-vk-if:80:ausgaben" data-expected="Spot an!
-Fertig." rows="3" spellcheck="false" autocomplete="off" aria-describedby="oop-vk-if:80:ausgaben-result"></textarea>
-    <span class="output-result" id="oop-vk-if:80:ausgaben-result" data-output-result></span>
-  </div>
-</div></td></tr>
-        <tr><th scope="row">81</th><td><div class="output-answer" data-output-answer>
-  <label for="oop-vk-if:81:ausgaben" class="sr-only">Ausgaben bei Anfangswert 81</label>
-  <div class="output-entry">
-    <textarea id="oop-vk-if:81:ausgaben" data-answer="oop-vk-if:81:ausgaben" data-expected="Spot an!
-Fertig." rows="3" spellcheck="false" autocomplete="off" aria-describedby="oop-vk-if:81:ausgaben-result"></textarea>
-    <span class="output-result" id="oop-vk-if:81:ausgaben-result" data-output-result></span>
-  </div>
-</div></td></tr>
-      </tbody></table></div>
-      <button type="button" data-output-check disabled>Antworten prüfen</button><p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
-    </div>
-  </li>
-  <li>Implementiere Struktogramm A in Java. Ergänze dazu den vorgegebenen <code>if</code>-Block.</li>
-  <li>Erweitere das Programm entsprechend Struktogramm B. Teste beide Fassungen mit 79, 80 und 81.</li>
-  <li>Deklariere <code>lichtAn</code> als <code>boolean</code> mit Anfangswert <code>true</code>. Ändere die Bedingung: „Spot an!“ erscheint nur bei eingeschaltetem Licht und mindestens 80, andernfalls „Noch nicht bereit.“. Teste 79 und 80 jeweils mit <code>true</code> und <code>false</code>.</li>
-</ol>
-<div class="oop-code-workspace">
-  <div class="oop-code-reference">
-    <fieldset class="oop-diagram-picker"><legend>Struktogramm</legend>
-      <label><input type="radio" name="oop-vk-diagramm" value="a" checked> A · Aufgabe 3b)</label>
-      <label><input type="radio" name="oop-vk-diagramm" value="b"> B · Aufgabe 3c)</label>
-    </fieldset>
-    <div class="oop-diagram-a"><div class="structogram"><div class="ns-selection">
-  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-  <div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty">—</div></div>
-</div></div></div>
-    <div class="oop-diagram-b"><div class="structogram"><div class="ns-selection">
-  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-  <div class="ns-branches"><div class="ns-statement">„Spot an!“ ausgeben</div><div class="ns-statement">„Mehr Licht!“ ausgeben</div></div>
-</div></div></div>
-  </div>
-  <div class="java-task" data-java-task="oop-vk-bedingungen-v1">
-  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 79;
-// d) Deklariere hier zusätzlich lichtAn.
+<p class="task-label">Aufgabe 2</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
+<p>Implementiere die drei Struktogramme in Java. Ergänze jeweils die Programmvorlage und überprüfe dein Programm mit den angegebenen Anfangswerten.</p>
+<ol class="subtasks oop-code-subtasks" type="a">
+  <li id="entscheiden-einseitig">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Einseitig bedingte Anweisung:</strong> Teste die Anfangswerte 20, 80 und 90.</p>
+        <div class="structogram" role="group" aria-label="Struktogramm: Einseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
+      </div>
+      <div class="java-task" data-java-task="oop-vk-bedingungen-v1">
+  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
 
-// b) Ergänze den if-Block passend zu Struktogramm A.
-if (helligkeit &gt;= 80) {
-
-}
-// c) Ergänze den else-Zweig aus Struktogramm B.
+// a) Ergänze die einseitig bedingte Anweisung.
 
 println(&#34;Fertig.&#34;);</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
+    </div>
+  </li>
+  <li id="entscheiden-zweiseitig">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Zweiseitig bedingte Anweisung:</strong> Teste die Anfangswerte 20, 80 und 90.</p>
+        <div class="structogram" role="group" aria-label="Struktogramm: Zweiseitig bedingte Anweisung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-selection ns-control"><div class="ns-decision" data-trace-id="check"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span data-for-step="check" data-trace-branch="true">wahr</span><span data-for-step="check" data-trace-branch="false">falsch</span></div></div><div class="ns-branches"><div class="ns-statement" data-trace-id="yes">„Spot an!“ ausgeben</div><div class="ns-statement" data-trace-id="no">„Mehr Licht!“ ausgeben</div></div></div><div class="ns-statement" data-trace-id="output">„Fertig.“ ausgeben</div></div>
+      </div>
+      <div class="java-task" data-java-task="oop-vk-bedingungen-zweiseitig-v1">
+  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
+
+// b) Ergänze die zweiseitig bedingte Anweisung.
+
+println(&#34;Fertig.&#34;);</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
 </div>
+    </div>
+  </li>
+  <li id="entscheiden-mehrere-faelle">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Mehrere Fälle mit <code>else if</code>:</strong> Teste die Anfangswerte 20, 40, 60, 79 und 80.</p>
+        <div class="structogram" role="group" aria-label="Struktogramm: Mehrere Fälle"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div>
+          <div class="ns-selection ns-control">
+            <div class="ns-decision" data-trace-id="check-low">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg>
+              <div class="ns-condition"><code>helligkeit &lt;= 40</code></div>
+              <div class="ns-branch-labels"><span data-for-step="check-low" data-trace-branch="true">wahr</span><span data-for-step="check-low" data-trace-branch="false">falsch</span></div>
+            </div>
+            <div class="ns-branches ns-branches-multiple">
+              <div class="ns-statement" data-trace-id="low">„schwach“<br>ausgeben</div>
+              <div class="ns-selection">
+                <div class="ns-decision" data-trace-id="check-high">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg>
+                  <div class="ns-condition"><code>helligkeit &gt;= 80</code></div>
+                  <div class="ns-branch-labels"><span data-for-step="check-high" data-trace-branch="true">wahr</span><span data-for-step="check-high" data-trace-branch="false">falsch</span></div>
+                </div>
+                <div class="ns-branches"><div class="ns-statement" data-trace-id="high">„stark“<br>ausgeben</div><div class="ns-statement" data-trace-id="middle">„mittel“<br>ausgeben</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="java-task" data-java-task="oop-vk-bedingungen-mehrere-v1">
+  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
+
+// c) Ergänze die Fallunterscheidung mit if, else if und else.</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+    </div>
+  </li>
+</ol>
 </section>
 
 <section id="wiederholen" class="lesson-section" data-task-id="oop-vk-wiederholen" aria-labelledby="wiederholen-titel">
-<p class="task-label">Aufgabe 4</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
+<p class="task-label">Aufgabe 3</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
 <ol class="subtasks" type="a">
   <li>Bestimme Durchlaufanzahl und Endwert für die drei Anfangswerte. Trage sie ein und prüfe deine Antworten.
     <pre class="java-example"><code data-java>int helligkeit = 20;
@@ -267,11 +225,9 @@ println(helligkeit);</code></pre>
     </div>
   </li>
   <li>Implementiere den Ablauf des Struktogramms mit einer <code>while</code>-Schleife. Ergänze die Programmvorlage und teste die drei Anfangswerte.
-    <div class="program-diagram"><div class="structogram">
-  <div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement">Helligkeit um 15 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
-  <div class="ns-statement">Helligkeit ausgeben</div>
-</div></div>
-    <div class="java-task" data-java-task="oop-vk-while-v1">
+    <div class="oop-code-workspace">
+      <div class="oop-code-reference"><div class="structogram" role="group" aria-label="Struktogramm: Bedingte Wiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit <span data-trace-start>20</span> initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="check">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></div>
+      <div class="java-task" data-java-task="oop-vk-while-v1">
   <pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
 
 // b) Implementiere hier die Schleife aus dem Struktogramm.
@@ -282,54 +238,28 @@ println(helligkeit);</code></pre>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
+    </div>
   </li>
 </ol>
 </section>
 
 <section id="zaehlen" class="lesson-section" data-task-id="oop-vk-zaehlen" aria-labelledby="zaehlen-titel">
-<p class="task-label">Aufgabe 5</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
+<p class="task-label">Aufgabe 4</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
 <p>Implementiere den Ablauf des Struktogramms mit einer <code>for</code>-Schleife. Ergänze die Programmvorlage und überprüfe sie durch Ausführen.</p>
-<div class="program-diagram"><div class="structogram">
-  <div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body"><div class="ns-statement">Helligkeit um 10 erhöhen</div><div class="ns-statement">Helligkeit ausgeben</div></div></div>
-  <div class="ns-statement">„Lichtwechsel beendet.“ ausgeben</div>
-</div></div>
-<div class="java-task" data-java-task="oop-vk-for-v1">
-  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 0;
+<div class="oop-code-workspace">
+      <div class="oop-code-reference"><div class="structogram" role="group" aria-label="Struktogramm: Zählwiederholung"><div class="ns-statement" data-trace-id="start"><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 20 initialisieren</div><div class="ns-loop ns-control"><div class="ns-loop-header" data-trace-id="init check increment">Wiederhole 4-mal</div><div class="ns-body"><div class="ns-statement" data-trace-id="add">Helligkeit um 15 erhöhen</div></div></div><div class="ns-statement" data-trace-id="output">Helligkeit ausgeben</div></div></div>
+      <div class="java-task" data-java-task="oop-vk-for-v1">
+  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 20;
 
 // Implementiere hier die Zählwiederholung aus dem Struktogramm.
 
-// Gib nach der Schleife die Abschlussmeldung aus.</code></pre>
+// Ausgabe nach der Schleife
+println(helligkeit);</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-</section>
-
-<section id="kombinieren" class="lesson-section" data-task-id="oop-vk-kombinieren" aria-labelledby="kombinieren-titel">
-<p class="task-label">Aufgabe 6</p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2>
-<p>Implementiere den dargestellten Ablauf in Java. Verwende eine <code>for</code>-Schleife sowie <code>if</code>, <code>else if</code> und <code>else</code>. Überprüfe das Programm durch Ausführen.</p>
-<div class="program-diagram oop-diagram-wide"><div class="structogram">
-<div class="ns-statement">Helligkeit auf 0 setzen</div>
-<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
-<div class="ns-statement">Helligkeit um 20 erhöhen</div>
-<div class="ns-statement">Helligkeit ausgeben</div>
-<div class="ns-selection">
-  <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-  <div class="ns-branches ns-branches-multiple"><div class="ns-statement">„Mehr Licht!“<br>ausgeben</div><div class="ns-selection">
-    <div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt; 100</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
-    <div class="ns-branches"><div class="ns-statement">„Spot an!“<br>ausgeben</div><div class="ns-statement">„Volle Helligkeit!“<br>ausgeben</div></div>
-  </div></div>
-</div></div></div></div></div>
-<div class="java-task" data-java-task="oop-vk-kombination-v1">
-  <pre class="java-example"><code data-java data-java-initial>int helligkeit = 0;
-
-// Implementiere hier die for-Schleife aus dem Struktogramm.
-// Ergänze im Schleifenrumpf die Erhöhung, die Ausgabe
-// und die Fallunterscheidung mit if, else if und else.</code></pre>
-  <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
-  <p class="work-feedback" data-java-status role="status"></p>
-</div>
+    </div>
 </section>
 
 <p id="zusatzaufgaben"><a href="uebung/">Zur Übung</a></p>

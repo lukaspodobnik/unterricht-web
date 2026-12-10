@@ -1,0 +1,239 @@
+{{/* Struktogramme, Programmvorlagen und Lösungen der OOP-Übungsreihe. */}}
+
+{{ define "components/oop-vk-uebung/diagramm-spot" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Den Spot einschalten">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 60 initialisieren</span></div><div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span>„Spot an!“ ausgeben</span></div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div>
+</div><div class="ns-statement"><span>„Fertig.“ ausgeben</span></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/spot-start" }}int helligkeit = 60;
+
+// Ergänze die bedingte Anweisung.
+
+println("Fertig.");{{ end }}
+
+{{ define "components/oop-vk-uebung/spot-loesung" }}int helligkeit = 60;
+if (helligkeit &gt;= 60) {
+    println("Spot an!");
+}
+println("Fertig.");{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-freigabe" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Das Licht freigeben">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 70 initialisieren</span></div><div class="ns-statement"><span><code>lichtAn</code> als <code>boolean</code> deklarieren<br>und mit true initialisieren</span></div><div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>lichtAn &amp;&amp; helligkeit &gt;= 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span>„Bereit.“ ausgeben</span></div><div class="ns-statement"><span>„Noch nicht bereit.“ ausgeben</span></div></div>
+</div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/freigabe-start" }}int helligkeit = 70;
+boolean lichtAn = true;
+
+// Ergänze die beiden Fälle.{{ end }}
+
+{{ define "components/oop-vk-uebung/freigabe-loesung" }}int helligkeit = 70;
+boolean lichtAn = true;
+if (lichtAn &amp;&amp; helligkeit &gt;= 60) {
+    println("Bereit.");
+} else {
+    println("Noch nicht bereit.");
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-einordnen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Helligkeit einordnen">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 60 initialisieren</span></div><div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt;= 40</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches ns-branches-multiple"><div class="ns-statement"><span>„schwach“ ausgeben</span></div><div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span>„stark“ ausgeben</span></div><div class="ns-statement"><span>„mittel“ ausgeben</span></div></div>
+</div></div>
+</div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/einordnen-start" }}int helligkeit = 60;
+
+// Ergänze die drei Fälle.{{ end }}
+
+{{ define "components/oop-vk-uebung/einordnen-loesung" }}int helligkeit = 60;
+if (helligkeit &lt;= 40) {
+    println("schwach");
+} else if (helligkeit &gt;= 80) {
+    println("stark");
+} else {
+    println("mittel");
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-dimmen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Das Licht dimmen">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 90 initialisieren</span></div><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &gt; 30</code></div><div class="ns-body">
+<div class="ns-statement"><span>Helligkeit um 20 verringern</span></div>
+<div class="ns-statement"><span>Helligkeit ausgeben</span></div>
+</div></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/dimmen-start" }}int helligkeit = 90;
+
+// Ergänze die while-Schleife.{{ end }}
+
+{{ define "components/oop-vk-uebung/dimmen-loesung" }}int helligkeit = 90;
+while (helligkeit &gt; 30) {
+    helligkeit = helligkeit - 20;
+    println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-pausen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Zeiten addieren">
+<div class="ns-statement"><span><code>gesamtzeit</code> als <code>int</code> deklarieren<br>und mit 0 initialisieren</span></div><div class="ns-loop"><div class="ns-loop-header">Wiederhole 4-mal</div><div class="ns-body">
+<div class="ns-statement"><span>Gesamtzeit um 3 erhöhen</span></div>
+<div class="ns-statement"><span>Gesamtzeit ausgeben</span></div>
+</div></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/pausen-start" }}int gesamtzeit = 0;
+
+// Ergänze die for-Schleife.{{ end }}
+
+{{ define "components/oop-vk-uebung/pausen-loesung" }}int gesamtzeit = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    gesamtzeit = gesamtzeit + 3;
+    println(gesamtzeit);
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-countdown" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Einen Countdown schreiben">
+<div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal mit <code>i</code> von 5 bis 1</div><div class="ns-body">
+<div class="ns-statement"><span><code>i</code> ausgeben</span></div>
+</div></div><div class="ns-statement"><span>„Start“ ausgeben</span></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/countdown-start" }}// Ergänze die rückwärts zählende for-Schleife.
+
+println("Start");{{ end }}
+
+{{ define "components/oop-vk-uebung/countdown-loesung" }}for (int i = 5; i &gt;= 1; i = i - 1) {
+    println(i);
+}
+println("Start");{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-begrenzen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Den Zielwert genau treffen">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 75 initialisieren</span></div><div class="ns-loop"><div class="ns-loop-header">Solange <code>helligkeit &lt; 80</code></div><div class="ns-body">
+<div class="ns-statement"><span>Helligkeit um 15 erhöhen</span></div>
+<div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt; 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span>Helligkeit auf 80 setzen</span></div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div>
+</div>
+<div class="ns-statement"><span>Helligkeit ausgeben</span></div>
+</div></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/begrenzen-start" }}int helligkeit = 75;
+
+// Ergänze die while-Schleife.
+// Begrenze die Helligkeit vor jeder Ausgabe.{{ end }}
+
+{{ define "components/oop-vk-uebung/begrenzen-loesung" }}int helligkeit = 75;
+while (helligkeit &lt; 80) {
+    helligkeit = helligkeit + 15;
+    if (helligkeit &gt; 80) {
+        helligkeit = 80;
+    }
+    println(helligkeit);
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-zaehlen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Helle Durchläufe zählen">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 0 initialisieren</span></div><div class="ns-statement"><span><code>anzahl</code> als <code>int</code> deklarieren<br>und mit 0 initialisieren</span></div><div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
+<div class="ns-statement"><span>Helligkeit um 20 erhöhen</span></div>
+<div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 60</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span><code>anzahl</code> um 1 erhöhen</span></div><div class="ns-statement ns-empty" aria-label="keine Anweisung">—</div></div>
+</div>
+</div></div><div class="ns-statement"><span><code>anzahl</code> ausgeben</span></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/zaehlen-start" }}int helligkeit = 0;
+int anzahl = 0;
+
+// Ergänze die Schleife und die bedingte Erhöhung.
+
+println(anzahl);{{ end }}
+
+{{ define "components/oop-vk-uebung/zaehlen-loesung" }}int helligkeit = 0;
+int anzahl = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 20;
+    if (helligkeit &gt;= 60) {
+        anzahl = anzahl + 1;
+    }
+}
+println(anzahl);{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-signale" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Signale unterscheiden">
+<div class="ns-statement"><span><code>helligkeit</code> als <code>int</code> deklarieren<br>und mit 0 initialisieren</span></div><div class="ns-loop"><div class="ns-loop-header">Wiederhole 5-mal</div><div class="ns-body">
+<div class="ns-statement"><span>Helligkeit um 20 erhöhen</span></div>
+<div class="ns-statement"><span>Helligkeit ausgeben</span></div>
+<div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L33.333 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &lt;= 40</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches ns-branches-multiple"><div class="ns-statement"><span>„schwach“ ausgeben</span></div><div class="ns-selection">
+<div class="ns-decision"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0"/></svg><div class="ns-condition"><code>helligkeit &gt;= 80</code></div><div class="ns-branch-labels"><span>wahr</span><span>falsch</span></div></div>
+<div class="ns-branches"><div class="ns-statement"><span>„stark“ ausgeben</span></div><div class="ns-statement"><span>„mittel“ ausgeben</span></div></div>
+</div></div>
+</div>
+</div></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/signale-start" }}int helligkeit = 0;
+
+// Ergänze die Schleife.
+// Ordne jedem Wert eine Meldung zu.{{ end }}
+
+{{ define "components/oop-vk-uebung/signale-loesung" }}int helligkeit = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    helligkeit = helligkeit + 20;
+    println(helligkeit);
+    if (helligkeit &lt;= 40) {
+        println("schwach");
+    } else if (helligkeit &gt;= 80) {
+        println("stark");
+    } else {
+        println("mittel");
+    }
+}{{ end }}
+
+{{ define "components/oop-vk-uebung/diagramm-blinkfolgen" -}}
+<div class="structogram" role="group" aria-label="Struktogramm: Blinkfolgen wiederholen">
+<div class="ns-loop"><div class="ns-loop-header">Wiederhole 3-mal</div><div class="ns-body">
+<div class="ns-loop"><div class="ns-loop-header">Wiederhole 2-mal</div><div class="ns-body">
+<div class="ns-statement"><span>„an“ ausgeben</span></div>
+<div class="ns-statement"><span>„aus“ ausgeben</span></div>
+</div></div>
+<div class="ns-statement"><span>„Pause“ ausgeben</span></div>
+</div></div><div class="ns-statement"><span>„Ende“ ausgeben</span></div>
+</div>
+{{- end }}
+
+{{ define "components/oop-vk-uebung/blinkfolgen-start" }}// Ergänze die äußere und die innere for-Schleife.
+
+println("Ende");{{ end }}
+
+{{ define "components/oop-vk-uebung/blinkfolgen-loesung" }}for (int runde = 1; runde &lt;= 3; runde++) {
+    for (int blitz = 1; blitz &lt;= 2; blitz++) {
+        println("an");
+        println("aus");
+    }
+    println("Pause");
+}
+println("Ende");{{ end }}

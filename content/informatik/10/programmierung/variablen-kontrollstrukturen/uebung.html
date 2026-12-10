@@ -14,6 +14,9 @@ styles:
   - css/practice.css
   - css/boolean-table.css
   - css/output-exercise.css
+  - css/oop-lesson.css
+  - css/practice-picker.css
+  - css/oop-practice.css
 scripts:
   - js/work-state.js
   - js/java-highlight.js
@@ -21,13 +24,14 @@ scripts:
   - js/work-transfer.js
   - js/boolean-table.js
   - js/output-exercise.js
+  - js/practice-picker.js
 navigation:
   - {id: basis}
   - {id: standard}
   - {id: vertiefung}
 ---
 
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
+<section id="basis" class="lesson-section" data-practice-picker aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-ausgaben" "Werte verfolgen") }}
 {{ define "task/oop-vk-uebung-ausgaben" -}}
 <p>Bestimme die Ausgaben des Programms. Trage neben jeder <code>println</code>-Anweisung den ausgegebenen Wert ein.</p>
@@ -76,58 +80,140 @@ boolean lichtAn = true;</code></pre>
 {{- end }}
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
+<section id="standard" class="lesson-section" data-practice-picker aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-spot" "Den Spot einschalten") }}
+{{ define "task/oop-vk-uebung-spot" -}}
+<p>Implementiere das Struktogramm in Java und überprüfe dein Programm mit den Anfangswerten 20, 60 und 90.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Den Spot einschalten">{{ template "components/oop-vk-uebung/diagramm-spot" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-spot-v1" "Starter" (javaSource "oop-vk-uebung/spot-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/spot-loesung" }}</code></pre>
+<p>Bei 20 erscheint nur „Fertig.“; bei 60 und 90 zuerst „Spot an!“, danach „Fertig.“.</p></details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-freigabe" "Das Licht freigeben") }}
+{{ define "task/oop-vk-uebung-freigabe" -}}
+<p>Implementiere das Struktogramm in Java. Teste 50 und 70 jeweils mit <code>lichtAn = true</code> und <code>lichtAn = false</code>.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Das Licht freigeben">{{ template "components/oop-vk-uebung/diagramm-freigabe" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-freigabe-v1" "Starter" (javaSource "oop-vk-uebung/freigabe-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/freigabe-loesung" }}</code></pre>
+<p>Nur bei 70 und eingeschaltetem Licht erscheint „Bereit.“; in den drei anderen Testfällen „Noch nicht bereit.“.</p></details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-einordnen" "Helligkeit einordnen") }}
+{{ define "task/oop-vk-uebung-einordnen" -}}
+<p>Implementiere das Struktogramm mit <code>if</code>, <code>else if</code> und <code>else</code>. Teste die Anfangswerte 40, 41, 79 und 80.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Helligkeit einordnen">{{ template "components/oop-vk-uebung/diagramm-einordnen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-einordnen-v1" "Starter" (javaSource "oop-vk-uebung/einordnen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/einordnen-loesung" }}</code></pre>
+<p>Die Testwerte liefern der Reihe nach „schwach“, „mittel“, „mittel“ und „stark“.</p></details>
+{{- end }}
+
 {{ template "components/practice-task" (practiceTask "oop-vk-dimmen" "Das Licht dimmen") }}
 {{ define "task/oop-vk-dimmen" -}}
-<p>Ergänze die Programmvorlage um eine <code>while</code>-Schleife. Sie soll den Wert von <code>helligkeit</code> ausgehend von 90 um jeweils 20 verringern, solange er größer als 30 ist. Gib nach jeder Änderung den neuen Wert aus.</p>
-{{ template "components/java-editor" (dict "ID" "oop-vk-dimmen-v1" "Starter" (javaSource "oop-vk/dimmen-start")) }}
-<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 90 werden <code>70, 50, 30</code> ausgegeben.</p>
-<pre class="java-example"><code data-java >{{ template "components/oop-vk/dimmen-loesung" }}</code></pre></details>
+<p>Implementiere das Struktogramm mit einer <code>while</code>-Schleife und überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Das Licht dimmen">{{ template "components/oop-vk-uebung/diagramm-dimmen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-dimmen-v1" "Starter" (javaSource "oop-vk-uebung/dimmen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/dimmen-loesung" }}</code></pre>
+<p>Die Ausgabe lautet 70, 50, 30; jeder Wert steht in einer eigenen Zeile.</p></details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-pausen" "Zeiten addieren") }}
 {{ define "task/oop-vk-uebung-pausen" -}}
-<p>Ein Lichtsignal leuchtet viermal für jeweils 3 Sekunden. Ergänze eine Schleife mit vier Durchläufen. Erhöhe in jedem Durchlauf den Wert von <code>gesamtzeit</code> um 3 und gib ihn anschließend aus. Überprüfe die Ausgabe: 3, 6, 9 und 12.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-pausen-v1" "Starter" "int gesamtzeit = 0;\n// Ergänze eine Schleife." "Solution" "int gesamtzeit = 0;\nfor (int i = 1; i <= 4; i = i + 1) {\n  gesamtzeit = gesamtzeit + 3;\n  println(gesamtzeit);\n}") }}
+<p>Implementiere das Struktogramm mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Zeiten addieren">{{ template "components/oop-vk-uebung/diagramm-pausen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-pausen-v1" "Starter" (javaSource "oop-vk-uebung/pausen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/pausen-loesung" }}</code></pre>
+<p>Die Ausgabe lautet 3, 6, 9, 12; jeder Wert steht in einer eigenen Zeile.</p></details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-countdown" "Einen Countdown schreiben") }}
 {{ define "task/oop-vk-uebung-countdown" -}}
-<p>Implementiere eine <code>for</code>-Schleife, die die Zahlen von 5 bis 1 in absteigender Reihenfolge ausgibt. Gib jede Zahl in einer eigenen Zeile aus. Nach der Schleife soll genau einmal „Start“ erscheinen.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" "// Schreibe hier deinen Countdown." "Solution" "for (int i = 5; i >= 1; i = i - 1) {\n  println(i);\n}\nprintln(\"Start\");") }}
+<p>Implementiere das Struktogramm mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Einen Countdown schreiben">{{ template "components/oop-vk-uebung/diagramm-countdown" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-countdown-v1" "Starter" (javaSource "oop-vk-uebung/countdown-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/countdown-loesung" }}</code></pre>
+<p>Die Ausgabe lautet 5, 4, 3, 2, 1, Start; jeder Eintrag steht in einer eigenen Zeile.</p></details>
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
+
+<section id="vertiefung" class="lesson-section" data-practice-picker aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
 {{ template "components/practice-task" (practiceTask "oop-vk-begrenzen" "Den Zielwert genau treffen") }}
 {{ define "task/oop-vk-begrenzen" -}}
-<ol class="subtasks" type="a">
-  <li>Erweitere den vorgegebenen Schleifenrumpf: Überschreitet die Helligkeit nach der Erhöhung den Wert 80, soll eine bedingte Anweisung sie auf 80 setzen. Gib in jedem Durchlauf erst nach dieser Prüfung den Helligkeitswert aus.</li>
-  <li>Teste das Programm mit den Anfangswerten 20, 75 und 80.</li>
-</ol>
-{{ template "components/java-editor" (dict "ID" "oop-vk-begrenzen-v1" "Starter" (javaSource "oop-vk/begrenzen-start")) }}
-<details class="program-solution"><summary>Musterlösung</summary><p>Bei Startwert 20 erscheinen <code>35, 50, 65, 80</code>, bei 75 nur <code>80</code>. Bei Startwert 80 ist keine Erhöhung nötig; die Schleife erzeugt keine Ausgabe.</p>
-<pre class="java-example"><code data-java >{{ template "components/oop-vk/begrenzen-loesung" }}</code></pre></details>
+<p>Implementiere das Struktogramm in Java. Teste die Anfangswerte 20, 75 und 80.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Den Zielwert genau treffen">{{ template "components/oop-vk-uebung/diagramm-begrenzen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-begrenzen-v1" "Starter" (javaSource "oop-vk-uebung/begrenzen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/begrenzen-loesung" }}</code></pre>
+<p>Bei 20 erscheinen 35, 50, 65, 80; bei 75 nur 80. Bei Anfangswert 80 wird die Schleife nicht durchlaufen und nichts ausgegeben.</p></details>
 {{- end }}
 
-{{ template "components/practice-task" (practiceTask "oop-vk-uebung-endlosschleife" "Einen Fehler begründen") }}
-{{ define "task/oop-vk-uebung-endlosschleife" -}}
-<p>Alice erwartet, dass das Programm die Zahlen von 1 bis 5 ausgibt und anschließend endet.</p>
-<ol class="subtasks" type="a">
-  <li>Begründe, weshalb der vorgegebene Code das nicht leistet.</li>
-  <li>Ergänze den Schleifenrumpf so, dass die erwartete Ausgabe entsteht.</li>
-</ol>
-<pre class="java-example"><code data-java>int i = 1;
-while (i &lt;= 5) {
-  println(i);
-}</code></pre>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "i bleibt immer 1, daher bleibt die Bedingung wahr. Ergänze nach der Ausgabe i = i + 1; im Schleifenrumpf. Dann erscheinen 1, 2, 3, 4 und 5.") }}
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-helle-durchlaeufe" "Helle Durchläufe zählen") }}
+{{ define "task/oop-vk-uebung-helle-durchlaeufe" -}}
+<p>Implementiere das Struktogramm mit einer <code>for</code>-Schleife und überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Helle Durchläufe zählen">{{ template "components/oop-vk-uebung/diagramm-zaehlen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-helle-durchlaeufe-v1" "Starter" (javaSource "oop-vk-uebung/zaehlen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/zaehlen-loesung" }}</code></pre>
+<p>Es wird 3 ausgegeben: Die Helligkeitswerte 60, 80 und 100 erfüllen die Bedingung.</p></details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-vk-uebung-signale" "Signale unterscheiden") }}
 {{ define "task/oop-vk-uebung-signale" -}}
-<p>Implementiere eine Schleife, die nacheinander die Helligkeitswerte 20, 40, 60, 80 und 100 erzeugt und ausgibt. Gib nach jedem Wert in einer neuen Zeile die passende Meldung aus: bis einschließlich 40 „schwach“, ab 80 „stark“, dazwischen „mittel“. Verwende zur Auswahl der Meldung eine Fallunterscheidung mit <code>if</code>, <code>else if</code> und <code>else</code>.</p>
-{{ template "components/practice-program" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" "// Erzeuge die Werte und wähle jeweils die passende Meldung." "Solution" "for (int wert = 20; wert <= 100; wert = wert + 20) {\n  println(wert);\n  if (wert <= 40) {\n    println(\"schwach\");\n  } else if (wert >= 80) {\n    println(\"stark\");\n  } else {\n    println(\"mittel\");\n  }\n}") }}
+<p>Implementiere das Struktogramm mit <code>for</code>, <code>if</code>, <code>else if</code> und <code>else</code>. Überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Signale unterscheiden">{{ template "components/oop-vk-uebung/diagramm-signale" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-signale-v1" "Starter" (javaSource "oop-vk-uebung/signale-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/signale-loesung" }}</code></pre>
+<p>Auf die Werte 20, 40, 60, 80 und 100 folgen jeweils „schwach“, „schwach“, „mittel“, „stark“ und „stark“.</p></details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-vk-kombinieren" "Einen Ablauf selbst schreiben") }}
+{{ define "task/oop-vk-kombinieren" -}}
+<p>Implementiere das Struktogramm mit <code>for</code>, <code>if</code>, <code>else if</code> und <code>else</code>. Überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Einen Ablauf selbst schreiben">{{ template "components/oop-vk/diagramm-kombination" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-kombination-v1" "Starter" (javaSource "oop-vk/kombination-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk/kombination-loesung" }}</code></pre>
+<p>Auf 20 und 40 folgt „Mehr Licht!“, auf 60 und 80 „Spot an!“, auf 100 „Volle Helligkeit!“.</p></details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-vk-uebung-blinkfolgen" "Blinkfolgen wiederholen") }}
+{{ define "task/oop-vk-uebung-blinkfolgen" -}}
+<p>Implementiere das Struktogramm mit zwei ineinander geschachtelten <code>for</code>-Schleifen. Überprüfe dein Programm durch Ausführen.</p>
+<div class="oop-code-workspace oop-practice-workspace">
+  <div class="oop-code-reference" role="region" tabindex="0" aria-label="Struktogramm zu: Blinkfolgen wiederholen">{{ template "components/oop-vk-uebung/diagramm-blinkfolgen" }}</div>
+  {{ template "components/java-editor" (dict "ID" "oop-vk-uebung-blinkfolgen-v1" "Starter" (javaSource "oop-vk-uebung/blinkfolgen-start")) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+<pre class="java-example"><code data-java>{{ template "components/oop-vk-uebung/blinkfolgen-loesung" }}</code></pre>
+<p>Dreimal erscheint die Folge „an, aus, an, aus, Pause“. Ganz am Ende wird einmal „Ende“ ausgegeben.</p></details>
 {{- end }}
 
 </section>

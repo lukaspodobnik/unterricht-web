@@ -59,11 +59,12 @@
 .trace-value-changed { background: var(--mint); color: var(--teal); font-weight: 600; }
 .trace-output { min-height: 3.5rem; margin: 0; padding: .3rem .5rem; background: var(--sidebar); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.5; }
 
-/* Schlichte Nassi-Shneiderman-Struktogramme, beschränkt auf die Kontrollstruktur. */
+/* Vollständige Nassi-Shneiderman-Struktogramme; die Kontrollstruktur bleibt dezent hinterlegt. */
 .structogram { border: 1.5px solid #858193; font-size: .875rem; line-height: 1.5; overflow: hidden; }
 .ns-statement { padding: .65rem .6rem; text-align: center; overflow-wrap: anywhere; }
 .structogram > * + *, .ns-body > * + * { border-top: 1px solid #858193; }
 .structogram code { padding: 0; font-size: .94em; background: transparent; }
+.structogram > .ns-control, .ns-control.ns-loop > .ns-body { background: #f2eef7; }
 .structogram .trace-active { background: #e8def5; box-shadow: inset 3px 0 var(--accent); }
 .ns-decision { position: relative; min-height: 4.7rem; display: grid; grid-template-rows: 1fr auto; text-align: center; }
 .ns-decision > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -21,12 +21,10 @@ scripts:
   - js/output-exercise.js
 navigation:
   - {id: einstieg, label: Einstieg}
-  - {id: werte-veraendern, label: Aufgabe 1}
-  - {id: variablen-anlegen, label: Aufgabe 2}
-  - {id: entscheiden, label: Aufgabe 3}
-  - {id: wiederholen, label: Aufgabe 4}
-  - {id: zaehlen, label: Aufgabe 5}
-  - {id: kombinieren, label: Aufgabe 6}
+  - {id: variablen-anlegen, label: Aufgabe 1}
+  - {id: entscheiden, label: Aufgabe 2}
+  - {id: wiederholen, label: Aufgabe 3}
+  - {id: zaehlen, label: Aufgabe 4}
 ---
 
 <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -34,23 +32,8 @@ navigation:
   <p>Für die Klassenparty soll ein Scheinwerfer schrittweise heller werden und passende Meldungen ausgeben. Wir steuern zunächst seine Helligkeit als Zahl von 0 bis 100.</p>
 </section>
 
-<section id="werte-veraendern" class="lesson-section" data-task-id="oop-vk-werte-veraendern" aria-labelledby="werte-veraendern-titel">
-<p class="task-label">Aufgabe 1</p><h2 id="werte-veraendern-titel">Ein Programm verändern</h2>
-<ol class="subtasks" type="a">
-  <li>Bestimme die beiden Ausgaben. Trage sie ein und prüfe deine Antworten.
-    {{ template "components/output-exercise" (dict "ID" "oop-vk-werte" "Code" (javaSource "oop-vk/werte-start") "Values" (list
-      (dict "ID" "ausgabe-1" "Label" "Erste Ausgabe" "Expected" "20")
-      (dict "ID" "ausgabe-2" "Label" "Zweite Ausgabe" "Expected" "35")
-    )) }}
-  </li>
-  <li>Ändere das Programm: Initialisiere <code>helligkeit</code> mit 10 und erhöhe den Wert um 5. Gib beide Werte aus.</li>
-  <li>Ergänze eine weitere Erhöhung um 5 mit anschließender Ausgabe. Überprüfe das veränderte Programm durch Ausführen.</li>
-</ol>
-{{ template "components/java-editor" (dict "ID" "oop-vk-werte-v1" "Starter" (javaSource "oop-vk/werte-bearbeiten")) }}
-</section>
-
 <section id="variablen-anlegen" class="lesson-section" data-task-id="oop-vk-variablen-anlegen" aria-labelledby="variablen-anlegen-titel">
-<p class="task-label">Aufgabe 2</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
+<p class="task-label">Aufgabe 1</p><h2 id="variablen-anlegen-titel">Variablen deklarieren und initialisieren</h2>
 <ol class="subtasks" type="a">
   <li>Deklariere die Variablen mit passendem Datentyp und initialisiere sie wie angegeben:
     <div class="table-scroll program-reference"><table><thead><tr><th scope="col">Variable</th><th scope="col">Anfangswert</th></tr></thead><tbody><tr><td><code>helligkeit</code></td><td><code>30</code></td></tr><tr><td><code>dauer</code></td><td><code>0.5</code></td></tr><tr><td><code>farbe</code></td><td><code>"Violett"</code></td></tr><tr><td><code>lichtAn</code></td><td><code>true</code></td></tr></tbody></table></div>
@@ -62,38 +45,41 @@ navigation:
 </section>
 
 <section id="entscheiden" class="lesson-section" data-task-id="oop-vk-entscheiden" aria-labelledby="entscheiden-titel">
-<p class="task-label">Aufgabe 3</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
-<ol class="subtasks" type="a">
-  <li>Bestimme für die Anfangswerte 79, 80 und 81, welche Meldungen jeweils ausgegeben werden. Trage sie zeilenweise in die Tabelle ein und prüfe deine Antworten.
-    <pre class="java-example"><code data-java>{{ template "components/oop-vk/if-start" }}</code></pre>
-    <div class="output-exercise" data-output-exercise>
-      <div class="table-scroll oop-prediction-table"><table><thead><tr><th scope="col">Anfangswert</th><th scope="col">Ausgaben in ihrer Reihenfolge</th></tr></thead><tbody>
-      {{- range (list (dict "Start" "79" "Expected" "Fertig.") (dict "Start" "80" "Expected" "Spot an!\nFertig.") (dict "Start" "81" "Expected" "Spot an!\nFertig.")) }}
-        <tr><th scope="row">{{ .Start }}</th><td>{{ template "components/output-field" (dict "ID" (printf "oop-vk-if:%s:ausgaben" .Start) "Label" (printf "Ausgaben bei Anfangswert %s" .Start) "Expected" .Expected "Multiline" true "Inline" true) }}</td></tr>
-      {{- end }}
-      </tbody></table></div>
-      <button type="button" data-output-check disabled>Antworten prüfen</button><p class="work-feedback" data-output-feedback role="status" aria-live="polite"></p>
+<p class="task-label">Aufgabe 2</p><h2 id="entscheiden-titel">Auf Bedingungen reagieren</h2>
+<p>Implementiere die drei Struktogramme in Java. Ergänze jeweils die Programmvorlage und überprüfe dein Programm mit den angegebenen Anfangswerten.</p>
+<ol class="subtasks oop-code-subtasks" type="a">
+  <li id="entscheiden-einseitig">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Einseitig bedingte Anweisung:</strong> Teste die Anfangswerte 20, 80 und 90.</p>
+        {{ template "components/oop-vk/diagramm-einseitig" }}
+      </div>
+      {{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-v1" "Starter" (javaSource "oop-vk/if-bearbeiten")) }}
     </div>
   </li>
-  <li>Implementiere Struktogramm A in Java. Ergänze dazu den vorgegebenen <code>if</code>-Block.</li>
-  <li>Erweitere das Programm entsprechend Struktogramm B. Teste beide Fassungen mit 79, 80 und 81.</li>
-  <li>Deklariere <code>lichtAn</code> als <code>boolean</code> mit Anfangswert <code>true</code>. Ändere die Bedingung: „Spot an!“ erscheint nur bei eingeschaltetem Licht und mindestens 80, andernfalls „Noch nicht bereit.“. Teste 79 und 80 jeweils mit <code>true</code> und <code>false</code>.</li>
+  <li id="entscheiden-zweiseitig">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Zweiseitig bedingte Anweisung:</strong> Teste die Anfangswerte 20, 80 und 90.</p>
+        {{ template "components/oop-vk/diagramm-zweiseitig" }}
+      </div>
+      {{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-zweiseitig-v1" "Starter" (javaSource "oop-vk/if-else-bearbeiten")) }}
+    </div>
+  </li>
+  <li id="entscheiden-mehrere-faelle">
+    <div class="oop-code-workspace oop-code-workspace-stacked">
+      <div class="oop-code-reference oop-code-briefing">
+        <p class="oop-code-prompt"><strong>Mehrere Fälle mit <code>else if</code>:</strong> Teste die Anfangswerte 20, 40, 60, 79 und 80.</p>
+        {{ template "components/oop-vk/diagramm-mehrere-faelle" }}
+      </div>
+      {{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-mehrere-v1" "Starter" (javaSource "oop-vk/else-if-bearbeiten")) }}
+    </div>
+  </li>
 </ol>
-<div class="oop-code-workspace">
-  <div class="oop-code-reference">
-    <fieldset class="oop-diagram-picker"><legend>Struktogramm</legend>
-      <label><input type="radio" name="oop-vk-diagramm" value="a" checked> A · Aufgabe 3b)</label>
-      <label><input type="radio" name="oop-vk-diagramm" value="b"> B · Aufgabe 3c)</label>
-    </fieldset>
-    <div class="oop-diagram-a">{{ template "components/oop-vk/diagramm-einseitig" }}</div>
-    <div class="oop-diagram-b">{{ template "components/oop-vk/diagramm-zweiseitig" }}</div>
-  </div>
-  {{ template "components/java-editor" (dict "ID" "oop-vk-bedingungen-v1" "Starter" (javaSource "oop-vk/if-bearbeiten")) }}
-</div>
 </section>
 
 <section id="wiederholen" class="lesson-section" data-task-id="oop-vk-wiederholen" aria-labelledby="wiederholen-titel">
-<p class="task-label">Aufgabe 4</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
+<p class="task-label">Aufgabe 3</p><h2 id="wiederholen-titel">Bis zum Ziel wiederholen</h2>
 <ol class="subtasks" type="a">
   <li>Bestimme Durchlaufanzahl und Endwert für die drei Anfangswerte. Trage sie ein und prüfe deine Antworten.
     <pre class="java-example"><code data-java>{{ template "components/oop-vk/while-start" }}</code></pre>
@@ -107,24 +93,21 @@ navigation:
     </div>
   </li>
   <li>Implementiere den Ablauf des Struktogramms mit einer <code>while</code>-Schleife. Ergänze die Programmvorlage und teste die drei Anfangswerte.
-    <div class="program-diagram">{{ template "components/oop-vk/diagramm-while" }}</div>
-    {{ template "components/java-editor" (dict "ID" "oop-vk-while-v1" "Starter" (javaSource "oop-vk/while-bearbeiten")) }}
+    <div class="oop-code-workspace">
+      <div class="oop-code-reference">{{ template "components/oop-vk/diagramm-while" }}</div>
+      {{ template "components/java-editor" (dict "ID" "oop-vk-while-v1" "Starter" (javaSource "oop-vk/while-bearbeiten")) }}
+    </div>
   </li>
 </ol>
 </section>
 
 <section id="zaehlen" class="lesson-section" data-task-id="oop-vk-zaehlen" aria-labelledby="zaehlen-titel">
-<p class="task-label">Aufgabe 5</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
+<p class="task-label">Aufgabe 4</p><h2 id="zaehlen-titel">Eine feste Anzahl wiederholen</h2>
 <p>Implementiere den Ablauf des Struktogramms mit einer <code>for</code>-Schleife. Ergänze die Programmvorlage und überprüfe sie durch Ausführen.</p>
-<div class="program-diagram">{{ template "components/oop-vk/diagramm-for" }}</div>
-{{ template "components/java-editor" (dict "ID" "oop-vk-for-v1" "Starter" (javaSource "oop-vk/for-bearbeiten")) }}
-</section>
-
-<section id="kombinieren" class="lesson-section" data-task-id="oop-vk-kombinieren" aria-labelledby="kombinieren-titel">
-<p class="task-label">Aufgabe 6</p><h2 id="kombinieren-titel">Einen Ablauf selbst schreiben</h2>
-<p>Implementiere den dargestellten Ablauf in Java. Verwende eine <code>for</code>-Schleife sowie <code>if</code>, <code>else if</code> und <code>else</code>. Überprüfe das Programm durch Ausführen.</p>
-<div class="program-diagram oop-diagram-wide">{{ template "components/oop-vk/diagramm-kombination" }}</div>
-{{ template "components/java-editor" (dict "ID" "oop-vk-kombination-v1" "Starter" (javaSource "oop-vk/kombination-start")) }}
+<div class="oop-code-workspace">
+      <div class="oop-code-reference">{{ template "components/oop-vk/diagramm-for" }}</div>
+      {{ template "components/java-editor" (dict "ID" "oop-vk-for-v1" "Starter" (javaSource "oop-vk/for-bearbeiten")) }}
+    </div>
 </section>
 
 <p id="zusatzaufgaben"><a href="{{ pageURL "oop-variablen-kontrollstrukturen-uebung" }}">Zur Übung</a></p>

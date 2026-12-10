@@ -1,0 +1,17 @@
+/* Derselbe kompakte Bedienablauf wie bei den SQL-Aufgaben. */
+.practice-task-navigation { padding: 1rem 1.25rem; margin-bottom: 1.75rem; background: var(--sidebar); border-radius: var(--radius); }
+.practice-task-navigation label { display: block; font-size: .8125rem; color: var(--muted); margin-bottom: .45rem; }
+.practice-task-navigation > div { display: flex; gap: .75rem; }
+.practice-task-navigation select { flex: 1; min-width: 0; min-height: 44px; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--page); color: var(--text); font: inherit; }
+.practice-task-navigation button { min-width: 44px; min-height: 44px; padding: .5rem; }
+[data-picker-ready] > .practice-task { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 1rem; }
+@media (max-width: 600px) {
+  .practice-task-navigation { padding: .8rem; }
+  .practice-task-navigation > div { gap: .4rem; }
+  .practice-task-navigation select { font-size: .9rem; padding: .5rem; }
+}
+@media print {
+  .practice-task-navigation { display: none; }
+  [data-practice-picker] > .practice-task[hidden] { display: block !important; }
+  [data-practice-picker] > .practice-task { margin-top: 1.5rem; break-inside: avoid; }
+}
