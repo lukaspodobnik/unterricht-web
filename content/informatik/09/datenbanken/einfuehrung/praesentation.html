@@ -60,7 +60,7 @@ scripts:
 </section>
 
 <section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
-  <header class="slide-heading"><h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2><p class="slide-task-reference">Aufgabe 1</p></header>
+  {{ template "components/presentation-heading" (dict "ID" "zeilen-beispiel-titel" "Title" "Zeilen und Spalten auswählen" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#zeilen" (pageURL "db-einfuehrung")) "Step" 1 "HideAt" 2)) }}
   <p class="slide-statement">Bestimme die Ergebnistabelle auf der Unterrichtsseite.</p>
 {{ $example := sqlExample (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) "Buch" "SELECT Titel, Autor FROM Buch WHERE Kategorie = 'Abenteuer';" }}
   <div class="sql-writing-example">
@@ -68,11 +68,11 @@ scripts:
 FROM Buch
 WHERE Kategorie = 'Abenteuer';</code></pre>
     <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="1">
+      <div data-reveal="0" data-hide-at="2">
         <p class="table-name">Buch</p>
         <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table>{{ template "components/table-content" $example.Source }}</table></div>
       </div>
-      <div data-reveal="1" class="slide-answer">
+      <div data-reveal="2" class="slide-answer">
         <h3>Ergebnistabelle</h3>
         <div class="table-scroll" role="region" aria-label="Lösung zu Aufgabe 1" tabindex="0"><table>{{ template "components/table-content" $example.Result }}</table></div>
       </div>
@@ -83,15 +83,15 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 <section class="slide" id="abfrage-schreiben" aria-labelledby="abfrage-schreiben-titel">
 {{ $lessonURL := pageURL "db-einfuehrung" }}
 {{ with .SQL.Task "db-sql-erarbeitung-not" }}
-  <header class="slide-heading"><h2 id="abfrage-schreiben-titel">{{ .Title }}</h2><p class="slide-task-reference"><a href="{{ $lessonURL }}#abfrage-schreiben" aria-label="Aufgabe {{ .Number }} · {{ .Title }}">Aufgabe {{ .Number }}</a></p></header>
+  {{ template "components/presentation-heading" (dict "ID" "abfrage-schreiben-titel" "Title" .Title "Task" (dict "Label" (printf "Aufgabe %v" .Number) "URL" (printf "%s#abfrage-schreiben" $lessonURL) "Step" 1 "HideAt" 2)) }}
   <p class="slide-statement">{{ .Prompt }}</p>
   <div class="sql-writing-example">
     <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="1">
+      <div data-reveal="0" data-hide-at="2">
         <p class="table-name">{{ .Table }}</p>
         <div class="table-scroll" role="region" aria-label="Tabelle {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" (table .Preview "Titel,Autor,Sprache,Verfügbar" 5) }}</table></div>
       </div>
-      <div data-reveal="1" class="slide-answer">
+      <div data-reveal="2" class="slide-answer">
         <h3>Lösung</h3>
         <pre class="work-query"><code>{{ .Solution }}</code></pre>
       </div>
@@ -101,13 +101,13 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 </section>
 
 <section class="slide meaning-slide" id="bedeutung" aria-labelledby="bedeutung-titel">
-  <header class="slide-heading"><h2 id="bedeutung-titel">Bedeutung von SELECT, FROM und WHERE</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#festhalten" aria-label="Aufgabe 3 · Bedeutung von SELECT, FROM und WHERE">Aufgabe 3</a></p></header>
+  {{ template "components/presentation-heading" (dict "ID" "bedeutung-titel" "Title" "Bedeutung von SELECT, FROM und WHERE" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#festhalten" (pageURL "db-einfuehrung")) "Step" 1 "After" true)) }}
   <p class="slide-statement">Beschreibe die Bedeutung von SELECT, FROM und WHERE jeweils in einem kurzen Satz.</p>
   <div class="meaning-workspace">{{ template "components/sql-meaning" . }}</div>
 </section>
 
 <section class="slide database-definitions-slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel" data-morph-group="database-system">
-  <h2 id="datenbank-und-dbms-titel">Datenbank und DBMS</h2>
+  {{ template "components/presentation-heading" (dict "ID" "datenbank-und-dbms-titel" "Title" "Datenbank und DBMS" "Task" (dict "Label" "Aufgabe 4" "URL" (printf "%s#filterablauf" (pageURL "db-einfuehrung")) "Step" 1 "After" true)) }}
   <div class="database-definitions">
     <div data-reveal="1" data-morph-key="database">
       <header><h3>Datenbank</h3></header>

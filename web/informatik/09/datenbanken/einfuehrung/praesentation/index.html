@@ -364,7 +364,10 @@
 </section>
 
 <section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
-  <header class="slide-heading"><h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2><p class="slide-task-reference">Aufgabe 1</p></header>
+  <header class="slide-heading slide-heading--task">
+  <h2 id="zeilen-beispiel-titel">Zeilen und Spalten auswählen</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal="1" data-hide-at="2" href="../#zeilen"><span>Bearbeitet jetzt</span><strong>Aufgabe 1</strong></a>
+</header>
   <p class="slide-statement">Bestimme die Ergebnistabelle auf der Unterrichtsseite.</p>
 
   <div class="sql-writing-example">
@@ -372,7 +375,7 @@
 FROM Buch
 WHERE Kategorie = 'Abenteuer';</code></pre>
     <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="1">
+      <div data-reveal="0" data-hide-at="2">
         <p class="table-name">Buch</p>
         <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td></tr>
@@ -382,7 +385,7 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 </tbody>
 </table></div>
       </div>
-      <div data-reveal="1" class="slide-answer">
+      <div data-reveal="2" class="slide-answer">
         <h3>Ergebnistabelle</h3>
         <div class="table-scroll" role="region" aria-label="Lösung zu Aufgabe 1" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th></tr></thead><tbody>
 <tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td></tr>
@@ -397,11 +400,14 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 <section class="slide" id="abfrage-schreiben" aria-labelledby="abfrage-schreiben-titel">
 
 
-  <header class="slide-heading"><h2 id="abfrage-schreiben-titel">Eine SQL-Abfrage schreiben</h2><p class="slide-task-reference"><a href="../#abfrage-schreiben" aria-label="Aufgabe 2 · Eine SQL-Abfrage schreiben">Aufgabe 2</a></p></header>
+  <header class="slide-heading slide-heading--task">
+  <h2 id="abfrage-schreiben-titel">Eine SQL-Abfrage schreiben</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal="1" data-hide-at="2" href="../#abfrage-schreiben"><span>Bearbeitet jetzt</span><strong>Aufgabe 2</strong></a>
+</header>
   <p class="slide-statement">Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.</p>
   <div class="sql-writing-example">
     <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="1">
+      <div data-reveal="0" data-hide-at="2">
         <p class="table-name">Buch</p>
         <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
 <tr><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Deutsch</td><td>ja</td></tr>
@@ -412,7 +418,7 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 </tbody>
 </table></div>
       </div>
-      <div data-reveal="1" class="slide-answer">
+      <div data-reveal="2" class="slide-answer">
         <h3>Lösung</h3>
         <pre class="work-query"><code>SELECT Titel, Autor
 FROM Buch
@@ -424,7 +430,10 @@ WHERE Verfügbar = &#39;ja&#39; AND NOT Sprache = &#39;Englisch&#39;;</code></pr
 </section>
 
 <section class="slide meaning-slide" id="bedeutung" aria-labelledby="bedeutung-titel">
-  <header class="slide-heading"><h2 id="bedeutung-titel">Bedeutung von SELECT, FROM und WHERE</h2><p class="slide-task-reference"><a href="../#festhalten" aria-label="Aufgabe 3 · Bedeutung von SELECT, FROM und WHERE">Aufgabe 3</a></p></header>
+  <header class="slide-heading slide-heading--task">
+  <h2 id="bedeutung-titel">Bedeutung von SELECT, FROM und WHERE</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#festhalten"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
+</header>
   <p class="slide-statement">Beschreibe die Bedeutung von SELECT, FROM und WHERE jeweils in einem kurzen Satz.</p>
   <div class="meaning-workspace"><div class="sql-meaning" data-meaning>
   <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" maxlength="100" rows="2" aria-label="Bedeutung von SELECT" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
@@ -435,7 +444,10 @@ WHERE Verfügbar = &#39;ja&#39; AND NOT Sprache = &#39;Englisch&#39;;</code></pr
 </section>
 
 <section class="slide database-definitions-slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel" data-morph-group="database-system">
+  <header class="slide-heading slide-heading--task">
   <h2 id="datenbank-und-dbms-titel">Datenbank und DBMS</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#filterablauf"><span>Bearbeitet jetzt</span><strong>Aufgabe 4</strong></a>
+</header>
   <div class="database-definitions">
     <div data-reveal="1" data-morph-key="database">
       <header><h3>Datenbank</h3></header>

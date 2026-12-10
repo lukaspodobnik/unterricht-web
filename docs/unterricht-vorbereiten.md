@@ -60,7 +60,7 @@ Beispiel nach einem Programmablauf:
 
 Für Auftrag → Arbeitsbeginn → Lösung auf derselben Folie: `Step: 1`, `HideAt: 2`, ohne `After`; die Lösung erhält `data-reveal="2"`. Vorhandene Ausgangsdaten bleiben bis Schritt 2 sichtbar. Der Folienkopf reserviert den Platz auch bei verborgenem Hinweis. Überschrift und übrige direkte Inhaltsblöcke werden während der Arbeitsphase gemeinsam abgeblendet; direkt an der Folie liegende Einblendungsfragmente bei Bedarf in einen Inhaltsblock legen, damit sich die beiden Sichtbarkeiten nicht überlagern. Die vorhandenen Programmablaufmarkierungen verschwinden nur optisch und werden beim Zurückschalten wieder sichtbar. Formulare bleiben bedienbar und ihre Eingaben erhalten.
 
-Keine Kopien von Gestaltung oder Verhalten pro Präsentation anlegen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators nötig. Die OOP-Wiederholung verwendet die gemeinsamen Vorlagen; weitere bestehende Präsentationen werden bei ihrer Durchsicht angepasst.
+Keine Kopien von Gestaltung oder Verhalten pro Präsentation anlegen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators nötig. Die OOP-Wiederholung und „Grundlagen von Datenbanken“ verwenden die gemeinsamen Vorlagen. Die Datenbankfassung steht zur gemeinsamen Durchsicht; weitere bestehende Präsentationen werden erst bei ihrer jeweiligen Durchsicht angepasst.
 
 ## 5. Übungen und Zusatzaufgaben ergänzen
 
