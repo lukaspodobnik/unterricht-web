@@ -6,11 +6,8 @@
   <nav class="site-navigation" aria-label="Hauptnavigation">
     <ul class="site-links">
       {{- if .Course.URL }}
-      <li><a href="{{ .Course.YearURL }}">Jahrgang wechseln</a></li>
-      <li><a href="{{ .Course.URL }}"{{ if eq .Course.URL "./" }} aria-current="page"{{ end }}>{{ .Course.Title }}{{ with .Course.Variant }}<span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
-      {{- with .TheoryURL }}
-      <li><a href="{{ . }}"{{ if eq . "./" }} aria-current="page"{{ end }}>Theorieübersicht</a></li>
-      {{- end }}
+      <li><a class="site-course-link" href="{{ .Course.URL }}"{{ if eq .Course.URL "./" }} aria-current="page"{{ end }}>{{ if ne .Course.URL "./" }}<span aria-hidden="true">←</span> {{ end }}{{ .Course.Title }}{{ with .Course.Variant }} <span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
+      <li><a class="site-years-link" href="{{ .Course.YearURL }}">Alle Jahrgänge</a></li>
       {{- else }}
       <li><a href="{{ .RootPath }}" aria-current="page">Startseite</a></li>
       {{- end }}

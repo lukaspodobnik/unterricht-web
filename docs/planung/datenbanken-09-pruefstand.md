@@ -1,6 +1,6 @@
 # Datenbanken 9: Freigaben und offene Durchsicht
 
-Stand: 9. Dezember 2026. Dieser Stand wird nach Rückmeldungen des Nutzers aktualisiert. Eine technische Prüfung durch den Agenten ist keine didaktische Freigabe. Schweigen oder der Auftrag, am nächsten Teil weiterzuarbeiten, gilt ebenfalls nicht als Freigabe.
+Stand: 10. Dezember 2026. Dieser Stand wird nach Rückmeldungen des Nutzers aktualisiert. Eine technische Prüfung durch den Agenten ist keine didaktische Freigabe. Schweigen oder der Auftrag, am nächsten Teil weiterzuarbeiten, gilt ebenfalls nicht als Freigabe.
 
 | Einheit | Theorie | Unterricht | Präsentation | Sicherung |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 
 ## Offene Durchsicht
 
+- Navigation: „Schlichte Rückwege“ ausdrücklich gewählt; die Theorieübersicht entfällt als Menü. Pfeile zur vorherigen und nächsten Einheit sind beauftragt und in Unterricht, Übung sowie eindeutig zugeordneter Theorie ergänzt. Die konkrete Darstellung ist noch durchzusehen. Der Abschlusslink heißt in allen fünf Unterrichtsseiten „Zur Übung“, in Modellieren und Umsetzen ist er ergänzt. Fachinhalte und Sicherungen bleiben unverändert.
 - Block 1: Aufgabe 2 mit AND und NOT ohne eigene Lösung, das aufklappbare Lösungsbeispiel mit Zeitschrift sowie OR und NOT direkt nach dem Arbeitsauftrag und die hervorgehobenen Tabellennamen. Die Animation des ersten SQL-Beispiels ist bestätigt; offen bleiben die jüngsten Abstandsänderungen, die Lösungen als jeweils nächster Folienschritt, Aufgabe 3 und der Übergang Datenbank/DBMS → Schaubild. Die Theorie ist freigegeben. Die Vorderseite der Sicherung ist freigegeben. Die Rückseite enthält jetzt Unterrichtsaufgabe 2 mit AND und NOT sowie Übung 1, 2, 3, 9 und 10; Auswahl und Bereichsverweise sind noch durchzusehen.
 - Block 2: Die bisherigen Aufgaben 1 (SELECT *) und 4 (vier Zeilen sortieren) sind entfernt. Aktuelle Aufgaben: 1 LIKE, 2 DISTINCT, 3 NULL, 4 AS. AS bleibt vorläufig unverändert, abgesehen von der entfernten Lösung. Noch zu besprechen: Statt einfacher Ergebnisvorhersagen eine eigene SQL-Abfrage mit Sortierung und sinnvoll benannten Ergebnisspalten; dieser Vorschlag ist nicht freigegeben oder umgesetzt. Unterricht, Übungsumfang und Präsentation weiter durchsehen.
 - Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.

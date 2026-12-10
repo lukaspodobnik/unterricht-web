@@ -1,0 +1,12 @@
+{{ define "components/unit-navigation" -}}
+{{- if or .Previous .Next }}
+<nav class="unit-navigation" aria-label="Zwischen Unterrichtseinheiten wechseln">
+  {{- with .Previous }}
+  <a class="unit-previous" rel="prev" href="{{ .URL }}" aria-label="Vorherige Einheit: {{ .Title }}" title="Vorherige Einheit: {{ .Title }}"><span aria-hidden="true">←</span></a>
+  {{- end }}
+  {{- with .Next }}
+  <a class="unit-next" rel="next" href="{{ .URL }}" aria-label="Nächste Einheit: {{ .Title }}" title="Nächste Einheit: {{ .Title }}"><span aria-hidden="true">→</span></a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

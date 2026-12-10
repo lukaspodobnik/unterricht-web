@@ -28,6 +28,31 @@ func TestNewLessonsAppearInTheirAreaAndOrder(t *testing.T) {
 		`href="datenbanken/zzz/"`, `href="datenbanken/einfuehrung/"`, `href="datenbanken/aaa/"`,
 		`id="programmierung"`,
 	})
+	// Vorher/Nachher folgt der Kursreihenfolge, nicht Titel oder Dateipfad.
+	// Übungen und eindeutig zugeordnete Theorie öffnen dieselbe Nachbareinheit.
+	for _, tc := range []struct{ file, previous, next string }{
+		{lessonOutput, "../zzz/", "../aaa/"},
+		{practiceOutput, "../../zzz/", "../../aaa/"},
+		{theoryOutput, "../../datenbanken/zzz/", "../../datenbanken/aaa/"},
+		{"web/informatik/09/datenbanken/zzz/index.html", "", "../einfuehrung/"},
+		{"web/informatik/09/datenbanken/aaa/index.html", "../einfuehrung/", ""},
+		{"web/informatik/09/funktionen/start/index.html", "", ""},
+	} {
+		page := readTestFile(t, root, tc.file)
+		for _, direction := range []struct{ rel, target string }{{"prev", tc.previous}, {"next", tc.next}} {
+			marker := `rel="` + direction.rel + `"`
+			if direction.target == "" {
+				if strings.Contains(page, marker) {
+					t.Errorf("%s: %s darf keine Lernbereichsgrenze überschreiten", tc.file, direction.rel)
+				}
+			} else if !strings.Contains(page, marker+` href="`+direction.target+`"`) {
+				t.Errorf("%s: %s muss zu %s führen", tc.file, direction.rel, direction.target)
+			}
+		}
+	}
+	if !strings.Contains(readTestFile(t, root, lessonOutput), `aria-label="Nächste Einheit: AAA"`) {
+		t.Fatal("Der Pfeil muss Ziel und Richtung für assistive Technik benennen")
+	}
 	// Eine Änderung an genau einer Quelle aktualisiert auch den Überblick.
 	replaceTestText(t, root, lessonSource, "title: Grundlagen von Datenbanken", "title: Neuer Titel")
 	replaceTestText(t, root, lessonSource, "summary: Grundbegriffe, Tabellen und eine erste SQL-Abfrage.", "summary: Neue Zusammenfassung.")
@@ -42,6 +67,20 @@ func TestNewLessonsAppearInTheirAreaAndOrder(t *testing.T) {
 	}
 	if !strings.Contains(readTestFile(t, root, "web/informatik/09/index.html"), "Neue Zusammenfassung.") {
 		t.Fatal("Zusammenfassung nicht aktualisiert")
+	}
+}
+
+func TestSimpleSidebarKeepsCourseAndYearLinks(t *testing.T) {
+	root := exampleProject(t)
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{lessonOutput, practiceOutput, theoryOutput, "web/informatik/09/index.html"} {
+		page := readTestFile(t, root, path)
+		if strings.Contains(page, "Theorieübersicht") || strings.Contains(page, "Jahrgang wechseln") {
+			t.Errorf("%s enthält die alte übergeordnete Navigation", path)
+		}
+		assertInOrder(t, page, []string{`class="site-course-link"`, `class="site-years-link"`, `>Alle Jahrgänge</a>`})
 	}
 }
 

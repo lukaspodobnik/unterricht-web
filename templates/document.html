@@ -27,7 +27,10 @@
       <main id="inhalt" class="page-content" data-page-id="{{ .ID }}"{{ with .UnitID }} data-unit-id="{{ . }}"{{ end }} tabindex="-1">
         <header class="page-header">
           {{- with .Context }}<p class="page-context">{{ . }}</p>{{ end }}
-          <h1>{{ .Title }}</h1>
+          <div class="page-heading">
+            <h1>{{ .Title }}</h1>
+            {{- template "components/unit-navigation" .UnitNavigation }}
+          </div>
           {{- if .Views }}
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
             {{- range .ViewGroups }}

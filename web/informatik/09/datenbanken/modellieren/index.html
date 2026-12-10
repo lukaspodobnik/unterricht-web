@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Den Spielebestand mit Objekten, einer Klasse und einem Tabellenschema beschreiben.">
     <title>Datenbanken modellieren · unterricht-web</title>
-    <link rel="stylesheet" href="../../../../css/site.css?v=7c3b85c65115">
+    <link rel="stylesheet" href="../../../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=39c148b767f3">
@@ -28,9 +28,8 @@
   </a>
   <nav class="site-navigation" aria-label="Hauptnavigation">
     <ul class="site-links">
-      <li><a href="../../../../#jahrgang-9">Jahrgang wechseln</a></li>
-      <li><a href="../../">Informatik 9<span class="site-course-context">NTG</span></a></li>
-      <li><a href="../../theorie/">Theorieübersicht</a></li>
+      <li><a class="site-course-link" href="../../"><span aria-hidden="true">←</span> Informatik 9 <span class="site-course-context">NTG</span></a></li>
+      <li><a class="site-years-link" href="../../../../#jahrgang-9">Alle Jahrgänge</a></li>
     </ul>
   </nav>
   <nav class="section-navigation" aria-label="Auf dieser Seite">
@@ -49,7 +48,13 @@
 
       <main id="inhalt" class="page-content" data-page-id="db-modellieren" data-unit-id="db-modellieren" tabindex="-1">
         <header class="page-header"><p class="page-context">Datenbanken</p>
-          <h1>Datenbanken modellieren</h1>
+          <div class="page-heading">
+            <h1>Datenbanken modellieren</h1>
+<nav class="unit-navigation" aria-label="Zwischen Unterrichtseinheiten wechseln">
+  <a class="unit-previous" rel="prev" href="../sql-auswerten/" aria-label="Vorherige Einheit: Daten mit SQL auswerten" title="Vorherige Einheit: Daten mit SQL auswerten"><span aria-hidden="true">←</span></a>
+  <a class="unit-next" rel="next" href="../umsetzen/" aria-label="Nächste Einheit: Datenbanken umsetzen" title="Nächste Einheit: Datenbanken umsetzen"><span aria-hidden="true">→</span></a>
+</nav>
+          </div>
           <nav class="view-navigation" aria-label="Unterrichtseinheit">
             <div class="view-group" role="group" aria-label="Theorie">
               <div class="view-group-links"><a href="../../theorie/modellieren/">Theorie</a></div>
@@ -184,6 +189,7 @@ Dauer</textarea></label>
 </ol>
 <details class="sql-solution"><summary>Lösung anzeigen</summary><p>Alice hat Attributwerte statt Attributnamen eingetragen. Schach ist ein Wert von Titel; 2 kann ein Wert von SpielerMin oder SpielerMax sein, 30 ein Wert von Dauer. In einer Objektkarte stehen diese Werte beim zugehörigen Attribut.</p><p>Nach einer Sortierung kann dasselbe Exemplar an einer anderen Zeilenposition stehen. Seine gespeicherte Inventarnummer bleibt dagegen gleich.</p></details>
 </section>
+<p id="zur-uebung"><a href="uebung/">Zur Übung</a></p>
 <details class="work-transfer" data-work-transfer>
   <summary>Arbeitsstand mitnehmen</summary>
   <div class="sql-actions"><button type="button" class="quiet-button" data-work-download disabled>Arbeitsstand speichern</button><label class="work-upload">Arbeitsstand laden<input type="file" accept=".json,application/json" data-work-upload disabled></label></div>

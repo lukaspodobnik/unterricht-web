@@ -1,8 +1,12 @@
 # Unterricht und Übung
 
-Stand: 9. Dezember 2026.
+Stand: 10. Dezember 2026.
 
 Die Ansichten erscheinen als **Theorie | Unterricht · Übung**. Eine kurze senkrechte Linie trennt Theorie von den benachbarten Links für Unterricht und Übung. Die aktuelle Ansicht ist unterstrichen. Unterricht enthält den geführten Lernweg einschließlich der Aufgaben mit Präsentationsbezug. Übung bietet mehr Aufgaben zur selbstständigen Bearbeitung, als jeder Schüler vollständig lösen muss.
+
+Am Ende jeder Unterrichtsseite mit zugehöriger Übungsseite steht einheitlich **Zur Übung**. Der Link wird über `components/practice-link` mit `ID` für den Seitenanker und `URL` für das durch `pageURL` ermittelte Ziel eingebunden. Die Beschriftung wird ausschließlich in dieser gemeinsamen Vorlage gepflegt; bestehende Seitenanker bleiben erhalten.
+
+Übergeordnet stehen der Rückweg zur Kursübersicht und „Alle Jahrgänge“. Eine gesonderte Theorieübersicht entfällt. Neben dem Seitentitel führen Pfeile zur vorherigen und nächsten Unterrichtseinheit desselben Lernbereichs, jeweils auf deren Unterrichtsseite. Die Reihenfolge stammt aus der Kursübersicht, nicht aus Dateinamen oder Titeln. Auf Übungsseiten gelten dieselben Nachbarn wie im Unterricht; bei Theorie nur dann, wenn genau eine Einheit zugeordnet ist. Am Anfang und Ende fehlt der jeweils nicht verfügbare Pfeil. Die Abschnittsnavigation bleibt davon unabhängig.
 
 Die Abschnittsnavigation der Übungsseite führt zu **Stufe I**, **Stufe II** und **Stufe III**. Die Stufen dienen der Orientierung, nicht als Zugangssperre. Lösungen sind unmittelbar aufklappbar. Die Übungsaufgaben beginnen je Einheit bei 1 und zählen über alle drei Stufen fort. Ihre IDs bleiben von der Nummerierung unabhängig. Hinweise auf Unterrichtsaufgaben benennen die Ansicht ausdrücklich.
 

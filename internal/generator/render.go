@@ -16,16 +16,16 @@ import (
 // Seitenhülle und Inhalt treffen erst beim Rendern aufeinander.
 type contentPage struct {
 	pageMetadata
-	Content           template.HTML
-	RootPath          string
-	Course            courseLinks
-	OverviewURL       string
-	TheoryOverviewURL string
-	UnitID            string
-	Views             []viewLink
-	ViewGroups        []viewGroup
-	PresentationURL   string
-	LessonURL         string
+	Content         template.HTML
+	RootPath        string
+	Course          courseLinks
+	OverviewURL     string
+	UnitNavigation  unitNavigation
+	UnitID          string
+	Views           []viewLink
+	ViewGroups      []viewGroup
+	PresentationURL string
+	LessonURL       string
 }
 
 type courseLinks struct {
@@ -78,12 +78,11 @@ func loadTemplates(root string) (*template.Template, error) {
 	}
 	files = append(files, components...)
 	return template.New("document.html").Funcs(template.FuncMap{
-		"chapterNumber": func(index int) string { return fmt.Sprintf("%02d", index+1) },
-		"asset":         assetVersions(filepath.Join(root, "web")),
-		"dict":          templateDict,
-		"table":         tableExcerpt,
-		"sqlExample":    makeSQLExample,
-		"list":          templateList,
+		"asset":      assetVersions(filepath.Join(root, "web")),
+		"dict":       templateDict,
+		"table":      tableExcerpt,
+		"sqlExample": makeSQLExample,
+		"list":       templateList,
 	}).Option("missingkey=error").ParseFiles(files...)
 }
 
@@ -120,13 +119,12 @@ func renderSite(templates *template.Template, site site, webDir string) ([]outpu
 }
 
 type coursePage struct {
-	TheoryIndex bool
-	Course      course
-	RootPath    string
-	YearURL     string
-	CourseURL   string
-	HasContent  bool
-	Areas       []areaPage
+	Course     course
+	RootPath   string
+	YearURL    string
+	CourseURL  string
+	HasContent bool
+	Areas      []areaPage
 }
 
 type areaPage struct {
@@ -142,8 +140,8 @@ type lessonLink struct {
 	StandaloneTheory bool
 }
 
-// Beide Übersichten verwenden dieselben Kursdaten. In der Theorieübersicht
-// erscheinen nur Lernbereiche mit Kapiteln; die Kursübersicht zeigt alle.
+// Alte Theorieübersichten leiten zur Kursübersicht weiter. Eigenständige
+// Theoriekapitel bleiben dort direkt im zugehörigen Lernbereich erreichbar.
 func renderCourse(templates *template.Template, contents courseContents, theory bool) ([]byte, error) {
 	outputDir := contents.Course.Path
 	templateName := "course.html"
@@ -160,33 +158,27 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 		return nil, err
 	}
 	page := coursePage{
-		TheoryIndex: theory,
-		Course:      contents.Course, RootPath: rootURL,
+		Course: contents.Course, RootPath: rootURL,
 		YearURL:   fmt.Sprintf("%s#jahrgang-%d", rootURL, contents.Course.Year),
 		CourseURL: courseURL, HasContent: contents.HasLessons || contents.HasTheory,
 	}
+	if theory {
+		return executeTemplate(templates, templateName, page)
+	}
 	for _, section := range contents.Areas {
-		units := section.Lessons
-		if theory {
-			units = section.Theories
-			if len(units) == 0 {
-				continue
+		// Theorie entsteht mitunter vor der Unterrichtsseite. Bis diese
+		// darauf verweist, muss das Kapitel direkt erreichbar bleiben.
+		units := slices.Clone(section.Lessons)
+		for _, chapter := range section.Theories {
+			if !slices.ContainsFunc(section.Lessons, func(unit document) bool {
+				return unit.Metadata.Theory == chapter.Metadata.ID
+			}) {
+				units = append(units, chapter)
 			}
-		} else {
-			// Theorie entsteht mitunter vor der Unterrichtsseite. Bis diese
-			// darauf verweist, muss das Kapitel direkt erreichbar bleiben.
-			units = slices.Clone(units)
-			for _, chapter := range section.Theories {
-				if !slices.ContainsFunc(section.Lessons, func(unit document) bool {
-					return unit.Metadata.Theory == chapter.Metadata.ID
-				}) {
-					units = append(units, chapter)
-				}
-			}
-			slices.SortStableFunc(units, func(a, b document) int {
-				return cmp.Compare(a.Metadata.Order, b.Metadata.Order)
-			})
 		}
+		slices.SortStableFunc(units, func(a, b document) int {
+			return cmp.Compare(a.Metadata.Order, b.Metadata.Order)
+		})
 		area := areaPage{Area: section.Area}
 		for _, unit := range units {
 			url, err := relativeDirectoryURL(outputDir, unit.OutputDir)
@@ -195,7 +187,7 @@ func renderCourse(templates *template.Template, contents courseContents, theory 
 			}
 			area.Lessons = append(area.Lessons, lessonLink{
 				Title: unit.Metadata.Title, Summary: cmp.Or(unit.Metadata.Summary, unit.Metadata.Description), URL: url, Navigation: unit.Metadata.Navigation,
-				StandaloneTheory: !theory && unit.Metadata.Type == "theory",
+				StandaloneTheory: unit.Metadata.Type == "theory",
 			})
 		}
 		page.Areas = append(page.Areas, area)
@@ -250,8 +242,9 @@ func renderDocument(tmpl *template.Template, doc document, contents courseConten
 		OverviewURL: courseURL + "#" + doc.Metadata.Area,
 		UnitID:      unitID, Views: views, ViewGroups: groupViews(views),
 	}
-	if contents.HasTheory {
-		page.TheoryOverviewURL = courseURL + "theorie/"
+	page.UnitNavigation, err = neighborUnits(doc, contents)
+	if err != nil {
+		return nil, err
 	}
 	if doc.Metadata.Type == "lesson" {
 		for _, candidate := range contents.Documents {

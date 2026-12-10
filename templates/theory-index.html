@@ -1,38 +1,12 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Theorie zu {{ .Course.Title }}: Erklärungen und Beispiele.">
-  <title>{{ .Course.Title }} · Theorie · unterricht-web</title>
-  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
-  <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/lesson-preview.css" }}">
-</head>
-<body class="preview-page">
-  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <div class="page-layout">
-    {{ template "components/sidebar" .Sidebar }}
-    <main id="inhalt" class="page-content" tabindex="-1">
-      <header class="page-header">
-        {{- with .Course.Subtitle }}<p class="page-context">{{ . }}</p>{{ end }}
-        <h1>{{ .Course.Title }}</h1>
-        <p class="course-subtitle">Theorie</p>
-      </header>
-      {{- range .Areas }}
-      <section id="{{ .Area.ID }}" class="catalog-section curriculum-section" aria-labelledby="{{ .Area.ID }}-titel">
-        <p class="area-label">Lernbereich {{ .Area.Number }}</p><h2 id="{{ .Area.ID }}-titel">{{ .Area.Title }}</h2>
-        {{- range .Lessons }}
-        {{ template "components/unit-card" . }}
-        {{- if .Navigation }}
-        <ol class="chapter-list">
-          {{ $url := .URL }}{{ range $index, $item := .Navigation }}<li><a href="{{ $url }}#{{ .ID }}"><span class="chapter-number">{{ chapterNumber $index }}</span><strong>{{ .Label }}</strong><span aria-hidden="true">→</span></a></li>{{ end }}
-        </ol>
-        {{- end }}
-        {{- end }}
-      </section>
-      {{- end }}
-      <footer class="page-footer"><a href="{{ .CourseURL }}">Zur Übersicht {{ .Course.Title }}</a><a href="#inhalt">Zum Anfang</a></footer>
-    </main>
-  </div>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0; url={{ .CourseURL }}">
+    <title>{{ .Course.Title }} · unterricht-web</title>
+  </head>
+  <body>
+    <p><a href="{{ .CourseURL }}">Zur Übersicht {{ .Course.Title }}</a></p>
+  </body>
 </html>

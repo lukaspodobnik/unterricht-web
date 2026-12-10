@@ -53,13 +53,13 @@ func TestTheoryAndSummaryAreGeneratedWithNavigation(t *testing.T) {
 		}
 	}
 	index := readTestFile(t, root, "web/informatik/09/theorie/index.html")
-	for _, part := range []string{`href="datenbanken/"`, `href="datenbanken/#sql"`, `class="chapter-number">03</span>`} {
+	for _, part := range []string{`http-equiv="refresh" content="0; url=../"`, `href="../">Zur Übersicht Informatik 9</a>`} {
 		if !strings.Contains(index, part) {
-			t.Errorf("Theorieübersicht enthält nicht %q", part)
+			t.Errorf("Weiterleitung der alten Theorieübersicht enthält nicht %q", part)
 		}
 	}
-	if strings.Contains(index, "<script") || strings.Contains(index, `id="funktionen"`) {
-		t.Fatal("Theorieübersicht lädt unnötige Skripte oder zeigt leere Lernbereiche")
+	if strings.Contains(index, "<script") || strings.Contains(index, "<nav") || strings.Contains(index, `href="datenbanken/"`) {
+		t.Fatal("Die alte Theorieübersicht darf kein zusätzliches Menü anbieten")
 	}
 	if strings.Contains(readTestFile(t, root, "web/informatik/10/index.html"), `aria-label="Kursansicht"`) {
 		t.Fatal("Theorienavigation ohne Theoriekapitel")
@@ -106,6 +106,9 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	}
 	output := readTestFile(t, root, theoryOutput)
 	assertInOrder(t, output, []string{`>Unterricht · Grundlagen von Datenbanken</a>`, `>Unterricht · Weitere Abfragen</a>`})
+	if strings.Contains(output, `class="unit-navigation"`) {
+		t.Fatal("Gemeinsame Theorie darf keine aktuelle Unterrichtseinheit erraten")
+	}
 	if strings.Contains(readTestFile(t, root, "web/informatik/09/index.html"), `href="theorie/datenbanken/"`) {
 		t.Fatal("Mit Unterrichtseinheiten verknüpfte Theorie soll keinen zusätzlichen Kurseintrag erhalten")
 	}
