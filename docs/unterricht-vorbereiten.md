@@ -111,8 +111,20 @@ Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätte
 
 ## Aktuelle Planung
 
-- [Informatik 9 (NTG): Datenbanken – Gesamtplanung](planung/datenbanken-09-ntg.md)
-- [Grundlagen von Datenbanken: Lernweg und Sicherungskonzept](planung/datenbanken-einfuehrung.md)
-- [Informatik 10 (NTG): OOP – Rahmenplanung und Wiederholung](planung/oop-10-ntg.md)
+Die Tabelle nennt pro Einheit den aktuellen Stand und den nächsten Arbeitsschritt. Einzelne Freigaben mit Datum und Umfang stehen in der verlinkten Detailplanung. Bei einer Teilfreigabe die betroffene Zeile und die Detailplanung gemeinsam aktualisieren.
 
-Die bestehende Website ist weiterhin eine Designvorschau. Dieses Dokument erweitert weder den Generator noch die vorhandenen Lernwerkzeuge.
+Stand am 13. Dezember 2026.
+
+| Einheit | Stand | Wo weiterarbeiten? |
+| --- | --- | --- |
+| 9 · Grundlagen von Datenbanken | Theorie und Vorderseite der Sicherung freigegeben. Grundstand im Unterricht erprobt. | Die neue Arbeitsphasenfolge auf den Folien zusammen mit Unterrichtsaufgabe 2 durchsehen, anschließend die Rückseite der Sicherung. |
+| 9 · SQL-Abfragen verfeinern | Theorie freigegeben. Einseitige Sicherung am 13. Dezember freigegeben. | Unterricht und Präsentation gemeinsam durchgehen, insbesondere die Markierungen vor dem Ergebniswechsel und den Aufgabenhinweis auf Folie 13. Danach die 18 Übungen sichten. |
+| 9 · Daten mit SQL auswerten | Theorie freigegeben. Unterricht, Übung und Präsentation liegen als Entwürfe vor. | Erarbeitung und Folien durchsehen, anschließend die Übungen auswählen und die Sicherung ausarbeiten. |
+| 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
+| 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
+| 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Weiter mit „Klassen und Objekte“. |
+| 10 · Klassen und Objekte | Grundfassung der Theorie freigegeben. Interaktive Ergänzungen zur Durchsicht. | Unterrichtsaufgaben überarbeiten und Klassenaufbau, Methodenköpfe und Variablenvergleich durchsehen. |
+
+Die einzelnen Freigaben für Informatik 9 stehen im [Prüfstand Datenbanken](planung/datenbanken-09-pruefstand.md). Die [Gesamtplanung](planung/datenbanken-09-ntg.md) und der [Lernweg der Einführung](planung/datenbanken-einfuehrung.md) erläutern die fachlichen Entscheidungen.
+
+Für Informatik 10 führen die [OOP-Rahmenplanung](planung/oop-10-ntg.md) und die Einheitenplanungen zu [Variablen und Kontrollstrukturen](planung/oop-wiederholung-variablen-kontrollstrukturen.md) und [Klassen und Objekten](planung/oop-wiederholung-klassen-objekte.md) die Einzelheiten.
