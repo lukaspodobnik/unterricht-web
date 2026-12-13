@@ -1,0 +1,21 @@
+{{ define "components/distinct-pass" -}}
+<div class="distinct-pass">
+  {{ template "components/slide-query-code" . }}
+  <div class="distinct-result-step">
+    <div class="flow-connector" aria-hidden="true">↓</div>
+    <div class="flow-stage">
+      <span class="flow-label">Ausgabe</span>
+      <div class="distinct-stages">
+        <div class="distinct-candidates table-scroll deck-table">
+          <table aria-label="Ausgewählte Spalten vor dem Entfernen der Duplikate">{{ template "components/table-content" (dict "Columns" .Example.Result.Columns "Rows" .Example.Source.Rows) }}</table>
+        </div>
+        <div class="distinct-output">
+          <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle">{{ template "components/table-content" .Example.Result }}</table></div>
+          {{- with index . "Note" }}
+          <p class="distinct-note">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{- end }}

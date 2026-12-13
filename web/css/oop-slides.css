@@ -26,8 +26,6 @@
 .oop-slide-table th, .oop-slide-table td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
 .oop-slide-table th { font-weight: 500; color: var(--muted); }
 .oop-slide-table code { padding: 0; background: none; font-size: inherit; }
-.oop-practice-slide { display: grid; align-content: center; }
-.oop-practice-slide .oop-practice-link { margin-top: .5rem; padding-top: 0; border-top: 0; font-size: 1.1rem; }
 @media (max-width: 850px) {
   .oop-flow-slide .trace-views { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .oop-flow-state { grid-template-columns: 1fr 1fr; gap: .75rem; }

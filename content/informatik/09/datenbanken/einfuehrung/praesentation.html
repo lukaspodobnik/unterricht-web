@@ -10,32 +10,22 @@ data: bibliothek.json
 styles:
   - css/lesson-work.css
   - css/sql-meaning.css
-  - css/library-catalog.css
   - css/database-system.css
   - css/presentation.css
   - css/query-function-flow.css
 scripts:
   - js/work-state.js
   - js/lesson-work.js
-  - js/library-catalog.js
   - js/query-function-flow.js
   - js/presentation.js
 ---
-
+{{ define "components/presentation-title" }}
 <section class="slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
   <h1 id="titel-heading">Grundlagen von <span>Datenbanken</span></h1>
 </section>
+{{ end }}
 
-<section class="slide" id="suche" aria-labelledby="suche-titel">
-  <h2 id="suche-titel">Eine Suche in der Schulbibliothek</h2>
-  <p class="library-scenario">Ein Schüler öffnet am Rechner der Schulbibliothek das Bibliotheksprogramm. Im Katalog kann er nach Büchern suchen und auswählen, welche Angaben angezeigt werden.</p>
-  {{ template "components/library-catalog" . }}
-</section>
-
-<section class="slide" id="filterfrage" aria-labelledby="filterfrage-titel" data-question-slide>
-  <h2 id="filterfrage-titel">Wie funktioniert dieser Filter?</h2>
-</section>
-
+{{ define "presentation/slides" }}
 <section class="slide" id="tabellenbegriffe" aria-labelledby="tabellenbegriffe-titel">
   <h2 id="tabellenbegriffe-titel">Relationale Datenbanken</h2>
   <p class="slide-statement">In einer relationalen Datenbank sind Daten in Tabellen organisiert.</p>
@@ -55,65 +45,44 @@ scripts:
 </section>
 
 <section class="slide function-flow-slide" id="funktion" aria-labelledby="funktion-titel">
-  <h2 id="funktion-titel">Daten mit SQL auswählen</h2>
-  {{ template "components/database-filter-example" (dict "Data" .Data "Presentation" true) }}
+{{ template "components/presentation-heading" (dict "ID" "funktion-titel" "Title" "Daten mit SQL auswählen" "Task" (dict "Label" "Aufgaben 1 und 2" "URL" (printf "%s#zeilen" (pageURL "db-einfuehrung")) "Step" 1 "After" true)) }}
+{{ template "components/database-filter-example" . }}
 </section>
 
-<section class="slide" id="zeilen-beispiel" aria-labelledby="zeilen-beispiel-titel">
-  {{ template "components/presentation-heading" (dict "ID" "zeilen-beispiel-titel" "Title" "Zeilen und Spalten auswählen" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#zeilen" (pageURL "db-einfuehrung")) "Step" 1 "HideAt" 2)) }}
-  <p class="slide-statement">Bestimme die Ergebnistabelle auf der Unterrichtsseite.</p>
-{{ $example := sqlExample (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) "Buch" "SELECT Titel, Autor FROM Buch WHERE Kategorie = 'Abenteuer';" }}
-  <div class="sql-writing-example">
-    <pre class="work-query"><code>SELECT Titel, Autor
+<section class="slide sql-solutions-slide" id="loesungen" aria-labelledby="loesungen-titel">
+{{ template "components/presentation-heading" (dict "ID" "loesungen-titel" "Title" "SQL-Abfragen und Ergebnisse" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#festhalten" (pageURL "db-einfuehrung")) "Step" 1)) }}
+  <div class="sql-solutions">
+    <div class="sql-writing-example">
+      <h3><a href="{{ pageURL "db-einfuehrung" }}#zeilen">Aufgabe 1</a></h3>
+      <pre class="work-query"><code>SELECT Titel, Autor
 FROM Buch
 WHERE Kategorie = 'Abenteuer';</code></pre>
-    <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="2">
-        <p class="table-name">Buch</p>
-        <div class="table-scroll" role="region" aria-label="Tabelle Buch" tabindex="0"><table>{{ template "components/table-content" $example.Source }}</table></div>
-      </div>
-      <div data-reveal="2" class="slide-answer">
-        <h3>Ergebnistabelle</h3>
-        <div class="table-scroll" role="region" aria-label="Lösung zu Aufgabe 1" tabindex="0"><table>{{ template "components/table-content" $example.Result }}</table></div>
-      </div>
+{{ $example := sqlExample (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) "Buch" "SELECT Titel, Autor FROM Buch WHERE Kategorie = 'Abenteuer';" }}
+      <div class="table-scroll" role="region" aria-label="Lösung zu Aufgabe 1" tabindex="0"><table>{{ template "components/table-content" $example.Result }}</table></div>
     </div>
-  </div>
-</section>
-
-<section class="slide" id="abfrage-schreiben" aria-labelledby="abfrage-schreiben-titel">
-{{ $lessonURL := pageURL "db-einfuehrung" }}
+    <div class="sql-writing-example">
+      <h3><a href="{{ pageURL "db-einfuehrung" }}#abfrage-schreiben">Aufgabe 2</a></h3>
 {{ with .SQL.Task "db-sql-erarbeitung-not" }}
-  {{ template "components/presentation-heading" (dict "ID" "abfrage-schreiben-titel" "Title" .Title "Task" (dict "Label" (printf "Aufgabe %v" .Number) "URL" (printf "%s#abfrage-schreiben" $lessonURL) "Step" 1 "HideAt" 2)) }}
-  <p class="slide-statement">{{ .Prompt }}</p>
-  <div class="sql-writing-example">
-    <div class="slide-answer-stage">
-      <div data-reveal="0" data-hide-at="2">
-        <p class="table-name">{{ .Table }}</p>
-        <div class="table-scroll" role="region" aria-label="Tabelle {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" (table .Preview "Titel,Autor,Sprache,Verfügbar" 5) }}</table></div>
-      </div>
-      <div data-reveal="2" class="slide-answer">
-        <h3>Lösung</h3>
-        <pre class="work-query"><code>{{ .Solution }}</code></pre>
-      </div>
+      <pre class="work-query" data-sql-solution-for="{{ .ID }}"><code>{{ .Solution }}</code></pre>
+{{ end }}
     </div>
   </div>
-{{ end }}
 </section>
 
 <section class="slide meaning-slide" id="bedeutung" aria-labelledby="bedeutung-titel">
-  {{ template "components/presentation-heading" (dict "ID" "bedeutung-titel" "Title" "Bedeutung von SELECT, FROM und WHERE" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#festhalten" (pageURL "db-einfuehrung")) "Step" 1 "After" true)) }}
-  <p class="slide-statement">Beschreibe die Bedeutung von SELECT, FROM und WHERE jeweils in einem kurzen Satz.</p>
+{{ template "components/presentation-heading" (dict "ID" "bedeutung-titel" "Title" "Bedeutung von SELECT, FROM und WHERE") }}
   <div class="meaning-workspace">{{ template "components/sql-meaning" . }}</div>
 </section>
 
 <section class="slide database-definitions-slide" id="datenbank-und-dbms" aria-labelledby="datenbank-und-dbms-titel" data-morph-group="database-system">
-  {{ template "components/presentation-heading" (dict "ID" "datenbank-und-dbms-titel" "Title" "Datenbank und DBMS" "Task" (dict "Label" "Aufgabe 4" "URL" (printf "%s#filterablauf" (pageURL "db-einfuehrung")) "Step" 1 "After" true)) }}
+{{ template "components/presentation-heading" (dict "ID" "datenbank-und-dbms-titel" "Title" "Datenbank und DBMS") }}
+  <p class="slide-statement">Wir können jetzt SQL-Abfragen schreiben, doch wie nutzt das Bibliotheksprogramm sie für seinen Filter?</p>
   <div class="database-definitions">
     <div data-reveal="1" data-morph-key="database">
       <header><h3>Datenbank</h3></header>
       <p>Die gespeicherten, zusammengehörigen Daten.</p>
     </div>
-    <div data-reveal="2" data-morph-key="dbms">
+    <div data-reveal="1" data-morph-key="dbms">
       <header><h3>DBMS</h3><p class="definition-expansion">Datenbankmanagementsystem</p></header>
       <p>Das Programm, das die Datenbank verwaltet und SQL-Abfragen ausführt.</p>
     </div>
@@ -121,6 +90,9 @@ WHERE Kategorie = 'Abenteuer';</code></pre>
 </section>
 
 <section class="slide database-system-slide" id="datenbanksystem" aria-labelledby="datenbanksystem-titel" data-morph-group="database-system">
-  <header class="slide-heading"><h2 id="datenbanksystem-titel">Wie funktioniert also dieser Filter?</h2><p class="slide-task-reference"><a href="{{ pageURL "db-einfuehrung" }}#filterablauf" aria-label="Aufgabe 4 · Wie funktioniert also dieser Filter?">Aufgabe 4</a></p></header>
-  {{ template "components/database-system" true }}
+{{ template "components/presentation-heading" (dict "ID" "datenbanksystem-titel" "Title" "Wie funktioniert also dieser Filter?" "Task" (dict "Label" "Aufgabe 4" "URL" (printf "%s#filterablauf" (pageURL "db-einfuehrung")) "Step" 1 "HideAt" 2)) }}
+{{ template "components/database-system" (list 3 4 5 6 7 8) }}
 </section>
+
+{{ template "components/presentation-practice" (dict "ID" "ueben" "URL" (pageURL "db-einfuehrung-uebung")) }}
+{{ end }}

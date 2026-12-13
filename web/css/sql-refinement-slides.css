@@ -1,0 +1,114 @@
+/* Dieselbe senkrechte Funktionsdarstellung wie in der Grundlagen-Präsentation. */
+.slide-query-flow {
+  width: min(100%, 64rem);
+  margin: clamp(.6rem, 1.8vh, 1.5rem) auto 0;
+}
+.slide-query-flow .flow-connector { margin-block: clamp(.12rem, .5vh, .45rem); }
+.slide-query-flow .flow-function-box { width: min(100%, 38rem); }
+.slide-query-flow .deck-table { margin: 0; }
+.slide-query-flow .deck-table :is(th, td) {
+  padding: clamp(.16rem, .5vh, .4rem) .65rem;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.3;
+}
+.slide-query-flow .deck-table th { font-weight: 500; }
+.slide-query-flow .flow-code { padding: .35rem .85rem; }
+.flow-code .sql-change { color: inherit; background: transparent; }
+/* Die vorherige Ausgabe bleibt einen Klick lang als Vergleich stehen. */
+@media screen {
+  .slide-query-flow:has(> .query-change-step:not(.fragment-pending)) .sql-change {
+    background: #e0d1ef;
+    color: var(--accent-hover);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: .12em;
+  }
+  .slide-query-flow:has(> .query-change-step:not(.fragment-pending)) :is(.distinct-result-step:not(.fragment-pending), .sort-results) {
+    opacity: .48;
+  }
+}
+@media screen {
+  .slide-query-flow [data-reveal] { transform: none; }
+}
+@media (max-width: 600px) {
+  .slide-query-flow .flow-stage { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .slide-query-flow .flow-label { display: flex; align-items: baseline; gap: .5rem; }
+  .slide-query-flow .flow-table-name { margin: 0; }
+  .slide-query-flow .flow-connector { padding: 0; }
+  .slide-query-flow .flow-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+.slide .deck-table td, .slide .deck-table th, .slide .deck-table mark {
+  transition: background-color 350ms ease, color 350ms ease, box-shadow 350ms ease;
+}
+.slide .deck-table mark { background-color: transparent; color: inherit; }
+.all-column-example:has(.query-step:not(.fragment-pending)) .deck-source th,
+.alias-example:has(.query-step:not(.fragment-pending)) .deck-source th:last-child,
+.alias-example .query-output-step:not(.fragment-pending) th:last-child {
+  background: #e3f0e9;
+  box-shadow: inset 0 -2px var(--teal);
+}
+.filter-hit:has(.filter-marker:not(.fragment-pending)),
+.null-examples:has([data-reveal="1"]:not(.fragment-pending)) .loan-zero,
+.null-examples:has([data-reveal="2"]:not(.fragment-pending)) .loan-missing {
+  background: #e3f0e9;
+  box-shadow: inset 3px 0 var(--teal);
+}
+.deck-ready .distinct-passes, .deck-ready .distinct-stages { display: grid; }
+.deck-ready .distinct-passes > *, .deck-ready .distinct-stages > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  align-self: start;
+}
+.distinct-note { margin: .45rem 0 0; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.distinct-candidates tr:has(.distinct-equal:not(.fragment-pending)) td {
+  background: #e3f0e9;
+  color: #134d47;
+}
+.distinct-candidates tr:has(.distinct-repeat:not(.fragment-pending)) td {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+/* Die Marker steuern nur die Hervorhebung der Zeile. */
+.filter-marker, .distinct-equal, .distinct-repeat, .query-change-step { position: absolute; width: 0; height: 0; }
+@media print {
+  .deck-ready .distinct-passes { display: block; }
+  .distinct-pass + .distinct-pass { margin-top: 1.5rem; }
+  .distinct-candidates { display: none; }
+}
+.filter-hit:has(.filter-marker:not(.fragment-pending)) mark {
+  color: #134d47;
+  box-shadow: inset 0 -2px var(--teal);
+  font-weight: 600;
+}
+.null-meanings { margin: 1.5rem 0 0 7rem; }
+@media (max-width: 800px) { .null-meanings { margin-left: 5rem; } }
+@media (max-width: 600px) { .null-meanings { margin-left: 0; } }
+.null-meanings p {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  align-items: baseline;
+  padding: .65em 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+}
+.null-meanings code { color: var(--accent-hover); }
+
+/* Beide Tabellen haben dieselben Zeilen. Beim Vor- und Zurückschalten
+   bewegen sie sich zwischen denselben Positionen, während sie überblenden. */
+.sort-results .deck-table table { table-layout: fixed; }
+.sort-results th:first-child { width: 65%; }
+.sort-results td { white-space: nowrap; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sort-results .query-output-step { transition: opacity 650ms ease, visibility 650ms; }
+  .sort-results tr { transition: transform 650ms cubic-bezier(.35,0,.2,1); }
+  .sort-results > :last-child.fragment-pending tbody tr { transform: translateY(var(--from-position)); }
+  .sort-results:has(> :last-child:not(.fragment-pending)) > :first-child tbody tr { transform: translateY(var(--to-position)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide .deck-table td, .slide .deck-table th, .slide .deck-table mark { transition: none; }
+}
+.presentation-page:not(.deck-ready) .sort-example [data-hide-at] { display: none; }
+@media print {
+  .sort-example [data-hide-at] { display: none; }
+}

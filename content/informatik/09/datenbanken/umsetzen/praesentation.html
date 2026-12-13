@@ -19,12 +19,20 @@ scripts:
   - js/database-reference.js
   - js/presentation.js
 ---
+{{ define "components/presentation-title" }}
 <section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>umsetzen</span></h1></section>
+{{ end }}
+
+{{ define "components/opening-material" -}}
+<div class="opening-material">
+<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+</div>
+{{ end }}
+
+{{ define "presentation/slides" }}
 {{ $steps := sqlSequence "Spiel" (createSQL .Data.Spiel "Spiel" "Inventarnummer") (insertSQL .Data.Spiel "Spiel") `UPDATE Spiel SET Dauer = 25 WHERE Inventarnummer = 'S03';` `SELECT Titel, Dauer FROM Spiel WHERE SpielerMin <= 4 AND SpielerMax >= 4 AND Dauer <= 30;` }}
 {{ $devices := sqlSequence "Leihgeraet" (createSQL .Data.Leihgeraet "Leihgeraet" "Geraetenummer") (insertSQL .Data.Leihgeraet "Leihgeraet") `UPDATE Leihgeraet SET Anschaffungsjahr = 2023 WHERE Geraetenummer = 'G01';` `SELECT Geraetenummer, Bezeichnung FROM Leihgeraet WHERE Geraeteart = 'Kamera' AND Anschaffungsjahr >= 2023;` }}
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Vom Modell zur Datenbank</h2></header>
-<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div><p class="deck-question">Wie wird daraus eine Tabelle, mit der wir arbeiten können?</p>
-</section>
+
 <section class="slide" id="datentypen" aria-labelledby="datentypen-titel"><header class="slide-heading"><h2 id="datentypen-titel">Datentypen festlegen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#datentypen">Aufgabe 1</a></p></header>
 <table class="deck-comparison"><tbody><tr><th><code>Inventarnummer</code></th><td data-reveal="1"><code>TEXT</code></td></tr><tr><th><code>Titel</code></th><td data-reveal="2"><code>TEXT</code></td></tr><tr><th><code>SpielerMin</code></th><td data-reveal="3"><code>INTEGER</code></td></tr><tr><th><code>SpielerMax</code></th><td data-reveal="4"><code>INTEGER</code></td></tr><tr><th><code>Dauer</code></th><td data-reveal="5"><code>INTEGER</code></td></tr></tbody></table>
 </section>
@@ -73,3 +81,4 @@ WHERE Geraeteart = 'Kamera'
 <section class="slide" id="partnerpruefung" aria-labelledby="partnerpruefung-titel"><header class="slide-heading"><h2 id="partnerpruefung-titel">Die Umsetzung vergleichen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-umsetzen" }}#partnerpruefung">Aufgabe 8c)</a></p></header>
 <p class="deck-practice">Prüft zu zweit eure Tabellen, Primärschlüssel und Datensätze. Vergleicht anschließend die Ergebnisse eurer Abfragen.</p>
 </section>
+{{ end }}

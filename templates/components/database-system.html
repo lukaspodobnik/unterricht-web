@@ -1,19 +1,19 @@
-{{ define "components/database-system" }}{{ $animate := . }}<figure class="database-exchange">
+{{ define "components/database-system" }}{{/* false für die statische Ansicht, sonst sechs Einblendungsschritte. */}}{{ $animate := . }}<figure class="database-exchange">
   <div class="database-exchange-layout">
     <div class="database-application">
       <strong>Bibliotheks&shy;programm</strong>
-      <span class="application-action"{{ if $animate }} data-reveal="1"{{ end }}>Filter → SQL</span>
-      <span class="application-action"{{ if $animate }} data-reveal="6"{{ end }}>Ergebnis anzeigen</span>
+      <span class="application-action"{{ if $animate }} data-reveal="{{ index $animate 0 }}"{{ end }}>Filter → SQL</span>
+      <span class="application-action"{{ if $animate }} data-reveal="{{ index $animate 5 }}"{{ end }}>Ergebnis anzeigen</span>
     </div>
     <div class="database-messages">
-      <div class="database-message query-message"{{ if $animate }} data-reveal="2"{{ end }}><span>SQL-Abfrage</span><span class="message-arrow" aria-hidden="true"></span></div>
-      <div class="database-message result-message"{{ if $animate }} data-reveal="5"{{ end }}><span>Ergebnistabelle</span><span class="message-arrow" aria-hidden="true"></span></div>
+      <div class="database-message query-message"{{ if $animate }} data-reveal="{{ index $animate 1 }}"{{ end }}><span>SQL-Abfrage</span><span class="message-arrow" aria-hidden="true"></span></div>
+      <div class="database-message result-message"{{ if $animate }} data-reveal="{{ index $animate 4 }}"{{ end }}><span>Ergebnistabelle</span><span class="message-arrow" aria-hidden="true"></span></div>
     </div>
     <div class="database-boundary">
       <p class="database-boundary-label">Datenbanksystem</p>
       <div class="database-engine">
-        <div class="database-node"{{ if $animate }} data-morph-key="dbms"{{ end }}><strong>DBMS</strong><span{{ if $animate }} data-reveal="4"{{ end }}>Abfrage ausführen</span></div>
-        <span class="database-storage-arrow"{{ if $animate }} data-reveal="3"{{ end }} aria-hidden="true">↔</span>
+        <div class="database-node"{{ if $animate }} data-morph-key="dbms"{{ end }}><strong>DBMS</strong><span{{ if $animate }} data-reveal="{{ index $animate 3 }}"{{ end }}>Abfrage ausführen</span></div>
+        <span class="database-storage-arrow"{{ if $animate }} data-reveal="{{ index $animate 2 }}"{{ end }} aria-hidden="true">↔</span>
         <div class="database-node"{{ if $animate }} data-morph-key="database"{{ end }}><strong>Datenbank</strong><span>Gespeicherte Daten</span></div>
       </div>
     </div>

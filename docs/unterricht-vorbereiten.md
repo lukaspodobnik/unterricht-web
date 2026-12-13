@@ -32,6 +32,23 @@ Auch die Übernahme ausgewählter Ergebnisse in die Sicherung konkret gestalten.
 
 Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite und Präsentationsfolie: Die Schüler formulieren eigene Einträge, der Lehrer hält im Gespräch Vorschläge beziehungsweise eine abgestimmte Formulierung fest. Die Schüler vergleichen und korrigieren eigenverantwortlich. Die Eingaben bleiben getrennt; eine automatische Synchronisation ist dafür nicht erforderlich. Geeignete eigene Ergebnisse fließen in die Sicherung ein. Deren Reihenfolge kann von der Reihenfolge der Erarbeitung abweichen.
 
+### Einstieg auf Folien
+
+Nach dem Titel folgt in der Regel eine Einstiegsfolie. Eine kurze Überschrift benennt die Situation. Ein bis zwei Sätze geben bei Bedarf den Kontext. Darunter steht als hervorgehobene Zeile die Leitfrage oder ein Gesprächsauftrag. Den Wortlaut bei der Planung der jeweiligen Stunde festlegen. Eine Wiederholungsstunde kann nach dem Titel direkt ins erste Beispiel einsteigen.
+
+Der Dateikopf der **Unterrichtseinheit** enthält den Einstieg. Für eine Stunde ohne Einstiegsfolie entfällt der gesamte Eintrag. Beispiel aus den Grundlagen:
+
+```yaml
+opening:
+  title: Eine Suche in der Schulbibliothek
+  context: Im Bibliotheksprogramm wählt ein Schüler die Kategorie „Abenteuer“. Der Katalog zeigt ihm daraufhin nur Abenteuerbücher an.
+  prompt: Wie funktioniert dieser Filter?
+```
+
+Der Generator ordnet den Einstieg der Präsentation dieser Einheit zu. Neue HTML-Präsentationen legen ihre Fachfolien in den Block `{{ define "presentation/slides" }} … {{ end }}`. Die gemeinsame Vorlage `templates/presentation.html` setzt den Titel und gegebenenfalls den Einstieg davor. Der Kontext ist optional. Für eine individuell gesetzte Titelfolie kann die Präsentation `components/presentation-title` definieren. Für die Frage notwendiges Anschauungsmaterial kann sie im Block `components/opening-material` ergänzen. In Einheit 3 ist das beispielsweise die Tabelle der verfügbaren Räume.
+
+Soll auf der Unterrichtsseite derselbe Impuls stehen, verwendet sie `{{ template "components/opening-text" .Metadata.Opening }}`. Die Entscheidung, auf welchem Gerät die Schüler interaktives Material bedienen, gehört zur jeweiligen Einheit.
+
 ### Arbeitsphasen auf Folien
 
 **Bestätigt am 10. Dezember 2026.** Referenz ist die [Präsentation „Variablen und Kontrollstrukturen“](../content/informatik/10/programmierung/variablen-kontrollstrukturen/praesentation.html).
@@ -61,6 +78,12 @@ Beispiel nach einem Programmablauf:
 Für Auftrag → Arbeitsbeginn → Lösung auf derselben Folie: `Step: 1`, `HideAt: 2`, ohne `After`; die Lösung erhält `data-reveal="2"`. Vorhandene Ausgangsdaten bleiben bis Schritt 2 sichtbar. Der Folienkopf reserviert den Platz auch bei verborgenem Hinweis. Überschrift und übrige direkte Inhaltsblöcke werden während der Arbeitsphase gemeinsam abgeblendet; direkt an der Folie liegende Einblendungsfragmente bei Bedarf in einen Inhaltsblock legen, damit sich die beiden Sichtbarkeiten nicht überlagern. Die vorhandenen Programmablaufmarkierungen verschwinden nur optisch und werden beim Zurückschalten wieder sichtbar. Formulare bleiben bedienbar und ihre Eingaben erhalten.
 
 Keine Kopien von Gestaltung oder Verhalten pro Präsentation anlegen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators nötig. Die OOP-Wiederholung und „Grundlagen von Datenbanken“ verwenden die gemeinsamen Vorlagen. Die Datenbankfassung steht zur gemeinsamen Durchsicht; weitere bestehende Präsentationen werden erst bei ihrer jeweiligen Durchsicht angepasst.
+
+Die Abschlussfolie zur selbstständigen Übung verwendet `components/presentation-practice`. Sie übernimmt die Gestaltung der OOP-Wiederholung: vertikal zentrierter Auftrag „Bearbeitet jetzt die Aufgaben auf der Übungsseite.“ und darunter der Link „Übungsseite öffnen“. Ein zusätzliches Aufgabenbanner ist hier nicht nötig. `ID` bestimmt die stabile Folien-ID, `URL` verweist auf die zugehörige Übungsseite; die Gestaltung liegt ebenfalls in `web/css/presentation.css`.
+
+```gotemplate
+{{ template "components/presentation-practice" (dict "ID" "ueben" "URL" (pageURL "einheit-uebung-id")) }}
+```
 
 ## 5. Übungen und Zusatzaufgaben ergänzen
 

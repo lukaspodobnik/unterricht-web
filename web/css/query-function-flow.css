@@ -1,6 +1,7 @@
 /* Gleiche Positionen vom allgemeinen Funktionsbild bis zum fertigen Ergebnis. */
 .deck-ready .function-flow-slide { height: 100%; display: flex; flex-direction: column; }
 .function-flow-slide h2 { margin-bottom: .6rem; }
+.function-flow-slide .slide-heading { margin-bottom: 0; }
 .query-function-flow { flex: 1; min-height: 30.5rem; width: min(100%, 74rem); margin-inline: auto; display: grid; grid-template-rows: minmax(0, 1.78fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, .82fr); gap: .45rem; }
 .flow-stage { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: stretch; min-height: 0; }
 .flow-label { align-self: center; font-size: clamp(.95rem, 1.2vw, 1.15rem); color: var(--muted); }

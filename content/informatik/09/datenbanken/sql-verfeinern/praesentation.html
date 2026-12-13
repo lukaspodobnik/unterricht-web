@@ -12,56 +12,109 @@ styles:
   - css/sql-workbench.css
   - css/presentation.css
   - css/database-slides.css
+  - css/query-function-flow.css
+  - css/sql-concepts.css
+  - css/sql-refinement-slides.css
 scripts:
+  - js/work-state.js
+  - js/lesson-work.js
   - js/sql-highlight.js
+  - js/sql-refinement-slides.js
   - js/presentation.js
 ---
+{{ define "components/presentation-title" }}
 <section class="slide" id="titel" data-title-slide><h1>SQL-Abfragen<br><span>verfeinern</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2></header>
-<p class="deck-question">Welche weiteren Möglichkeiten sollte die Büchersuche bieten?</p><div class="table-scroll deck-table"><table><caption>Buch</caption>{{ template "components/table-content" .Data.Buch }}</table></div>
+{{ end }}
+
+{{ define "presentation/slides" }}
+<section class="slide all-column-example" id="alle-spalten" aria-labelledby="alle-spalten-titel">
+  <header class="slide-heading"><h2 id="alle-spalten-titel">SELECT *</h2></header>
+  {{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT *
+FROM Buch;`) "QueryStep" 1 "Step" 2) }}
 </section>
-<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2></header>
-{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT *
-FROM Buch;`) "Step" 1) }}
+
+<section class="slide" id="distinct" aria-labelledby="distinct-titel">
+  <header class="slide-heading"><h2 id="distinct-titel">DISTINCT</h2></header>
+  <div class="slide-query-flow" data-distinct-walk>
+    {{ template "components/slide-query-input" (dict "Name" "Ausleihe" "Source" .Data.Ausleihe) }}
+    <div class="distinct-passes">
+      {{ template "components/distinct-pass" (dict "Example" (sqlExample .Data.Ausleihe "Ausleihe" `SELECT DISTINCT Klasse
+FROM Ausleihe;`)) }}
+      {{ template "components/distinct-pass" (dict "Example" (sqlExample .Data.Ausleihe "Ausleihe" `SELECT DISTINCT Klasse, Titel
+FROM Ausleihe;`) "Change" ", Titel" "Note" "Jede Kombination aus Klasse und Titel erscheint genau einmal.") }}
+    </div>
+  </div>
 </section>
-<section class="slide" id="like" aria-labelledby="like-titel"><header class="slide-heading"><h2 id="like-titel">Nach Mustern suchen</h2></header>
-<p class="deck-question">Welche Titel beginnen mit „Nacht“?</p>{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+
+<section class="slide" id="sortieren" aria-labelledby="sortieren-titel">
+  <header class="slide-heading"><h2 id="sortieren-titel">ORDER BY</h2></header>
+  {{- $ascending := sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
 FROM Buch
-WHERE Titel LIKE 'Nacht%';`) "Step" 1) }}
-</section>
-<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#mustersuche">Aufgabe 1</a></p></header>
-<p class="deck-question">Bestimme die Ergebnistabelle.</p>{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+ORDER BY Seiten ASC;` }}
+  {{- $descending := sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
 FROM Buch
-WHERE Titel LIKE '_a%';`) "Step" 1) }}
+ORDER BY Seiten DESC;` }}
+  <div class="slide-query-flow sort-example" data-sort-example>
+    <span class="query-change-step" aria-hidden="true" data-reveal="2" data-hide-at="3"></span>
+    {{ template "components/slide-query-input" $ascending }}
+    <div class="deck-swap">
+      <div data-reveal="0" data-hide-at="2">{{ template "components/slide-query-code" (dict "Example" $ascending) }}</div>
+      <div data-reveal="2">{{ template "components/slide-query-code" (dict "Example" $descending "Change" "DESC") }}</div>
+    </div>
+    <div class="deck-swap sort-results">
+      {{ template "components/slide-query-result" (dict "Example" $ascending "Step" 1 "HideAt" 3) }}
+      {{ template "components/slide-query-result" (dict "Example" $descending "Step" 3) }}
+    </div>
+  </div>
 </section>
-<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#doppelte-ergebnisse">Aufgabe 2</a></p></header>
-<div class="deck-pair"><div><pre class="work-query deck-code"><code data-sql-code>SELECT Kategorie
-FROM Buch;</code></pre><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption>{{ template "components/table-content" (query .Data.Buch "Buch" `SELECT Kategorie FROM Buch;`) }}</table></div></div></div><div><pre class="work-query deck-code"><code data-sql-code>SELECT DISTINCT Kategorie
-FROM Buch;</code></pre><div data-reveal="2"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption>{{ template "components/table-content" (query .Data.Buch "Buch" `SELECT DISTINCT Kategorie FROM Buch;`) }}</table></div></div></div></div>
+
+<section class="slide alias-example" id="as" aria-labelledby="as-titel">
+  <header class="slide-heading"><h2 id="as-titel">AS</h2></header>
+  {{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten AS Seitenzahl
+FROM Buch;`) "QueryStep" 1 "Step" 2) }}
 </section>
-<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2></header>
-<p class="deck-question">Die umfangreichsten Bücher sollen oben stehen.</p>{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
+
+<section class="slide" id="like" data-filter-column="Titel" data-match-letters="Nacht" aria-labelledby="like-titel">
+{{ template "components/presentation-heading" (dict "ID" "like-titel" "Title" "LIKE" "Task" (dict "Label" "Aufgabe 1a) und b)" "URL" (printf "%s#mustersuche" (pageURL "db-sql-verfeinern")) "Step" 1 "After" true)) }}
+<p class="deck-question">Welche Titel beginnen mit „Nacht“?</p>{{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel
 FROM Buch
-ORDER BY Seiten DESC;`) "Step" 1) }}
+WHERE Titel LIKE 'Nacht%';`) "Step" 2) }}
 </section>
-<section class="slide" id="null" aria-labelledby="null-titel"><header class="slide-heading"><h2 id="null-titel">Fehlende Angaben</h2></header>
-<div class="table-scroll deck-table"><table><caption>Zeitschrift</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table></div><table class="deck-comparison"><tbody><tr><th><code>0</code></th><td data-reveal="1">Keine Ausleihe</td></tr><tr><th><code>NULL</code></th><td data-reveal="2">Frist noch nicht eingetragen</td></tr></tbody></table>
+<section class="slide" id="mustersuche" data-filter-column="Titel" data-match-letters="a" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">LIKE</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#muster-zeichen">Aufgabe 1a)</a></p></header>
+{{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel
+FROM Buch
+WHERE Titel LIKE '_a%';`) "Step" 2) }}
 </section>
-<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#frist-fehlt">Aufgabe 3a)</a></p></header>
-{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel
+<section class="slide" id="muster-endung" data-filter-column="Titel" data-match-letters="ee" aria-labelledby="muster-endung-titel"><header class="slide-heading"><h2 id="muster-endung-titel">LIKE</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#muster-endung">Aufgabe 1b)</a></p></header>
+{{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel, Seiten
+FROM Buch
+WHERE Titel LIKE '%ee_';`) "Step" 2) }}
+</section>
+<section class="slide null-comparison" id="null" aria-labelledby="null-titel">
+{{ template "components/presentation-heading" (dict "ID" "null-titel" "Title" "NULL" "Task" (dict "Label" "Aufgabe 2a) und b)" "URL" (printf "%s#fehlende-werte" (pageURL "db-sql-verfeinern")) "Step" 1 "After" true)) }}
+<div class="slide-query-flow null-examples">
+  {{ template "components/slide-query-input" (dict "Name" "Zeitschrift" "Source" .Data.Zeitschrift) }}
+  <div class="null-meanings">
+    <p data-reveal="1"><code>0</code><span>Keine Ausleihe</span></p>
+    <p data-reveal="2"><code>NULL</code><span>Frist noch nicht eingetragen</span></p>
+  </div>
+</div>
+</section>
+<section class="slide" id="fehlende-werte" data-filter-column="Ausleihfrist" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">IS NULL</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#frist-fehlt">Aufgabe 2a)</a></p></header>
+{{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel
 FROM Zeitschrift
-WHERE Ausleihfrist IS NULL;`) "Step" 1) }}
+WHERE Ausleihfrist IS NULL;`) "Step" 2) }}
 </section>
-<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#frist-vorhanden">Aufgabe 3b)</a></p></header>
-{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel, Ausleihfrist
+<section class="slide" id="vorhandene-werte" data-filter-column="Ausleihfrist" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">IS NOT NULL</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#frist-vorhanden">Aufgabe 2b)</a></p></header>
+{{ template "components/slide-query-flow" (dict "Example" (sqlExample .Data.Zeitschrift "Zeitschrift" `SELECT Titel, Ausleihfrist
 FROM Zeitschrift
-WHERE Ausleihfrist IS NOT NULL;`) "Step" 1) }}
+WHERE Ausleihfrist IS NOT NULL;`) "Step" 2) }}
 </section>
-<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-sql-verfeinern" }}#spalten-benennen">Aufgabe 4</a></p></header>
-{{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Buch "Buch" `SELECT Titel AS Buchtitel,
-  Seiten AS Umfang
-FROM Buch;`) "Step" 1) }}
+<section class="slide" id="festhalten" aria-labelledby="festhalten-titel">
+{{ template "components/presentation-heading" (dict "ID" "festhalten-titel" "Title" "SQL-Erweiterungen im Überblick" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#festhalten" (pageURL "db-sql-verfeinern")) "Step" 0 "HideAt" 1)) }}
+  <div data-reveal="1">
+{{ template "components/sql-refinement-concepts" }}
+  </div>
 </section>
-<section class="slide" id="ueben" aria-labelledby="ueben-titel"><header class="slide-heading"><h2 id="ueben-titel">SQL-Abfragen schreiben</h2></header>
-<p class="slide-task-reference">Übungsaufgaben 1–{{ .SQL.PracticeCount }}</p><p class="deck-practice">Bearbeite passende Aufgaben unter <a href="{{ pageURL "db-sql-verfeinern-uebung" }}">Übung</a>.</p><p class="deck-answer" data-reveal="1">Welche Erweiterungen lassen sich miteinander verbinden?</p>
-</section>
+{{ template "components/presentation-practice" (dict "ID" "ueben" "URL" (pageURL "db-sql-verfeinern-uebung")) }}
+{{ end }}

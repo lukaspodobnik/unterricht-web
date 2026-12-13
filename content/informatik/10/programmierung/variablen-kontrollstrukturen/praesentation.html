@@ -15,12 +15,14 @@ scripts:
   - js/program-trace.js
   - js/presentation.js
 ---
-
+{{ define "components/presentation-title" }}
 <section class="slide oop-slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
   <p class="oop-slide-kicker">Wiederholung</p>
   <h1 id="titel-heading">Variablen und<br><span>Kontrollstrukturen</span></h1>
 </section>
+{{ end }}
 
+{{ define "presentation/slides" }}
 <section class="slide oop-slide oop-flow-slide" id="variablen-beispiel" aria-labelledby="variablen-beispiel-titel">
   {{ template "components/presentation-heading" (dict "ID" "variablen-beispiel-titel" "Title" "Anweisungen nacheinander ausführen" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#variablen-anlegen" (pageURL "oop-variablen-kontrollstrukturen")) "Step" 1 "After" true)) }}
 {{ template "components/oop-vk-slide/variable" }}
@@ -51,7 +53,5 @@ scripts:
 {{ template "components/oop-vk-slide/for" }}
 </section>
 
-<section class="slide oop-slide oop-practice-slide" id="ueben" aria-labelledby="ueben-titel">
-  <header class="slide-heading"><h2 id="ueben-titel">Bearbeitet jetzt die Aufgaben<br>auf der Übungsseite.</h2></header>
-  <a class="slide-task-link oop-practice-link" href="{{ pageURL "oop-variablen-kontrollstrukturen-uebung" }}">Übungsseite öffnen <span aria-hidden="true">→</span></a>
-</section>
+{{ template "components/presentation-practice" (dict "ID" "ueben" "URL" (pageURL "oop-variablen-kontrollstrukturen-uebung")) }}
+{{ end }}

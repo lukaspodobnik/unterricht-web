@@ -1,0 +1,54 @@
+.sql-refinement-summary {
+  --reference-columns: 47mm minmax(0, 1fr) 46mm;
+  --reference-gap: 5mm;
+}
+.reference-source {
+  display: grid;
+  grid-template-columns: 65mm 1fr;
+  align-items: center;
+  gap: 12mm;
+  margin: 0 0 5mm;
+}
+.reference-source figcaption {
+  max-width: 59mm;
+  font-size: 9.5pt;
+  line-height: 1.45;
+  margin: 0;
+}
+.reference-source figcaption strong {
+  display: block;
+  margin-bottom: 1mm;
+  font-size: 12pt;
+  font-weight: 600;
+  color: #303543;
+}
+.sql-refinement-summary table { font-size: 9pt; }
+.sql-refinement-summary th,
+.sql-refinement-summary td { padding: .65mm 1.7mm; }
+.sql-refinement-summary .sql-null { font-style: italic; color: #575d68; }
+
+.reference-labels,
+.sql-reference > section {
+  display: grid;
+  grid-template-columns: var(--reference-columns);
+  column-gap: var(--reference-gap);
+}
+.reference-labels { padding-bottom: 1.4mm; color: #555b69; font-size: 8.5pt; font-weight: 500; }
+.sql-reference > section {
+  border-top: .2mm solid var(--line);
+  padding: 2.4mm 0;
+  align-items: start;
+  align-content: start;
+  break-inside: avoid;
+}
+.reference-meaning h2 { margin: 0 0 .9mm; font-size: 12pt; color: var(--accent); }
+.reference-meaning [data-print-answer] {
+  height: 13.6mm;
+  overflow-wrap: anywhere;
+  font-size: 9.3pt;
+  line-height: 1.33;
+}
+.reference-query { font-size: 9.2pt; line-height: 1.42; white-space: pre; }
+.reference-note { margin-top: 1.3mm; color: #535965; font-size: 8.5pt; line-height: 1.35; }
+.sql-token-keyword, .sql-token-operator { color: #63468b; font-weight: 500; }
+.sql-token-string { color: #286c64; }

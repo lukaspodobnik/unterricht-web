@@ -6,7 +6,7 @@
     <meta name="description" content="Unterrichtspräsentation zu Datenbanken modellieren.">
     <title>Datenbanken modellieren · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=e44ec318915a">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=8193dfd8a186"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=1410b5727768"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-modellieren" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -16,8 +16,13 @@
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>modellieren</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Den Spielebestand erfassen</h2></header>
-<p class="deck-question">Die Spiele-AG möchte ihren Schrankbestand erstmals digital erfassen.</p><p class="slide-statement">Gesucht werden Spiele für vier Spieler mit höchstens 30 Minuten Dauer.</p><div class="work-object-grid"><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel1">
+
+<section class="slide opening-slide" id="einstieg" aria-labelledby="einstieg-titel">
+  <header class="slide-heading"><h2 id="einstieg-titel">Den Spielebestand erfassen</h2></header>
+  <p class="opening-context">Die Spiele-AG möchte ihren Bestand erstmals digital erfassen. Später will sie Spiele für vier Spieler finden, die höchstens 30 Minuten dauern.</p>
+<p class="opening-prompt">Welche Angaben muss die AG zu jedem Spiel speichern?</p>
+<div class="opening-material">
+<div class="work-object-grid"><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel1">
   <h3 class="model-card-title">spiel1</h3>
   <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Schach</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 2</span></li><li><span>Dauer</span><span> = 30</span></li></ul>
 </article><article class="model-card model-card--object model-card--database" aria-label="Objekt spiel2">
@@ -27,7 +32,10 @@
   <h3 class="model-card-title">spiel3</h3>
   <ul class="model-card-section model-card-values"><li><span>Titel</span><span> = Kniffel</span></li><li><span>SpielerMin</span><span> = 2</span></li><li><span>SpielerMax</span><span> = 8</span></li><li><span>Dauer</span><span> = 20</span></li></ul>
 </article></div>
+</div>
+
 </section>
+
 <section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="../#angaben-auswaehlen">Aufgabe 1a)</a></p></header>
 <p class="deck-question">Welche Angaben müssen wir speichern?</p><table class="deck-comparison"><tbody><tr><th>Titel</th><td data-reveal="1">✓</td></tr><tr><th>Farbe der Schachtel</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Kleinste und größte Spielerzahl</th><td data-reveal="1">✓</td></tr><tr><th>Gewicht</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Dauer in Minuten</th><td data-reveal="1">✓</td></tr></tbody></table>
 </section>
