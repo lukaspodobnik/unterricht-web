@@ -11,52 +11,122 @@ function showComparison(steps, reference, answer) {
     span.textContent = char === " " ? "␣" : char;
     diff.append(span);
   }
-  for (const step of steps) {
-    if (step === "=") { diff.append(text[i++]); j++; continue; }
-    if (step !== "-") mark("del", typed[j++]);
-    if (step !== "+") mark("ins", text[i++]);
+  for (const [run] of steps.matchAll(/=+|[~+-]/g)) {
+    if (run[0] === "=") {
+      diff.append(text.slice(i, i + run.length).join(""));
+      i += run.length;
+      j += run.length;
+    } else {
+      if (run !== "-") mark("del", typed[j++]);
+      if (run !== "+") mark("ins", text[i++]);
+    }
   }
-  document.getElementById("comparison").hidden = false;
+  document.getElementById("comparison").hidden = steps.length === 0;
+}
+
+// Die Vorlage folgt der Schreibposition. Der Text bleibt auch manuell scrollbar.
+function followCaret(sample, offset) {
+  const text = sample.firstChild;
+  const range = document.createRange();
+  range.setStart(text, Math.min(offset, text.length - 1));
+  range.setEnd(text, range.startOffset + 1);
+  const letter = range.getBoundingClientRect();
+  const box = sample.getBoundingClientRect();
+  if (letter.bottom > box.bottom - 8 || letter.top < box.top + 6) {
+    sample.scrollTop += letter.top - box.top - box.height / 3;
+  }
+}
+
+function clockLabel(milliseconds) {
+  const seconds = Math.ceil(milliseconds / 1000);
+  return "Restzeit " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
 }
 
 export function prepareExam({ stage, on, finish }) {
-  const sample = exam_text(stage);
   const input = document.getElementById("copy");
   const submit = document.getElementById("submit-copy");
-  document.getElementById("sample").textContent = sample;
+  const sample = document.getElementById("sample");
+  const duration = document.getElementById("exam-duration");
+  const counter = document.getElementById("counter");
   document.getElementById("instructions").textContent =
-    "Schreibe die ganze Vorlage ab. Die Zeit läuft ab Testbeginn. Du kannst bis zur Abgabe korrigieren.";
-  document.getElementById("counter").textContent = Array.from(sample).length + " Zeichen";
-  input.value = "";
-  input.maxLength = sample.length * 2;
-  input.disabled = submit.disabled = true;
-  let started;
-  on(input, "input", () => { submit.disabled = !input.value.trim(); });
-  for (const event of ["paste", "drop"]) on(input, event, (e) => e.preventDefault());
-  on(input, "beforeinput", (e) => {
-    if (["insertFromPaste", "insertFromDrop"].includes(e.inputType)) e.preventDefault();
-  });
-  on(submit, "click", () => {
-    const seconds = (performance.now() - started) / 1000;
-    const result = assess(stage, input.value, seconds);
+    "Schreibe ab, bis die Zeit abläuft. Bis dahin kannst du deine Eingabe korrigieren.";
+  let limit, block, started, timer;
+  let accepted = "";
+
+  function prepareText() {
+    const minutes = Number(duration.querySelector(":checked").value);
+    limit = minutes * 60_000;
+    block = exam_text(stage, minutes);
+    sample.textContent = block;
+    sample.scrollTop = 0;
+    counter.textContent = clockLabel(limit);
+  }
+
+  function end(elapsed) {
+    if (started === undefined) return;
+    started = undefined;
+    clearTimeout(timer);
+    input.disabled = submit.disabled = true;
+    const seconds = elapsed / 1000;
+    const reference = sample.textContent;
+    const result = assess(stage, reference, accepted, seconds);
     const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
     finish([
       ["Anschläge/min", number.format(result.per_minute)],
-      ["Fehler / 100 Zeichen", number.format(result.per_hundred)],
+      ["Fehler / 100 Zeichen", accepted.length ? number.format(result.per_hundred) : "–"],
       ["Fehler insgesamt", result.errors],
     ], result.difficult_keys());
     const timing = document.getElementById("timing");
-    timing.textContent = result.strokes + " Vorlagenanschläge in " + number.format(seconds) +
-      " Sekunden. Erforderliche Umschaltungen zählen mit. Ausgelassene Zeichen bringen keine Anschläge.";
+    timing.textContent = limit / 60_000 + "-Minuten-Test. " + (elapsed < limit ? "Vorzeitig abgegeben. " : "") + result.strokes +
+      " Vorlagenanschläge in " + number.format(seconds) + " Sekunden. Erforderliche Umschaltungen zählen mit.";
     timing.hidden = false;
-    showComparison(result.alignment(), sample, input.value);
+    showComparison(result.alignment(), reference, accepted);
     result.free();
+  }
+
+  function updateClock() {
+    clearTimeout(timer);
+    if (started === undefined) return;
+    const left = Math.max(0, limit - (performance.now() - started));
+    counter.textContent = clockLabel(left);
+    if (left === 0) { end(limit); return; }
+    timer = setTimeout(updateClock, Math.ceil(left % 1000 || 1000));
+  }
+  // Ein Hintergrund-Tab kann verspätete Timer erhalten. Auch beim Eintreffen
+  // einer Eingabe gilt dieselbe Frist wie bei der automatischen Abgabe.
+  function expired() {
+    if (started === undefined) return true;
+    if (performance.now() - started < limit) return false;
+    updateClock();
+    return true;
+  }
+
+  duration.disabled = false;
+  input.value = "";
+  input.disabled = submit.disabled = true;
+  prepareText();
+  on(duration, "change", prepareText);
+  on(document, "visibilitychange", updateClock);
+  for (const event of ["paste", "drop"]) on(input, event, e => e.preventDefault());
+  on(input, "beforeinput", e => {
+    if (expired() || ["insertFromPaste", "insertFromDrop"].includes(e.inputType)) e.preventDefault();
   });
+  on(input, "input", () => {
+    if (expired()) { input.value = accepted; return; }
+    accepted = input.value;
+    submit.disabled = !accepted.trim();
+    if (accepted.length + 80 >= sample.firstChild.length) sample.firstChild.appendData(" " + block);
+    followCaret(sample, input.selectionStart);
+  });
+  on(submit, "click", () => { if (!expired()) end(Math.min(limit, performance.now() - started)); });
   return {
     start() {
-      started = performance.now();
+      duration.disabled = true;
       input.disabled = submit.hidden = false;
+      started = performance.now();
       input.focus();
+      updateClock();
     },
+    dispose() { clearTimeout(timer); started = undefined; },
   };
 }

@@ -7,7 +7,7 @@ import { prepareExam } from "./exam.js";
 const modes = {
   drill: { title: "Grifftraining", start: "Training starten", prepare: prepareDrill },
   rain: { title: "Fallende Buchstaben", start: "Spiel starten", prepare: prepareRain },
-  exam: { title: "Abschreibtest", start: "Test starten", prepare: prepareExam },
+  exam: { title: "Abschreibtest", start: "Test starten (Enter)", prepare: prepareExam },
 };
 
 function mount() {
@@ -72,6 +72,7 @@ function mount() {
       document.getElementById(button.value + "-panel").hidden = !selected;
     }
     lockSettings(false);
+    document.getElementById("exam-duration").hidden = mode !== "exam";
     start.textContent = modes[mode].start;
     start.hidden = false;
     cancel.hidden = true;
@@ -92,9 +93,18 @@ function mount() {
     mode = button.value;
     focus = "";
     prepare();
+    if (mode === "exam") start.focus();
   });
   level.addEventListener("change", () => { focus = ""; prepare(); });
   start.addEventListener("click", begin);
+  document.addEventListener("keydown", (event) => {
+    if (mode !== "exam" || workspace.hidden || start.hidden || event.key !== "Enter" ||
+        event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Links, Auswahllisten und Schaltflächen behalten ihre eigene Enter-Bedienung.
+    if (event.target.closest('a, button, select, textarea, input:not([name="minutes"]), [contenteditable="true"]')) return;
+    event.preventDefault();
+    begin();
+  });
   cancel.addEventListener("click", () => { prepare(); start.focus(); });
   again.addEventListener("click", () => { prepare(); begin(); });
   focused.addEventListener("click", () => {

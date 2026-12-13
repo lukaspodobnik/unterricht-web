@@ -3,7 +3,7 @@ use wasm_bindgen::prelude::*;
 
 const ROUND_MS: u32 = 60_000;
 // Zeit zwischen zwei Zeichen und Zeit bis zum unteren Rand, in Millisekunden.
-const PACES: [(u32, u32); 3] = [(1800, 5200), (1100, 3800), (720, 2900)];
+const PACES: [(u32, u32); 4] = [(1800, 5200), (1100, 3800), (720, 2900), (350, 1700)];
 const LANES: usize = 6;
 
 struct Drop {
@@ -120,6 +120,15 @@ impl Rain {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn extreme_has_a_shorter_interval_and_fall_time() {
+        let mut rain = Rain::new(0, 3, 1);
+        rain.advance(350);
+        assert_eq!(rain.count(), 2);
+        rain.advance(1700);
+        assert_eq!(rain.missed(), 1);
+    }
+
     #[test]
     fn clock_and_keystrokes_have_independent_counts() {
         let mut rain = Rain::new(0, 0, 1);

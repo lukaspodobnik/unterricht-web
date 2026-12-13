@@ -298,16 +298,26 @@ if (Symbol.dispose) Rain.prototype[Symbol.dispose] = Rain.prototype.free;
 
 /**
  * @param {number} stage
+ * @param {string} sample
  * @param {string} input
  * @param {number} seconds
  * @returns {Assessment}
  */
-export function assess(stage, input, seconds) {
-    const val2 = +stage;
-    const val3 = +seconds;
-    const ptr0 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.assess(val2, ptr0, len0, val3);
+export function assess(stage, sample, input, seconds) {
+    const val3 = +stage;
+    const val4 = +seconds;
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passStringToWasm0(sample, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.assess(val3, ptr0, len0, ptr1, len1, val4);
     return Assessment.__wrap(ret);
 }
 
@@ -324,13 +334,14 @@ export function base_key(key) {
 
 /**
  * @param {number} index
+ * @param {number} minutes
  * @returns {string}
  */
-export function exam_text(index) {
+export function exam_text(index, minutes) {
     let deferred1_0;
     let deferred1_1;
     try {
-        const ret = wasm.exam_text(index);
+        const ret = wasm.exam_text(index, minutes);
         deferred1_0 = ret[0];
         deferred1_1 = ret[1];
         return getStringFromWasm0(ret[0], ret[1]);

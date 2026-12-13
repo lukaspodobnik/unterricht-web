@@ -133,13 +133,55 @@ pub fn allowed_keys(index: usize) -> String {
 }
 
 #[wasm_bindgen]
-pub fn exam_text(index: usize) -> String {
-    level(index).sample.into()
+pub fn exam_text(index: usize, minutes: usize) -> String {
+    let keys = allowed_keys(index);
+    let level = level(index);
+    let punctuated = keys.contains('.');
+    let passages = include_str!("../material/abschriften.txt")
+        .lines()
+        .filter(|line| {
+            !line.is_empty()
+                && line.ends_with(['.', '?', '!']) == punctuated
+                && line.chars().all(|c| keys.contains(c))
+                && line.chars().any(char::is_uppercase) == keys.contains('A')
+                && (keys.contains('A') || line.chars().any(|c| level.added.trim().contains(c)))
+        });
+    let bank: Vec<_> = std::iter::once(level.sample).chain(passages).collect();
+    let target = minutes.clamp(1, 10) * 950;
+    let mut text = String::new();
+    let mut length = 0;
+    for passage in bank.iter().cycle() {
+        if !text.is_empty() {
+            text.push(' ');
+            length += 1;
+        }
+        text.push_str(passage);
+        length += passage.chars().count();
+        if length >= target {
+            break;
+        }
+    }
+    text
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn timed_passages_fit_the_level_and_selected_duration() {
+        for i in 0..level_count() {
+            let keys = allowed_keys(i);
+            let mut shorter = String::new();
+            for minutes in [1, 3, 5, 10] {
+                let text = exam_text(i, minutes);
+                assert!(text.chars().count() >= minutes * 950);
+                assert!(text.starts_with(&shorter));
+                assert!(text.chars().all(|c| keys.contains(c)));
+                shorter = text;
+            }
+        }
+    }
+
     #[test]
     fn every_template_uses_only_introduced_keys() {
         for (index, level) in LEVELS.iter().enumerate() {

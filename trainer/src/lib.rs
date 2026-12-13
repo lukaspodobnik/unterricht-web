@@ -1,3 +1,4 @@
+mod alignment;
 mod curriculum;
 mod drill;
 mod exam;

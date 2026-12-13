@@ -35,6 +35,13 @@
               <span id="counter"></span>
             </header>
             <p id="instructions"></p>
+            <fieldset id="exam-duration" hidden>
+              <legend>Schreibzeit</legend>
+              <label><input type="radio" name="minutes" value="1"> 1 Minute</label>
+              <label><input type="radio" name="minutes" value="3" checked> 3 Minuten</label>
+              <label><input type="radio" name="minutes" value="5"> 5 Minuten</label>
+              <label><input type="radio" name="minutes" value="10"> 10 Minuten</label>
+            </fieldset>
             <div class="form-actions round-actions">
               <button id="start" type="button">Training starten</button>
               <button id="cancel" class="secondary" type="button" hidden>Abbrechen</button>
@@ -50,7 +57,7 @@
             </div>
             <div id="rain-panel" hidden>
               <label class="inline-field">Spieltempo
-                <select id="pace"><option>Langsam</option><option>Mittel</option><option>Schnell</option></select>
+                <select id="pace"><option>Langsam</option><option>Mittel</option><option>Schnell</option><option>Extrem</option></select>
               </label>
               <div id="sky" tabindex="0" role="group" aria-label="Spielfeld für fallende Buchstaben">
                 <div id="drops"></div>
@@ -59,10 +66,10 @@
             </div>
             <div id="exam-panel" hidden>
               <h3 class="field-title">Vorlage</h3>
-              <p id="sample" class="exam-text"></p>
+              <p id="sample" class="exam-text" tabindex="0" aria-label="Abschreibvorlage"></p>
               <label for="copy" class="field-title">Deine Abschrift</label>
               <textarea id="copy" rows="3" class="exam-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" disabled></textarea>
-              <button id="submit-copy" type="button" hidden>Abschrift abgeben</button>
+              <button id="submit-copy" type="button" hidden>Vorzeitig abgeben</button>
             </div>
 
           </section>

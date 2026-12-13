@@ -23,7 +23,7 @@ Für parallele Worktrees jeden Server im jeweiligen Arbeitsverzeichnis mit einem
 
 Unter **Übungen → Zehnfingertrainer** öffnet sich die Browseranwendung. Die 18 Lernstufen gelten gemeinsam für Grifftraining, fallende Buchstaben und Abschreibtest. Der Arbeitsstand gilt für die geöffnete Seite.
 
-Lernstufen und Vorlagen stehen in `trainer/src/curriculum.rs`. Die Module `drill.rs`, `rain.rs` und `exam.rs` enthalten die jeweiligen Trainings- und Messregeln. Die HTML-Vorlage liegt unter `templates/zehnfingertrainer.html`, die Gestaltung in `web/css/zehnfingertrainer.css`. Die Browsermodule unter `web/js/zehnfingertrainer/` verbinden den Rust-Kern mit der Oberfläche.
+Die Lernstufen stehen in `trainer/src/curriculum.rs`, längere Abschreibvorlagen in `trainer/material/abschriften.txt`. Beim Zeitschreiben (1, 3, 5 oder 10 Minuten) wird nur bis zur erreichten Stelle gewertet. Die Fallzeiten und Zeichenabstände der vier Spieltempi stehen in `trainer/src/rain.rs`. Die Module `drill.rs`, `rain.rs` und `exam.rs` enthalten die jeweiligen Trainings- und Messregeln. Die HTML-Vorlage liegt unter `templates/zehnfingertrainer.html`, die Gestaltung in `web/css/zehnfingertrainer.css`. Die Browsermodule unter `web/js/zehnfingertrainer/` verbinden den Rust-Kern mit der Oberfläche.
 
 Die gebauten WebAssembly-Dateien liegen im Projekt. Für Änderungen am Rust-Kern werden Rust, das Ziel `wasm32-unknown-unknown` und `wasm-pack` benötigt. Im Projektverzeichnis ausführen:
 
