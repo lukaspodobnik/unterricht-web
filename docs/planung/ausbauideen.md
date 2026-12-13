@@ -44,22 +44,7 @@ Eine digitale Aktivität soll Schüler beim Kennenlernen und Reflektieren von Le
 
 ## Zehnfingertrainer
 
-**Als Idee ausgewählt:** Ein systematisch aufgebauter Trainer für eine physische Tastatur. Touchbedienung ist für dieses Trainingsmodul ausgeschlossen.
-
-- Neue Tasten schrittweise einführen und die bisherigen Tasten weiter üben.
-- Zeichenfolgen, Wörter und Texte abtippen; gezielte Übungen für häufige Fehler anbieten.
-- Genauigkeit zunächst in den Vordergrund stellen und Geschwindigkeit später ergänzen.
-- Fallende Buchstaben und gegebenenfalls Wettrennen als abwechslungsreiche Übungsformen vorsehen. Der genaue Umfang ist offen.
-- Hinweise zu Grundstellung und Fingerzuordnung anbieten. Der Browser erkennt eingegebene Zeichen und Tastaturereignisse, kann aber die tatsächlich verwendeten Finger nicht prüfen.
-- Fortschritt und Rückmeldungen über Übungseinheiten hinweg nutzbar machen. Dauerhafte Speicherung, Export und Gerätewechsel müssen vor einem Unterrichtseinsatz geklärt werden.
-
-### Rust als technische Option
-
-Der Nutzer interessiert sich für Rust als mögliche Umsetzungssprache. Er möchte nur die grundlegenden Begriffe und Zusammenhänge kennenlernen; die KI soll den Code schreiben, während er Anforderungen und Gestaltung steuert. Eine Sprachentscheidung ist damit noch nicht getroffen.
-
-Ein möglicher Entwurf ist ein kleiner Trainingskern in Rust, der als WebAssembly im Browser läuft. Die bestehende Website stellt die Oberfläche bereit; JavaScript verbindet Tastatureingaben, Darstellung und Speicherung mit dem Trainingskern. Übungsdaten bleiben getrennt von der Programmlogik. Der Go-Generator behält seine bisherige Aufgabe.
-
-Für die Rechenarbeit eines Zehnfingertrainers ist Rust nicht erforderlich. Sein Einsatz würde vor allem dem Interesse an der Sprache dienen und einen zusätzlichen Build-Schritt mitbringen. Eine Umsetzung mit dem vorhandenen JavaScript wäre technisch einfacher. Beide Möglichkeiten sind noch abzuwägen.
+Der Trainer für die physische deutsche QWERTZ-Tastatur ist als Browseranwendung in Rust umgesetzt. Der Zugang erfolgt über die jahrgangsübergreifenden Übungen. Grifftraining, fallende Buchstaben und Abschreibtest teilen sich eine Lernstufe. Aus den Ergebnissen kann eine kurze Übung für schwierige Tasten gestartet werden. Der Stand gilt für die laufende Sitzung. Weitere Spielformen und eine dauerhafte Fortschrittsspeicherung sind offen. Die Projektstruktur und der Build sind im [README](../../README.md#zehnfingertrainer) beschrieben.
 
 ## Mausübungen
 

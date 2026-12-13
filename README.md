@@ -19,6 +19,20 @@ Für parallele Worktrees jeden Server im jeweiligen Arbeitsverzeichnis mit einem
 
 **Alle HTML-Seiten unter `web/` sind jetzt generierte Ausgabe.** Die frühere Ausnahme für die Designvorschau ist aufgehoben; ein Build erhält den bestätigten Theorieteil und die Unterrichts- und Sicherungsvorschau. Inhalte unter `content/` ändern, gemeinsame Seitenhüllen unter `templates/`.
 
+## Zehnfingertrainer
+
+Unter **Übungen → Zehnfingertrainer** öffnet sich die Browseranwendung. Die 18 Lernstufen gelten gemeinsam für Grifftraining, fallende Buchstaben und Abschreibtest. Der Arbeitsstand gilt für die geöffnete Seite.
+
+Lernstufen und Vorlagen stehen in `trainer/src/curriculum.rs`. Die Module `drill.rs`, `rain.rs` und `exam.rs` enthalten die jeweiligen Trainings- und Messregeln. Die HTML-Vorlage liegt unter `templates/zehnfingertrainer.html`, die Gestaltung in `web/css/zehnfingertrainer.css`. Die Browsermodule unter `web/js/zehnfingertrainer/` verbinden den Rust-Kern mit der Oberfläche.
+
+Die gebauten WebAssembly-Dateien liegen im Projekt. Für Änderungen am Rust-Kern werden Rust, das Ziel `wasm32-unknown-unknown` und `wasm-pack` benötigt. Im Projektverzeichnis ausführen:
+
+```sh
+cargo test --manifest-path trainer/Cargo.toml --locked
+wasm-pack build trainer --target web --release --no-gitignore --no-pack --no-typescript --out-dir ../web/js/zehnfingertrainer/wasm --locked
+go run ./cmd/build
+```
+
 ## Veröffentlichung
 
 GitHub Pages veröffentlicht die Website unter <https://lukaspodobnik.github.io/unterricht-web/>. Jeder Push nach `main` startet die automatischen Prüfungen und den Build; nur bei Erfolg wird die neue Website veröffentlicht. Pull Requests werden geprüft, aber nicht veröffentlicht. Der Workflow lädt ausschließlich `web/` als Website hoch.

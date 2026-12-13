@@ -121,8 +121,8 @@ Ein **Arbeitsauftrag** mit eingebettetem HTML: <span>SQL</span>.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 14 {
-		t.Fatalf("14 Seiten erwartet, erhalten %d", len(files))
+	if len(files) != 16 {
+		t.Fatalf("16 Seiten erwartet, erhalten %d", len(files))
 	}
 	if strings.Contains(readTestFile(t, root, theoryOutput), `aria-label="Unterrichtseinheit"`) {
 		t.Fatal("Ein alleinstehendes Theoriekapitel soll keine leere Einheiten-Navigation haben")

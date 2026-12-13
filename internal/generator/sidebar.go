@@ -3,6 +3,7 @@ package generator
 // Die Seitentypen liefern die Linkziele. Reihenfolge und Auszeichnung der
 // Navigation stehen gemeinsam in der Sidebar-Vorlage.
 type sidebar struct {
+	ExercisesURL string
 	RootPath     string
 	Course       courseLinks
 	SectionLabel string
@@ -11,7 +12,7 @@ type sidebar struct {
 }
 
 func (s site) Sidebar() sidebar {
-	return sidebar{RootPath: "./", Years: s.Years}
+	return sidebar{RootPath: "./", ExercisesURL: "uebungen/", Years: s.Years}
 }
 
 func (p coursePage) Sidebar() sidebar {

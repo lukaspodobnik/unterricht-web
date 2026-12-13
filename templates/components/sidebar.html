@@ -9,7 +9,10 @@
       <li><a class="site-course-link" href="{{ .Course.URL }}"{{ if eq .Course.URL "./" }} aria-current="page"{{ end }}>{{ if ne .Course.URL "./" }}<span aria-hidden="true">←</span> {{ end }}{{ .Course.Title }}{{ with .Course.Variant }} <span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
       <li><a class="site-years-link" href="{{ .Course.YearURL }}">Alle Jahrgänge</a></li>
       {{- else }}
-      <li><a href="{{ .RootPath }}" aria-current="page">Startseite</a></li>
+      <li><a href="{{ .RootPath }}"{{ if .Years }} aria-current="page"{{ end }}>Startseite</a></li>
+      {{- end }}
+      {{- with .ExercisesURL }}
+      <li><a href="{{ . }}"{{ if eq . "./" }} aria-current="page"{{ end }}>Übungen</a></li>
       {{- end }}
     </ul>
   </nav>

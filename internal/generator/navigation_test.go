@@ -135,8 +135,8 @@ func TestBuildWithoutLessonsAndAfterRemovingLesson(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(files) != 12 {
-			t.Fatalf("Startseite und 11 Kurse erwartet, erhalten: %d", len(files))
+		if len(files) != 14 {
+			t.Fatalf("Startseite, zwei Übungsseiten und 11 Kurse erwartet, erhalten: %d", len(files))
 		}
 		output := readTestFile(t, root, "web/informatik/09/index.html")
 		if strings.Contains(output, "datenbanken/einfuehrung/") ||

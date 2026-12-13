@@ -1,0 +1,109 @@
+.trainer { --key-border: #cdd1dc; --error: #994525; }
+.trainer .page-header { padding-bottom: 1.8rem; }
+.trainer-settings, .round-heading, .keyboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+.trainer-settings { margin-bottom: 1.25rem; }
+.mode-switch { display: flex; flex-wrap: wrap; gap: .2rem; padding: .25rem; border-radius: .55rem; background: var(--sidebar); }
+.mode-switch button {
+  padding: .55rem .85rem;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 500;
+}
+.mode-switch button[aria-pressed="true"] { color: var(--accent-hover); border-color: #ded5e9; background: white; box-shadow: 0 1px 3px #30243f0d; }
+.mode-switch button:hover:enabled { color: var(--accent-hover); background: var(--lavender); }
+.trainer .inline-field { display: inline-flex; align-items: center; gap: .65rem; margin: 0; color: var(--muted); font-weight: 500; }
+.trainer select { max-width: 100%; padding: .55rem .65rem; font: inherit; font-size: .93rem; color: var(--text); background: white; border: 1px solid var(--key-border); border-radius: .4rem; }
+.trainer-panel { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); }
+.trainer .round-actions { margin: 0 0 1.15rem; }
+#comparison { margin-top: 1.2rem; }
+.trainer-panel h2 { margin: 0; font-size: 1.5rem; }
+#counter { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+#instructions, #result-context { margin: .55rem 0 1.35rem; color: var(--muted); font-size: .97rem; }
+.type-strip, .exam-text, .drop, .keycap { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+.type-strip {
+  padding: .85rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  min-height: 5.3rem;
+  gap: .12em;
+  border: 1px solid #e2d9ed;
+  border-radius: .45rem;
+  background: #faf8fd;
+  font-size: clamp(1.13rem, 2.4vw, 1.65rem);
+  line-height: 1.6;
+}
+.type-strip span { text-align: center; min-width: .68em; border-bottom: 3px solid transparent; }
+.type-strip .word-space { font-size: .88em; align-self: center; color: #777181; }
+.type-strip .done { color: var(--teal); }
+.type-strip .current { background: #e8def5; border-color: var(--accent); color: var(--accent-hover); }
+.type-strip.mistake .current { background: #ffede3; color: var(--error); border-color: var(--error); }
+#drill-hint { min-height: 1.5em; }
+.keyboard-heading { margin: 1.25rem 0 .55rem; font-size: .9rem; }
+.keyboard-heading label { margin: 0 0 0 auto; font-size: .9rem; font-weight: 500; color: var(--muted); cursor: pointer; }
+.keyboard-heading input { accent-color: var(--accent); }
+#finger { color: var(--accent-hover); }
+#keyboard { --gap: clamp(2px, .48vw, 7px); padding: clamp(.4rem, 1.4vw, 1.15rem); background: var(--sidebar); border: 1px solid var(--line); border-radius: .65rem; }
+.key-row { display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); }
+.key-row + .key-row { margin-top: var(--gap); }
+.keycap {
+  display: grid;
+  place-items: center;
+  grid-column: span 4;
+  margin-inline: calc(var(--gap) / 2);
+  min-width: 0;
+  height: clamp(1.8rem, 3.5vw, 2.95rem);
+  border: 1px solid var(--key-border);
+  border-bottom-width: 2px;
+  border-radius: .3rem;
+  background: white;
+  color: var(--muted);
+  font-size: clamp(.65rem, 1.6vw, 1.03rem);
+  line-height: 1;
+  position: relative;
+}
+.home-key { background: #efebf5; color: #56476d; border-color: #cdc3db; }
+.locator::after { content: ""; position: absolute; bottom: 13%; width: .65em; border-bottom: 2px solid currentColor; }
+/* Die Reihen sind wie auf einer deutschen ISO-Tastatur gegeneinander versetzt. */
+.key-row:first-child .keycap:last-child { grid-column: span 8; }
+.key-row:nth-child(2) .keycap:first-child { grid-column: span 6; }
+.key-row:nth-child(3) .keycap:first-child { grid-column: span 7; }
+.key-row:nth-child(3) .keycap:last-child { grid-column: span 5; }
+.key-row:nth-child(4) .keycap:first-child { grid-column: span 5; }
+.key-row:nth-child(4) .keycap:last-child { grid-column: span 11; }
+.key-row:last-child .keycap { grid-column: 17 / span 25; height: clamp(1.65rem, 3vw, 2.5rem); font: inherit; font-size: .78rem; }
+.keycap.target-key, .keycap.shift-key { color: white; background: var(--accent); border-color: var(--accent-hover); font-weight: 650; }
+#sky { position: relative; margin-top: 1rem; height: clamp(13rem, 38vh, 23rem); overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: linear-gradient(white, #f8f6fb); }
+#drops { position: absolute; inset: .5rem .3rem 3.4rem; }
+.drop { position: absolute; transform: translateX(-50%); width: 2.4rem; text-align: center; line-height: 2.4rem; font-size: 1.35rem; font-weight: 600; color: var(--accent-hover); background: var(--lavender); border: 1px solid #d6c6e8; border-radius: .4rem; }
+.ground { position: absolute; bottom: .45rem; left: .65rem; right: .65rem; border-bottom: 2px dashed #b5adbf; }
+@media (prefers-reduced-motion: reduce) {
+  .drop { top: 50% !important; }
+}
+.trainer .field-title { margin: .8rem 0 .4rem; font-size: .9rem; font-weight: 600; }
+.exam-text { margin: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .4rem; font-size: 1.08rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+#sample, #diff { background: var(--sidebar); }
+#copy { min-height: 6rem; }
+#submit-copy { margin-top: 1rem; }
+#copy:disabled { background: #fafafb; }
+.trainer .secondary { color: var(--accent-hover); background: white; border-color: var(--key-border); }
+.trainer .secondary:hover { background: var(--lavender); }
+#metrics { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; border-block: 1px solid var(--line); margin: 1rem 0; padding: 1rem 0; }
+#metrics dt { color: var(--muted); font-size: .875rem; }
+#metrics dd { margin: 0; color: var(--text); font-size: 1.65rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#comparison .field-hint { margin-bottom: .65rem; }
+#diff del { background: #fae9e3; color: var(--error); }
+#diff ins { background: var(--mint); color: var(--teal); }
+#difficult { margin: 1rem 0 0; }
+@media (max-width: 600px) {
+  .mode-switch { width: 100%; }
+  .mode-switch button { flex: auto; padding: .55rem .35rem; font-size: .82rem; }
+  .type-strip { padding-inline: .65rem; }
+}

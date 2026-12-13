@@ -24,7 +24,7 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 20 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != 22 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
@@ -77,8 +77,8 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 21 {
-		t.Fatalf("21 Dateien erwartet, erhalten: %d", len(files))
+	if len(files) != 23 {
+		t.Fatalf("23 Dateien erwartet, erhalten: %d", len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{

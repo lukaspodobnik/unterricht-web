@@ -69,7 +69,7 @@ func groupViews(views []viewLink) []viewGroup {
 
 func loadTemplates(root string) (*template.Template, error) {
 	var files []string
-	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html", "presentation.html", "summary.html"} {
+	for _, name := range []string{"document.html", "course.html", "home.html", "theory-index.html", "presentation.html", "summary.html", "exercises.html", "zehnfingertrainer.html"} {
 		files = append(files, filepath.Join(root, "templates", name))
 	}
 	components, err := filepath.Glob(filepath.Join(root, "templates", "components", "*.html"))
@@ -92,6 +92,19 @@ func renderSite(templates *template.Template, site site, webDir string) ([]outpu
 		return nil, err
 	}
 	pages := []outputFile{{Filename: filepath.Join(webDir, "index.html"), Data: homeHTML}}
+	for _, page := range []struct {
+		dir, template string
+		nav           sidebar
+	}{
+		{"uebungen", "exercises.html", sidebar{RootPath: "../", ExercisesURL: "./"}},
+		{"uebungen/zehnfingertrainer", "zehnfingertrainer.html", sidebar{RootPath: "../../", ExercisesURL: "../"}},
+	} {
+		html, err := executeTemplate(templates, page.template, page.nav)
+		if err != nil {
+			return nil, err
+		}
+		pages = append(pages, outputFile{Filename: filepath.Join(webDir, page.dir, "index.html"), Data: html})
+	}
 	for _, year := range site.Years {
 		for _, contents := range year.Courses {
 			courseHTML, err := renderCourse(templates, contents, false)

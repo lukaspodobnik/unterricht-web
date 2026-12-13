@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zehnfingertrainer · unterricht-web</title>
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/zehnfingertrainer.css" }}">
+    <script type="module" src="{{ .RootPath }}{{ asset "js/zehnfingertrainer/app.js" }}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+    <div class="page-layout">
+      {{ template "components/sidebar" . }}
+      <main id="inhalt" class="page-content trainer" tabindex="-1">
+        <header class="page-header">
+          <h1>Zehnfingertrainer</h1>
+          <p class="page-intro">Übe mit einer deutschen QWERTZ-Tastatur. Die Markierungen auf F und J helfen dir, die Grundstellung zu finden.</p>
+        </header>
+        <noscript>Aktiviere JavaScript, um den Trainer zu verwenden.</noscript>
+        <p id="load-status" role="status">Der Trainer wird geladen.</p>
+        <div id="training" hidden>
+          <div class="trainer-settings">
+            <div class="mode-switch" role="group" aria-label="Trainingsmodus">
+              <button type="button" value="drill" aria-pressed="true">Grifftraining</button>
+              <button type="button" value="rain" aria-pressed="false">Fallende Buchstaben</button>
+              <button type="button" value="exam" aria-pressed="false">Abschreibtest</button>
+            </div>
+            <label class="inline-field">Lernstufe <select id="level"></select></label>
+          </div>
+
+          <section id="workspace" class="trainer-panel" aria-labelledby="round-title">
+            <header class="round-heading">
+              <h2 id="round-title">Grifftraining</h2>
+              <span id="counter"></span>
+            </header>
+            <p id="instructions"></p>
+            <div class="form-actions round-actions">
+              <button id="start" type="button">Training starten</button>
+              <button id="cancel" class="secondary" type="button" hidden>Abbrechen</button>
+            </div>
+            <div id="drill-panel" hidden>
+              <div id="sequence" class="type-strip" tabindex="0" role="group" aria-label="Tippfolge" aria-describedby="drill-hint"></div>
+              <p id="drill-hint" class="field-hint" role="status"></p>
+              <div class="keyboard-heading">
+                <span id="finger"></span>
+                <label><input id="show-keyboard" type="checkbox" checked> Fingerhilfe</label>
+              </div>
+              <div id="keyboard" aria-hidden="true"></div>
+            </div>
+            <div id="rain-panel" hidden>
+              <label class="inline-field">Spieltempo
+                <select id="pace"><option>Langsam</option><option>Mittel</option><option>Schnell</option></select>
+              </label>
+              <div id="sky" tabindex="0" role="group" aria-label="Spielfeld für fallende Buchstaben">
+                <div id="drops"></div>
+                <div class="ground"></div>
+              </div>
+            </div>
+            <div id="exam-panel" hidden>
+              <h3 class="field-title">Vorlage</h3>
+              <p id="sample" class="exam-text"></p>
+              <label for="copy" class="field-title">Deine Abschrift</label>
+              <textarea id="copy" rows="3" class="exam-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" disabled></textarea>
+              <button id="submit-copy" type="button" hidden>Abschrift abgeben</button>
+            </div>
+
+          </section>
+
+          <section id="results" class="trainer-panel" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" tabindex="-1">Auswertung</h2>
+            <p id="result-context"></p>
+            <dl id="metrics"></dl>
+            <p id="timing" class="field-hint" hidden></p>
+            <div id="comparison" hidden>
+              <h3>Textvergleich</h3>
+              <p class="field-hint">Durchgestrichen steht deine Eingabe, unterstrichen die Korrektur.</p>
+              <p id="diff" class="exam-text"></p>
+            </div>
+            <p id="difficult"></p>
+            <div class="form-actions">
+              <button id="again" type="button">Noch einmal</button>
+              <button id="focused" type="button" class="secondary" hidden>Diese Tasten üben</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
