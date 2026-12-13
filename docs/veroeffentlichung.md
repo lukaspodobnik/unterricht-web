@@ -25,6 +25,10 @@ Vor dem Zusammenführen den aktuellen Stand von `main` berücksichtigen. Neue Un
 
 ## Kontrolle und erneute Veröffentlichung
 
+Beim Packen für Pages erzeugt der Workflow zu jeder Datei eine geprüfte gzip-Kopie. Diese Kopien liegen nur im Veröffentlichungsartefakt.
+
+Nach dem Deployment vergleicht der Workflow die ausgelieferten Dateien mit dem eingecheckten Stand unter `web/`. Er ruft sie sowohl ohne Komprimierung als auch mit `Accept-Encoding: gzip` ab und vergleicht den entpackten Inhalt. Dadurch fallen auch leere Antworten mit HTTP-Status 200 auf. Derselbe Test lässt sich im Projektverzeichnis mit `python3 scripts/check-pages.py https://lukaspodobnik.github.io/unterricht-web/` ausführen.
+
 Den Lauf unter **Actions → Website prüfen und veröffentlichen** verfolgen. Bei Erfolg die öffentliche Website prüfen: Einstieg über die Startseite, Kurs und Einheit, SQL-Ausführung, Theorie, Präsentation und Drucksicherung. Links und Materialien müssen unter dem Unterpfad `/unterricht-web/` funktionieren. Für den Unterricht zusätzlich im Schulnetz und auf einem Schülergerät testen.
 
 Eine erneute Veröffentlichung desselben Standes ist dort über **Run workflow** mit dem Branch `main` möglich. Für eine inhaltliche Rücknahme die betreffende Änderung auf `main` mit einem neuen Commit rückgängig machen; dessen Push veröffentlicht den korrigierten Stand.

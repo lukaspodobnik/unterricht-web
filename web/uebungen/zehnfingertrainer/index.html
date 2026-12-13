@@ -6,7 +6,6 @@
     <title>Zehnfingertrainer · unterricht-web</title>
     <link rel="stylesheet" href="../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../css/zehnfingertrainer.css?v=00f6456f2173">
-    <script type="module" src="../../js/zehnfingertrainer/app.js?v=62513df18980"></script>
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -28,7 +27,8 @@
           <p class="page-intro">Übe mit einer deutschen QWERTZ-Tastatur. Die Markierungen auf F und J helfen dir, die Grundstellung zu finden.</p>
         </header>
         <noscript>Aktiviere JavaScript, um den Trainer zu verwenden.</noscript>
-        <p id="load-status" role="status">Der Trainer wird geladen.</p>
+        <p id="load-status" role="status" hidden></p>
+        <button id="retry-load" type="button" class="secondary" hidden>Erneut laden</button>
         <div id="training" hidden>
           <div class="trainer-settings">
             <div class="mode-switch" role="group" aria-label="Trainingsmodus">
@@ -103,5 +103,29 @@
         </div>
       </main>
     </div>
+    <script type="module">
+      const status = document.getElementById("load-status");
+      const retry = document.getElementById("retry-load");
+      status.textContent = "Der Trainer wird geladen.";
+      status.hidden = false;
+      retry.addEventListener("click", () => location.reload());
+      const slow = setTimeout(() => {
+        status.textContent = "Das Laden dauert länger.";
+        retry.hidden = false;
+      }, 12000);
+      try {
+        const { startTrainer } = await import("../../js/zehnfingertrainer/app.js?v=0470e472a11a");
+        await startTrainer();
+        document.getElementById("training").hidden = false;
+        status.hidden = true;
+        retry.hidden = true;
+      } catch (error) {
+        status.textContent = "Der Trainer konnte nicht geladen werden.";
+        retry.hidden = false;
+        console.error(error);
+      } finally {
+        clearTimeout(slow);
+      }
+    </script>
   </body>
 </html>

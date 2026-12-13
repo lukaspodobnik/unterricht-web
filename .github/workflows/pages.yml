@@ -48,6 +48,12 @@ jobs:
       - name: Lernwerkzeuge prüfen
         run: node --test tests/*.test.cjs
 
+      - name: gzip-Kopien für Pages erzeugen und prüfen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          find web -type f ! -name '*.gz' -exec gzip -nk -- {} +
+          find web -type f -name '*.gz' -exec gzip -t -- {} +
+
       - name: Website für Pages bereitstellen
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
@@ -58,6 +64,8 @@ jobs:
     name: Auf GitHub Pages veröffentlichen
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -73,3 +81,22 @@ jobs:
       - name: Website veröffentlichen
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify:
+    name: Öffentliche Dateien prüfen
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Auslieferung mit und ohne gzip vergleichen
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          for delay in 0 20 60; do
+            sleep "$delay"
+            if python3 scripts/check-pages.py "$PAGE_URL"; then exit 0; fi
+          done
+          exit 1

@@ -116,12 +116,7 @@ function mount() {
   prepare();
 }
 
-try {
+export async function startTrainer() {
   await init();
   mount();
-  document.getElementById("load-status").hidden = true;
-  document.getElementById("training").hidden = false;
-} catch (error) {
-  document.getElementById("load-status").textContent = "Der Trainer konnte nicht geladen werden. Lade die Seite erneut.";
-  console.error(error);
 }
