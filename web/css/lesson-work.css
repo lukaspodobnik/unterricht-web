@@ -15,6 +15,9 @@
 .row-choice { width: 3rem; }
 .row-choice .table-choice { justify-content: center; }
 .result-task .work-table table { min-width: 37rem; }
+.result-task .work-table th, .result-task .work-table td { padding: .15rem .55rem; line-height: 1.4; }
+.result-task .table-choice { min-height: 2.75rem; margin: 0; padding: 0; }
+.result-task .selection-result th, .result-task .selection-result td { padding-block: .4rem; }
 .result-task .selection-result table { min-width: 0; }
 .picked-column { background: var(--lavender) !important; color: var(--accent-hover); }
 .picked-cell { background: var(--mint) !important; }

@@ -1,0 +1,34 @@
+{{ define "components/slide-query-input" -}}
+<div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">{{ .Name }}</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle {{ .Name }}">{{ template "components/table-content" .Source }}</table></div>
+</div>
+{{- end }}
+
+{{ define "components/slide-query-code" -}}
+<div class="query-step"{{ with index . "QueryStep" }} data-reveal="{{ . }}"{{ end }}>
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code{{ with index . "Change" }} data-sql-change="{{ . }}"{{ end }}>{{ .Example.SQL }}</code></pre></div>
+  </div>
+</div>
+{{- end }}
+
+{{ define "components/slide-query-result" -}}
+<div class="query-output-step" data-reveal="{{ .Step }}"{{ with index . "HideAt" }} data-hide-at="{{ . }}"{{ end }}>
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle">{{ template "components/table-content" .Example.Result }}</table></div>
+  </div>
+</div>
+{{- end }}
+
+{{ define "components/slide-query-flow" -}}
+<div class="slide-query-flow">
+  {{ template "components/slide-query-input" .Example }}
+  {{ template "components/slide-query-code" . }}
+  {{ template "components/slide-query-result" . }}
+</div>
+{{- end }}

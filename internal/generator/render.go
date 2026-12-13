@@ -213,6 +213,9 @@ func renderDocument(tmpl *template.Template, doc document, contents courseConten
 	// und Prüfdaten werden nicht als zweite Quelle gepflegt.
 	if doc.Metadata.Type == "summary" || doc.Metadata.Type == "presentation" || doc.Metadata.Type == "practice" {
 		doc.SQL = site.ByID[doc.Metadata.Lesson].SQL
+		if doc.Metadata.Type == "presentation" {
+			doc.Metadata.Opening = site.ByID[doc.Metadata.Lesson].Metadata.Opening
+		}
 		if doc.Metadata.Type == "practice" && len(doc.Data) == 0 {
 			doc.Data = site.ByID[doc.Metadata.Lesson].Data
 		}
@@ -321,7 +324,11 @@ func renderBody(shared *template.Template, doc document, byID map[string]documen
 			return "", fmt.Errorf("HTML-Inhalt lesen: %w", err)
 		}
 		tasks.templates = tmpl
-		output, err := executeTemplate(tmpl, "content", doc)
+		name := "content"
+		if doc.Metadata.Type == "presentation" && tmpl.Lookup("presentation/slides") != nil {
+			name = "components/presentation-deck"
+		}
+		output, err := executeTemplate(tmpl, name, doc)
 		return strings.TrimSpace(string(output)), err
 	}
 	var content bytes.Buffer

@@ -1,0 +1,63 @@
+---
+id: db-sql-verfeinern-sicherung
+type: summary
+title: SQL-Abfragen verfeinern
+description: Sechs SQL-Beispiele mit einer gemeinsamen Eingabetabelle und den Erklärungen aus Aufgabe 3.
+course: informatik-09-ntg
+area: datenbanken
+lesson: db-sql-verfeinern
+data: datenbanken-sql-erweiterungen.json
+styles:
+  - css/sql-refinement-summary.css
+scripts:
+  - js/sql-highlight.js
+---
+
+{{ $input := table .Data.Zeitschrift "" 5 }}
+<article class="print-page sql-refinement-summary">
+  <header class="print-header"><p class="print-context">Informatik 9 · Datenbanken</p><h1>{{ .Metadata.Title }}</h1></header>
+  <figure class="reference-source">
+    <figcaption><strong>Tabelle <code>Zeitschrift</code></strong>Alle sechs Abfragen verwenden diesen Ausschnitt. Die Ausleihfrist ist in Tagen angegeben.</figcaption>
+    <table aria-label="Eingabetabelle Zeitschrift">{{ template "components/table-content" $input }}</table>
+  </figure>
+
+  <div class="reference-labels" aria-hidden="true"><span>SQL-Bestandteil</span><span>Beispielabfrage</span><span>Ergebnistabelle</span></div>
+  <div class="sql-reference">
+    <section aria-labelledby="all-heading">
+      <div class="reference-meaning"><h2 id="all-heading"><code>SELECT *</code></h2><p data-print-answer="db-v-concept-all" data-print-label="SELECT * in Aufgabe 3">Wählt alle Spalten der Ausgangstabelle aus.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT *
+FROM Zeitschrift
+WHERE Ausleihfrist = 0;`)) }}
+    </section>
+    <section aria-labelledby="like-heading">
+      <div class="reference-meaning"><h2 id="like-heading"><code>LIKE</code></h2><p data-print-answer="db-v-concept-like" data-print-label="LIKE in Aufgabe 3">Vergleicht einen Text mit einem Suchmuster.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT Titel
+FROM Zeitschrift
+WHERE Titel LIKE '%heute';`) "Note" "% steht für beliebig viele Zeichen (auch keines), _ für genau ein Zeichen.") }}
+    </section>
+    <section aria-labelledby="distinct-heading">
+      <div class="reference-meaning"><h2 id="distinct-heading"><code>DISTINCT</code></h2><p data-print-answer="db-v-concept-distinct" data-print-label="DISTINCT in Aufgabe 3">Gibt gleiche Ergebniszeilen nur einmal aus.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT DISTINCT Ausleihfrist
+FROM Zeitschrift;`)) }}
+    </section>
+    <section aria-labelledby="order-heading">
+      <div class="reference-meaning"><h2 id="order-heading"><code>ORDER BY</code></h2><p data-print-answer="db-v-concept-order" data-print-label="ORDER BY, ASC und DESC in Aufgabe 3">Sortiert die Zeilen der Ergebnistabelle.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT Titel
+FROM Zeitschrift
+ORDER BY Titel DESC;`) "Note" "DESC sortiert absteigend, ASC aufsteigend. Ohne Angabe gilt ASC.") }}
+    </section>
+    <section aria-labelledby="null-heading">
+      <div class="reference-meaning"><h2 id="null-heading"><code>NULL</code></h2><p data-print-answer="db-v-concept-null" data-print-label="NULL in Aufgabe 3">Für dieses Attribut fehlt ein Wert.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT Titel
+FROM Zeitschrift
+WHERE Ausleihfrist IS NULL;`) "Note" "IS NULL prüft auf fehlende Werte. IS NOT NULL erfasst alle vorhandenen Werte, auch 0 und leeren Text.") }}
+    </section>
+    <section aria-labelledby="as-heading">
+      <div class="reference-meaning"><h2 id="as-heading"><code>AS</code></h2><p data-print-answer="db-v-concept-as" data-print-label="AS in Aufgabe 3">Gibt einer Spalte im Ergebnis einen anderen Namen.</p></div>
+      {{ template "components/print-sql-flow" (dict "Example" (sqlExample $input "Zeitschrift" `SELECT Ausleihfrist AS Tage
+FROM Zeitschrift
+WHERE Titel = 'Wissen heute';`)) }}
+    </section>
+  </div>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article>

@@ -26,8 +26,15 @@ func TestPresentationUsesOwnLayoutAndDiscreetLessonLink(t *testing.T) {
 			t.Errorf("Präsentation enthält nicht %q", expected)
 		}
 	}
-	if len(regexp.MustCompile(`<section class="slide(?: |")`).FindAllString(presentation, -1)) != 10 || strings.Contains(presentation, `class="sidebar"`) {
+	if len(regexp.MustCompile(`<section class="slide(?: |")`).FindAllString(presentation, -1)) != 9 || strings.Contains(presentation, `class="sidebar"`) {
 		t.Fatal("Folien oder eigene Seitenhülle fehlen")
+	}
+	slides := regexp.MustCompile(`<section class="slide[^"]*" id="([^"]+)"`).FindAllStringSubmatch(presentation, -1)
+	if len(slides) < 3 || slides[0][1] != "titel" || slides[1][1] != "einstieg" || slides[2][1] != "tabellenbegriffe" {
+		t.Fatal("Auf den Titel müssen die Einstiegsfrage und dann die Tabellenbegriffe folgen")
+	}
+	if strings.Contains(presentation, "data-library-app") || !strings.Contains(lesson, "data-library-app") {
+		t.Fatal("Der bedienbare Bibliotheksfilter gehört auf die Unterrichtsseite")
 	}
 	for _, output := range []string{"web/informatik/09/index.html", "web/informatik/09/theorie/index.html", theoryOutput, summaryOutput} {
 		if strings.Contains(readTestFile(t, root, output), `praesentation/`) {
@@ -59,18 +66,22 @@ func TestPresentationFollowsMovedLesson(t *testing.T) {
 func TestGuidedSQLTaskUsesSharedSourceOutsideExercisePicker(t *testing.T) {
 	root := exampleProject(t)
 	replaceTestText(t, root, "data/datenbanken-sql.yaml", "title: Eine SQL-Abfrage schreiben", "title: Verfügbare Bücher suchen")
+	replaceTestText(t, root, "data/datenbanken-sql.yaml", "AND NOT Sprache = 'Englisch';", "AND NOT Sprache = 'Französisch';")
 	if _, err := Build(root); err != nil {
 		t.Fatal(err)
 	}
 	lesson := readTestFile(t, root, lessonOutput)
 	presentation := readTestFile(t, root, presentationOutput)
 	for _, output := range []string{lesson, presentation} {
-		if !strings.Contains(output, "Verfügbare Bücher suchen") || !strings.Contains(output, "Verwende AND und NOT.") {
-			t.Fatal("Unterricht und Präsentation müssen denselben Auftrag verwenden")
-		}
 		if strings.Contains(output, `id="reihenfolge"`) || strings.Contains(output, "db-sql-reihenfolge") {
 			t.Fatal("entfallene Reihenfolgeaufgabe noch enthalten")
 		}
+	}
+	if !strings.Contains(lesson, "Verfügbare Bücher suchen") || !strings.Contains(lesson, "Verwende AND und NOT.") {
+		t.Fatal("Unterricht muss den vollständigen Auftrag aus der gemeinsamen Quelle verwenden")
+	}
+	if strings.Contains(presentation, "Verwende AND und NOT.") || !strings.Contains(presentation, "AND NOT Sprache = &#39;Französisch&#39;;") {
+		t.Fatal("Präsentation braucht die aktuelle gemeinsame Musterlösung ohne redundanten Auftrag")
 	}
 	if !strings.Contains(lesson, `data-task-id="db-sql-erarbeitung-not"`) || !strings.Contains(lesson, `data-task-id="db-filterablauf"`) {
 		t.Fatal("SQL-Erarbeitung oder weiterhin benötigte Filteraufgabe fehlt")
@@ -80,8 +91,8 @@ func TestGuidedSQLTaskUsesSharedSourceOutsideExercisePicker(t *testing.T) {
 		t.Fatal("SQL-Schreibaufgabe fehlt")
 	}
 	guided := strings.SplitN(lesson[start:], "</section>", 2)[0]
-	if strings.Contains(guided, `class="sql-solution"`) || !strings.Contains(guided, `aria-label="Lösungsbeispiel"`) || !strings.Contains(guided, "OR NOT Ausgabe") {
-		t.Fatal("Schreibaufgabe braucht ein separates Beispiel statt ihrer eigenen Lösung")
+	if strings.Contains(guided, `class="sql-solution"`) || strings.Contains(guided, "Lösungsbeispiel") {
+		t.Fatal("Schreibaufgabe darf keine eigene Lösung oder den entfallenen Beispielblock enthalten")
 	}
 	practice := readTestFile(t, root, practiceOutput)
 	if strings.Count(practice, `class="sql-solution"`) != 12 {

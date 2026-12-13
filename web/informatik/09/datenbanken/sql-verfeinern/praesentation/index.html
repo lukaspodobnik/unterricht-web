@@ -6,7 +6,7 @@
     <meta name="description" content="Unterrichtspräsentation zu SQL-Abfragen verfeinern.">
     <title>SQL-Abfragen verfeinern · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=e44ec318915a">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/presentation.css?v=8193dfd8a186"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=1410b5727768"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><link rel="stylesheet" href="../../../../../css/query-function-flow.css?v=8b03ed0edce1"><link rel="stylesheet" href="../../../../../css/sql-concepts.css?v=333d9012c32a"><link rel="stylesheet" href="../../../../../css/sql-refinement-slides.css?v=7a5a89393850"><script src="../../../../../js/work-state.js?v=295251c1c125" defer></script><script src="../../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script><script src="../../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script><script src="../../../../../js/sql-refinement-slides.js?v=be5ddea2fdd9" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-sql-verfeinern" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -16,169 +16,456 @@
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>SQL-Abfragen<br><span>verfeinern</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2></header>
-<p class="deck-question">Welche weiteren Möglichkeiten sollte die Büchersuche bieten?</p><div class="table-scroll deck-table"><table><caption>Buch</caption><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+
+<section class="slide opening-slide" id="einstieg" aria-labelledby="einstieg-titel">
+  <header class="slide-heading"><h2 id="einstieg-titel">Bücher suchen und anzeigen</h2></header>
+  <p class="opening-context">Im Bibliotheksprogramm kannst du bereits festlegen, welche Bücher und Angaben angezeigt werden.</p>
+<p class="opening-prompt">Nenne weitere Möglichkeiten, wie du nach Büchern suchen oder dir die Treffer anzeigen lassen möchtest.</p>
+
+</section>
+
+<section class="slide all-column-example" id="alle-spalten" aria-labelledby="alle-spalten-titel">
+  <header class="slide-heading"><h2 id="alle-spalten-titel">SELECT *</h2></header>
+  <div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
 </table></div>
-</section>
-<section class="slide" id="alle-spalten" aria-labelledby="alle-spalten-titel"><header class="slide-heading"><h2 id="alle-spalten-titel">Alle Spalten auswählen</h2></header>
-<div class="deck-query">
-  <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+</div>
+  <div class="query-step" data-reveal="1">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT *
+FROM Buch;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT *
-FROM Buch;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
-<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
-<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
-<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
-<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
-</tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="like" aria-labelledby="like-titel"><header class="slide-heading"><h2 id="like-titel">Nach Mustern suchen</h2></header>
-<p class="deck-question">Welche Titel beginnen mit „Nacht“?</p><div class="deck-query">
-  <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+
+<section class="slide" id="distinct" aria-labelledby="distinct-titel">
+  <header class="slide-heading"><h2 id="distinct-titel">DISTINCT</h2></header>
+  <div class="slide-query-flow" data-distinct-walk>
+    <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Ausleihe</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Ausleihe"><thead><tr><th scope="col">Nr</th><th scope="col">Klasse</th><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>1</td><td>9a</td><td>Der Mond</td></tr>
+<tr><td>2</td><td>9b</td><td>Das Meer</td></tr>
+<tr><td>3</td><td>9a</td><td>Das Meer</td></tr>
+<tr><td>4</td><td>9b</td><td>Nacht am See</td></tr>
+<tr><td>5</td><td>9a</td><td>Der Mond</td></tr>
+</tbody>
+</table></div>
+</div>
+    <div class="distinct-passes">
+      <div class="distinct-pass">
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT DISTINCT Klasse
+FROM Ausleihe;</code></pre></div>
+  </div>
+</div>
+  <div class="distinct-result-step">
+    <div class="flow-connector" aria-hidden="true">↓</div>
+    <div class="flow-stage">
+      <span class="flow-label">Ausgabe</span>
+      <div class="distinct-stages">
+        <div class="distinct-candidates table-scroll deck-table">
+          <table aria-label="Ausgewählte Spalten vor dem Entfernen der Duplikate"><thead><tr><th scope="col">Klasse</th></tr></thead><tbody>
+<tr><td>9a</td></tr>
+<tr><td>9b</td></tr>
+<tr><td>9a</td></tr>
+<tr><td>9b</td></tr>
+<tr><td>9a</td></tr>
+</tbody>
+</table>
+        </div>
+        <div class="distinct-output">
+          <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Klasse</th></tr></thead><tbody>
+<tr><td>9a</td></tr>
+<tr><td>9b</td></tr>
+</tbody>
+</table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="distinct-pass">
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code data-sql-change=", Titel">SELECT DISTINCT Klasse, Titel
+FROM Ausleihe;</code></pre></div>
+  </div>
+</div>
+  <div class="distinct-result-step">
+    <div class="flow-connector" aria-hidden="true">↓</div>
+    <div class="flow-stage">
+      <span class="flow-label">Ausgabe</span>
+      <div class="distinct-stages">
+        <div class="distinct-candidates table-scroll deck-table">
+          <table aria-label="Ausgewählte Spalten vor dem Entfernen der Duplikate"><thead><tr><th scope="col">Klasse</th><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>9a</td><td>Der Mond</td></tr>
+<tr><td>9b</td><td>Das Meer</td></tr>
+<tr><td>9a</td><td>Das Meer</td></tr>
+<tr><td>9b</td><td>Nacht am See</td></tr>
+<tr><td>9a</td><td>Der Mond</td></tr>
+</tbody>
+</table>
+        </div>
+        <div class="distinct-output">
+          <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Klasse</th><th scope="col">Titel</th></tr></thead><tbody>
+<tr><td>9a</td><td>Der Mond</td></tr>
+<tr><td>9b</td><td>Das Meer</td></tr>
+<tr><td>9a</td><td>Das Meer</td></tr>
+<tr><td>9b</td><td>Nacht am See</td></tr>
+</tbody>
+</table></div>
+          <p class="distinct-note">Jede Kombination aus Klasse und Titel erscheint genau einmal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="sortieren" aria-labelledby="sortieren-titel">
+  <header class="slide-heading"><h2 id="sortieren-titel">ORDER BY</h2></header>
+  <div class="slide-query-flow sort-example" data-sort-example>
+    <span class="query-change-step" aria-hidden="true" data-reveal="2" data-hide-at="3"></span>
+    <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel
+</table></div>
+</div>
+    <div class="deck-swap">
+      <div data-reveal="0" data-hide-at="2"><div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel, Seiten
 FROM Buch
-WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+ORDER BY Seiten ASC;</code></pre></div>
+  </div>
+</div></div>
+      <div data-reveal="2"><div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code data-sql-change="DESC">SELECT Titel, Seiten
+FROM Buch
+ORDER BY Seiten DESC;</code></pre></div>
+  </div>
+</div></div>
+    </div>
+    <div class="deck-swap sort-results">
+      <div class="query-output-step" data-reveal="1" data-hide-at="3">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>48</td></tr>
+<tr><td>Das Meer</td><td>80</td></tr>
+<tr><td>Nacht am See</td><td>96</td></tr>
+<tr><td>Nacht im Wald</td><td>120</td></tr>
+</tbody>
+</table></div>
+  </div>
+</div>
+      <div class="query-output-step" data-reveal="3">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Nacht im Wald</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>80</td></tr>
+<tr><td>Der Mond</td><td>48</td></tr>
+</tbody>
+</table></div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alias-example" id="as" aria-labelledby="as-titel">
+  <header class="slide-heading"><h2 id="as-titel">AS</h2></header>
+  <div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table></div>
+</div>
+  <div class="query-step" data-reveal="1">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel, Seiten AS Seitenzahl
+FROM Buch;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Seitenzahl</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>80</td></tr>
+</tbody>
+</table></div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="like" data-filter-column="Titel" data-match-letters="Nacht" aria-labelledby="like-titel">
+<header class="slide-heading slide-heading--task">
+  <h2 id="like-titel">LIKE</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#mustersuche"><span>Bearbeitet jetzt</span><strong>Aufgabe 1a) und b)</strong></a>
+</header>
+<p class="deck-question">Welche Titel beginnen mit „Nacht“?</p><div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
+<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
+<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
+<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
+</tbody>
+</table></div>
+</div>
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel
+FROM Buch
+WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
 <tr><td>Nacht im Wald</td></tr>
 <tr><td>Nacht am See</td></tr>
 </tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="mustersuche" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">Nach Mustern suchen</h2><p class="slide-task-reference"><a href="../#mustersuche">Aufgabe 1</a></p></header>
-<p class="deck-question">Bestimme die Ergebnistabelle.</p><div class="deck-query">
-  <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<section class="slide" id="mustersuche" data-filter-column="Titel" data-match-letters="a" aria-labelledby="mustersuche-titel"><header class="slide-heading"><h2 id="mustersuche-titel">LIKE</h2><p class="slide-task-reference"><a href="../#muster-zeichen">Aufgabe 1a)</a></p></header>
+<div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel
+</table></div>
+</div>
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel
 FROM Buch
-WHERE Titel LIKE &#39;_a%&#39;;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+WHERE Titel LIKE &#39;_a%&#39;;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
 <tr><td>Nacht im Wald</td></tr>
 <tr><td>Nacht am See</td></tr>
 <tr><td>Das Meer</td></tr>
 </tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="doppelte-ergebnisse" aria-labelledby="doppelte-ergebnisse-titel"><header class="slide-heading"><h2 id="doppelte-ergebnisse-titel">Doppelte Ergebnisse vermeiden</h2><p class="slide-task-reference"><a href="../#doppelte-ergebnisse">Aufgabe 2</a></p></header>
-<div class="deck-pair"><div><pre class="work-query deck-code"><code data-sql-code>SELECT Kategorie
-FROM Buch;</code></pre><div data-reveal="1"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption><thead><tr><th scope="col">Kategorie</th></tr></thead><tbody>
-<tr><td>Sachbuch</td></tr>
-<tr><td>Abenteuer</td></tr>
-<tr><td>Abenteuer</td></tr>
-<tr><td>Sachbuch</td></tr>
-</tbody>
-</table></div></div></div><div><pre class="work-query deck-code"><code data-sql-code>SELECT DISTINCT Kategorie
-FROM Buch;</code></pre><div data-reveal="2"><div class="table-scroll deck-table"><table><caption>Ergebnis</caption><thead><tr><th scope="col">Kategorie</th></tr></thead><tbody>
-<tr><td>Sachbuch</td></tr>
-<tr><td>Abenteuer</td></tr>
-</tbody>
-</table></div></div></div></div>
-</section>
-<section class="slide" id="sortieren" aria-labelledby="sortieren-titel"><header class="slide-heading"><h2 id="sortieren-titel">Ergebnisse sortieren</h2></header>
-<p class="deck-question">Die umfangreichsten Bücher sollen oben stehen.</p><div class="deck-query">
-  <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+<section class="slide" id="muster-endung" data-filter-column="Titel" data-match-letters="ee" aria-labelledby="muster-endung-titel"><header class="slide-heading"><h2 id="muster-endung-titel">LIKE</h2><p class="slide-task-reference"><a href="../#muster-endung">Aufgabe 1b)</a></p></header>
+<div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Buch</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Buch"><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel, Seiten
+</table></div>
+</div>
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel, Seiten
 FROM Buch
-ORDER BY Seiten DESC;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Seiten</th></tr></thead><tbody>
-<tr><td>Nacht im Wald</td><td>120</td></tr>
-<tr><td>Nacht am See</td><td>96</td></tr>
+WHERE Titel LIKE &#39;%ee_&#39;;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Das Meer</td><td>80</td></tr>
-<tr><td>Der Mond</td><td>48</td></tr>
 </tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="null" aria-labelledby="null-titel"><header class="slide-heading"><h2 id="null-titel">Fehlende Angaben</h2></header>
-<div class="table-scroll deck-table"><table><caption>Zeitschrift</caption><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<section class="slide null-comparison" id="null" aria-labelledby="null-titel">
+<header class="slide-heading slide-heading--task">
+  <h2 id="null-titel">NULL</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#fehlende-werte"><span>Bearbeitet jetzt</span><strong>Aufgabe 2a) und b)</strong></a>
+</header>
+<div class="slide-query-flow null-examples">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Zeitschrift</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Zeitschrift"><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div><table class="deck-comparison"><tbody><tr><th><code>0</code></th><td data-reveal="1">Keine Ausleihe</td></tr><tr><th><code>NULL</code></th><td data-reveal="2">Frist noch nicht eingetragen</td></tr></tbody></table>
+</table></div>
+</div>
+  <div class="null-meanings">
+    <p data-reveal="1"><code>0</code><span>Keine Ausleihe</span></p>
+    <p data-reveal="2"><code>NULL</code><span>Frist noch nicht eingetragen</span></p>
+  </div>
+</div>
 </section>
-<section class="slide" id="fehlende-werte" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">Fehlende Werte untersuchen</h2><p class="slide-task-reference"><a href="../#frist-fehlt">Aufgabe 3a)</a></p></header>
-<div class="deck-query">
-  <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<section class="slide" id="fehlende-werte" data-filter-column="Ausleihfrist" aria-labelledby="fehlende-werte-titel"><header class="slide-heading"><h2 id="fehlende-werte-titel">IS NULL</h2><p class="slide-task-reference"><a href="../#frist-fehlt">Aufgabe 2a)</a></p></header>
+<div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Zeitschrift</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Zeitschrift"><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel
+</table></div>
+</div>
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel
 FROM Zeitschrift
-WHERE Ausleihfrist IS NULL;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
+WHERE Ausleihfrist IS NULL;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th></tr></thead><tbody>
 <tr><td>Forscherzeit</td></tr>
 </tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="vorhandene-werte" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">Mit eingetragener Ausleihfrist</h2><p class="slide-task-reference"><a href="../#frist-vorhanden">Aufgabe 3b)</a></p></header>
-<div class="deck-query">
-  <div class="deck-source"><p class="table-name">Zeitschrift</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+<section class="slide" id="vorhandene-werte" data-filter-column="Ausleihfrist" aria-labelledby="vorhandene-werte-titel"><header class="slide-heading"><h2 id="vorhandene-werte-titel">IS NOT NULL</h2><p class="slide-task-reference"><a href="../#frist-vorhanden">Aufgabe 2b)</a></p></header>
+<div class="slide-query-flow">
+  <div class="flow-stage deck-source">
+  <span class="flow-label">Eingabe<strong class="flow-table-name">Zeitschrift</strong></span>
+  <div class="table-scroll deck-table"><table aria-label="Tabelle Zeitschrift"><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel, Ausleihfrist
+</table></div>
+</div>
+  <div class="query-step">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Abfrage</span>
+    <div class="flow-function-box"><pre class="flow-code"><code data-sql-code>SELECT Titel, Ausleihfrist
 FROM Zeitschrift
-WHERE Ausleihfrist IS NOT NULL;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+WHERE Ausleihfrist IS NOT NULL;</code></pre></div>
+  </div>
+</div>
+  <div class="query-output-step" data-reveal="2">
+  <div class="flow-connector" aria-hidden="true">↓</div>
+  <div class="flow-stage">
+    <span class="flow-label">Ausgabe</span>
+    <div class="table-scroll deck-table"><table aria-label="Ergebnistabelle"><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 </tbody>
-</table></div></div></div>
+</table></div>
+  </div>
+</div>
 </div>
 </section>
-<section class="slide" id="spalten-benennen" aria-labelledby="spalten-benennen-titel"><header class="slide-heading"><h2 id="spalten-benennen-titel">Ergebnisspalten benennen</h2><p class="slide-task-reference"><a href="../#spalten-benennen">Aufgabe 4</a></p></header>
-<div class="deck-query">
-  <div class="deck-source"><p class="table-name">Buch</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
-<tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
-<tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
-<tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
-<tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
-</tbody>
-</table></div></div>
-  <div class="deck-query-output"><pre class="work-query"><code data-sql-code>SELECT Titel AS Buchtitel,
-  Seiten AS Umfang
-FROM Buch;</code></pre><div class="deck-result" data-reveal="1"><div class="table-scroll deck-table" role="region" aria-label="Ergebnistabelle" tabindex="0"><table><thead><tr><th scope="col">Buchtitel</th><th scope="col">Umfang</th></tr></thead><tbody>
-<tr><td>Der Mond</td><td>48</td></tr>
-<tr><td>Nacht im Wald</td><td>120</td></tr>
-<tr><td>Nacht am See</td><td>96</td></tr>
-<tr><td>Das Meer</td><td>80</td></tr>
-</tbody>
-</table></div></div></div>
+<section class="slide" id="festhalten" aria-labelledby="festhalten-titel">
+<header class="slide-heading slide-heading--task">
+  <h2 id="festhalten-titel">SQL-Erweiterungen im Überblick</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal="0" data-hide-at="1" href="../#festhalten"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
+</header>
+  <div data-reveal="1">
+<div class="sql-concepts">
+  <label for="db-v-concept-all"><code>SELECT *</code><textarea id="db-v-concept-all" data-answer="db-v-concept-all" rows="2" aria-label="Bedeutung von SELECT *"></textarea></label>
+  <label for="db-v-concept-like"><code>LIKE</code><textarea id="db-v-concept-like" data-answer="db-v-concept-like" rows="2" aria-label="Bedeutung von LIKE"></textarea></label>
+  <label for="db-v-concept-distinct"><code>DISTINCT</code><textarea id="db-v-concept-distinct" data-answer="db-v-concept-distinct" rows="2" aria-label="Bedeutung von DISTINCT"></textarea></label>
+  <label for="db-v-concept-order"><code>ORDER BY · ASC · DESC</code><textarea id="db-v-concept-order" data-answer="db-v-concept-order" rows="2" aria-label="Bedeutung von ORDER BY, ASC und DESC"></textarea></label>
+  <label for="db-v-concept-null"><code>NULL</code><textarea id="db-v-concept-null" data-answer="db-v-concept-null" rows="3" aria-label="Bedeutung von NULL"></textarea></label>
+  <label for="db-v-concept-as"><code>AS</code><textarea id="db-v-concept-as" data-answer="db-v-concept-as" rows="2" aria-label="Bedeutung von AS"></textarea></label>
 </div>
+  </div>
 </section>
-<section class="slide" id="ueben" aria-labelledby="ueben-titel"><header class="slide-heading"><h2 id="ueben-titel">SQL-Abfragen schreiben</h2></header>
-<p class="slide-task-reference">Übungsaufgaben 1–18</p><p class="deck-practice">Bearbeite passende Aufgaben unter <a href="../uebung/">Übung</a>.</p><p class="deck-answer" data-reveal="1">Welche Erweiterungen lassen sich miteinander verbinden?</p>
+<section class="slide practice-slide" id="ueben" aria-labelledby="ueben-titel">
+  <header class="slide-heading"><h2 id="ueben-titel">Bearbeitet jetzt die Aufgaben<br>auf der Übungsseite.</h2></header>
+  <a class="slide-task-link practice-slide-link" href="../uebung/">Übungsseite öffnen <span aria-hidden="true">→</span></a>
 </section></main>
     <nav class="deck-controls" aria-label="Foliennavigation" hidden>
       <button type="button" class="quiet-button" data-slide-previous aria-label="Zurück">←</button>

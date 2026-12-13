@@ -1,0 +1,6 @@
+{{ define "components/presentation-practice" -}}
+<section class="slide practice-slide" id="{{ .ID }}" aria-labelledby="{{ .ID }}-titel">
+  <header class="slide-heading"><h2 id="{{ .ID }}-titel">Bearbeitet jetzt die Aufgaben<br>auf der Übungsseite.</h2></header>
+  <a class="slide-task-link practice-slide-link" href="{{ .URL }}">Übungsseite öffnen <span aria-hidden="true">→</span></a>
+</section>
+{{- end }}

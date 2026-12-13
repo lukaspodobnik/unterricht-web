@@ -1,0 +1,8 @@
+{{ define "components/print-sql-flow" -}}
+<div class="reference-example">
+  <pre class="reference-query" aria-label="SQL-Abfrage"><code data-sql-code>{{ .Example.SQL }}</code></pre>
+  {{- with index . "Note" }}
+  <p class="reference-note">{{ . }}</p>{{ end }}
+</div>
+<table class="reference-result" aria-label="Ergebnistabelle">{{ template "components/table-content" .Example.Result }}</table>
+{{- end }}

@@ -6,7 +6,7 @@
     <meta name="description" content="Unterrichtspräsentation zu Datenbanken umsetzen.">
     <title>Datenbanken umsetzen · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=e44ec318915a">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=8193dfd8a186"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=1410b5727768"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/database-reference.css?v=99a4fe486794"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script><script src="../../../../../js/database-reference.js?v=da97832b5ae6" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-umsetzen" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -17,10 +17,19 @@
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>umsetzen</span></h1></section>
 
+<section class="slide opening-slide" id="einstieg" aria-labelledby="einstieg-titel">
+  <header class="slide-heading"><h2 id="einstieg-titel">Vom Modell zur Datenbank</h2></header>
+  <p class="opening-context">Für den Spielebestand der AG liegt ein Tabellenschema vor.</p>
+<p class="opening-prompt">Wie wird daraus eine Tabelle, mit der wir arbeiten können?</p>
+<div class="opening-material">
+<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div>
+</div>
 
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Vom Modell zur Datenbank</h2></header>
-<div class="model-schema"><code>Spiel(<u>Inventarnummer</u>, Titel, SpielerMin, SpielerMax, Dauer)</code></div><p class="deck-question">Wie wird daraus eine Tabelle, mit der wir arbeiten können?</p>
 </section>
+
+
+
+
 <section class="slide" id="datentypen" aria-labelledby="datentypen-titel"><header class="slide-heading"><h2 id="datentypen-titel">Datentypen festlegen</h2><p class="slide-task-reference"><a href="../#datentypen">Aufgabe 1</a></p></header>
 <table class="deck-comparison"><tbody><tr><th><code>Inventarnummer</code></th><td data-reveal="1"><code>TEXT</code></td></tr><tr><th><code>Titel</code></th><td data-reveal="2"><code>TEXT</code></td></tr><tr><th><code>SpielerMin</code></th><td data-reveal="3"><code>INTEGER</code></td></tr><tr><th><code>SpielerMax</code></th><td data-reveal="4"><code>INTEGER</code></td></tr><tr><th><code>Dauer</code></th><td data-reveal="5"><code>INTEGER</code></td></tr></tbody></table>
 </section>

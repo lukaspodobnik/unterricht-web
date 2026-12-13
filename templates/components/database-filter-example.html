@@ -1,5 +1,4 @@
 {{ define "components/database-filter-example" -}}
-{{- if .Presentation -}}
 {{- $available := `Verfügbar = 'ja'` -}}
 {{- $category := `Kategorie = 'Sachbuch'` -}}
 {{- $condition := printf "%s AND NOT %s" $available $category -}}
@@ -38,13 +37,4 @@
   </div>
   <span class="sr-only" data-flow-status role="status"></span>
 </div>
-{{- else -}}
-<details class="sql-worked-example" aria-label="Lösungsbeispiel">
-  <summary>Lösungsbeispiel</summary>
-  <p>Gib eine SQL-Abfrage an, die aus der Tabelle <code>Zeitschrift</code> Titel und Ausgabe aller Zeitschriften ermittelt, die das Thema Natur behandeln oder deren Ausgabe nicht 11/2026 ist. Verwende OR und NOT.</p>
-  <pre><code data-sql-code>SELECT Titel, Ausgabe
-FROM Zeitschrift
-WHERE Thema = 'Natur' OR NOT Ausgabe = '11/2026';</code></pre>
-</details>
-{{- end -}}
 {{- end }}

@@ -19,10 +19,17 @@ scripts:
   - js/database-reference.js
   - js/presentation.js
 ---
+{{ define "components/presentation-title" }}
 <section class="slide" id="titel" data-title-slide><h1>Datenbanken<br><span>modellieren</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Den Spielebestand erfassen</h2></header>
-<p class="deck-question">Die Spiele-AG möchte ihren Schrankbestand erstmals digital erfassen.</p><p class="slide-statement">Gesucht werden Spiele für vier Spieler mit höchstens 30 Minuten Dauer.</p><div class="work-object-grid">{{ $attributes := (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}{{ $names := list "spiel1" "spiel2" "spiel3" }}{{ range $i, $object := .Data.Spiel.Rows }}{{ template "components/database-object-card" (dict "Name" (index $names $i) "Attributes" $attributes "Values" $object) }}{{ end }}</div>
-</section>
+{{ end }}
+
+{{ define "components/opening-material" -}}
+<div class="opening-material">
+<div class="work-object-grid">{{ $attributes := (table .Data.Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0).Columns }}{{ $names := list "spiel1" "spiel2" "spiel3" }}{{ range $i, $object := .Data.Spiel.Rows }}{{ template "components/database-object-card" (dict "Name" (index $names $i) "Attributes" $attributes "Values" $object) }}{{ end }}</div>
+</div>
+{{ end }}
+
+{{ define "presentation/slides" }}
 <section class="slide" id="attribute" aria-labelledby="attribute-titel"><header class="slide-heading"><h2 id="attribute-titel">Relevante Attribute auswählen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#angaben-auswaehlen">Aufgabe 1a)</a></p></header>
 <p class="deck-question">Welche Angaben müssen wir speichern?</p><table class="deck-comparison"><tbody><tr><th>Titel</th><td data-reveal="1">✓</td></tr><tr><th>Farbe der Schachtel</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Kleinste und größte Spielerzahl</th><td data-reveal="1">✓</td></tr><tr><th>Gewicht</th><td data-reveal="1">Für diese Suche nicht benötigt</td></tr><tr><th>Dauer in Minuten</th><td data-reveal="1">✓</td></tr></tbody></table>
 </section>
@@ -47,3 +54,4 @@ scripts:
 <section class="slide" id="modell-pruefen" aria-labelledby="modell-pruefen-titel"><header class="slide-heading"><h2 id="modell-pruefen-titel">Ein Modell prüfen</h2><p class="slide-task-reference"><a href="{{ pageURL "db-modellieren" }}#modell-pruefen">Aufgabe 6</a></p></header>
 <div class="deck-pair"><div>{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" (list "Schach" "2" "30")) }}</div><div data-reveal="1">{{ template "components/database-class-card" (dict "Name" "Spiel" "Attributes" (list "Titel" "SpielerMin" "SpielerMax" "Dauer")) }}</div></div><p class="deck-answer" data-reveal="2">Die Zeilenposition ändert sich beim Sortieren. Die Inventarnummer bleibt beim Exemplar.</p>
 </section>
+{{ end }}

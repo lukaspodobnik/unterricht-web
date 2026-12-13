@@ -31,6 +31,17 @@
       "Seiten": "INTEGER"
     }
   },
+  "Ausleihe": {
+    "columns": ["Nr", "Klasse", "Titel"],
+    "types": {"Nr": "INTEGER"},
+    "rows": [
+      {"Nr": "1", "Klasse": "9a", "Titel": "Der Mond"},
+      {"Nr": "2", "Klasse": "9b", "Titel": "Das Meer"},
+      {"Nr": "3", "Klasse": "9a", "Titel": "Das Meer"},
+      {"Nr": "4", "Klasse": "9b", "Titel": "Nacht am See"},
+      {"Nr": "5", "Klasse": "9a", "Titel": "Der Mond"}
+    ]
+  },
   "Raum": {
     "columns": [
       "RaumNr",

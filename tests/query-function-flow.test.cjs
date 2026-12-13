@@ -52,18 +52,3 @@ test('Die animierte Ausgabe entspricht der sichtbaren SQL-Abfrage auf Buch', asy
     assert.equal(actual.length, 2);
   } finally { db.close(); }
 });
-
-test('Das aufklappbare Lösungsbeispiel liefert die geforderten Zeitschriften', async () => {
-  const lesson = fs.readFileSync(path.join(web, 'informatik/09/datenbanken/einfuehrung/index.html'), 'utf8');
-  const details = lesson.match(/<details class="sql-worked-example"[^>]*>([\s\S]*?)<\/details>/)[1];
-  const sql = decode(details.match(/<code data-sql-code>([\s\S]*?)<\/code>/)[1]);
-  const db = await openLibraryDatabase();
-  try {
-    const magazines = db.exec('SELECT Titel, Ausgabe, Thema FROM Zeitschrift')[0].values;
-    const expected = magazines.filter(([, issue, topic]) => topic === 'Natur' || issue !== '11/2026')
-      .map(([title, issue]) => [title, issue]);
-    const [result] = db.exec(sql);
-    assert.deepEqual(result.columns, ['Titel', 'Ausgabe']);
-    assert.deepEqual(result.values.sort(), expected.sort());
-  } finally { db.close(); }
-});

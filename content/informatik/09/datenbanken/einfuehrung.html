@@ -8,6 +8,10 @@ course: informatik-09-ntg
 area: datenbanken
 order: 10
 context: Datenbanken
+opening:
+  title: Eine Suche in der Schulbibliothek
+  context: Im Bibliotheksprogramm wählt ein Schüler die Kategorie „Abenteuer“. Der Katalog zeigt ihm daraufhin nur Abenteuerbücher an.
+  prompt: Wie funktioniert dieser Filter?
 theory: db-grundlagen
 data: bibliothek.json
 sql_exercises: datenbanken-sql.yaml
@@ -59,8 +63,7 @@ navigation:
   <p class="task-label">Erarbeitung · Aufgabe {{ .Number }}</p>
   <h2 id="abfrage-schreiben-titel">{{ .Title }}</h2>
   <div class="sql-task" id="{{ .ID }}" data-sql-task data-task-id="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}">
-    <p class="sql-prompt">Schau dir zunächst das Lösungsbeispiel an und gib dann eine SQL-Abfrage an, die {{ .PrintPrompt }}</p>
-    {{ template "components/database-filter-example" (dict "Data" $.Data "Presentation" false) }}
+    <p class="sql-prompt">{{ .Prompt }}</p>
     {{ template "components/sql-task-editor" (dict "Task" . "Solution" false) }}
   </div>
 {{ end }}

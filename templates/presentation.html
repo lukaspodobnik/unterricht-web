@@ -1,3 +1,27 @@
+{{- define "components/presentation-deck" -}}
+{{ template "components/presentation-title" . }}
+{{- with .Metadata.Opening }}
+<section class="slide opening-slide" id="einstieg" aria-labelledby="einstieg-titel">
+  <header class="slide-heading"><h2 id="einstieg-titel">{{ .Title }}</h2></header>
+  {{ template "components/opening-text" . }}
+{{ template "components/opening-material" $ }}
+</section>
+{{- end }}
+{{ template "presentation/slides" . }}
+{{- end }}
+
+{{- define "components/presentation-title" -}}
+<section class="slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
+  <h1 id="titel-heading">{{ .Metadata.Title }}</h1>
+</section>
+{{- end }}
+
+{{- define "components/opening-text" -}}
+{{ with .Context }}<p class="opening-context">{{ . }}</p>{{ end }}
+<p class="opening-prompt">{{ .Prompt }}</p>
+{{- end }}
+
+{{- define "components/opening-material" }}{{ end -}}
 <!doctype html>
 <html lang="de">
   <head>

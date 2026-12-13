@@ -18,6 +18,12 @@ type navigationItem struct {
 	Label string `yaml:"label"`
 }
 
+type lessonOpening struct {
+	Title   string `yaml:"title"`
+	Context string `yaml:"context"`
+	Prompt  string `yaml:"prompt"`
+}
+
 // Die yaml-Tags ordnen die Namen im Dateikopf den Go-Feldern zu.
 type pageMetadata struct {
 	ID           string           `yaml:"id"`
@@ -36,6 +42,7 @@ type pageMetadata struct {
 	Styles       []string         `yaml:"styles"`
 	Scripts      []string         `yaml:"scripts"`
 	Navigation   []navigationItem `yaml:"navigation"`
+	Opening      *lessonOpening   `yaml:"opening"`
 }
 
 type document struct {
@@ -112,6 +119,9 @@ func (meta pageMetadata) validate() error {
 	}
 	if !idPattern.MatchString(meta.ID) {
 		return fmt.Errorf("ungültige Seiten-ID %q: Kleinbuchstaben, Ziffern und Bindestriche verwenden", meta.ID)
+	}
+	if meta.Opening != nil && (meta.Type != "lesson" || strings.TrimSpace(meta.Opening.Title) == "" || strings.TrimSpace(meta.Opening.Prompt) == "") {
+		return errors.New("opening gehört zur Unterrichtseinheit und benötigt title und prompt")
 	}
 	switch meta.Type {
 	case "lesson":

@@ -6,7 +6,7 @@
     <meta name="description" content="Unterrichtspräsentation zu Daten mit SQL auswerten.">
     <title>Daten mit SQL auswerten · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=e44ec318915a">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=39c148b767f3"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/presentation.css?v=8193dfd8a186"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=79428e2d880e" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/lesson-work.css?v=1410b5727768"><link rel="stylesheet" href="../../../../../css/sql-workbench.css?v=c361da787d2f"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/database-slides.css?v=3a5f306a998e"><script src="../../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="db-sql-auswerten" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -16,15 +16,23 @@
       <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
     </header>
     <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide" id="titel" data-title-slide><h1>Daten mit SQL<br><span>auswerten</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Räume für einen Projekttag</h2></header>
-<p class="deck-question">Wie viele Räume mit Beamer gibt es? Wie viele Sitzplätze sind dort eingetragen?</p><div class="table-scroll deck-table"><table><caption>Raum</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
+
+<section class="slide opening-slide" id="einstieg" aria-labelledby="einstieg-titel">
+  <header class="slide-heading"><h2 id="einstieg-titel">Räume für einen Projekttag</h2></header>
+  <p class="opening-context">Für einen Projekttag braucht die Schule Räume mit Beamer.</p>
+<p class="opening-prompt">Wie viele Räume mit Beamer gibt es, und wie viele Sitzplätze sind dort insgesamt eingetragen?</p>
+<div class="opening-material">
+<div class="table-scroll deck-table"><table><caption>Raum</caption><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>
 <tr><td>101</td><td>30</td><td>ja</td></tr>
 <tr><td>102</td><td>24</td><td>nein</td></tr>
 <tr><td>103</td><td>18</td><td>ja</td></tr>
 <tr><td>104</td><td><span class="sql-null">NULL</span></td><td>ja</td></tr>
 </tbody>
 </table></div>
+</div>
+
 </section>
+
 <section class="slide" id="aggregieren" aria-labelledby="aggregieren-titel"><header class="slide-heading"><h2 id="aggregieren-titel">Werte zusammenfassen</h2></header>
 <div class="deck-query">
   <div class="deck-source"><p class="table-name">Raum</p><div class="table-scroll deck-table" role="region" aria-label="Tabelle Raum" tabindex="0"><table><thead><tr><th scope="col">RaumNr</th><th scope="col">Sitzplaetze</th><th scope="col">Beamer</th></tr></thead><tbody>

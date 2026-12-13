@@ -16,10 +16,17 @@ scripts:
   - js/sql-highlight.js
   - js/presentation.js
 ---
+{{ define "components/presentation-title" }}
 <section class="slide" id="titel" data-title-slide><h1>Daten mit SQL<br><span>auswerten</span></h1></section>
-<section class="slide" id="einstieg" aria-labelledby="einstieg-titel"><header class="slide-heading"><h2 id="einstieg-titel">Räume für einen Projekttag</h2></header>
-<p class="deck-question">Wie viele Räume mit Beamer gibt es? Wie viele Sitzplätze sind dort eingetragen?</p><div class="table-scroll deck-table"><table><caption>Raum</caption>{{ template "components/table-content" .Data.Raum }}</table></div>
-</section>
+{{ end }}
+
+{{ define "components/opening-material" -}}
+<div class="opening-material">
+<div class="table-scroll deck-table"><table><caption>Raum</caption>{{ template "components/table-content" .Data.Raum }}</table></div>
+</div>
+{{ end }}
+
+{{ define "presentation/slides" }}
 <section class="slide" id="aggregieren" aria-labelledby="aggregieren-titel"><header class="slide-heading"><h2 id="aggregieren-titel">Werte zusammenfassen</h2></header>
 {{ template "components/presentation-query" (dict "Example" (sqlExample .Data.Raum "Raum" `SELECT SUM(Sitzplaetze) AS Gesamt
 FROM Raum
@@ -61,3 +68,4 @@ WHERE Sitzplaetze IS NULL;</code></pre>
 <section class="slide" id="ueben" aria-labelledby="ueben-titel"><header class="slide-heading"><h2 id="ueben-titel">Daten mit SQL auswerten</h2></header>
 <p class="slide-task-reference">Übungsaufgaben 1–{{ .SQL.PracticeCount }}</p><p class="deck-practice">Bearbeite passende Aufgaben unter <a href="{{ pageURL "db-sql-auswerten-uebung" }}">Übung</a>.</p><p class="deck-answer" data-reveal="1">Was kannst du aus dem Ergebnis schließen, wenn Angaben fehlen?</p>
 </section>
+{{ end }}

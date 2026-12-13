@@ -48,10 +48,28 @@
     wrapper.classList.add("is-highlighted");
   }
 
+  function paintExample(code) {
+    const sql = code.textContent;
+    const change = code.dataset.sqlChange;
+    const start = change ? sql.indexOf(change) : -1;
+    if (start < 0) {
+      paint(code, sql);
+      return;
+    }
+
+    paint(code, sql.slice(0, start));
+    const mark = document.createElement("mark");
+    mark.className = "sql-change";
+    paint(mark, change);
+    const tail = document.createDocumentFragment();
+    paint(tail, sql.slice(start + change.length));
+    code.append(mark, tail);
+  }
+
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { tokenize };
   } else {
     window.UWSQLHighlight = { paint, bind, tokenize };
-    document.querySelectorAll("[data-sql-code]").forEach(code => paint(code, code.textContent));
+    document.querySelectorAll("[data-sql-code]").forEach(paintExample);
   }
 })();
