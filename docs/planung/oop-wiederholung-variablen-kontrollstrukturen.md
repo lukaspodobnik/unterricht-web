@@ -1,6 +1,8 @@
 # Wiederholung: Variablen und Kontrollstrukturen
 
-Stand: 10. Dezember 2026. Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
+**Abgeschlossen am 13. Dezember 2026.** Unterricht, Präsentation und Übung sind freigegeben. Die Sicherung ist mit den zwei gewünschten Aufzählungspunkten ebenfalls freigegeben. Die folgenden Entwurfsstände dokumentieren den Weg zur abgeschlossenen Einheit.
+
+Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
 
 ## Bestätigter Rahmen
 
@@ -176,7 +178,3 @@ Acht Folien:
 - Keine separaten Aufgabenfolien, Ergebnistabellen oder Folien zu einzelnen Vergleichs- und Logikoperatoren. Diese bleiben in der Theorie nachschlagbar; die vollständigen Arbeitsaufträge stehen auf der Unterrichtsseite. Der Lehrer kann direkt nach dem Beispiel zur verlinkten Aufgabe wechseln.
 - Die Steuerung aus `program-trace.js` wird auch auf den Folien verwendet. `presentation.js` bindet deren Schrittfolge an; der Generator und die Seitenhülle bleiben unverändert. Die Folien verwenden analoge Beispiele statt der Unterrichtslösungen: andere Vergleichsrichtung beim Akkustand, aufsteigende Grenzen bei `else if`, Verringern statt Erhöhen bei `while` und wiederholte Ausgabe statt Wertänderung bei `for`. Theorie und Unterricht behalten ihre bisherigen Helligkeitsbeispiele. Foliencode, passende Struktogramme und Ablaufdaten liegen gemeinsam unter `templates/components/oop-basics-examples.html`; Darstellung und Ablaufsteuerung bleiben wiederverwendet.
 - Technisch geprüft: 13 Tests für Theorie- und Folienabläufe, Syntaxfarben, Objektzustände und Unteraufgabenbezeichnungen; Browserprüfung der synchronen Markierungen, beider Wege bei `if`, des Überspringens weiterer Bedingungen bei `else if`, der Rücksprünge und Null-Durchläufe bei `while` sowie sämtlicher Phasen von `for`. Vor- und Rückwärtsschritte per Pfeiltaste und geänderte Anfangswerte geprüft. Die bestehende Theoriebedienung mit ihren eigenen Buttons funktioniert weiterhin.
-
-## Nächster Vorbereitungsschritt
-
-Die angepasste Schlussfolie der Präsentation gemeinsam sichten. Die analogen Erklärbeispiele und die Gestaltung des Übergangs zu den Aufgaben sind bestätigt. Die Theorie beider Blöcke ist bestätigt; die jüngste Ergänzung zu `else if` bleibt zur Durchsicht. Die einseitige Sicherung ist ausgearbeitet und wartet auf die gemeinsame Durchsicht. Die technische Einbettung vor dem Einsatz mit Schülern vervollständigen und prüfen.

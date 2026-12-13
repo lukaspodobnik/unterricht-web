@@ -1,5 +1,5 @@
 /* Einseitige OOP-Sicherung; Seitenrahmen und Typografie kommen aus summary-print.css. */
-.oop-summary-basics > p { font-size: 9.5pt; margin-bottom: 2mm; }
+.oop-summary-basics > ul { font-size: 9.5pt; margin: 0 0 2mm; padding-inline-start: 1.4em; }
 .oop-summary-statements { table-layout: fixed; font-size: 9pt; }
 .oop-summary-statements th { width: 49%; padding: 1.4mm 3mm 1.4mm 0; background: transparent; font-weight: 400; }
 .oop-summary-statements td { padding: 1.4mm 0 1.4mm 3mm; vertical-align: middle; }

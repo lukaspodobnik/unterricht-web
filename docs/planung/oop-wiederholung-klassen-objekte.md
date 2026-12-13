@@ -85,6 +85,6 @@ Als Orientierung: Aufgabe 1–2, 3–4 und 5–6 jeweils etwa eine Schulstunde m
 
 ## Als Nächstes
 
-Zuerst den ersten Wiederholungsblock einschließlich Präsentation, erweiterter Übung und neuer Sicherung abschließend sichten. Anschließend den Unterricht des zweiten Blocks überarbeiten: Er enthält noch sechs aufklappbare Aufgabenlösungen und vier Tippblöcke aus dem älteren Entwurf. Diese an die inzwischen vereinbarten Regeln anpassen; Lösungen gehören in die Übung bzw. die gemeinsame Besprechung, kurze strukturierende Kommentare in die Programmvorlagen. Eindeutig prüfbare Antworten auf direkte Eingabe und Prüfung umstellen, wo sinnvoll.
+Nach Abschluss des ersten Wiederholungsblocks den Unterricht zu Klassen und Objekten überarbeiten: Er enthält noch sechs aufklappbare Aufgabenlösungen und vier Tippblöcke aus dem älteren Entwurf. Diese an die inzwischen vereinbarten Regeln anpassen; Lösungen gehören in die Übung bzw. die gemeinsame Besprechung, kurze strukturierende Kommentare in die Programmvorlagen. Eindeutig prüfbare Antworten auf direkte Eingabe und Prüfung umstellen, wo sinnvoll.
 
 Die vorhandene Übungsreihe mit neun Aufgaben gemeinsam sichten, überarbeiten und bei Bedarf erweitern. Präsentation und Sicherung dieses Blocks fehlen noch. Den Einsatz vorgegebener Unit-Tests ab Klassen und Methoden prüfen; er ist als Möglichkeit besprochen, aber noch nicht umgesetzt oder als Pflicht für alle Aufgaben beschlossen.
