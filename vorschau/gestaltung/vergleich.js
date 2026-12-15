@@ -1,39 +1,31 @@
-const groups = [
-  {name: "Neue Entwürfe", initial: "kiesel-fein", designs: [
-    ["kiesel-fein", "Kiesel fein", "#d0a25d"],
-    ["leinen", "Leinen", "#b99d70"],
-    ["hain", "Hain", "#82966b"],
-    ["ton", "Ton", "#b27454"],
-    ["ufer", "Ufer", "#57867d"],
-  ]},
-  {name: "Erster Vergleich", initial: "kiesel", designs: [
-    ["ist", "Ist-Zustand", "#aa98be"],
-    ["atlas", "Atlas", "#428b7d"],
-    ["folio", "Folio", "#99472f"],
-    ["werkbank", "Werkbank", "#3767ca"],
-    ["kiesel", "Kiesel", "#c29348"],
-    ["register", "Register", "#d5452b"],
-  ]},
-];
 const params = new URLSearchParams(location.search);
 const site = new URL("site/", location.href);
 const frame = document.querySelector("iframe");
 const designsMenu = document.querySelector("#entwurf");
 const pagesMenu = document.querySelector("#ansicht");
-const buttons = document.querySelector(".varianten");
-const groupMenu = document.querySelector("#reihe");
-const groupForDesign = new Map();
-const lastDesign = groups.map(group => group.initial);
-let design = params.get("entwurf");
+const changeButton = document.querySelector("#wechsel");
+const homeControls = document.querySelector("#startseiten");
+const favorite = "lichtung";
+const appNames = new Map([
+  ["raster", "Trainer & Spiele"],
+  ["liste", "Anwendungen"],
+  ["spalte", "Lernwerkzeuge"],
+]);
+let home = appNames.has(params.get("start")) ? params.get("start") : "raster";
+designsMenu.value = params.get("entwurf");
+let design = designsMenu.value || favorite;
+let previous = design === favorite ? "kiesel-fein" : design;
 
 function updateControls() {
-  const group = groupForDesign.get(design);
   designsMenu.value = design;
-  groupMenu.value = String(group);
-  lastDesign[group] = design;
-  for (const button of buttons.children) {
-    button.hidden = groupForDesign.get(button.value) !== group;
-    button.setAttribute("aria-pressed", String(button.value === design));
+  const target = design === favorite ? previous : favorite;
+  const option = designsMenu.querySelector(`option[value="${target}"]`);
+  changeButton.value = target;
+  changeButton.textContent = option.text;
+  changeButton.title = "Wechseln zu " + option.text;
+  changeButton.setAttribute("aria-label", changeButton.title);
+  for (const button of homeControls.children) {
+    button.setAttribute("aria-pressed", String(design === favorite && button.value === home));
   }
 }
 
@@ -49,7 +41,9 @@ function syncPage() {
     pagesMenu.add(option);
   }
   pagesMenu.value = path;
+  homeControls.hidden = design !== favorite || !frame.contentDocument.querySelector(".home-header");
   const state = new URLSearchParams({ entwurf: design });
+  if (home !== "raster") state.set("start", home);
   if (path || url.search || url.hash) state.set("seite", path + url.search + url.hash);
   history.replaceState(null, "", "?" + state);
 }
@@ -65,7 +59,12 @@ function markLocation(doc) {
       return box && box.top <= line && box.bottom > line;
     });
     const selected = visible.find(item => "#" + item.id === doc.location.hash);
-    const target = selected || (doc.defaultView.scrollY > 0 ? visible[0] : null);
+    let target = selected || (doc.defaultView.scrollY > 0 ? visible[0] : null);
+    if (design === favorite) {
+      // Bei mehrspaltigen Jahrgangsgruppen ist nur das angesprungene Ziel eindeutig.
+      if (doc.querySelector(".home-header")) target = doc.querySelector(".grade-group:target");
+      else if (doc.defaultView.scrollY === 0) target = targets[0];
+    }
     links.forEach((link, index) => link.toggleAttribute("data-location", Boolean(target && targets[index] === target)));
   }
   if (!links.length) return;
@@ -82,6 +81,39 @@ function markLocation(doc) {
   schedule();
 }
 
+// Nur der übergeordnete Einstieg wechselt seinen Namen. Alle Links behalten
+// ihre ursprüngliche Adresse, auch beim Verschieben neben den Titel.
+function placeAppLink(doc) {
+  const link = doc.querySelector("a[data-app]") ||
+    [...doc.querySelectorAll(".site-links a")].find(item => item.href === new URL("uebungen/", site).href);
+  if (!link) return;
+
+  const active = design === favorite;
+  const name = active ? appNames.get(home) : "Übungen";
+  link.textContent = name;
+  link.toggleAttribute("data-app", active);
+  const title = doc.querySelector(".page-header h1");
+  if (link.matches("[aria-current]")) title.textContent = name;
+  const heading = doc.querySelector(".home-header");
+  if (!heading) return;
+
+  // Die ursprüngliche Liste und das Listenelement bleiben für die Rückkehr erhalten.
+  const list = doc.querySelector(".site-links");
+  const item = list.querySelector("[data-app-item]") || link.parentElement;
+  item.toggleAttribute("data-app-item", active);
+  const grades = doc.querySelector(".grade-navigation");
+  if (active && home === "raster") heading.after(grades);
+  else doc.querySelector(".site-navigation").after(grades);
+  if (active && home !== "raster") {
+    item.hidden = true;
+    if (home === "liste") heading.after(link);
+    else grades.after(link);
+  } else {
+    item.hidden = false;
+    if (link.parentElement !== item) item.append(link);
+  }
+}
+
 function applyDesign() {
   const doc = frame.contentDocument;
   if (!doc?.querySelector(".page-layout")) return;
@@ -93,37 +125,29 @@ function applyDesign() {
   const offset = section?.getBoundingClientRect().top;
   if (design === "ist") delete doc.documentElement.dataset.design;
   else doc.documentElement.dataset.design = design;
+  if (design === favorite) doc.documentElement.dataset.start = home;
+  else delete doc.documentElement.dataset.start;
+  placeAppLink(doc);
   if (section) {
     frame.contentWindow.scrollBy({top: section.getBoundingClientRect().top - offset, behavior: "instant"});
   }
 }
 
 function switchDesign(id) {
+  if (id !== favorite) previous = id;
   design = id;
   updateControls();
   applyDesign();
   syncPage();
 }
 
-groups.forEach((group, index) => {
-  groupMenu.add(new Option(group.name, String(index)));
-  const options = document.createElement("optgroup");
-  options.label = group.name;
-  for (const [id, name, swatch] of group.designs) {
-    groupForDesign.set(id, index);
-    options.append(new Option(name, id));
-    const button = document.createElement("button");
-    button.type = "button";
-    button.value = id;
-    button.textContent = name;
-    button.style.setProperty("--swatch", swatch);
-    button.addEventListener("click", () => switchDesign(id));
-    buttons.append(button);
-  }
-  designsMenu.append(options);
-});
-if (!groupForDesign.has(design)) design = groups[0].initial;
-groupMenu.addEventListener("change", () => switchDesign(lastDesign[groupMenu.value]));
+changeButton.addEventListener("click", () => switchDesign(changeButton.value));
+for (const button of homeControls.children) {
+  button.addEventListener("click", () => {
+    home = button.value;
+    switchDesign(favorite);
+  });
+}
 updateControls();
 designsMenu.addEventListener("change", () => switchDesign(designsMenu.value));
 pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value, site); });

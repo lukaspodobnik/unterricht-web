@@ -1,0 +1,136 @@
+:root[data-design=lichtung] {
+  --page: #faf7ee;
+  --surface: #fffdf7;
+  --sidebar: #f0eddf;
+  --line: #dad7c7;
+  --text: #26372f;
+  --muted: #565f54;
+  --accent: #235d4c;
+  --accent-hover: #173f35;
+  --tint: #e4ecdf;
+  --mint: #d3ebdd;
+  --code: #f0eee3;
+  --teal: #22634e;
+  --radius: .4rem;
+  --gold: #d6a34d;
+  --sand: #f4e8c9;
+  --ink: #1c4238;
+  --heading: "Avenir Next", var(--sans);
+  --gutter: clamp(1.2rem, 3.6vw, 3rem);
+  --measure: 64rem;
+
+  body { font-size: 1.04rem; line-height: 1.68; }
+  .page-layout { max-width: 88rem; grid-template-columns: 15rem minmax(0, 1fr); }
+  .sidebar { background: transparent; padding: 2.25rem 1.25rem; }
+  .page-content {
+    padding: 2.65rem var(--gutter) 3rem;
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+  .brand { gap: .55rem; font: 650 1.19rem/1.2 var(--heading); letter-spacing: -.05em; color: var(--ink); }
+  .brand::before { content: ''; width: 2.1rem; height: 2rem; background: url("../zeichen.png") center / contain no-repeat; }
+  .brand-suffix { color: #53665b; font-weight: 500; }
+  .brand:hover, .site-course-link:hover, .site-years-link:hover { text-decoration: underline; text-underline-offset: .23em; }
+  .site-navigation { margin-top: 1.55rem; }
+  .site-links { gap: 0; }
+  .site-links a, .section-links a { min-height: 44px; padding: .55rem .7rem; line-height: 1.45; color: var(--muted); }
+  .site-links .site-course-link { font-weight: 600; color: var(--ink); }
+  .site-course-context { color: #4a6053; }
+  .site-links .site-years-link { font-size: .88rem; }
+  .section-navigation { margin-top: 1.75rem; }
+  .nav-title { font-size: .82rem; font-weight: 600; color: var(--muted); margin: 0 0 .6rem .7rem; }
+  .section-links { gap: .15rem; }
+  .section-links a { border: 0; border-radius: .3rem; }
+  .section-links a[data-location] { background: #e1eadc; color: var(--ink); box-shadow: inset 3px 0 var(--accent); }
+  .section-links a:hover { box-shadow: inset 3px 0 #79947f; }
+  .site-links a, .grade-jumps a, .unit-navigation a, .view-navigation a { border-radius: .32rem; }
+  .page-header h1, .curriculum-section h2, .lesson-section > h2, .trainer-panel h2 {
+    font-family: var(--heading);
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1.18;
+  }
+  .page-header h1 { font-size: clamp(2.15rem, 3.5vw, 3.2rem); letter-spacing: -.05em; }
+  .page-header { padding-bottom: 1.75rem; }
+  .preview-page .page-header { padding-bottom: 0; }
+  .page-intro { margin-top: .75rem; max-width: 51ch; font-size: 1.02rem; line-height: 1.62; }
+  .page-heading { align-items: center; }
+  .unit-navigation { display: flex; gap: .4rem; }
+  .unit-navigation a { width: 44px; background: var(--surface); border-color: #b6c1af; color: var(--accent); }
+  .unit-navigation a:hover { background: var(--tint); border-color: #709080; }
+  .page-context, .area-label, .task-label { color: #505f4e; font-weight: 600; font-size: .84rem; line-height: 1.5; }
+  .page-context { margin-bottom: .6rem; }
+  .task-label, .area-label { display: flex; align-items: center; gap: .5rem; }
+  .task-label::before, .area-label::before { content: ''; width: 1rem; height: 3px; flex: none; background: var(--gold); }
+  .page-content:has(.curriculum-section) .page-header {
+    padding: 1.8rem 2rem;
+    background: var(--sand); overflow: hidden;
+    border-radius: var(--radius);
+    position: relative;
+    isolation: isolate;
+  }
+  .page-content:has(.curriculum-section) .page-header::before {
+    content: ''; position: absolute; z-index: -1; right: 0; bottom: 0;
+    width: 40%; aspect-ratio: 560/220; max-height: 95%;
+    background: url("../lichtung.png") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 45%);
+  }
+  .course-subtitle { margin-top: .35rem; max-width: 60%; }
+  .curriculum-section { padding-block: 1.6rem; }
+  .curriculum-section:first-of-type { border: 0; }
+  .curriculum-section h2 { font-size: clamp(1.32rem, 2.2vw, 1.65rem); margin-bottom: .7rem; hyphens: auto; }
+  .curriculum-section .area-label { margin-bottom: .36rem; }
+  .unit-list { gap: .5rem; }
+  .unit-link, .course-link { color: var(--ink); }
+  .unit-link { border-color: #d3d5c6; padding: .88rem 1.15rem; }
+  .unit-copy h3, .course-title { font-size: 1.065rem; line-height: 1.34; font-weight: 620; letter-spacing: -.019em; }
+  .unit-copy h3 { margin-bottom: .18rem; }
+  .unit-copy p, .course-description { font-size: .935rem; line-height: 1.5; }
+  .unit-link::after { content: '→'; width: auto; height: auto; transform: none; border: 0; color: var(--accent); font-size: 1.28rem; }
+  .unit-link:hover, .course-link:hover { border-color: #94a991; background: #eef2e6; }
+  .unit-link:active, .course-link:active, .grade-jumps a:active { background: #dce5d5; }
+  .view-navigation { align-items: center; gap: .4rem .8rem; margin: 1.35rem 0 0; padding-bottom: 1rem; }
+  .view-navigation a { padding-inline: .95rem; font-weight: 500; }
+  .view-group + .view-group::before { height: 1.5rem; margin-right: .8rem; border-color: #c3c6b7; }
+  .view-group--work .view-group-links { padding: .16rem; background: #eeeadd; border-radius: .4rem; }
+  .view-navigation a[aria-current=page] { background: var(--accent); color: var(--surface); font-weight: 600; text-decoration: none; }
+  .view-navigation .summary-link { color: #485c51; padding-inline: .7rem; }
+  .summary-link:hover { background: #edeadc; }
+  .lesson-section, .lesson-page .lesson-section, .theory-page .lesson-section { padding-block: 1.9rem; }
+  .lesson-section > h2 { font-size: clamp(1.48rem, 2.5vw, 1.92rem); margin-bottom: .85rem; }
+  .lesson-section > p:not([class]) { max-width: 77ch; margin-bottom: .9rem; }
+  .lesson-contents, .mobile-contents { margin-top: .8rem; }
+  .lesson-contents a, .mobile-contents a { display: inline-block; padding-block: .4rem; }
+  .lesson-contents summary, .mobile-contents summary { padding-block: .65rem; }
+  .page-footer { padding-block: 1.25rem; }
+  .page-footer a { padding-block: .5rem; }
+  :focus-visible { outline: 3px solid #166251; outline-offset: 3px; }
+  .view-navigation a:focus-visible, .site-links a:focus-visible { outline-offset: 2px; }
+  .page-content:focus-visible { outline-offset: -3px; }
+  @media (max-width: 960px) {
+    .sidebar { display: flex; align-items: center; gap: .65rem 1.25rem; flex-wrap: wrap; padding: .9rem var(--gutter); }
+    .site-navigation { margin: 0 0 0 auto; }
+    .site-links { gap: .4rem; }
+    .section-navigation { width: 100%; margin-top: 0; }
+    .section-links { margin: 0; gap: .25rem; }
+    .page-content { padding-top: 1.65rem; }
+  }
+  @media (max-width: 640px) {
+    .page-content { padding-top: 1.25rem; }
+    .page-content:has(.curriculum-section) .page-header { padding: 1.25rem 1.2rem 4.65rem; }
+    .page-content:has(.curriculum-section) .page-header::before { width: min(90%, 13.5rem); }
+    .course-subtitle { max-width: 100%; font-size: .93rem; }
+    .page-header h1 { font-size: clamp(1.72rem, 7.6vw, 2.25rem); }
+    .site-navigation:has(.site-course-link) { width: 100%; }
+    .site-links .site-course-link, .site-links .site-years-link { padding-inline: .42rem; }
+    .sidebar { gap: .25rem; }
+    .section-links a { padding: .5rem .35rem; }
+    .view-navigation { gap: .25rem; margin-top: 1rem; padding-bottom: .55rem; }
+    .view-navigation a { padding-inline: .48rem; }
+    .view-group + .view-group::before { margin-right: .25rem; }
+    .view-navigation .summary-link { padding-inline: .2rem; }
+    .lesson-section, .lesson-page .lesson-section, .theory-page .lesson-section { padding-block: 1.35rem; }
+    .unit-navigation { flex-direction: column; }
+    .unit-link { padding: .85rem; gap: .6rem; }
+  }
+}

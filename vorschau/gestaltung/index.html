@@ -8,22 +8,48 @@
   <script src="vergleich.js" defer></script>
 </head>
 <body>
-  <header aria-label="Vergleichssteuerung">
-    <strong>Gestaltungsvergleich</strong>
-    <label class="reihenwahl"><span class="sr-only">Entwurfsgruppe</span>
-      <select id="reihe"></select>
-    </label>
-    <div class="varianten" role="group" aria-label="Entwurf"></div>
-    <label class="kompakt">Entwurf
-      <select id="entwurf"></select>
-    </label>
-    <label>Ansicht
-      <select id="ansicht">
-        <option value="">Startseite</option>
-        <option value="informatik/09/">Informatik 9</option>
-        <option value="informatik/09/datenbanken/einfuehrung/">Grundlagen von Datenbanken</option>
-      </select>
-    </label>
+  <header aria-label="Gestaltungsvergleich">
+    <label for="entwurf">Entwurf</label>
+    <select id="entwurf">
+      <optgroup label="Favorit">
+        <option value="lichtung">Lichtung</option>
+      </optgroup>
+      <optgroup label="Zweiter Vergleich">
+        <option value="kiesel-fein">Kiesel fein</option>
+        <option value="leinen">Leinen</option>
+        <option value="hain">Hain</option>
+        <option value="ton">Ton</option>
+        <option value="ufer">Ufer</option>
+      </optgroup>
+      <optgroup label="Erster Vergleich">
+        <option value="ist">Ist-Zustand</option>
+        <option value="atlas">Atlas</option>
+        <option value="folio">Folio</option>
+        <option value="werkbank">Werkbank</option>
+        <option value="kiesel">Kiesel</option>
+        <option value="register">Register</option>
+      </optgroup>
+    </select>
+    <button id="wechsel" type="button"></button>
+    <div id="startseiten" role="group" aria-label="Startseite von Lichtung" hidden>
+      <button value="raster" type="button">Raster</button>
+      <button value="liste" type="button">Liste</button>
+      <button value="spalte" type="button">Seitenleiste</button>
+    </div>
+    <label for="ansicht">Ansicht</label>
+    <select id="ansicht">
+      <option value="">Startseite</option>
+      <option value="informatik/09/">Informatik 9</option>
+      <optgroup label="Grundlagen von Datenbanken">
+        <option value="informatik/09/theorie/datenbanken/">Theorie</option>
+        <option value="informatik/09/datenbanken/einfuehrung/">Unterricht</option>
+        <option value="informatik/09/datenbanken/einfuehrung/uebung/">Übung</option>
+      </optgroup>
+      <optgroup label="Jahrgangsübergreifend">
+        <option value="uebungen/">Auswahlseite</option>
+        <option value="uebungen/zehnfingertrainer/">Zehnfingertrainer</option>
+      </optgroup>
+    </select>
   </header>
   <iframe title="Website im Gestaltungsvergleich"></iframe>
 </body>
