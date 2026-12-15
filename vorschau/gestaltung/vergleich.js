@@ -1,10 +1,15 @@
-const designs = [
-  ["ist", "Ist-Zustand", "#aa98be"],
-  ["atlas", "Atlas", "#428b7d"],
-  ["folio", "Folio", "#99472f"],
-  ["werkbank", "Werkbank", "#3767ca"],
-  ["kiesel", "Kiesel", "#c29348"],
-  ["register", "Register", "#d5452b"],
+const groups = [
+  {name: "Neue Entwürfe", initial: "kiesel-fein", designs: [
+    ["kiesel-fein", "Kiesel fein", "#d0a25d"],
+  ]},
+  {name: "Erster Vergleich", initial: "kiesel", designs: [
+    ["ist", "Ist-Zustand", "#aa98be"],
+    ["atlas", "Atlas", "#428b7d"],
+    ["folio", "Folio", "#99472f"],
+    ["werkbank", "Werkbank", "#3767ca"],
+    ["kiesel", "Kiesel", "#c29348"],
+    ["register", "Register", "#d5452b"],
+  ]},
 ];
 const params = new URLSearchParams(location.search);
 const site = new URL("site/", location.href);
@@ -12,11 +17,18 @@ const frame = document.querySelector("iframe");
 const designsMenu = document.querySelector("#entwurf");
 const pagesMenu = document.querySelector("#ansicht");
 const buttons = document.querySelector(".varianten");
-let design = designs.some(([id]) => id === params.get("entwurf")) ? params.get("entwurf") : "atlas";
+const groupMenu = document.querySelector("#reihe");
+const groupForDesign = new Map();
+const lastDesign = groups.map(group => group.initial);
+let design = params.get("entwurf");
 
 function updateControls() {
+  const group = groupForDesign.get(design);
   designsMenu.value = design;
+  groupMenu.value = String(group);
+  lastDesign[group] = design;
   for (const button of buttons.children) {
+    button.hidden = groupForDesign.get(button.value) !== group;
     button.setAttribute("aria-pressed", String(button.value === design));
   }
 }
@@ -89,16 +101,25 @@ function switchDesign(id) {
   syncPage();
 }
 
-for (const [id, name, swatch] of designs) {
-  designsMenu.add(new Option(name, id));
-  const button = document.createElement("button");
-  button.type = "button";
-  button.value = id;
-  button.textContent = name;
-  button.style.setProperty("--swatch", swatch);
-  button.addEventListener("click", () => switchDesign(id));
-  buttons.append(button);
-}
+groups.forEach((group, index) => {
+  groupMenu.add(new Option(group.name, String(index)));
+  const options = document.createElement("optgroup");
+  options.label = group.name;
+  for (const [id, name, swatch] of group.designs) {
+    groupForDesign.set(id, index);
+    options.append(new Option(name, id));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = id;
+    button.textContent = name;
+    button.style.setProperty("--swatch", swatch);
+    button.addEventListener("click", () => switchDesign(id));
+    buttons.append(button);
+  }
+  designsMenu.append(options);
+});
+if (!groupForDesign.has(design)) design = groups[0].initial;
+groupMenu.addEventListener("change", () => switchDesign(lastDesign[groupMenu.value]));
 updateControls();
 designsMenu.addEventListener("change", () => switchDesign(designsMenu.value));
 pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value, site); });

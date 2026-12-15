@@ -1,4 +1,4 @@
-:root[data-design=kiesel] {
+:root:is([data-design=kiesel], [data-design=kiesel-fein]) {
   --page: #fcfaf5;
   --surface: #fff;
   --sidebar: #f4efe4;

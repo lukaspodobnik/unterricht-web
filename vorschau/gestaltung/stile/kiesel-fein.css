@@ -1,0 +1,19 @@
+:root[data-design=kiesel-fein] {
+  --radius: .38rem;
+  --surface: #fffdf8;
+  --line: #d7cebb;
+
+  .page-header { border-radius: .45rem; }
+  .curriculum-section, .unit-link, .course-list li .course-link,
+  .site-links a, .section-links a, .grade-jumps a,
+  .view-navigation a, .unit-navigation a { border-radius: var(--radius); }
+  .course-arrow { border-radius: .25rem; width: 1.9rem; height: 1.9rem; }
+  .course-title, .unit-copy h3 { letter-spacing: -.015em; }
+  .course-description, .unit-copy p { line-height: 1.55; }
+  .course-link:hover, .unit-link:hover { background: #f7f0dc; border-color: #ac986f; }
+  .site-links a[aria-current=page], .section-links a[data-location] { box-shadow: inset 3px 0 #89662d; }
+  .view-group--work .view-group-links { padding: .15rem; background: #fffae9; border-radius: var(--radius); }
+  .grade-jumps a { font-variant-numeric: tabular-nums; }
+  .library-app-header { border-bottom-color: #bdc9b9; }
+  .library-results tbody tr:nth-child(even) { background: #f8f6ef; }
+}
