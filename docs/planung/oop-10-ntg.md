@@ -77,7 +77,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Am 15. Dezember 2026 vollständig freigegeben, einschließlich der interaktiven Erklärungen. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Älterer Entwurf vorhanden; Aufgaben, Lösungen, Tipps und Rückmeldungen noch an die inzwischen beschlossenen Regeln anpassen. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Einstieg zur Durchsicht. Die sechs Aufgaben sind noch zu überarbeiten. |
 | Übung | Alle drei Übungsstufen bestätigt. | Älterer Entwurf mit neun Aufgaben in drei Stufen, einschließlich der beiden bisherigen Zusatzaufgaben; gemeinsame Durchsicht und Überarbeitung offen. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |

@@ -58,7 +58,7 @@ Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf ko
 
 ## Unterrichtsentwurf vom 9. Dezember 2026
 
-**Noch nicht didaktisch bestätigt.** Quelle: `content/informatik/10/programmierung/klassen-objekte.html`.
+**Zur Durchsicht am 15. Dezember 2026.** Der Einstieg enthält keinen aufklappbaren Speicherhinweis mehr. Die sechs Aufgaben warten auf die weitere Abstimmung. [Unterrichtsseite](../../content/informatik/10/programmierung/klassen-objekte.html)
 
 | Aufgabe | Tätigkeit und Anforderung |
 | --- | --- |
