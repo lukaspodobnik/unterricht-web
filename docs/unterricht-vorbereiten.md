@@ -111,7 +111,9 @@ Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätte
 
 ## Aktuelle Planung
 
-Die Tabelle nennt pro Einheit den aktuellen Stand und den nächsten Arbeitsschritt. Einzelne Freigaben mit Datum und Umfang stehen in der verlinkten Detailplanung. Bei einer Teilfreigabe die betroffene Zeile und die Detailplanung gemeinsam aktualisieren.
+Für jede Kombination aus Jahrgangsstufe, Kursvariante und Lernbereich gibt es künftig ein gemeinsames Planungsdokument für alle zugehörigen Einheiten. Darin stehen der Zeitrahmen laut Lehrplan, die Kompetenzen und die Aufteilung in Einheiten. Je Einheit werden die didaktischen Entscheidungen, der Stand der einzelnen Teile, Freigaben mit Datum und Umfang sowie der nächste offene Schritt festgehalten.
+
+Die Gesamtübersicht soll aus diesen Dokumenten und dem [Kursverzeichnis](../content/courses.yaml) automatisch entstehen. So werden auch Lernbereiche ohne Planung sichtbar. Bis zur Umstellung die folgende Tabelle und die verlinkte Detailplanung bei Änderungen gemeinsam aktualisieren.
 
 Stand am 13. Dezember 2026.
 
