@@ -12,7 +12,9 @@ Fachlicher Bezug: Sweller, van Merriënboer und Paas (2019), [Cognitive Architec
 
 Der Planungschat schätzt die Zahl der Einheiten zunächst auf die Hälfte der Lehrplanstunden. Anschließend nach Lernzielen und zusammenhängenden Aufgaben zuschneiden. Vier Stunden SQL zur 1:n-Beziehung können eine Einheit bilden.
 
-Geführt einsteigen und früh viel Zeit für eigene Arbeit am Rechner einplanen. Nur an passenden Stellen eine Methodenidee in einem Satz ergänzen. Was tun die Schüler, und welche Inhalte verbinden sie dabei? Kurze Gruppenarbeit oder Informatik unplugged eignen sich etwa zum Entwickeln und gegenseitigen Testen eines Uhrzeitprotokolls. Zum Abschluss kann ein kurzer SQL-Escape-Room Abfragen und Datenschutz verbinden.
+Geführt einsteigen und früh viel Zeit für eigene Arbeit am Rechner einplanen. Besondere Aktivitäten für höchstens etwa ein Viertel der Stunden eines Lernbereichs vorschlagen. Bei besonderem fachlichem Nutzen darf der Anteil höher liegen. Die Auswahl erfolgt gemeinsam bei der Feinplanung.
+
+Aktivität und Lernzweck in einem Satz bei der passenden Einheit nennen. Bei Nebenläufigkeit könnten zwei Schüler denselben Zähler erhöhen und untersuchen, wann eine Erhöhung verloren geht. Weitere Ideen sind ein Protokolltest in Gruppen oder ein SQL-Escape-Room zum Datenschutz.
 
 ## 1. Ideen, Ziele und Ausgangsproblem sammeln
 
