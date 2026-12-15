@@ -1,0 +1,42 @@
+/* Warme Arbeitsflächen und kleinere Radien der vier eigenständigen Entwürfe. */
+:root:is([data-design=leinen], [data-design=hain], [data-design=ton], [data-design=ufer]) {
+  --radius: .38rem;
+  --surface: #fffdf7;
+  --paper: #f3eddf;
+
+  .sidebar { background: var(--page); }
+  .brand { letter-spacing: -.045em; }
+  .brand::before { content: ''; width: 1.4rem; height: 1.4rem; flex: none; }
+  .site-links a, .section-links a, .grade-jumps a, .unit-navigation a,
+  .view-navigation a { border-radius: .3rem; }
+  .section-links a[data-location] { border-left-color: var(--accent); }
+  .grade-jumps a { background: var(--surface); }
+  .page-content { max-width: 70rem; }
+  .page-header h1 { font-family: var(--heading); line-height: 1.07; letter-spacing: -.05em; }
+  .home-header { position: relative; isolation: isolate; overflow: hidden; }
+  .page-intro { max-width: 51ch; font-size: 1.04rem; line-height: 1.62; }
+  .lesson-section h2, .curriculum-section h2 { font-family: var(--heading); line-height: 1.25; }
+  .course-link, .unit-link { color: var(--text); }
+  .course-title, .unit-copy h3 { letter-spacing: -.018em; }
+  .course-description, .unit-copy p { line-height: 1.5; }
+  .course-arrow { color: var(--accent); font-size: 1.2rem; }
+  .curriculum-section h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+  .unit-link:hover { border-color: var(--accent); }
+  .page-context, .area-label, .task-label { font-weight: 600; }
+  .lesson-section { scroll-margin-block: 1.25rem; }
+  .library-app, .work-query, .sql-task textarea { border-radius: var(--radius); }
+  .library-app-header { align-items: baseline; }
+  .library-categories label, .library-columns label { min-height: 2rem; }
+  .library-results tbody tr:nth-child(even) { background: var(--page); }
+  .work-query { border-left: 3px solid var(--accent); background: var(--paper); }
+  .view-navigation .summary-link { font-weight: 450; }
+  .library-filter-field select { border-color: var(--line); background: var(--surface); }
+  .table-scroll th { color: var(--text); }
+  @media (max-width: 640px) {
+    .view-group + .view-group::before { margin-inline-end: .25rem; }
+    .page-content { padding-top: 1.25rem; }
+    .site-navigation { margin-top: .35rem; }
+    .home-header h1 { overflow-wrap: normal; }
+    .lesson-section { padding-block: 1.6rem; }
+  }
+}

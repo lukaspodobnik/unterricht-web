@@ -11,7 +11,13 @@ button::before { content: ''; display: inline-block; width: 8px; height: 8px; ma
 button[aria-pressed=true] { color: white; box-shadow: inset 0 -2px #fff; }
 button:hover { background: #3b4146; }
 label { display: flex; gap: .55rem; margin-left: auto; align-items: center; font-size: .8rem; color: #dce0e2; }
-select { min-width: 0; max-width: 14rem; min-height: 44px; padding: 0 .45rem; color: #fff; background: #303639; border: 1px solid #61696c; border-radius: .3rem; }
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #dce0e2 51%), linear-gradient(-45deg, transparent 50%, #dce0e2 51%);
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+  min-width: 0; max-width: 14rem; min-height: 44px; padding: 0 1.65rem 0 .65rem; color: #fff; background-color: #303639; border: 1px solid #61696c; border-radius: .3rem; }
 :focus-visible { outline: 2px solid #ffd88c; outline-offset: -2px; }
 iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
 .kompakt { display: none; }

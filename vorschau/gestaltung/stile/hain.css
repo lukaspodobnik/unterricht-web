@@ -1,0 +1,65 @@
+:root[data-design=hain] {
+  --page: #faf8ef;
+  --sidebar: #edf0e3;
+  --text: #2d382b;
+  --muted: #5a6456;
+  --line: #cdd1bd;
+  --accent: #506947;
+  --accent-hover: #394e33;
+  --tint: #e2e9d8;
+  --heading: "Avenir Next", var(--sans);
+
+  .brand::before { border-radius: 80% 6% 75% 15%; background: #738556; transform: rotate(12deg); }
+  .page-layout { max-width: 86rem; grid-template-columns: 14rem minmax(0,1fr); }
+  .site-links a[aria-current=page], .sidebar a[data-location] { background: #dbe5cc; }
+  .section-links a { border-inline-start: 2px solid #d5dacb; }
+  .page-header { border-radius: .45rem; background: #e6ecdc; padding: clamp(1.4rem,3vw,2.3rem); }
+  .page-header h1 { font-size: clamp(2.1rem,3.7vw,3.35rem); font-weight: 600; }
+  .home-header { padding: 1.6rem 1.2rem clamp(3.8rem,5vw,5.3rem); text-align: center; }
+  .home-header h1 { font-size: clamp(3.1rem,5.7vw,5rem); }
+  .page-intro { margin: .6rem auto 0; }
+  .home-header::after { content: ''; position: absolute; inset: auto -1% 0; z-index: -1; height: 32%; background:
+    radial-gradient(ellipse 32% 140% at 88% 171%, #8c9f7e 99%, transparent 100%),
+    radial-gradient(ellipse 31% 112% at 15% 159%, #aeb995 99%, transparent 100%),
+    radial-gradient(ellipse 49% 167% at 108% 172%, #b6c3a9 99%, transparent 100%),
+    radial-gradient(ellipse 57% 158% at 44% 207%, #cbd4b9 99%, transparent 100%); }
+  .grade-group { grid-template-columns: 9.5rem minmax(0,1fr); gap: 1rem; align-items: start; padding: 1rem 0; border-top: 0; border-bottom: 1px solid var(--line); }
+  .grade-heading { display: flex; align-items: center; gap: .6rem; margin: .35rem 0 0; color: var(--muted); font-size: .78rem; }
+  .grade-number { display: grid; place-items: center; min-width: 2.55rem; height: 2.55rem; margin: 0; color: #3e5739; border-radius: .35rem; background: #e5ebd7; font: 600 1.35rem var(--heading); }
+  .course-list { border: 0; background: transparent; }
+  .course-link, .course-list li .course-link { border-radius: .38rem; background: var(--surface); border: 1px solid #d6d8c8; padding: .75rem 1.05rem; }
+  .course-list .course-link:hover { background: var(--tint); border-color: #9baa8f; }
+  .course-list > li + li { border: 0; margin-top: .4rem; }
+  .course-arrow { padding: 0 .45rem; border-left: 1px solid var(--line); }
+  .curriculum-section { border: 0; border-bottom: 1px solid var(--line); padding-block: 1.4rem; }
+  .curriculum-section:has(.unit-link) { border-radius: .45rem; background: #eff1e5; padding: 1.3rem; border: 1px solid #d8ddca; margin-block: .8rem; }
+  .unit-link { border-color: #d0d5c1; }
+  .unit-copy h3 { color: #3a5334; }
+  .preview-page .page-header { padding-bottom: 0; }
+  .view-navigation { margin-bottom: 0; border: 0; }
+  .view-navigation a[aria-current=page] { text-decoration: none; color: #354e30; box-shadow: inset 0 -3px #5a724f; }
+  .view-navigation a { border-radius: 0; }
+  .area-label, .task-label { display: flex; align-items: center; gap: .5rem; }
+  .area-label::before, .task-label::before { content: ''; width: .65rem; height: .42rem; background: #82916a; border-radius: 75% 0; }
+  .library-app-header { background: #dfe8d3; }
+  @media (min-width: 961px) {
+    .page-layout:has(.home-header) { display: block; }
+    .page-layout:has(.home-header) .sidebar { position: static; height: auto; max-width: 70rem; margin: auto; padding: 1.15rem 3rem .6rem; border: 0; display: flex; align-items: center; gap: 1.25rem; }
+    .page-layout:has(.home-header) :is(.grade-navigation,.site-navigation) { margin: 0; }
+    .page-layout:has(.home-header) :is(.site-links,.grade-jumps) { display: flex; gap: .2rem; }
+    .page-layout:has(.home-header) .grade-navigation { display: flex; align-items: center; gap: .65rem; margin-left: auto; }
+    .grade-navigation .nav-title { margin: 0; }
+    .grade-jumps a { min-width: 44px; border-color: transparent; background: transparent; }
+    .grade-jumps a:hover { background: var(--tint); }
+    .page-content:has(.home-header) { padding-top: .65rem; }
+    .course-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .55rem; }
+    .course-list > li + li { margin: 0; }
+    .course-link { height: 100%; }
+  }
+  @media (max-width: 640px) {
+    .grade-group { grid-template-columns: 1fr; gap: .45rem; }
+    .grade-heading { display: flex; }
+    .grade-number { min-width: 1.85rem; height: 1.65rem; font-size: 1.1rem; }
+    .home-header { padding-bottom: 2.9rem; }
+  }
+}

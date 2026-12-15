@@ -1,6 +1,10 @@
 const groups = [
   {name: "Neue Entwürfe", initial: "kiesel-fein", designs: [
     ["kiesel-fein", "Kiesel fein", "#d0a25d"],
+    ["leinen", "Leinen", "#b99d70"],
+    ["hain", "Hain", "#82966b"],
+    ["ton", "Ton", "#b27454"],
+    ["ufer", "Ufer", "#57867d"],
   ]},
   {name: "Erster Vergleich", initial: "kiesel", designs: [
     ["ist", "Ist-Zustand", "#aa98be"],
