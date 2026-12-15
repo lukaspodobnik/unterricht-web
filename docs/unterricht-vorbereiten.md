@@ -111,9 +111,9 @@ Die Website ist der Arbeitsort. Papierausdrucke und verteilte PDF-Arbeitsblätte
 
 ## Aktuelle Planung
 
-Für jede Kombination aus Jahrgangsstufe, Kursvariante und Lernbereich gibt es künftig ein gemeinsames Planungsdokument für alle zugehörigen Einheiten. Darin stehen der Zeitrahmen laut Lehrplan, die Kompetenzen und die Aufteilung in Einheiten. Je Einheit werden die didaktischen Entscheidungen, der Stand der einzelnen Teile, Freigaben mit Datum und Umfang sowie der nächste offene Schritt festgehalten.
+Je Lernbereich und Kursvariante eine Datei mit Stundenrahmen laut Lehrplan, Kompetenzen und Einheiten. Pro Einheit didaktische Entscheidungen, Stand je Teil, Freigaben mit Datum und Umfang sowie nächsten Schritt festhalten.
 
-Die Gesamtübersicht soll aus diesen Dokumenten und dem [Kursverzeichnis](../content/courses.yaml) automatisch entstehen. So werden auch Lernbereiche ohne Planung sichtbar. Bis zur Umstellung die folgende Tabelle und die verlinkte Detailplanung bei Änderungen gemeinsam aktualisieren.
+Geplant ist eine automatische Übersicht aus [Kursverzeichnis](../content/courses.yaml) und Planungen, einschließlich ungeplanter Lernbereiche. Bis dahin Tabelle und Detailplanung gemeinsam pflegen.
 
 Stand am 13. Dezember 2026.
 
