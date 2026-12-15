@@ -1,0 +1,55 @@
+:root[data-design=atlas] {
+  --page: #f7faf7;
+  --surface: #fff;
+  --sidebar: #eef4ef;
+  --text: #192f2c;
+  --muted: #4a625e;
+  --line: #cddbd2;
+  --accent: #21695b;
+  --accent-hover: #174e45;
+  --tint: #e0eee4;
+  --radius: .45rem;
+
+  .brand::before { content: ''; width: 1.6rem; height: 1.6rem; background: repeating-radial-gradient(ellipse at 75% 100%, #d2e8d2 0 1px, #246054 2px 6px); border-radius: .35rem; }
+  .page-layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .sidebar { background: var(--page); }
+  .nav-title, .area-label, .task-label, .page-context { font: 600 .73rem/1.5 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .grade-jumps a { background: var(--surface); border-radius: .3rem; }
+  .page-header { position: relative; isolation: isolate; overflow: hidden; border-radius: .65rem; padding: clamp(1.25rem, 3.2vw, 3rem); color: #fff; background: #17493f; }
+  .page-header::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url("../linien.png") right center / auto 133% no-repeat; mask-image: linear-gradient(90deg, transparent 30%, #000 78%); }
+  .page-header:not(.home-header)::before { opacity: .35; }
+  .page-header h1 { font-family: "Avenir Next", var(--sans); font-size: clamp(2.1rem, 4vw, 3.8rem); line-height: 1.12; letter-spacing: -.055em; }
+  .home-header h1 { font-size: clamp(3rem, 6.5vw, 6rem); }
+  .page-intro, .course-subtitle, .page-context { color: #e0eee5; }
+  .page-intro { max-width: 39ch; font-size: 1.04rem; line-height: 1.6; }
+  .preview-page .page-header { padding-bottom: .5rem; }
+  .page-header a, .view-navigation .summary-link { color: #eef8ef; }
+  .page-header :focus-visible { outline-color: #ffdda0; }
+  .unit-navigation a { border-color: #94b5a7; }
+  .unit-navigation a:hover, .view-navigation a:hover { color: #123d33; }
+  .view-navigation { border: 0; margin-bottom: .3rem; }
+  .view-navigation a { border-radius: .3rem; }
+  .view-navigation a[aria-current=page] { background: #e1efdc; color: #17493f; text-decoration: none; }
+  .page-content:has(.grade-group) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-content: start; gap: 1rem; }
+  .home-header { grid-column: 1/-1; margin-bottom: .45rem; }
+  .grade-group { display: block; padding: 0; overflow: visible; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+  .grade-heading { display: flex; align-items: baseline; gap: .45rem; padding: .75rem 1.15rem; margin: 0; background: var(--sidebar); border-bottom: 1px solid var(--line); border-radius: .5rem .5rem 0 0; font-size: .85rem; }
+  .grade-number { margin: 0; font-size: 1.3rem; color: var(--accent-hover); }
+  .course-list { border: 0; background: transparent; }
+  .course-link { padding: 1rem 1.15rem; }
+  .course-arrow { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); font-size: 1.1rem; }
+  .grade-group:has(.course-list > li:nth-child(2)) { grid-column: 1/-1; }
+  .curriculum-section { margin-top: 1.6rem; }
+  .unit-link { border-left: 3px solid #78a795; }
+  .lesson-section h2, .catalog-section h2 { font-family: "Avenir Next", var(--sans); }
+  @media (min-width: 1100px) {
+    .grade-group:has(li:nth-child(2)) .course-list { display: flex; }
+    .grade-group:has(li:nth-child(2)) .course-list li { flex: 1; border-top: 0; }
+    .grade-group:has(li:nth-child(2)) .course-list li + li { border-left: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .page-content:has(.grade-group) { grid-template-columns: minmax(0,1fr); }
+    .page-header::before { opacity: .48; }
+    .home-header { padding: 1.5rem; }
+  }
+}

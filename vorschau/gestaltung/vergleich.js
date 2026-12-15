@@ -22,6 +22,7 @@ function updateControls() {
 }
 
 function syncPage() {
+  if (!frame.contentDocument) return;
   const url = new URL(frame.contentWindow.location.href);
   if (!url.href.startsWith(site.href)) return;
   const path = url.pathname.slice(site.pathname.length);
@@ -35,6 +36,34 @@ function syncPage() {
   const state = new URLSearchParams({ entwurf: design });
   if (path || url.search || url.hash) state.set("seite", path + url.search + url.hash);
   history.replaceState(null, "", "?" + state);
+}
+
+// Die Markierung folgt den vorhandenen Sprungzielen, auch beim Scrollen.
+function markLocation(doc) {
+  const links = [...doc.querySelectorAll('.section-navigation a[href^="#"]')];
+  const targets = links.map(link => doc.getElementById(link.hash.slice(1)));
+  function mark() {
+    const line = doc.defaultView.innerHeight * .3;
+    const visible = targets.filter(target => {
+      const box = target?.getBoundingClientRect();
+      return box && box.top <= line && box.bottom > line;
+    });
+    const selected = visible.find(item => "#" + item.id === doc.location.hash);
+    const target = selected || (doc.defaultView.scrollY > 0 ? visible[0] : null);
+    links.forEach((link, index) => link.toggleAttribute("data-location", Boolean(target && targets[index] === target)));
+  }
+  if (!links.length) return;
+  let scheduled = false;
+  function schedule() {
+    if (scheduled || design === "ist") return;
+    scheduled = true;
+    doc.defaultView.requestAnimationFrame(() => { mark(); scheduled = false; });
+  }
+  doc.addEventListener("scroll", schedule, {passive: true});
+  doc.defaultView.addEventListener("resize", schedule);
+  doc.defaultView.addEventListener("hashchange", schedule);
+  new ResizeObserver(schedule).observe(doc.querySelector("main"));
+  schedule();
 }
 
 function applyDesign() {
@@ -82,11 +111,23 @@ frame.addEventListener("load", () => {
     link.rel = "stylesheet";
     link.media = "screen";
     link.href = new URL("stile/entwuerfe.css", location.href);
+    // Nach dem ersten Layout mit Entwurfsstilen den ursprünglichen Anker ausrichten.
+    const anchor = doc.location.hash;
+    if (anchor) link.addEventListener("load", () => {
+      if (design !== "ist" && doc.location.hash === anchor) {
+        doc.querySelector(":target")?.scrollIntoView({behavior: "instant"});
+      }
+    }, {once: true});
     doc.head.append(link);
     applyDesign();
+    markLocation(doc);
   }
   syncPage();
   frame.contentWindow.addEventListener("hashchange", syncPage);
 });
 const initialPage = new URL(params.get("seite") || "", site);
-frame.src = initialPage.href.startsWith(site.href) ? initialPage : site;
+if (location.protocol === "file:") {
+  location.replace("http://127.0.0.1:8419/" + location.search);
+} else {
+  frame.src = initialPage.href.startsWith(site.href) ? initialPage : site;
+}

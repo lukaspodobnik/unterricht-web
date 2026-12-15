@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 14px/1.3 system-ui, sans-serif; background: #222629; }
-header { display: flex; gap: 1.25rem; align-items: center; padding: 5px clamp(12px, 2vw, 36px); color: #fff; background: #222629; }
+header { display: flex; gap: 1.25rem; align-items: center; padding: 5px max(clamp(12px, 2vw, 36px), calc((100% - 88rem) / 2)); color: #fff; background: #222629; }
 header strong { font-size: .85rem; font-weight: 600; }
 .varianten { display: flex; gap: 2px; }
 button, select { font: inherit; }

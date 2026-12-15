@@ -1,0 +1,68 @@
+:root[data-design=kiesel] {
+  --page: #fcfaf5;
+  --surface: #fff;
+  --sidebar: #f4efe4;
+  --text: #322f28;
+  --muted: #655f52;
+  --line: #d8d1c1;
+  --accent: #725219;
+  --accent-hover: #604410;
+  --tint: #f6e8be;
+  --radius: 1rem;
+  font-family: "Avenir Next", var(--sans);
+
+  .sidebar { background: transparent; }
+  .brand { letter-spacing: -.065em; }
+  .brand::before { content: ''; width: 1.6rem; height: 1.25rem; border-radius: 65% 40% 55% 40%; background: #c99843; transform: rotate(-18deg); }
+  .site-links a, .grade-jumps a, .unit-navigation a { border-radius: 2rem; }
+  .grade-jumps a { background: var(--surface); }
+  .section-links a { border: 0; border-radius: .85rem; }
+  .page-header { padding: clamp(1.3rem, 3.5vw, 2.8rem); background: #f5e8c7; border-radius: 1.5rem; }
+  .page-header h1 { font-weight: 650; letter-spacing: -.06em; font-size: clamp(2.3rem, 4.2vw, 3.85rem); }
+  .home-header { position: relative; isolation: isolate; overflow: hidden; }
+  .home-header h1 { font-size: clamp(3.2rem, 6vw, 5.5rem); }
+  .home-header::after { content: ''; position: absolute; z-index: -1; top: 0; right: 0; height: 100%; width: 31%; background:
+      radial-gradient(ellipse at 100% 100%, #d6974d 0 65%, transparent 65.5%) 0 0 / 50% 50%,
+      radial-gradient(ellipse at 0% 100%, #c36c53 0 86%, transparent 86.5%) 100% 0 / 50% 50%,
+      radial-gradient(ellipse at 100% 0%, #778b70 0 83%, transparent 83.5%) 0 100% / 50% 50%,
+      radial-gradient(ellipse at 0% 0%, #4f7262 0 60%, transparent 60.5%) 100% 100% / 50% 50%;
+    background-repeat: no-repeat; }
+  .page-intro { max-width: min(52ch, 64%); margin-top: .7rem; font-size: 1.04rem; color: #534c3e; }
+  .preview-page .page-header { padding-bottom: .6rem; }
+  .view-navigation { border: 0; margin-bottom: .5rem; }
+  .view-navigation a { border-radius: 2rem; color: #544a38; }
+  .view-navigation a[aria-current=page] { background: #594923; color: #fff; text-decoration: none; }
+  .grade-group { display: block; padding: 1.4rem 0 .25rem; border: 0; }
+  .grade-heading { display: flex; align-items: baseline; gap: .45rem; margin: 0 0 .55rem; font-weight: 550; font-size: 1.05rem; color: var(--text); }
+  .grade-number { color: var(--accent); margin: 0; font-size: 1.3rem; }
+  .course-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .65rem; background: transparent; border: none; }
+  .course-list > li + li { border: 0; }
+  .course-link, .unit-link { height: 100%; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  .course-list li .course-link { border-radius: 1rem; }
+  .course-title { color: var(--text); }
+  .course-arrow { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; background: #f3eddd; font-size: 1.15rem; }
+  .curriculum-section { border: 0; background: var(--surface); padding: 1.35rem; margin-top: 1rem; border-radius: 1rem; }
+  .curriculum-section:has(.unit-link) { background: #e8eee6; }
+  .unit-link { border-color: #bdc9ba; }
+  .library-app { border-color: #c8c0ab; }
+  .library-app-header { background: #e4ecdf; }
+  @media (min-width: 961px) {
+    .page-layout:has(.home-header) { max-width: 76rem; display: block; }
+    .page-layout:has(.home-header) .sidebar { position: static; height: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 1.4rem 3rem 0; border: 0; max-width: 68rem; margin-inline: auto; }
+    .page-layout:has(.home-header) .site-navigation { margin: 0; }
+    .page-layout:has(.home-header) .site-links, .grade-navigation, .grade-jumps { display: flex; gap: .55rem; align-items: center; }
+    .grade-navigation { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .75rem; }
+    .grade-navigation .nav-title { margin: 0 .75rem 0 0; }
+    .grade-jumps a { min-width: 44px; }
+    .page-content:has(.home-header) { padding-top: 1.25rem; }
+    .grade-group { display: grid; grid-template-columns: 9.5rem minmax(0,1fr); align-items: start; gap: 1rem; }
+    .grade-heading { padding-top: .95rem; }
+  }
+  @media (max-width: 640px) {
+    .home-header::after { height: 3.25rem; width: 4.1rem; }
+    .page-intro { max-width: 100%; }
+    .page-header { border-radius: .95rem; }
+    .curriculum-section { padding-inline: 1rem; }
+    .curriculum-section h2 { font-size: 1.25rem; }
+  }
+}

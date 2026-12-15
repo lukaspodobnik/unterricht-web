@@ -1,0 +1,61 @@
+/* Gemeinsame Schnittstelle zu den Farben und Layouts der erzeugten Seiten. */
+:root[data-design] {
+  --lavender: var(--tint);
+  --code: var(--sidebar);
+  --teal: #22624b;
+  --mint: #e7f4e9;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--sans);
+
+  ::selection { background: var(--accent); color: white; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .page-layout { max-width: 91rem; margin-inline: auto; }
+  .sidebar { scrollbar-width: thin; }
+  .brand { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
+  .site-links a, .section-links a, .grade-jumps a { min-height: 44px; align-content: center; }
+  .site-links a:hover, .section-links a:hover, .section-links a:focus-visible,
+  .grade-jumps a:hover, .view-navigation a:hover, .secondary-button:hover { background: var(--tint); color: var(--accent-hover); }
+  .site-links a[aria-current=page], .sidebar a[data-location] { background: var(--tint); color: var(--accent-hover); font-weight: 650; }
+  .site-links .site-years-link { color: var(--muted); font-weight: 400; }
+  .section-links a:hover, .grade-jumps a:hover, .unit-navigation a:hover, .unit-link:hover, .secondary-button { border-color: var(--accent); }
+  .course-list, .course-list > li + li { border-color: var(--line); }
+  .course-list, .unit-link, textarea { background: var(--surface); }
+  .course-link:hover, .unit-link:hover { background: var(--tint); }
+  .course-title, .unit-copy h3 { text-decoration: none; }
+  .course-link:hover .course-title, .unit-link:hover h3 { text-decoration: underline; }
+  .course-link { min-height: 48px; }
+  .lesson-section > p:not([class]) { max-width: 76ch; }
+  .view-group-links { gap: .12rem; }
+  .view-navigation a { padding-inline: .75rem; }
+  .view-navigation .summary-link { padding-inline: .45rem; }
+  .library-app { background: var(--surface); }
+  .library-app-header { background: var(--tint); }
+  .library-reset { min-height: 44px; }
+  .library-question { border-color: var(--accent); }
+  .task-label, .area-label, .page-context { color: var(--accent-hover); }
+  .curriculum-section h2 { hyphens: auto; }
+  .page-header h1 { overflow-wrap: anywhere; }
+  .grade-heading, .course-description, .unit-copy p { text-wrap: pretty; }
+  .grade-jumps { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+  @media (max-width: 960px) {
+    .site-links { align-items: center; }
+    .section-links { gap: .25rem .75rem; }
+    .sidebar { height: auto; }
+    .grade-jumps { display: flex; flex-wrap: wrap; max-width: none; }
+    .grade-jumps a { min-width: 44px; }
+  }
+  @media (max-width: 640px) {
+    .page-content { padding-inline: 1.15rem; }
+    .sidebar { padding: .65rem 1.15rem; }
+    .page-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
+    .unit-navigation { order: 0; align-self: start; grid-template-columns: auto; }
+    .unit-navigation a { grid-column: auto; min-width: 44px; }
+    .page-intro { font-size: 1rem; }
+    .view-navigation { gap: .25rem; }
+    .view-group + .view-group::before { margin-inline-end: .25rem; }
+    .view-navigation a { padding-inline: .42rem; }
+    .section-navigation { margin-top: .5rem; }
+    .grade-navigation .nav-title { margin-bottom: .25rem; }
+  }
+}
