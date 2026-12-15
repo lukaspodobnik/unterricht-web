@@ -1,0 +1,45 @@
+.lesson-section { container-type: inline-size; }
+.ko-comparison, .ko-implementation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+.ko-comparison { margin-block: 1rem; }
+.ko-comparison figure { margin: 0; min-width: 0; }
+.ko-comparison figcaption { margin-bottom: .35rem; font-size: .8125rem; color: var(--muted); }
+.ko-comparison .java-example, .ko-comparison .ko-card { margin: 0; }
+.ko-comparison .java-example { line-height: 1.55; }
+.ko-card input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+}
+.ko-card input[aria-invalid="false"] { border-color: #226b4f; }
+.ko-card input[aria-invalid="true"] { border-color: #9c3d3d; }
+.ko-card .model-card-section > * + * { margin-top: .5rem; }
+.ko-implementation { grid-template-columns: minmax(17rem, 1fr) minmax(0, 2fr); }
+.ko-implementation .subtasks { margin-block: 0; }
+@container (max-width: 51rem) {
+  .ko-comparison, .ko-implementation { gap: 1rem; }
+  .ko-comparison .java-example { font-size: .8125rem; padding-inline: .5rem; }
+}
+@container (max-width: 45.5rem) {
+  #objekte-verwenden .ko-comparison { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 43rem) {
+  .ko-comparison, .ko-implementation { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ko-implementation .model-card { max-width: 26rem; }
+  .ko-comparison .ko-card { max-width: 30rem; }
+  .ko-implementation { position: static; }
+}
+@media (max-height: 46rem) {
+  .ko-implementation { position: static; }
+}

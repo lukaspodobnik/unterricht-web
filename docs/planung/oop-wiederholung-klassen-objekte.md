@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Theorie am 15. Dezember 2026 vollständig freigegeben**, einschließlich der interaktiven Erklärungen zu Klassenaufbau, Methodenköpfen und Variablenvergleich. Als Nächstes die sechs Unterrichtsaufgaben überarbeiten.
+**Theorie am 15. Dezember 2026 vollständig freigegeben**, einschließlich der interaktiven Erklärungen zu Klassenaufbau, Methodenköpfen und Variablenvergleich. **Unterricht am 15. Dezember 2026 zur Durchsicht.**
 
 ## Bestätigter Rahmen
 
@@ -9,7 +9,6 @@
 - Zuerst die Theorie ausarbeiten, danach gemeinsam die Unterrichtsseiten. Theorie dient dem eigenständigen Nachlesen, nicht als Voraussetzung für den geführten Unterricht.
 - Stil des ersten Blocks übernehmen: kurze Erklärungen, gezielte Stichpunkte, Code links, dazu passende Darstellung rechts, Syntaxfarben und bekannte Schrittsteuerung. Keine zusätzlichen Syntax-Merkkästen.
 - Klassenkarten eckig, Objektkarten mit runden Ecken darstellen; dies gilt auch für die Objektzustände in der Ablaufdarstellung.
-- Unterricht am 9. Dezember als Entwurf ausgearbeitet; Sicherung weiterhin inhaltlich leer. Keine Änderungen am Generator oder an der gemeinsamen Seitenhülle.
 
 ## Bestätigte Theorie
 
@@ -42,7 +41,7 @@ Die Helligkeitswerte der Beispiele bleiben im Bereich 0 bis 100. Eine Werteprüf
 ## Angestrebte Ergebnisse – Entwurf
 
 - Klasse, Objekt, Attribut, Methode und Zustand an einem kleinen Modell unterscheiden.
-- Eine einfache Klasse mit Konstruktor und Methoden nach Vorgabe implementieren.
+- Aus Java-Code eine Klassenkarte erstellen und umgekehrt eine Klasse mit Konstruktor und Methoden nach Klassenkarte implementieren.
 - Mehrere Objekte erzeugen und die Wirkung von Methodenaufrufen mit Parametern beziehungsweise Rückgabewerten nachvollziehen; Attribute von lokalen Variablen unterscheiden.
 
 Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf konkretisiert sie; die zeitliche Verteilung bleibt flexibel.
@@ -56,35 +55,19 @@ Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf ko
 - Automatisierte Ablaufprüfung: getrennte Objektzustände, Entstehung beim jeweiligen Konstruktoraufruf, unveränderte frühere Schritte, Rückgabe und Ausgabe.
 - Browserprüfung: Zugang über Kursübersicht und Unterrichtsreiter, Syntaxfarben, Vorwärts-/Rückwärtsschritte und Zurücksetzen; Darstellung bei 1280 und 820 Pixel Breite ohne seitlichen Seitenüberlauf. In der Tabletansicht stehen Code und Begleitdarstellung untereinander. Die neun Tests für Ablaufdarstellung und Syntaxfarben bestehen.
 
-## Unterrichtsentwurf vom 9. Dezember 2026
+## [Unterrichtsentwurf](../../content/informatik/10/programmierung/klassen-objekte.html) und spätere Folien
 
-**Zur Durchsicht am 15. Dezember 2026.** Der Einstieg enthält keinen aufklappbaren Speicherhinweis mehr. Die sechs Aufgaben warten auf die weitere Abstimmung. [Unterrichtsseite](../../content/informatik/10/programmierung/klassen-objekte.html)
+Vorschlag für etwa drei Schulstunden. In der ersten Stunde Aufgaben 1 und 2 beginnen, in der zweiten die eigenen Aufrufe besprechen und Aufgabe 3 bearbeiten. Die dritte Stunde möglichst für Aufgabe 4 und den gemeinsamen Test freihalten.
 
-| Aufgabe | Tätigkeit und Anforderung |
-| --- | --- |
-| 1 · Klasse und Objekte unterscheiden | Klassen- und Objektkarten lesen, Attribut und Methoden benennen, eine Zustandsänderung an nur einem Objekt vorhersagen. |
-| 2 · Objekte erzeugen und verändern | Eine vollständig vorgegebene Klasse verwenden; Ausgaben vorhersagen, zweites Objekt verändern, drittes Objekt erzeugen. |
-| 3 · Eine Klasse vervollständigen | Nach Klassenkarte Attribut, Konstruktorzuweisung, Methodenrumpf und Rückgabe in einem vorgegebenen Gerüst ergänzen. |
-| 4 · Eine eigene Methode ergänzen | `dunkler(int schritt)` mit einer lokalen Variable selbst definieren und durch zwei Aufrufe prüfen. |
-| 5 · Attribut, Parameter und lokale Variable | Begriffe und Werte zuordnen, Gültigkeit erklären, Parameter in Definition und Rumpf umbenennen und unveränderte Aufrufe prüfen. |
-| 6 · Eine weitere Klasse umsetzen | Die ähnlich aufgebaute Klasse `Nebelmaschine` nach Klassenkarte umsetzen und zwei unabhängige Objekte verwenden. |
+| Aufgabe | Arbeit der Schüler | Impuls und gemeinsame Besprechung auf den späteren Folien |
+| --- | --- | --- |
+| 1 · Klasse und Objekte | Klassenkarte und zwei Objektkarten vergleichen, neue Helligkeitswerte eintragen und prüfen. | Zwei baugleiche Geräte zeigen. Nach der Bearbeitung Datentyp und konkrete Werte gegenüberstellen. |
+| 2 · Methoden aufrufen | Aufrufe den Methodenköpfen zuordnen, Werte vorhersagen und das Hauptprogramm selbst erweitern. | Einen anderen Aufruf bis zur Rückgabe verfolgen. Nach 2a) Parameter und Wirkung klären. Nach 2b) und 2c) den gespeicherten Wert mit dem aktuellen Zustand vergleichen. |
+| 3 · Java → Klassenkarte | Zum Blitzlicht eine Klassenkarte ausfüllen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Eine Methode aus einem anderen Beispiel in Kartenschreibweise übertragen. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
+| 4 · Klassenkarte → Java | Die Nebelmaschine mit Konstruktor und beiden Methoden implementieren und an zwei Objekten testen. | Den Konstruktor an einem anderen Gerät in Erinnerung rufen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 
-Die beiden früheren Zusatzaufgaben stehen inzwischen auf der eigenen Übungsseite: eine Methode mit booleschem Rückgabewert sowie das Begrenzen der Helligkeit auf mindestens 0. Beide bieten eine Vorlage und eine unmittelbar aufklappbare Musterlösung. Die Übungsseite enthält insgesamt neun Aufgaben, je drei in Stufe I, II und III, darunter weitere Aufgaben zu Objektzuständen, Begriffen, Methodenköpfen, Konstruktoren und Zählern. Dieser ältere Entwurf ist noch gemeinsam zu sichten und an den überarbeiteten Unterricht anzupassen; ein Aufgabenpicker ist hier noch nicht eingebaut. Keine Arrays, Objektbeziehungen, Vererbung oder Datenbankanbindung.
-
-Alle Programmieraufgaben beginnen unabhängig mit einem eigenen Stand. Die vollständige Vorlage ist aufklappbar, der eingebettete Editor direkt erreichbar. Wiederkehrende Klassenteile stehen einmal unter `templates/components/oop-objects-code.html`. Klassen- und Objektkarten verwenden die gemeinsamen Komponenten und `model-cards.css`.
-
-Als Orientierung: Aufgabe 1–2, 3–4 und 5–6 jeweils etwa eine Schulstunde mit Besprechung. Kein fester Zeittakt; bei schwachem Vorwissen insbesondere für die eigene Klassendefinition mehr Unterstützung und Zeit einplanen. Die Zusatzaufgaben sind keine Voraussetzung für den Übergang zum Lerntrainer. Theorie muss für die reguläre Bearbeitung nicht vorher gelesen werden.
-
-### Prüfung und technische Grenzen
-
-- Alle sieben Musterprogramme zu den Programmieraufgaben und Zusatzaufgaben gemeinsam in der tatsächlich eingebetteten Online-IDE kompiliert und ausgeführt. Klassen- und Objektnamen wurden für diesen Test voneinander getrennt. Erwartete Ausgaben: `35, 80, 85, 50`; `30, 40`; `20, 5`; `20, 10`; `65, 50`; `true, true, false`; `0, 20`. Keine Compilerfehler.
-- Das Ausgangsprogramm von Aufgabe 2 liefert `35, 80`. Nach dem Lösungstest wurde es wiederhergestellt und nach Neuladen nochmals ausgeführt. Testnotizen wurden ebenfalls entfernt.
-- Speicherung einer Textantwort und ihre Wiederherstellung nach Neuladen geprüft. Browseransicht bei 1280 und 820 Pixel Breite geprüft; kein seitlicher Seitenüberlauf. Einstieg über Kursübersicht und die Aufgabennavigation geprüft.
-- Die IDE-Einbettung bleibt der vorhandene Prototyp. Datei-Export und -Import, Gerätewechsel und tatsächliche Tabletbedienung des Editors sind weiterhin offen. Die bekannten Worker-Probleme beim fremdgehosteten Laufzeitsystem sind mit dieser Inhaltsausarbeitung nicht behoben. Details stehen in der Planung des ersten Wiederholungsblocks.
-- Die neun bestehenden Tests für Syntaxfarben und die Theorie-Abläufe bestehen weiterhin.
+Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Die Vorlagen enthalten kurze Kommentare. Beide Programme sind unabhängig, die IDE nutzt die volle Breite. Die bisherigen Arbeitsbereichs-IDs für Scheinwerfer und Nebelmaschine bleiben erhalten. Entfallene Eingaben und Programme werden weder gelöscht noch für andere Aufgaben umgewidmet.
 
 ## Als Nächstes
 
-Nach Abschluss des ersten Wiederholungsblocks den Unterricht zu Klassen und Objekten überarbeiten: Er enthält noch sechs aufklappbare Aufgabenlösungen und vier Tippblöcke aus dem älteren Entwurf. Diese an die inzwischen vereinbarten Regeln anpassen; Lösungen gehören in die Übung bzw. die gemeinsame Besprechung, kurze strukturierende Kommentare in die Programmvorlagen. Eindeutig prüfbare Antworten auf direkte Eingabe und Prüfung umstellen, wo sinnvoll.
-
-Die vorhandene Übungsreihe mit neun Aufgaben gemeinsam sichten, überarbeiten und bei Bedarf erweitern. Präsentation und Sicherung dieses Blocks fehlen noch. Den Einsatz vorgegebener Unit-Tests ab Klassen und Methoden prüfen; er ist als Möglichkeit besprochen, aber noch nicht umgesetzt oder als Pflicht für alle Aufgaben beschlossen.
+Die vier Aufgaben gemeinsam sichten, insbesondere den Umfang der Hilfen beim Übergang zur eigenen Klasse. Die vorhandene Übung mit neun Aufgaben anschließend abstimmen. Präsentation und Sicherung ausarbeiten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.

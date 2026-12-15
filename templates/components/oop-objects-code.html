@@ -5,15 +5,17 @@
         helligkeit = startwert;
     }
 
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
+{{ template "components/oop-ko/steuerung" "    " }}
 {{ end }}
+
+{{ define "components/oop-ko/steuerung" }}{{ . }}public void heller(int schritt) {
+{{ . }}    int neuerWert = helligkeit + schritt;
+{{ . }}    helligkeit = neuerWert;
+{{ . }}}
+
+{{ . }}public int gibHelligkeit() {
+{{ . }}    return helligkeit;
+{{ . }}}{{ end }}
 
 {{/* Programme der zweiten OOP-Wiederholung: gemeinsame Klassenvorlagen, eigene Aufgabenstände. */}}
 
@@ -32,94 +34,21 @@ links.heller(15);
 println(links.gibHelligkeit());
 println(rechts.gibHelligkeit());{{ end }}
 
-{{ define "components/oop-ko/verwenden-loesung" }}Scheinwerfer links = new Scheinwerfer(20);
-Scheinwerfer rechts = new Scheinwerfer(80);
-links.heller(15);
-println(links.gibHelligkeit());
-println(rechts.gibHelligkeit());
-rechts.heller(5);
-println(rechts.gibHelligkeit());
-Scheinwerfer mitte = new Scheinwerfer(40);
-mitte.heller(10);
-println(mitte.gibHelligkeit());{{ end }}
+{{ define "components/oop-ko/verwenden-auftrag" }}{{ template "components/oop-ko/verwenden-start" }}
 
-{{ define "components/oop-ko/klasse-test" }}Scheinwerfer probe = new Scheinwerfer(30);
-println(probe.gibHelligkeit());
-probe.heller(10);
-println(probe.gibHelligkeit());{{ end }}
+// b) Speichere die Helligkeit von rechts in vorher.
+// Erhöhe die Helligkeit um 5 und gib beide Werte aus.
 
-{{ define "components/oop-ko/klasse-start" }}class Scheinwerfer {
-    // a) Deklariere hier das private Attribut.
+// c) Erzeuge mitte mit dem Startwert 40.
+// Erhöhe die Helligkeit um 10 und gib den neuen Wert aus.{{ end }}
 
-    public Scheinwerfer(int startwert) {
-        // b) Lege die Anfangshelligkeit fest.
-    }
-
-    public void heller(int schritt) {
-        // c) Erhöhe die Helligkeit um schritt.
-    }
-
-    public int gibHelligkeit() {
-        return 0; // d) Ersetze die vorläufige Rückgabe.
-    }
-}{{ end }}
-
-{{ define "components/oop-ko/dimmen-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
-    // a) Ergänze hier die Methode dunkler.
-}{{ end }}
-
-{{ define "components/oop-ko/dimmen-test-start" }}Scheinwerfer links = new Scheinwerfer(30);
-// c) Rufe dunkler zuerst mit 10, danach mit 15 auf.
-// Gib nach jedem Aufruf die Helligkeit aus.{{ end }}
-
-{{ define "components/oop-ko/dimmen-test" }}Scheinwerfer links = new Scheinwerfer(30);
-links.dunkler(10);
-println(links.gibHelligkeit());
-links.dunkler(15);
-println(links.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/dimmen-methode" }}    public void dunkler(int schritt) {
-        int neuerWert = helligkeit - schritt;
-        helligkeit = neuerWert;
-    }{{ end }}
-
-{{ define "components/oop-ko/werte-test" }}Scheinwerfer links = new Scheinwerfer(25);
-links.dunkler(5);
-println(links.gibHelligkeit());
-links.dunkler(10);
-println(links.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/werte-methode" }}    public void dunkler(int betrag) {
-        int neuerWert = helligkeit - betrag;
-        helligkeit = neuerWert;
-    }{{ end }}
-
-{{ define "components/oop-ko/nebel-start" }}// c) Erzeuge hier die zwei Objekte und teste ihre Methoden.
+{{ define "components/oop-ko/nebel-start" }}// c) Erzeuge buehne (80) und eingang (50).
+// Lasse buehne die Menge 15 versprühen. Gib beide Füllstände aus.
 
 class Nebelmaschine {
-    // Ergänze Attribut, Konstruktor und Methoden.
-}{{ end }}
+    // a) Deklariere das Attribut und definiere den Konstruktor.
 
-{{ define "components/oop-ko/nebel-loesung" }}Nebelmaschine buehne = new Nebelmaschine(80);
-Nebelmaschine eingang = new Nebelmaschine(50);
-buehne.spruehen(15);
-println(buehne.gibFuellstand());
-println(eingang.gibFuellstand());
-
-class Nebelmaschine {
-    private int fuellstand;
-
-    public Nebelmaschine(int startwert) {
-        fuellstand = startwert;
-    }
-
-    public void spruehen(int menge) {
-        fuellstand = fuellstand - menge;
-    }
-
-    public int gibFuellstand() {
-        return fuellstand;
-    }
+    // b) Implementiere die beiden Methoden der Klassenkarte.
 }{{ end }}
 
 {{ define "components/oop-ko/hell-genug-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
