@@ -1,0 +1,82 @@
+:root[data-design=lichtung] {
+  /* Jahrgangsübergreifende Auswahl */
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.6rem;
+    padding: 1.45rem 1.9rem 1.45rem 1.45rem; border-color: #c9d0bc;
+  }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before {
+    content: ''; width: 100%; aspect-ratio: 1.5;
+    background: #e7ecdc url("../tasten.png") center / 85% auto no-repeat; border-radius: .3rem;
+  }
+  .page-content > .unit-list .unit-copy h3 { font: 600 1.45rem/1.2 var(--heading); letter-spacing: -.035em; }
+  .page-content > .unit-list .unit-copy p { margin-top: .4rem; font-size: 1rem; }
+  .page-content > .unit-list .unit-link::after { font-size: 1.6rem; }
+
+  /* Modus, Tippfolge und Tastatur */
+  .trainer { --key-border: #b6bdac; }
+  .trainer .page-header { padding-bottom: 1.4rem; }
+  .trainer .page-intro { max-width: 70ch; }
+  .trainer-settings { gap: .8rem; margin-bottom: 1rem; }
+  .mode-switch { background: #edeadc; border-radius: .4rem; }
+  .mode-switch button { min-height: 44px; padding: .55rem .85rem; border-radius: .28rem; color: #425348; }
+  .mode-switch button:hover:enabled { color: var(--ink); background: #dbe5d7; }
+  .mode-switch button[aria-pressed=true], .mode-switch button[aria-pressed=true]:hover {
+    color: var(--surface); background: var(--accent); border-color: var(--accent); font-weight: 580;
+  }
+  .mode-switch button[aria-pressed=true]:disabled { opacity: .85; }
+  .trainer .inline-field { color: var(--text); min-width: 0; }
+  .trainer .inline-field select { min-width: 0; }
+  .trainer-panel { padding: clamp(1rem, 2.2vw, 1.65rem); background: var(--surface); }
+  .round-heading { gap: .3rem 1rem; }
+  #counter { font-weight: 550; color: var(--ink); }
+  #instructions { margin-block: .5rem 1rem; }
+  .trainer .round-actions { margin-bottom: .95rem; }
+  #keyboard { border-radius: var(--radius); background: #e8e9db; }
+  .type-strip, .exam-text, .drop, .keycap { font-family: var(--mono); }
+  .type-strip { border: 1px solid #c9cfbc; background: #f7f5eb; gap: .16em; }
+  .type-strip .current { background: #f4dca6; border-color: #976923; color: #49320f; }
+  .type-strip.mistake .current { background: #f9ded3; color: var(--error); border-color: var(--error); }
+  .type-strip .done { color: #387358; }
+  .type-strip .word-space:not(.current,.done) { color: #6e7468; }
+  .keyboard-heading { margin-top: .6rem; }
+  .keyboard-heading label { display: flex; align-items: center; gap: .35rem; min-height: 40px; }
+  .keycap { background: var(--surface); color: #465448; border-radius: .26rem; }
+  .home-key { background: #d3e2d2; color: #274c3c; border-color: #9bad98; }
+  .keycap.target-key, .keycap.shift-key { color: var(--surface); background: var(--accent); border-color: var(--accent-hover); }
+  #sky { background: linear-gradient(#edf2e6, #fbf3dc); }
+  .drop { border-color: #96ac98; background: var(--surface); color: var(--ink); }
+  .ground { border-color: #8f8664; }
+  #copy:disabled { background: #f0eee6; }
+  #exam-duration label { align-content: center; min-height: 40px; }
+  #metrics dd { color: var(--ink); }
+  @media (min-width: 960px) {
+    .trainer .page-header { display: flex; align-items: center; gap: 2rem; }
+    .trainer .page-intro { margin: 0 0 0 auto; max-width: 49ch; font-size: .98rem; }
+    #workspace:has(#exam-panel[hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.7rem;
+    }
+    #workspace:has(#exam-panel[hidden]) .round-actions { grid-area: 1/2/3/3; align-self: center; }
+    #workspace:has(#exam-panel[hidden]) #instructions { grid-area: 2/1; }
+    #drill-panel, #rain-panel { grid-column: 1/-1; }
+  }
+  @media (max-width: 640px) {
+    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+      grid-template-columns: minmax(0,1fr) auto; gap: .8rem; padding: 1rem;
+    }
+    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before {
+      grid-column: 1/-1; aspect-ratio: 2.4; background-size: auto 80%;
+    }
+    .page-content > .unit-list .unit-copy h3 { font-size: 1.22rem; }
+    .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .mode-switch button { padding: .5rem .2rem; font-size: .85rem; line-height: 1.25; }
+    .trainer-panel { padding: .9rem; }
+    .trainer .inline-field { max-width: 100%; }
+    .keycap { border-radius: .15rem; }
+    #keyboard { padding-inline: .16rem; }
+  }
+  @media (max-width: 349px) {
+    .mode-switch { grid-template-columns: 1fr; }
+  }
+}

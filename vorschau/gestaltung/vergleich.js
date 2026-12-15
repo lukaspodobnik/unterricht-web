@@ -64,6 +64,10 @@ function markLocation(doc) {
       // Bei mehrspaltigen Jahrgangsgruppen ist nur das angesprungene Ziel eindeutig.
       if (doc.querySelector(".home-header")) target = doc.querySelector(".grade-group:target");
       else if (doc.defaultView.scrollY === 0) target = targets[0];
+      else if (doc.defaultView.scrollY + doc.defaultView.innerHeight >= doc.documentElement.scrollHeight - 1) {
+        const last = targets.at(-1);
+        target = targets.find(item => item?.matches(":target") && item.getBoundingClientRect().top >= 0) || last;
+      }
     }
     links.forEach((link, index) => link.toggleAttribute("data-location", Boolean(target && targets[index] === target)));
   }
@@ -78,7 +82,7 @@ function markLocation(doc) {
   doc.defaultView.addEventListener("resize", schedule);
   doc.defaultView.addEventListener("hashchange", schedule);
   new ResizeObserver(schedule).observe(doc.querySelector("main"));
-  schedule();
+  return mark;
 }
 
 // Nur der übergeordnete Einstieg wechselt seinen Namen. Alle Links behalten
@@ -152,9 +156,18 @@ updateControls();
 designsMenu.addEventListener("change", () => switchDesign(designsMenu.value));
 pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value, site); });
 
+// WebKit beginnt sonst schon im ursprünglichen Layout zum Anker zu scrollen.
+const initialPage = new URL(params.get("seite") || "", site);
+let initialAnchor = "";
+if (design === favorite && initialPage.href.startsWith(site.href) && !/\/(praesentation|sicherung)\//.test(initialPage.pathname)) {
+  initialAnchor = initialPage.hash;
+  initialPage.hash = "";
+}
 frame.addEventListener("load", () => {
   const doc = frame.contentDocument;
   if (!doc) return;
+  const pending = initialAnchor && new URL(initialAnchor, doc.URL).href;
+  initialAnchor = "";
   if (doc.querySelector(".page-layout")) {
     const link = doc.createElement("link");
     link.rel = "stylesheet";
@@ -162,19 +175,23 @@ frame.addEventListener("load", () => {
     link.href = new URL("stile/entwuerfe.css", location.href);
     // Nach dem ersten Layout mit Entwurfsstilen den ursprünglichen Anker ausrichten.
     const anchor = doc.location.hash;
-    if (anchor) link.addEventListener("load", () => {
-      if (design !== "ist" && doc.location.hash === anchor) {
+    const mark = markLocation(doc);
+    link.addEventListener("load", () => {
+      if (pending && !doc.location.hash) doc.location.replace(pending);
+      if (design === "ist") return;
+      if (anchor && doc.location.hash === anchor) {
         doc.querySelector(":target")?.scrollIntoView({behavior: "instant"});
       }
+      mark?.();
     }, {once: true});
     doc.head.append(link);
     applyDesign();
-    markLocation(doc);
+  } else if (pending) {
+    doc.location.replace(pending);
   }
   syncPage();
   frame.contentWindow.addEventListener("hashchange", syncPage);
 });
-const initialPage = new URL(params.get("seite") || "", site);
 if (location.protocol === "file:") {
   location.replace("http://127.0.0.1:8419/" + location.search);
 } else {

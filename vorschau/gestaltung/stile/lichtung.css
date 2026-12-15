@@ -19,6 +19,7 @@
   --gutter: clamp(1.2rem, 3.6vw, 3rem);
   --measure: 64rem;
 
+  scroll-behavior: auto;
   body { font-size: 1.04rem; line-height: 1.68; }
   .page-layout { max-width: 88rem; grid-template-columns: 15rem minmax(0, 1fr); }
   .sidebar { background: transparent; padding: 2.25rem 1.25rem; }
