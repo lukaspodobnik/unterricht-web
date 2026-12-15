@@ -1,12 +1,18 @@
 # Unterrichtseinheiten vorbereiten
 
-Vereinbarter Arbeitsablauf, Stand 10. Dezember 2026. Die Schritte geben eine Reihenfolge vor; Rückkopplungen zwischen fachlichem Inhalt, Aufgaben und Darstellung bleiben möglich. Der Ablauf beschreibt die Vorbereitung und ist nicht mit der Reihenfolge der Unterrichtsphasen gleichzusetzen.
+Stand 15. Dezember 2026. Die Schritte beschreiben die Vorbereitung. Die Reihenfolge im Unterricht richtet sich nach dem Lernweg.
 
 ## Didaktische Orientierung
 
 Die Cognitive Load Theory nach Sweller und Kollegen soll die Planung angemessen beeinflussen, ohne einzelne Methoden unabhängig von Inhalt und Vorwissen vorzuschreiben. Für die Gestaltung bedeutet dies insbesondere: ausgearbeitete Beispiele und Ergänzungsaufgaben vor selbstständigen Lösungen erwägen, Hilfen schrittweise reduzieren und zusammengehörige Informationen in der Darstellung verbinden. Animationen sollen steuerbare Schritte und erneut betrachtbare Zustände bieten. Erklärung, Eingabe und Vergleich so aufeinander abstimmen, dass keine unnötigen gleichzeitigen Anforderungen entstehen.
 
 Fachlicher Bezug: Sweller, van Merriënboer und Paas (2019), [Cognitive Architecture and Instructional Design: 20 Years Later](https://doi.org/10.1007/s10648-019-09465-5). Die konkrete Umsetzung bleibt eine didaktische Entscheidung für die jeweilige Einheit.
+
+## Lernbereich grob planen
+
+Der Planungschat schätzt die Zahl der Einheiten zunächst auf die Hälfte der Lehrplanstunden. Anschließend nach Lernzielen und zusammenhängenden Aufgaben zuschneiden. Vier Stunden SQL zur 1:n-Beziehung können eine Einheit bilden.
+
+Geführt einsteigen und früh viel Zeit für eigene Arbeit am Rechner einplanen. Nur an passenden Stellen eine Methodenidee in einem Satz ergänzen. Was tun die Schüler, und welche Inhalte verbinden sie dabei? Kurze Gruppenarbeit oder Informatik unplugged eignen sich etwa zum Entwickeln und gegenseitigen Testen eines Uhrzeitprotokolls. Zum Abschluss kann ein kurzer SQL-Escape-Room Abfragen und Datenschutz verbinden.
 
 ## 1. Ideen, Ziele und Ausgangsproblem sammeln
 
