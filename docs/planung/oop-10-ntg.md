@@ -1,6 +1,6 @@
 # Informatik 10 (NTG): OOP – Rahmenplanung
 
-Stand: 13. Dezember 2026. Dieses Dokument hält die Entscheidungen aus der gemeinsamen Planung fest. Noch nicht abgestimmte Einzelheiten sind ausdrücklich als Vorschlag oder offen gekennzeichnet. Die technische Umsetzung ist damit nicht bereits erfolgt.
+Stand 15. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
 
 Grundlage für die Vorbereitung einzelner Einheiten ist der [vereinbarte Vorbereitungsablauf](../unterricht-vorbereiten.md). Die Lehrpläne `INF09-NTG_LPP.pdf` und `INF10-NTG_LPP.pdf` dienen als fachliche Referenz.
 
@@ -68,7 +68,7 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-Die erste Wiederholungseinheit ist abgeschlossen. Die Grundfassung der Theorie zu Klassen und Objekten ist bestätigt. Die interaktive Erklärung des Klassenaufbaus und der Methodenköpfe sowie der Variablenvergleich stehen zur Durchsicht. Einzelheiten stehen in den Planungen zu [Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) und [Klassen und Objekten](oop-wiederholung-klassen-objekte.md).
+[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen als Nächstes die Unterrichtsaufgaben an.
 
 ## Aktueller Materialstand
 
@@ -76,7 +76,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
-| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Grundfassung bestätigt; interaktive Erklärung zu Klassenaufbau, Methodenköpfen und integriertem Variablenvergleich zur Durchsicht. |
+| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Am 15. Dezember 2026 vollständig freigegeben, einschließlich der interaktiven Erklärungen. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Älterer Entwurf vorhanden; Aufgaben, Lösungen, Tipps und Rückmeldungen noch an die inzwischen beschlossenen Regeln anpassen. |
 | Übung | Alle drei Übungsstufen bestätigt. | Älterer Entwurf mit neun Aufgaben in drei Stufen, einschließlich der beiden bisherigen Zusatzaufgaben; gemeinsame Durchsicht und Überarbeitung offen. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |

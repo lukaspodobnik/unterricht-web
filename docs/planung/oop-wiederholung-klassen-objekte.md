@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-Stand: 10. Dezember 2026. **Grundfassung der Theorie bestätigt; interaktive Erweiterung zur Durchsicht.** Der Nutzer hatte Gliederung, Beispiele und Darstellung angenommen. Auf seinen anschließenden Wunsch wurde „Eine Klasse definieren“ um auswählbare Erklärungen und ausführlichere Methodendetails ergänzt; diese Änderung ist noch nicht bestätigt.
+**Theorie am 15. Dezember 2026 vollständig freigegeben**, einschließlich der interaktiven Erklärungen zu Klassenaufbau, Methodenköpfen und Variablenvergleich. Als Nächstes die sechs Unterrichtsaufgaben überarbeiten.
 
 ## Bestätigter Rahmen
 
@@ -22,7 +22,7 @@ Der bisherige vierte Abschnitt **Parameter und lokale Variablen** wurde auf ausd
 
 Die Helligkeitswerte der Beispiele bleiben im Bereich 0 bis 100. Eine Werteprüfung ist in dieser kleinen Wiederholungsklasse noch nicht eingebaut. Keine Objektbeziehungen, Arrays oder Vererbung ergänzen.
 
-## Interaktive Ergänzung vom 10. Dezember – zur Durchsicht
+## Interaktive Erklärungen
 
 - Auswahl zwischen Klasse, Attribut, Konstruktor und Methoden. Jeweils nur die zugehörige Erklärung anzeigen und die passenden Zeilen im festen Beispiel hervorheben.
 - Unter „Methoden“ zusätzlich Sichtbarkeit, Rückgabetyp, Name, Parameterliste, Methodenrumpf und `return` auswählen. Die Auswahl markiert die entsprechenden Bestandteile beider Methoden; andere Erklärungen verschwinden.
@@ -31,7 +31,7 @@ Die Helligkeitswerte der Beispiele bleiben im Bereich 0 bis 100. Eine Werteprüf
 - Kleine inhaltsgesteuerte Komponente in `web/js/code-explorer.js` und `web/css/code-explorer.css`. Inhalte und Markierungsziele stehen in der Theoriequelle. Native Schaltflächen und Auswahlfeld für Tastatur und Touch; ohne JavaScript bleiben sämtliche Erklärungen lesbar.
 - Browserprüfung bei 1280 und 820 Pixel Breite: genau eine Erklärung sichtbar, alle zehn Auswahlen mit passenden Markierungen, Methodendetails beim Wechsel zu anderen Bestandteilen verborgen, kein seitlicher Seitenüberlauf. Code und Erklärung stehen bei beiden geprüften Breiten nebeneinander; die Codeposition bleibt beim Wechsel stabil. Bei schmaleren Inhaltsbreiten werden sie untereinander angeordnet. Tastaturaktivierung geprüft, keine Browserfehler. Generatorlauf, JavaScript-Syntaxprüfung sowie vier bestehende Tests für Syntaxfarben und Objektablauf erfolgreich.
 
-### Variablenvergleich – Konzept bestätigt, Umsetzung zur Durchsicht
+### Variablenvergleich
 
 - Die gewählte Variante 2 integriert den Vergleich in dieselbe Darstellung: zusätzliche Auswahl „Variablen vergleichen“, rechts eine kompakte Tabelle mit `helligkeit` (Attribut), `schritt` (Parameter) und `neuerWert` (lokale Variable).
 - Ein Klick auf eine Tabellenzeile hebt Deklaration und Verwendungen genau dieser Variable im links sichtbaren Klassenquelltext hervor. Die Variable ist auch über eine native Schaltfläche per Tastatur auswählbar. Die anderen Themen und das Auswahlfeld für Methodendetails sind während des Vergleichs ausgeblendet.
