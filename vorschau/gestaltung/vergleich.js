@@ -6,6 +6,7 @@ const pagesMenu = document.querySelector("#ansicht");
 const changeButton = document.querySelector("#wechsel");
 const homeControls = document.querySelector("#startseiten");
 const favorite = "lichtung";
+const variants = new Set([...designsMenu.querySelectorAll("#varianten option")].map(option => option.value));
 const appNames = new Map([
   ["raster", "Trainer & Spiele"],
   ["liste", "Anwendungen"],
@@ -16,6 +17,15 @@ designsMenu.value = params.get("entwurf");
 let design = designsMenu.value || favorite;
 let previous = design === favorite ? "kiesel-fein" : design;
 
+function usesLayouts() {
+  return design === favorite || variants.has(design);
+}
+
+function layout() {
+  // Lichtung behält beim Rückwechsel auch die dritte Anordnung.
+  return home === "spalte" && variants.has(design) ? "raster" : home;
+}
+
 function updateControls() {
   designsMenu.value = design;
   const target = design === favorite ? previous : favorite;
@@ -25,7 +35,8 @@ function updateControls() {
   changeButton.title = "Wechseln zu " + option.text;
   changeButton.setAttribute("aria-label", changeButton.title);
   for (const button of homeControls.children) {
-    button.setAttribute("aria-pressed", String(design === favorite && button.value === home));
+    button.hidden = variants.has(design) && button.value === "spalte";
+    button.setAttribute("aria-pressed", String(usesLayouts() && button.value === layout()));
   }
 }
 
@@ -41,9 +52,9 @@ function syncPage() {
     pagesMenu.add(option);
   }
   pagesMenu.value = path;
-  homeControls.hidden = design !== favorite || !frame.contentDocument.querySelector(".home-header");
+  homeControls.hidden = !usesLayouts() || !frame.contentDocument.querySelector(".home-header");
   const state = new URLSearchParams({ entwurf: design });
-  if (home !== "raster") state.set("start", home);
+  if (layout() !== "raster") state.set("start", layout());
   if (path || url.search || url.hash) state.set("seite", path + url.search + url.hash);
   history.replaceState(null, "", "?" + state);
 }
@@ -60,7 +71,7 @@ function markLocation(doc) {
     });
     const selected = visible.find(item => "#" + item.id === doc.location.hash);
     let target = selected || (doc.defaultView.scrollY > 0 ? visible[0] : null);
-    if (design === favorite) {
+    if (usesLayouts()) {
       // Bei mehrspaltigen Jahrgangsgruppen ist nur das angesprungene Ziel eindeutig.
       if (doc.querySelector(".home-header")) target = doc.querySelector(".grade-group:target");
       else if (doc.defaultView.scrollY === 0) target = targets[0];
@@ -92,8 +103,9 @@ function placeAppLink(doc) {
     [...doc.querySelectorAll(".site-links a")].find(item => item.href === new URL("uebungen/", site).href);
   if (!link) return;
 
-  const active = design === favorite;
-  const name = active ? appNames.get(home) : "Übungen";
+  const active = usesLayouts();
+  const start = layout();
+  const name = active ? appNames.get(start) : "Übungen";
   link.textContent = name;
   link.toggleAttribute("data-app", active);
   const title = doc.querySelector(".page-header h1");
@@ -106,11 +118,11 @@ function placeAppLink(doc) {
   const item = list.querySelector("[data-app-item]") || link.parentElement;
   item.toggleAttribute("data-app-item", active);
   const grades = doc.querySelector(".grade-navigation");
-  if (active && home === "raster") heading.after(grades);
+  if (active && start === "raster") heading.after(grades);
   else doc.querySelector(".site-navigation").after(grades);
-  if (active && home !== "raster") {
+  if (active && start !== "raster") {
     item.hidden = true;
-    if (home === "liste") heading.after(link);
+    if (start === "liste") heading.after(link);
     else grades.after(link);
   } else {
     item.hidden = false;
@@ -127,10 +139,14 @@ function applyDesign() {
     return rect.top <= 0 && rect.bottom > 0;
   });
   const offset = section?.getBoundingClientRect().top;
-  if (design === "ist") delete doc.documentElement.dataset.design;
-  else doc.documentElement.dataset.design = design;
-  if (design === favorite) doc.documentElement.dataset.start = home;
-  else delete doc.documentElement.dataset.start;
+  const data = doc.documentElement.dataset;
+  // Die vier Varianten ergänzen Lichtungs Layout und Arbeitsbereiche.
+  if (design === "ist") delete data.design;
+  else data.design = usesLayouts() ? favorite : design;
+  if (variants.has(design)) data.variante = design;
+  else delete data.variante;
+  if (usesLayouts()) data.start = layout();
+  else delete data.start;
   placeAppLink(doc);
   if (section) {
     frame.contentWindow.scrollBy({top: section.getBoundingClientRect().top - offset, behavior: "instant"});
@@ -149,7 +165,7 @@ changeButton.addEventListener("click", () => switchDesign(changeButton.value));
 for (const button of homeControls.children) {
   button.addEventListener("click", () => {
     home = button.value;
-    switchDesign(favorite);
+    switchDesign(design);
   });
 }
 updateControls();
@@ -159,7 +175,7 @@ pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value
 // WebKit beginnt sonst schon im ursprünglichen Layout zum Anker zu scrollen.
 const initialPage = new URL(params.get("seite") || "", site);
 let initialAnchor = "";
-if (design === favorite && initialPage.href.startsWith(site.href) && !/\/(praesentation|sicherung)\//.test(initialPage.pathname)) {
+if (usesLayouts() && initialPage.href.startsWith(site.href) && !/\/(praesentation|sicherung)\//.test(initialPage.pathname)) {
   initialAnchor = initialPage.hash;
   initialPage.hash = "";
 }

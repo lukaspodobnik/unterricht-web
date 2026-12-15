@@ -1,0 +1,90 @@
+:root[data-variante=sonnengelb] {
+  --art: url("../sonnengelb.svg");
+  --page: #faf8ef;
+  --surface: #fffef9;
+  --sidebar: #edece1;
+  --sand: #fff1bd;
+  --grade: #ffefb0;
+  --text: #263638;
+  --ink: #172f36;
+  --muted: #505b58;
+  --line: #d7d6c9;
+  --accent: #244650;
+  --accent-hover: #132d35;
+  --focus: #005f85;
+  --gold: #ffce1b;
+  --primary: var(--gold);
+  --primary-hover: #f3bb0a;
+  --on-primary: #132a30;
+  --tint: #fff0ae;
+  --radius: .28rem;
+  --heading: var(--sans);
+
+  .brand::before {
+    width: 1.65rem; height: 1.65rem; border-radius: .2rem;
+    background: linear-gradient(var(--ink) 0 0) 28% 32% / 23% 23% no-repeat,
+                linear-gradient(var(--ink) 0 0) 59% 62% / 23% 23% no-repeat, var(--gold);
+  }
+  .page-header h1, .curriculum-section h2, .lesson-section > h2, .trainer-panel h2 { font-weight: 720; }
+  .page-header h1 { letter-spacing: -.055em; }
+  .home-header { border-radius: var(--radius); }
+  .home-header::after, .page-content:has(.curriculum-section) .page-header::before {
+    max-height: 100%; mask-image: linear-gradient(90deg, transparent, black 36%);
+  }
+  .section-links a[data-location] {
+    background: var(--primary); color: var(--on-primary); box-shadow: none;
+  }
+  .site-links a.site-course-link[aria-current=page] { background: var(--tint); }
+  .page-layout:has(a[data-app]) .site-links a[href="./"]:not([data-app]) { text-decoration-thickness: 4px; }
+  .site-links a[data-app], &[data-start=liste] .page-content > a[data-app] {
+    background: var(--ink); color: var(--surface); border-color: var(--ink);
+  }
+  .site-links a[data-app]::before, &[data-start=liste] .page-content > a[data-app]::before { background: var(--gold); }
+  .site-links a[data-app]:hover, &[data-start=liste] .page-content > a[data-app]:hover {
+    background: var(--accent); color: var(--surface); border-color: var(--accent);
+  }
+  .site-links a[data-app][aria-current=page] { box-shadow: inset 0 -3px var(--gold); }
+  .grade-jumps a[data-location], .view-navigation a[aria-current=page] { font-weight: 680; }
+  .grade-heading, .task-label, .area-label, .nav-title, .sql-task-group {
+    font: 600 .8rem/1.5 var(--mono); color: var(--accent);
+  }
+  .grade-number { font-weight: 730; letter-spacing: -.05em; }
+  &[data-start=liste] .grade-heading { font-size: .79rem; }
+  &[data-start=liste] .grade-number { background: var(--gold); padding: .18rem .4rem; border-radius: .2rem; }
+  .task-label::before, .area-label::before { width: .68rem; height: .68rem; box-shadow: inset 0 -2px #dbab02; }
+  .course-title, .unit-copy h3 { font-weight: 680; }
+  .course-arrow, .unit-link::after { font-family: var(--mono); font-weight: 650; }
+  .curriculum-section .unit-link { border-left: 4px solid var(--gold); }
+  .curriculum-section .unit-link:hover { border-left-color: var(--ink); }
+  .unit-navigation a:hover { background: var(--gold); }
+  .library-app-header, .sql-source summary { background: var(--ink); color: var(--surface); }
+  .library-app-header strong, .library-app-header span, .sql-source summary :is(strong,code,.sql-table-count) { color: inherit; }
+  .sql-source summary::marker { color: var(--gold); }
+  .sql-source summary:hover { background: var(--accent); }
+  .sql-source summary:focus-visible { outline-color: var(--gold); }
+  .sql-code-editor { border-left: 5px solid var(--gold); }
+  .sql-task-navigation, .practice-task-navigation { background: var(--tint); }
+  .sql-task-navigation label, .practice-task-navigation label { font-weight: 650; }
+  .sql-token-keyword, .java-keyword { color: #045a76; }
+  :is(.demo-steps, .term-controls, .code-explorer-topics) button[aria-pressed=true],
+  :is(.form-actions, .sql-actions, .round-actions, .output-exercise, .trainer-panel) button:not([class]):enabled,
+  button:is([data-sql-run],[data-check],[data-order-check]):enabled {
+    background: var(--primary); color: var(--on-primary); border-color: #bf9000; font-weight: 650;
+  }
+  :is(.form-actions, .sql-actions, .round-actions, .output-exercise, .trainer-panel) button:not([class]):enabled:hover,
+  button:is([data-sql-run],[data-check],[data-order-check]):enabled:hover {
+    background: var(--primary-hover); border-color: var(--ink);
+  }
+  .view-navigation a[aria-current=page]:hover, .mode-switch button[aria-pressed=true]:enabled:hover { background: var(--primary-hover); }
+  .keycap.target-key, .keycap.shift-key { border-color: var(--accent); box-shadow: 0 2px var(--accent); }
+  .type-strip .current { font-weight: 650; }
+  .trainer-panel, .library-app, .work-table, .sql-source { border-radius: var(--radius); }
+  @media (min-width: 961px) {
+    .page-layout:not(:has(a[data-app])) .sidebar { background: #f2f0e5; }
+    .section-navigation:not(.grade-navigation) { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .curriculum-section { padding-block: 1.35rem; }
+    .curriculum-section .unit-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+    .curriculum-section .unit-link { height: 100%; align-items: flex-start; }
+    .unit-copy p { margin-top: .42rem; }
+  }
+}

@@ -1,0 +1,61 @@
+:root[data-variante=seeblick] {
+  --art: url("../seeblick.svg");
+  --page: #faf8f0;
+  --surface: #fffef8;
+  --sidebar: #edeee5;
+  --sand: #f9e9cf;
+  --grade: #deebe4;
+  --text: #293d3f;
+  --ink: #153f43;
+  --muted: #506363;
+  --line: #d4dcd1;
+  --accent: #186369;
+  --accent-hover: #10494e;
+  --tint: #d6eae7;
+  --gold: #db8456;
+  --radius: .45rem;
+  --heading: "Avenir Next", "Trebuchet MS", var(--sans);
+
+  .brand::before {
+    width: 2rem; height: 1.75rem;
+    background: radial-gradient(ellipse 75% 38% at 75% 97%, var(--ink) 96%, transparent),
+      radial-gradient(ellipse 77% 33% at 12% 84%, #619793 96%, transparent),
+      radial-gradient(circle at 54% 40%, #ea9c63 40%, transparent 42%);
+    border-radius: 0 0 50% 50%;
+  }
+  .home-header::after, .page-content:has(.curriculum-section) .page-header::before {
+    mask-image: linear-gradient(90deg, transparent 4%, black 47%);
+  }
+  .site-links a[data-app], &[data-start=liste] .page-content > a[data-app] {
+    background-color: var(--grade); border-color: #adc8bc;
+  }
+  .grade-heading, .area-label, .task-label, .nav-title { color: var(--accent-hover); }
+  .grade-jumps a[data-location] { border-color: var(--accent); }
+  .course-title, .unit-copy h3 { font-family: var(--heading); font-size: 1.12rem; }
+  .grade-number { color: #19545a; }
+  .unit-link, &[data-start=raster] .grade-group, &[data-start=liste] .course-list li .course-link {
+    box-shadow: 0 2px 3px #153f4307, 0 4px 12px #153f4303;
+  }
+  .unit-link::after { font-size: 1.45rem; }
+  .page-context { color: var(--accent); }
+  .task-label::before, .area-label::before { height: .4rem; width: 1.35rem; border-radius: 0 .22rem .22rem 0; }
+  .section-links a[data-location] { background: var(--surface); box-shadow: inset 3px 0 var(--gold); }
+  .library-app-header, .sql-source summary, .sql-task-navigation, .practice-task-navigation { background: var(--grade); }
+  .sql-task-navigation, .practice-task-navigation { border: 1px solid #bbd2c9; }
+  .sql-source summary:hover { background: #d0e7e1; }
+  .sql-code-editor { background: #fffcf5; }
+  .sql-actions .quiet-button:enabled, .trainer .secondary { border-color: var(--accent); }
+  .trainer-panel { border-color: #c3d5cb; }
+  .type-strip .current { background: #ffd2a9; color: #53351c; border-color: #a75426; }
+  .type-strip.mistake .current { background: #ffe3dd; color: var(--error); border-color: var(--error); }
+  #keyboard { background: #e5ede6; }
+  @media (min-width: 961px) {
+    .page-layout:not(:has(a[data-app])) .sidebar {
+      background: linear-gradient(#e9f0e9, #f3f2e7);
+      border-right: 1px solid #dfe4d8;
+    }
+    .site-links a[aria-current=page]:not([data-app]) { background: #d3e6e1; }
+    .section-links a { padding-block: .67rem; }
+    .section-links { gap: .25rem; }
+  }
+}

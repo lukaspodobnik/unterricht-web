@@ -1,0 +1,97 @@
+/* Gemeinsame Bedienelemente der vier Varianten. Fachliche Grafiken behalten
+   ihre eigenen Markierungen und die Farben für richtige und falsche Antworten. */
+:root[data-variante] {
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --on-primary: #fffdf7;
+  --focus: var(--accent);
+  --field-border: color-mix(in srgb, var(--ink) 49%, var(--surface));
+  --rule: color-mix(in srgb, var(--accent) 32%, var(--line));
+  --teal: #185f47;
+  --mint: #e0f0e2;
+  --error: #952e1e;
+  --keyword: var(--accent);
+  --literal: #8d3931;
+  --number: #805307;
+  --code: var(--sidebar);
+  --lavender: var(--tint);
+  --radius: .34rem;
+
+  .home-header::after, .page-content:has(.curriculum-section) .page-header::before {
+    background-image: var(--art);
+  }
+  .home-header .page-intro, .page-context, .area-label, .task-label,
+  .site-course-context, .sql-task-group, .brand-suffix, .grade-heading, .view-navigation .summary-link {
+    color: var(--muted);
+  }
+  .grade-group:target { outline-color: var(--focus); }
+  .grade-jumps a[data-location], .view-navigation a[aria-current=page],
+  .mode-switch button[aria-pressed=true], .mode-switch button[aria-pressed=true]:hover,
+  .lesson-page p > a[href="uebung/"]:only-child,
+  .keycap.target-key, .keycap.shift-key {
+    background: var(--primary); border-color: var(--primary); color: var(--on-primary);
+  }
+  .section-links a[data-location] { background: var(--tint); }
+  .section-links a:hover { box-shadow: inset 3px 0 var(--accent); }
+  .view-group--work .view-group-links, .summary-link:hover,
+  .sql-task-navigation, .practice-task-navigation, .mode-switch, #keyboard { background: var(--sidebar); }
+  .unit-navigation a { border-color: var(--rule); }
+  .unit-link, .course-list { border-color: var(--line); }
+  .unit-link:hover, .unit-navigation a:hover, .course-link:hover,
+  .grade-group:has(li:only-child):hover, .course-list .course-link:hover,
+  &[data-start] .course-list .course-link:hover, &[data-start] .grade-group:has(li:only-child):hover {
+    background: var(--tint); border-color: var(--rule);
+  }
+  &[data-start=raster] .grade-heading { background: var(--grade); }
+  &[data-start=raster] .grade-group:has(li:only-child):hover .grade-heading { background: var(--tint); }
+  &[data-start=liste] .course-list li .course-link:not(:hover) { border-color: var(--line); }
+  a[data-app], .site-links a[data-app], &[data-start=liste] .page-content > a[data-app] {
+    background: var(--tint); border-color: var(--rule); color: var(--ink);
+  }
+  a[data-app]::before { mask: url("../tastatur.png") center / contain no-repeat; background: currentColor; }
+  a[data-app]:hover, .site-links a[data-app]:hover, &[data-start=liste] .page-content > a[data-app]:hover {
+    background: var(--primary); color: var(--on-primary); border-color: var(--primary);
+  }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] { border-color: var(--rule); }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before { background-color: var(--grade); }
+
+  /* Eingaben, Arbeitsaufträge und Rückmeldungen */
+  :focus-visible, .sql-code-editor:focus-within,
+  .grade-group:has(li:only-child):has(.course-link:focus-visible) { outline-color: var(--focus); }
+  .lesson-page p > a[href="uebung/"]:only-child:hover { background: var(--primary-hover); }
+  .quiet-button, .secondary-button, .trainer .secondary, .work-upload,
+  .demo-steps button, .term-controls button, .code-explorer-topics button { border-color: var(--rule); }
+  button:disabled:not([aria-pressed=true]), .mode-switch button:disabled:not([aria-pressed=true]) {
+    background: var(--sidebar); border-color: var(--line); color: var(--muted); opacity: 1;
+    cursor: not-allowed; box-shadow: none;
+  }
+  .library-reset:disabled, .view-navigation .summary-link:disabled { background: transparent; opacity: .76; }
+  .sql-source summary:hover, .mode-switch button:hover:enabled:not([aria-pressed=true]) {
+    background: color-mix(in srgb, var(--tint) 88%, var(--accent));
+  }
+  .sql-meaning, .sql-meaning label + label, .sql-meaning label > code, .sql-meaning > div + div,
+  .sql-worked-example, .sql-note, .library-question, .order-block, .work-query, .sql-solution pre {
+    border-color: var(--rule);
+  }
+  .sql-code-editor.is-highlighted .sql-editor::selection { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  :is(.work-table, .library-results, .sql-source, .sql-output) th { background: var(--sidebar); color: var(--ink); }
+  :is(.library-results, .sql-source, .sql-output) tbody tr:nth-child(even) { background: var(--page); }
+  :is(.library-results, .sql-source, .sql-output) tbody tr:hover { background: var(--tint); }
+  .work-table .picked-cell { background: var(--tint) !important; color: var(--ink); }
+  .picked-row > .row-choice { box-shadow: inset 3px 0 var(--accent); }
+  .work-feedback[data-result=correct], .task-feedback[data-result=correct] { color: var(--teal); }
+  .work-feedback:is([data-result=incorrect],[data-result=error]), .task-feedback[data-result=incorrect] { color: var(--error); }
+  .task-feedback[data-result=correct] { border-color: var(--teal); }
+  .task-feedback[data-result=incorrect] { background: #fae7df; border-color: var(--error); }
+
+  .trainer { --key-border: var(--rule); --error: #952e1e; }
+  .mode-switch button, .keycap { color: var(--text); }
+  .type-strip { background: var(--page); border-color: var(--line); }
+  .type-strip .current { background: var(--primary); color: var(--on-primary); border-color: var(--ink); }
+  .type-strip .done { color: var(--teal); }
+  .type-strip.mistake .current { background: #f9ded3; color: var(--error); border-color: var(--error); }
+  .home-key { background: var(--tint); border-color: var(--rule); color: var(--ink); }
+  #sky { background: linear-gradient(var(--sand), var(--surface)); }
+  .drop { border-color: var(--rule); }
+  #copy:disabled { background: var(--sidebar); }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" preserveAspectRatio="none">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5" stroke="#794238" stroke-width="1.6"/>
+    </pattern>
+    <path id="leaf" d="M338 177Q281 127 177 143L149 48Q259 27 338 114Q418 27 528 48L500 143Q396 127 338 177Z"/>
+  </defs>
+  <circle fill="#ecd7bb" cx="338" cy="104" r="93"/>
+  <path fill="#984735" d="M151 69h377v105H373l-13 11h-44l-13-11H151z"/>
+  <g stroke="#642f29" stroke-linejoin="round" stroke-width="2">
+    <path fill="#fff9ed" d="M338 178q-40-18-181-12L131 65q116-20 207 49 91-69 207-49l-26 101q-141-6-181 12z"/>
+    <path fill="url(#hatch)" d="M338 178q-40-18-181-12L131 65q116-20 207 49 91-69 207-49l-26 101q-141-6-181 12z"/>
+    <use href="#leaf" transform="translate(0 10)" fill="#f7e8d2"/>
+    <use href="#leaf" fill="#fffaf0"/>
+    <path fill="none" d="M338 114v63m0-63Q287 46 206 30l15 90q77 8 117 57 40-49 117-57l15-90q-81 16-132 84z"/>
+    <path fill="#f1d8ae" d="M338 175Q303 113 261 88l-9-67q51 27 86 93z"/>
+    <path fill="#d8ac66" d="M338 175q35-62 77-87l9-67q-51 27-86 93z"/>
+  </g>
+  <path fill="#8d352b" d="M397 146v54l12-10 12 6v-55z"/>
+  <path stroke="#803b2d" fill="none" stroke-width="2" d="M338 48V10m-15 42-7-25m37 25 7-25m-46 36-13-20m61 20 13-20"/>
+</svg>

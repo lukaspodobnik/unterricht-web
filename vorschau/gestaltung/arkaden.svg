@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" preserveAspectRatio="none">
+  <defs>
+    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V6" stroke="#ffc792" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <circle cx="251" cy="95" r="66" fill="#e59750"/>
+  <path fill="#d67c54" d="M148 220V98h232v122z"/>
+  <path fill="#a44330" d="M178 220v-60a30 30 0 0 1 60 0v60zm85 0v-60a30 30 0 0 1 60 0v60z"/>
+  <path fill="#f5ce92" d="M169 220v-60a30 30 0 0 1 60 0v60zm85 0v-60a30 30 0 0 1 60 0v60z"/>
+  <path fill="#974534" d="M346 48h214v172H346z"/>
+  <path fill="#632e29" d="M346 48h24v172h-24z"/>
+  <path fill="#eac090" d="M396 220v-85a69 69 0 0 1 138 0v85z"/>
+  <path fill="#f9deac" d="M416 220v-85a59 69 0 0 1 118 0v85z"/>
+  <path fill="#cf6944" d="M474 220v-23h22v-23h21v-23h17v69z"/>
+  <path fill="url(#shade)" d="M346 48h24v172h-24zm50 172v-85a69 69 0 0 1 69-69q-49 16-49 69v85z"/>
+  <path fill="#254548" d="M445 220v-37q-27-6 2-90 29 84 2 90v37zm-116 0v-24q-25-3 2-136 27 133 2 136v24z"/>
+  <path fill="#48655c" d="M74 220q42-50 112-28 45-19 100 28z"/>
+  <path fill="#273f42" d="M285 220q88-50 157 0z"/>
+  <path fill="#e4a775" d="M63 220v-24h30v-24h30v-24h30v72z"/>
+</svg>

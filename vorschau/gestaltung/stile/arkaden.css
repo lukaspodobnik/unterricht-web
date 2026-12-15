@@ -1,0 +1,112 @@
+:root[data-variante=arkaden] {
+  --art: url("../arkaden.svg");
+  --page: #faf6ef;
+  --surface: #fffdf7;
+  --sidebar: #f1e7db;
+  --sand: #f6e1c5;
+  --grade: #f7e3d2;
+  --text: #303839;
+  --ink: #223b3e;
+  --muted: #595b56;
+  --line: #ded4c8;
+  --accent: #a44029;
+  --accent-hover: #80311f;
+  --tint: #f9decf;
+  --gold: #cf6847;
+  --focus: #14606e;
+  --literal: #185e64;
+  --radius: .33rem;
+  --heading: "Trebuchet MS", var(--sans);
+
+  .brand::before {
+    width: 1.6rem; height: 1.75rem; border-radius: 1rem 1rem 0 0;
+    background: radial-gradient(ellipse 29% 62% at 50% 100%, var(--ink) 98%, transparent), #efa66d;
+  }
+  .page-header h1, .curriculum-section h2, .lesson-section > h2, .trainer-panel h2 {
+    letter-spacing: -.034em; line-height: 1.15;
+  }
+  .page-header h1 { font-size: clamp(2.1rem, 3.3vw, 3.05rem); }
+  .home-header h1 { font-size: clamp(2.7rem, 4.8vw, 4.45rem); }
+  .home-header::after, .page-content:has(.curriculum-section) .page-header::before {
+    mask-image: none; background-size: contain; background-position: right bottom;
+  }
+  .page-layout:has(a[data-app]) .sidebar {
+    background: var(--ink); margin-inline: 0; padding: 1rem var(--gutter); border: 0;
+  }
+  .page-layout:has(a[data-app]) .sidebar .site-links a[href="./"]:not([data-app]) { color: #fff4e3; }
+  .page-layout:has(a[data-app]) .sidebar .site-links a[data-app] {
+    border-color: #f2bf8e; background: #f6cc9e; color: var(--ink);
+  }
+  .page-layout:has(a[data-app]) .sidebar .site-links a[data-app]:hover { background: var(--surface); }
+  &[data-start=liste] .page-content > a[data-app] { color: var(--surface); background: var(--accent); border: 0; }
+  &[data-start=liste] .page-content > a[data-app]:hover { background: var(--accent-hover); }
+  .grade-heading, .grade-number { color: var(--accent-hover); }
+  &[data-start=raster] .grade-group { box-shadow: none; }
+  &[data-start=raster] .grade-heading { border-inline-end: 1px solid #e8cdb8; }
+  .course-title, .unit-copy h3 { color: var(--ink); }
+  .course-arrow, .unit-link::after { font-size: 1.35rem; }
+  .area-label, .task-label, .page-context { color: var(--accent); }
+  .area-label::before, .task-label::before { width: .56rem; height: .72rem; border-radius: .35rem .35rem 0 0; }
+  .view-group--work .view-group-links, .mode-switch { background: #efe3d5; }
+  .view-navigation a[aria-current=page], .mode-switch button[aria-pressed=true] { box-shadow: none; }
+  .unit-navigation a { background: transparent; color: var(--ink); border-color: #ae9d8a; }
+  .curriculum-section .unit-list { counter-reset: lesson; }
+  .curriculum-section .unit-link { justify-content: start; padding: 1rem; }
+  .curriculum-section .unit-link::before {
+    counter-increment: lesson; content: counter(lesson, decimal-leading-zero);
+    font: 600 .95rem/1 var(--mono); color: var(--accent); padding-right: .9rem; border-right: 1px solid var(--rule);
+  }
+  .curriculum-section .unit-link::after { margin-left: auto; }
+  .library-app-header, .sql-source summary { background: var(--grade); }
+  .library-app-header strong { color: var(--accent-hover); }
+  .sql-task-navigation, .practice-task-navigation { background: var(--ink); }
+  .sql-task-navigation label, .practice-task-navigation label { color: var(--surface); }
+  :is(.sql-task-navigation, .practice-task-navigation) :focus-visible { outline-color: #ffd3a2; }
+  :is(.sql-task-navigation, .practice-task-navigation) button:disabled { background: #40595b; border-color: #627475; color: #e3e5df; }
+  .sql-task-group { color: var(--accent); }
+  .sql-code-editor { border-color: #819292; }
+  .sql-token-keyword { color: var(--accent-hover); }
+  .trainer-panel { border-top: 4px solid var(--ink); }
+  .trainer .keycap.home-key:not(.target-key) { background: #e2ece6; color: var(--ink); border-color: #99afa6; }
+  #keyboard { background: #dfdfd5; }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before { background-color: var(--sand); }
+
+  @media (min-width: 961px) {
+    .page-layout:not(:has(a[data-app])) { grid-template-columns: 16rem minmax(0,1fr); }
+    .sidebar { background: var(--ink); border-right: 0; }
+    .section-navigation:not(.grade-navigation) { border-top: 1px solid #496264; padding-top: 1.5rem; }
+    .sidebar .section-links a[data-location] { background: #f5c99c; color: var(--ink); box-shadow: none; }
+    .sidebar .section-links a, .sidebar .site-links a:not([data-app]), .sidebar .brand, .sidebar .brand-suffix,
+    .sidebar .site-course-context, .sidebar .nav-title { color: var(--surface); }
+    .sidebar .site-links a[aria-current=page]:not([data-app]), .sidebar .site-links a:not([data-app]):hover,
+    .sidebar .section-links a:not([data-location]):hover { background: #385456; box-shadow: none; }
+    .sidebar .section-links a:focus-visible:not([data-location]) { background: #385456; }
+    .sidebar :focus-visible { outline-color: #ffd4a8; }
+    .sidebar .site-links .site-years-link, .sidebar .brand-suffix, .sidebar .nav-title { color: #e1d7c6; }
+    .sidebar .grade-jumps a { background: transparent; border-color: #627a7b; color: var(--surface); }
+    .sidebar .grade-jumps a:is(:hover,[data-location]) { background: var(--sand); color: var(--ink); }
+  }
+  @media (min-width: 1150px) {
+    .curriculum-section {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+      grid-template-rows: auto 1fr; gap: .35rem 2rem;
+    }
+    .curriculum-section .area-label, .curriculum-section h2 { grid-column: 1; }
+    .curriculum-section .unit-list, .curriculum-section .empty-subject { grid-column: 2; grid-row: 1/3; }
+    .curriculum-section .empty-subject { align-self: center; }
+    .curriculum-section h2 { font-size: 1.52rem; }
+  }
+  @media (max-width: 960px) {
+    .page-layout:has(a[data-app]) .sidebar {
+      .brand, .brand-suffix, .site-links a:not([data-app]), .nav-title { color: var(--surface); }
+      .site-links a:not([data-app]):hover { background: #385456; }
+      :focus-visible { outline-color: #ffdaa8; }
+    }
+  }
+  @media (max-width: 640px) {
+    .page-header h1 { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+    .home-header h1 { font-size: 2.55rem; }
+    .curriculum-section .unit-link { padding: .8rem; gap: .65rem; }
+    .curriculum-section .unit-link::before { padding-right: .6rem; }
+  }
+}
