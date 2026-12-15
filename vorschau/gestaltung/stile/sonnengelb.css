@@ -78,6 +78,31 @@
   .view-navigation a[aria-current=page]:hover, .mode-switch button[aria-pressed=true]:enabled:hover { background: var(--primary-hover); }
   .keycap.target-key, .keycap.shift-key { border-color: var(--accent); box-shadow: 0 2px var(--accent); }
   .type-strip .current { font-weight: 650; }
+  #keyboard { background: var(--ink); }
+  .keycap { border-color: var(--ink); }
+  .keycap.target-key { box-shadow: 0 2px #bf9000; }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    padding: 0 1.5rem 0 0; gap: 1.5rem; border-color: var(--line); overflow: hidden;
+    &::before {
+      align-self: stretch; min-height: 100%; border-radius: 0; background-color: var(--gold);
+      background-image: url("../tasten.png"),
+        linear-gradient(90deg, #cd9a1966 1px, transparent 1px),
+        linear-gradient(#cd9a1966 1px, transparent 1px);
+      background-size: 80% auto, 1rem 1rem, 1rem 1rem;
+      background-repeat: no-repeat, repeat, repeat;
+    }
+    &::after { display: grid; place-items: center; width: 44px; height: 44px; background: var(--gold); border-radius: var(--radius); }
+    &:hover { border-color: var(--ink); }
+  }
+  @media (max-width: 640px) {
+    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+      padding: 0; gap: .9rem .2rem;
+      &::before { background-size: auto 76%, 1rem 1rem, 1rem 1rem; }
+      &::after { width: 34px; height: 34px; margin: 0 .75rem .9rem 0; }
+      .unit-copy { padding: 0 .2rem 1rem .85rem; }
+      .unit-copy h3 { font-size: 1.14rem; }
+    }
+  }
   .trainer-panel, .library-app, .work-table, .sql-source { border-radius: var(--radius); }
   @media (min-width: 961px) {
     .page-layout:not(:has(a[data-app])) .sidebar { background: #f2f0e5; }

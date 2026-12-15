@@ -70,6 +70,19 @@
   button, .trainer-panel, .sql-source, .work-table, .library-app { border-radius: var(--radius); }
   .mode-switch { background: transparent; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0 0 .36rem; }
   .trainer-panel { border-color: var(--rule); }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    border: 0; border-top: 3px double var(--accent); border-bottom: 1px solid var(--rule);
+    border-radius: 0; background: transparent; padding-inline: .5rem;
+    &::before { filter: sepia(.46); background-color: transparent; }
+    &:hover { background: var(--sand); }
+  }
+  @media (min-width: 641px) {
+    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+      grid-template-columns: minmax(0,1fr) 12rem auto;
+      &::before { grid-column: 2; grid-row: 1; }
+      .unit-copy h3 { font-size: 1.7rem; font-weight: 500; }
+    }
+  }
   #keyboard { background: #eee3d2; }
   .trainer .home-key { background: #f8d9ba; }
   .trainer .keycap.target-key, .trainer .keycap.shift-key { background: var(--accent); }
@@ -96,7 +109,7 @@
       .page-layout:not(:has(a[data-app])) .section-navigation:has(.section-links):not(:has(li:nth-child(7))) {
         position: sticky; top: 0; z-index: 4;
       }
-      &:has(.section-navigation .section-links) { scroll-padding-top: 6rem; }
+      &:has(.section-navigation .section-links) { scroll-padding-top: 4rem; }
     }
   }
   @media (max-width: 640px) {

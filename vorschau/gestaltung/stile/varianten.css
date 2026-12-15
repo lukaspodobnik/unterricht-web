@@ -31,6 +31,7 @@
   .keycap.target-key, .keycap.shift-key {
     background: var(--primary); border-color: var(--primary); color: var(--on-primary);
   }
+  .section-links a { transition: none; }
   .section-links a[data-location] { background: var(--tint); }
   .section-links a:hover { box-shadow: inset 3px 0 var(--accent); }
   .view-group--work .view-group-links, .summary-link:hover,
@@ -94,4 +95,7 @@
   #sky { background: linear-gradient(var(--sand), var(--surface)); }
   .drop { border-color: var(--rule); }
   #copy:disabled { background: var(--sidebar); }
+  @media (max-width: 540px) {
+    .home-header { padding-bottom: 6.45rem; }
+  }
 }

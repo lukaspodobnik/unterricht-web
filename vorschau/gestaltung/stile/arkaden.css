@@ -69,7 +69,24 @@
   .trainer-panel { border-top: 4px solid var(--ink); }
   .trainer .keycap.home-key:not(.target-key) { background: #e2ece6; color: var(--ink); border-color: #99afa6; }
   #keyboard { background: #dfdfd5; }
-  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before { background-color: var(--sand); }
+  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    background: var(--sand) var(--art) right bottom / 43% auto no-repeat;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding: 2.25rem 42% 2.25rem 2rem; gap: 1rem;
+    border: 1px solid #e4c4a4;
+    &::before { background: var(--ink); mask: url("../tastatur.png") center / contain no-repeat; aspect-ratio: 1; }
+    &::after { grid-column: 2; color: var(--accent-hover); }
+    &:hover { background-color: #f5d6b5; border-color: var(--accent); }
+    .unit-copy p { color: #4a463d; }
+  }
+  @media (max-width: 760px) {
+    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+      grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; padding: 1rem 1rem 5rem;
+      background-size: 14rem 5.5rem;
+      &::before { width: 1.85rem; }
+      &::after { grid-row: 2; }
+    }
+  }
 
   @media (min-width: 961px) {
     .page-layout:not(:has(a[data-app])) { grid-template-columns: 16rem minmax(0,1fr); }
