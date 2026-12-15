@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestaltungsvergleich · unterricht-web</title>
+  <link rel="stylesheet" href="vergleich.css">
+  <script src="vergleich.js" defer></script>
+</head>
+<body>
+  <header aria-label="Vergleichssteuerung">
+    <strong>Gestaltungsvergleich</strong>
+    <div class="varianten" role="group" aria-label="Entwurf"></div>
+    <label class="kompakt">Entwurf
+      <select id="entwurf"></select>
+    </label>
+    <label>Ansicht
+      <select id="ansicht">
+        <option value="">Startseite</option>
+        <option value="informatik/09/">Informatik 9</option>
+        <option value="informatik/09/datenbanken/einfuehrung/">Grundlagen von Datenbanken</option>
+      </select>
+    </label>
+  </header>
+  <iframe title="Website im Gestaltungsvergleich"></iframe>
+</body>
+</html>
