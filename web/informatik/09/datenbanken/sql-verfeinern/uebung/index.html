@@ -75,11 +75,11 @@
     <div><button type="button" class="quiet-button" data-sql-previous aria-label="Vorherige SQL-Aufgabe">←</button><select id="sql-aufgabenauswahl-basis" data-sql-select><optgroup label="Spalten und Suchmuster"><option value="db-verfeinern-alle">1 · Der gesamte Bücherbestand</option><option value="db-verfeinern-anfang">2 · Titel mit „Nacht“ am Anfang</option><option value="db-verfeinern-enthalten">3 · Bücher über das Meer</option><option value="db-verfeinern-zeichen">4 · Das zweite Zeichen</option><option value="db-verfeinern-vier">5 · Vier Zeichen</option></optgroup></select><button type="button" class="quiet-button" data-sql-next aria-label="Nächste SQL-Aufgabe">→</button></div>
   </div>
 
-  <article class="sql-task" id="db-verfeinern-alle" data-sql-task data-task-id="db-verfeinern-alle" data-requires="* " aria-labelledby="db-verfeinern-alle-titel">
+  <article class="sql-task" id="db-verfeinern-alle" data-sql-task data-task-id="db-verfeinern-alle" data-requires="" aria-labelledby="db-verfeinern-alle-titel">
     <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 1</p>
     <h3 id="db-verfeinern-alle-titel">Der gesamte Bücherbestand</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt. Verwende SELECT *.</p>
-<p class="sql-note">Der Stern in SELECT * wählt alle Spalten aus.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt.</p>
+
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
@@ -100,10 +100,10 @@ FROM Buch;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-verfeinern-anfang" data-sql-task data-task-id="db-verfeinern-anfang" data-requires="LIKE " aria-labelledby="db-verfeinern-anfang-titel">
+  <article class="sql-task" id="db-verfeinern-anfang" data-sql-task data-task-id="db-verfeinern-anfang" data-requires="" aria-labelledby="db-verfeinern-anfang-titel">
     <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 2</p>
     <h3 id="db-verfeinern-anfang-titel">Titel mit „Nacht“ am Anfang</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel mit „Nacht“ beginnt. Verwende LIKE.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Buchtitel ermittelt, die mit „Nacht“ beginnen.</p>
 
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
@@ -126,10 +126,10 @@ WHERE Titel LIKE &#39;Nacht%&#39;;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-verfeinern-enthalten" data-sql-task data-task-id="db-verfeinern-enthalten" data-requires="LIKE " aria-labelledby="db-verfeinern-enthalten-titel">
+  <article class="sql-task" id="db-verfeinern-enthalten" data-sql-task data-task-id="db-verfeinern-enthalten" data-requires="" aria-labelledby="db-verfeinern-enthalten-titel">
     <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 3</p>
     <h3 id="db-verfeinern-enthalten-titel">Bücher über das Meer</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält. Verwende LIKE.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält.</p>
 
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
@@ -152,10 +152,10 @@ WHERE Titel LIKE &#39;%Meer%&#39;;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-verfeinern-zeichen" data-sql-task data-task-id="db-verfeinern-zeichen" data-requires="LIKE " aria-labelledby="db-verfeinern-zeichen-titel">
+  <article class="sql-task" id="db-verfeinern-zeichen" data-sql-task data-task-id="db-verfeinern-zeichen" data-requires="" aria-labelledby="db-verfeinern-zeichen-titel">
     <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 4</p>
     <h3 id="db-verfeinern-zeichen-titel">Das zweite Zeichen</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren zweites Zeichen ein „a“ ist. Danach dürfen beliebig viele weitere Zeichen folgen. Verwende LIKE.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Buchtitel ermittelt, deren zweites Zeichen ein „a“ ist.</p>
 
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
@@ -178,10 +178,10 @@ WHERE Titel LIKE &#39;_a%&#39;;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-verfeinern-vier" data-sql-task data-task-id="db-verfeinern-vier" data-requires="LIKE " aria-labelledby="db-verfeinern-vier-titel">
+  <article class="sql-task" id="db-verfeinern-vier" data-sql-task data-task-id="db-verfeinern-vier" data-requires="" aria-labelledby="db-verfeinern-vier-titel">
     <p class="sql-task-group">Spalten und Suchmuster · Aufgabe 5</p>
     <h3 id="db-verfeinern-vier-titel">Vier Zeichen</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel aus genau vier Zeichen besteht. Verwende LIKE.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Buchtitel mit genau vier Zeichen ermittelt.</p>
 
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
@@ -294,7 +294,7 @@ ORDER BY Titel ASC;</code></pre></details>
     <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 9</p>
     <h3 id="db-verfeinern-umfang-titel">Die umfangreichsten Bücher zuerst</h3>
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Sortiere absteigend nach Seitenzahl, bei gleicher Seitenzahl alphabetisch aufsteigend nach Titel.</p>
-<p class="sql-note">Mehrere Sortierkriterien stehen hinter ORDER BY, durch Kommas getrennt. Das zweite entscheidet bei Gleichstand im ersten.</p>
+
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">3 von 16 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
@@ -345,7 +345,7 @@ WHERE Ausleihfrist IS NULL;</code></pre></details>
   <article class="sql-task" id="db-verfeinern-bekannte-frist" data-sql-task data-task-id="db-verfeinern-bekannte-frist" data-requires="" aria-labelledby="db-verfeinern-bekannte-frist-titel">
     <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 11</p>
     <h3 id="db-verfeinern-bekannte-frist-titel">Frist eingetragen</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt. Auch 0 ist eine eingetragene Frist.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt.</p>
 
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
@@ -393,11 +393,11 @@ FROM Buch;</code></pre></details>
     <div class="sql-output" data-sql-output hidden></div>
   </article>
 
-  <article class="sql-task" id="db-verfeinern-praesenz" data-sql-task data-task-id="db-verfeinern-praesenz" data-requires="* " aria-labelledby="db-verfeinern-praesenz-titel">
+  <article class="sql-task" id="db-verfeinern-praesenz" data-sql-task data-task-id="db-verfeinern-praesenz" data-requires="" aria-labelledby="db-verfeinern-praesenz-titel">
     <p class="sql-task-group">Ausgabe und fehlende Werte · Aufgabe 13</p>
     <h3 id="db-verfeinern-praesenz-titel">Nur in der Bibliothek lesen</h3>
-    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit der Ausleihfrist 0 ermittelt. Verwende SELECT *.</p>
-<p class="sql-note">Eine Ausleihfrist von 0 Tagen bedeutet: Diese Zeitschrift wird nicht ausgeliehen. NULL bedeutet dagegen, dass noch keine Frist eingetragen wurde.</p>
+    <p class="sql-prompt">Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit einer Ausleihfrist von 0 Tagen ermittelt.</p>
+
     <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Zeitschrift</code></strong></span><span class="sql-table-count">3 von 8 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Zeitschrift" tabindex="0"><table><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>

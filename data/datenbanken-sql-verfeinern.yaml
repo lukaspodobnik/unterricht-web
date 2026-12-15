@@ -5,17 +5,14 @@ groups:
       - id: "db-verfeinern-alle"
         title: "Der gesamte Bücherbestand"
         table: "Buch"
-        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt. Verwende SELECT *."
-        note: "Der Stern in SELECT * wählt alle Spalten aus."
-        requires: ["*"]
+        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu allen Büchern ermittelt."
         solution: |-
           SELECT *
           FROM Buch;
       - id: "db-verfeinern-anfang"
         title: "Titel mit „Nacht“ am Anfang"
         table: "Buch"
-        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel mit „Nacht“ beginnt. Verwende LIKE."
-        requires: ["LIKE"]
+        prompt: "Gib eine SQL-Abfrage an, die alle Buchtitel ermittelt, die mit „Nacht“ beginnen."
         solution: |-
           SELECT Titel
           FROM Buch
@@ -23,8 +20,7 @@ groups:
       - id: "db-verfeinern-enthalten"
         title: "Bücher über das Meer"
         table: "Buch"
-        prompt: "Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält. Verwende LIKE."
-        requires: ["LIKE"]
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Kategorie der Bücher ermittelt, deren Titel „Meer“ enthält."
         solution: |-
           SELECT Titel, Kategorie
           FROM Buch
@@ -32,8 +28,7 @@ groups:
       - id: "db-verfeinern-zeichen"
         title: "Das zweite Zeichen"
         table: "Buch"
-        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren zweites Zeichen ein „a“ ist. Danach dürfen beliebig viele weitere Zeichen folgen. Verwende LIKE."
-        requires: ["LIKE"]
+        prompt: "Gib eine SQL-Abfrage an, die alle Buchtitel ermittelt, deren zweites Zeichen ein „a“ ist."
         solution: |-
           SELECT Titel
           FROM Buch
@@ -41,8 +36,7 @@ groups:
       - id: "db-verfeinern-vier"
         title: "Vier Zeichen"
         table: "Buch"
-        prompt: "Gib eine SQL-Abfrage an, die die Titel der Bücher ermittelt, deren Titel aus genau vier Zeichen besteht. Verwende LIKE."
-        requires: ["LIKE"]
+        prompt: "Gib eine SQL-Abfrage an, die alle Buchtitel mit genau vier Zeichen ermittelt."
         solution: |-
           SELECT Titel
           FROM Buch
@@ -77,7 +71,6 @@ groups:
         title: "Die umfangreichsten Bücher zuerst"
         table: "Buch"
         prompt: "Gib eine SQL-Abfrage an, die Titel und Seitenzahl aller Bücher ermittelt. Sortiere absteigend nach Seitenzahl, bei gleicher Seitenzahl alphabetisch aufsteigend nach Titel."
-        note: "Mehrere Sortierkriterien stehen hinter ORDER BY, durch Kommas getrennt. Das zweite entscheidet bei Gleichstand im ersten."
         ordered: true
         solution: |-
           SELECT Titel, Seiten
@@ -94,7 +87,7 @@ groups:
       - id: "db-verfeinern-bekannte-frist"
         title: "Frist eingetragen"
         table: "Zeitschrift"
-        prompt: "Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt. Auch 0 ist eine eingetragene Frist."
+        prompt: "Gib eine SQL-Abfrage an, die Titel und Ausleihfrist aller Zeitschriften mit eingetragener Frist ermittelt."
         solution: |-
           SELECT Titel, Ausleihfrist
           FROM Zeitschrift
@@ -109,9 +102,7 @@ groups:
       - id: "db-verfeinern-praesenz"
         title: "Nur in der Bibliothek lesen"
         table: "Zeitschrift"
-        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit der Ausleihfrist 0 ermittelt. Verwende SELECT *."
-        note: "Eine Ausleihfrist von 0 Tagen bedeutet: Diese Zeitschrift wird nicht ausgeliehen. NULL bedeutet dagegen, dass noch keine Frist eingetragen wurde."
-        requires: ["*"]
+        prompt: "Gib eine SQL-Abfrage an, die alle Angaben zu Zeitschriften mit einer Ausleihfrist von 0 Tagen ermittelt."
         solution: |-
           SELECT *
           FROM Zeitschrift

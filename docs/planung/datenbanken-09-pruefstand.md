@@ -17,7 +17,8 @@ Die Trennung in Theorie, Unterricht und Übung sowie die drei Schwierigkeitsstuf
 | Einheit | Übung |
 | --- | --- |
 | 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in die Stufen I bis III durchzusehen. |
-| 2 und 3 | Je 18 bestehende SQL-Aufgaben verschoben; Umfang und Einteilung weiterhin durchzusehen. |
+| 2 | Am 15. Dezember 2026 Lösungshinweise und Befehlsvorgaben entfernt. Alle 18 Übungen prüfen das Ergebnis. Überarbeitete Fassung zur Durchsicht. |
+| 3 | 18 bestehende SQL-Aufgaben. Umfang und Einteilung noch durchzusehen. |
 | 4 | Neun neue Aufgaben zu Attributen, Schlüsseln und Modellen: Entwurf, noch durchzusehen. |
 | 5 | Neun neue Aufgaben mit einer eigenen Übungsdatenbank: Entwurf, noch durchzusehen. |
 
