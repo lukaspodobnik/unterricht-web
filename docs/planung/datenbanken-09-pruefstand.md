@@ -12,12 +12,12 @@ Stand 15. Dezember 2026. Nur ausdrückliche Freigaben des Nutzers zählen.
 
 ## Übungsansichten
 
-Die Trennung in Theorie, Unterricht und Übung sowie die drei Schwierigkeitsstufen sind beauftragt. Die konkrete Zuordnung und die neuen Aufgaben sind noch nicht didaktisch freigegeben.
+Die Übungen sind in drei Schwierigkeitsstufen gegliedert.
 
 | Einheit | Übung |
 | --- | --- |
 | 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in die Stufen I bis III durchzusehen. |
-| 2 | Am 15. Dezember 2026 Lösungshinweise und Befehlsvorgaben entfernt. Alle 18 Übungen prüfen das Ergebnis. Überarbeitete Fassung zur Durchsicht. |
+| 2 | Alle 18 Übungen ohne Lösungshinweise und feste Befehlsvorgaben am 15. Dezember 2026 freigegeben. Damit ist die gesamte Einheit abgeschlossen. |
 | 3 | 18 bestehende SQL-Aufgaben. Umfang und Einteilung noch durchzusehen. |
 | 4 | Neun neue Aufgaben zu Attributen, Schlüsseln und Modellen: Entwurf, noch durchzusehen. |
 | 5 | Neun neue Aufgaben mit einer eigenen Übungsdatenbank: Entwurf, noch durchzusehen. |
@@ -28,7 +28,6 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 
 - Navigation: „Schlichte Rückwege“ ausdrücklich gewählt; die Theorieübersicht entfällt als Menü. Pfeile zur vorherigen und nächsten Einheit sind beauftragt und in Unterricht, Übung sowie eindeutig zugeordneter Theorie ergänzt. Die konkrete Darstellung ist noch durchzusehen. Der Abschlusslink heißt in allen fünf Unterrichtsseiten „Zur Übung“, in Modellieren und Umsetzen ist er ergänzt. Fachinhalte und Sicherungen bleiben unverändert.
 - Block 1: Die am 10. Dezember beauftragte Folienfolge ist umgesetzt und noch durchzusehen: Aufgaben 1/2 gemeinsam nach dem SQL-Beispiel, beide Lösungen auf der Folgefolie, dort Arbeitsbeginn für Aufgabe 3, anschließend die Eingabefelder. Datenbank und DBMS werden nach einem Problemimpuls gemeinsam eingeblendet und wandern ins Schaubild; dort erst Aufgabe 4 bearbeiten, dann den Ablauf schrittweise besprechen. Eine letzte Folie führt zur Übung. Der zusätzliche Beispielblock bei Unterrichtsaufgabe 2 ist entfernt. Theorie und Vorderseite der Sicherung bleiben freigegeben; die Rückseite mit Unterrichtsaufgabe 2 und den Übungen 1, 2, 3, 9 und 10 bleibt zur Durchsicht offen.
-- In Block 2 stehen nur noch die überarbeiteten Übungen zur Durchsicht.
 - Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.
 - Block 4: letzte Theoriefassung, Modellierungsaufgaben und Präsentation. Besonders prüfen: Eingabewerkzeug für Klassenkarten und Schema sowie Aufgaben zur Wahl des Primärschlüssels.
 - Block 5: Arbeitsaufträge, Bedienung und Hilfen der SQL-Werkstatt sowie Präsentation. Die veränderbare Datenbank braucht eine praktische Erprobung im Unterricht.

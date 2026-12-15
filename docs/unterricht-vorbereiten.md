@@ -128,7 +128,7 @@ Stand am 15. Dezember 2026.
 | Einheit | Stand | Wo weiterarbeiten? |
 | --- | --- | --- |
 | 9 · Grundlagen von Datenbanken | Theorie und Vorderseite der Sicherung freigegeben. Grundstand im Unterricht erprobt. | Die neue Arbeitsphasenfolge auf den Folien zusammen mit Unterrichtsaufgabe 2 durchsehen, anschließend die Rückseite der Sicherung. |
-| 9 · SQL-Abfragen verfeinern | Theorie, Sicherung (13. Dezember), Unterricht und Präsentation (15. Dezember) freigegeben. | Überarbeitete Übungen ohne Lösungshinweise durchsehen. |
+| 9 · SQL-Abfragen verfeinern | Alle fünf Teile freigegeben. Einheit am 15. Dezember 2026 abgeschlossen. | In diesem Lernbereich weiter mit „Daten mit SQL auswerten“. |
 | 9 · Daten mit SQL auswerten | Theorie freigegeben. Unterricht, Übung und Präsentation liegen als Entwürfe vor. | Erarbeitung und Folien durchsehen, anschließend die Übungen auswählen und die Sicherung ausarbeiten. |
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
