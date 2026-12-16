@@ -5,6 +5,7 @@ const designsMenu = document.querySelector("#entwurf");
 const pagesMenu = document.querySelector("#ansicht");
 const changeButton = document.querySelector("#wechsel");
 const homeControls = document.querySelector("#startseiten");
+const courseControls = document.querySelector("#kursansichten");
 const favorite = "sonnengelb";
 const baseDesign = "lichtung";
 const variants = new Set([favorite, "sonnengelb-alt", "seeblick", "lesesaal", "arkaden"]);
@@ -14,6 +15,7 @@ const appNames = new Map([
   ["spalte", "Lernwerkzeuge"],
 ]);
 let home = appNames.has(params.get("start")) ? params.get("start") : "raster";
+let course = params.get("kurs") === "raster" ? "raster" : "liste";
 designsMenu.value = params.get("entwurf");
 let design = designsMenu.value || favorite;
 let previous = design === favorite ? baseDesign : design;
@@ -39,6 +41,9 @@ function updateControls() {
     button.hidden = variants.has(design) && button.value === "spalte";
     button.setAttribute("aria-pressed", String(usesLayouts() && button.value === layout()));
   }
+  for (const button of courseControls.children) {
+    button.setAttribute("aria-pressed", String(button.value === course));
+  }
 }
 
 function syncPage() {
@@ -54,8 +59,10 @@ function syncPage() {
   }
   pagesMenu.value = path;
   homeControls.hidden = !usesLayouts() || !frame.contentDocument.querySelector(".home-header");
+  courseControls.hidden = design !== favorite || !frame.contentDocument.querySelector(".curriculum-section .unit-link");
   const state = new URLSearchParams({ entwurf: design });
   if (layout() !== "raster") state.set("start", layout());
+  if (course !== "liste" || !courseControls.hidden) state.set("kurs", course);
   if (path || url.search || url.hash) state.set("seite", path + url.search + url.hash);
   history.replaceState(null, "", "?" + state);
 }
@@ -75,7 +82,9 @@ function markLocation(doc) {
     if (usesLayouts()) {
       // Bei mehrspaltigen Jahrgangsgruppen ist nur das angesprungene Ziel eindeutig.
       if (doc.querySelector(".home-header")) target = doc.querySelector(".grade-group:target");
-      else if (doc.defaultView.scrollY === 0) target = targets[0];
+      else if (design === favorite && doc.documentElement.scrollHeight <= doc.defaultView.innerHeight + 1) {
+        target = targets.find(item => item?.matches(":target"));
+      } else if (doc.defaultView.scrollY === 0) target = targets[0];
       else if (doc.defaultView.scrollY + doc.defaultView.innerHeight >= doc.documentElement.scrollHeight - 1) {
         const last = targets.at(-1);
         target = targets.find(item => item?.matches(":target") && item.getBoundingClientRect().top >= 0) || last;
@@ -182,6 +191,8 @@ function applyDesign() {
   else delete data.variante;
   if (usesLayouts()) data.start = layout();
   else delete data.start;
+  if (design === favorite) data.kurs = course;
+  else delete data.kurs;
   placeAppLink(doc);
   if (section) {
     frame.contentWindow.scrollBy({top: section.getBoundingClientRect().top - offset, behavior: "instant"});
@@ -200,6 +211,12 @@ changeButton.addEventListener("click", () => switchDesign(changeButton.value));
 for (const button of homeControls.children) {
   button.addEventListener("click", () => {
     home = button.value;
+    switchDesign(design);
+  });
+}
+for (const button of courseControls.children) {
+  button.addEventListener("click", () => {
+    course = button.value;
     switchDesign(design);
   });
 }

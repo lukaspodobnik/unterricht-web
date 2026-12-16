@@ -9,7 +9,7 @@ button:hover { background-color: #3b4146; }
 button[aria-pressed=true] { background: #e8ebea; color: #191c1e; font-weight: 600; }
 #wechsel { text-align: left; min-width: 8.6rem; padding-inline: .5rem; }
 #wechsel::before { content: '⇄'; color: #c3ccce; margin-right: .4rem; }
-#startseiten:not([hidden]) { display: flex; gap: 2px; margin-left: auto; }
+.layouts:not([hidden]) { display: flex; gap: 2px; margin-left: auto; }
 select {
   appearance: none;
   background: linear-gradient(45deg, transparent 50%, #dce0e2 51%) calc(100% - 13px) 52% / 5px 5px no-repeat,
@@ -29,8 +29,8 @@ iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #faf7ee; }
 }
 @media (max-width: 760px) {
   header { flex-wrap: wrap; font-size: .8rem; gap: .2rem; }
-  #startseiten:not([hidden]) { order: 1; width: 100%; justify-content: center; }
-  #startseiten button { flex: 1; max-width: 10rem; }
+  .layouts:not([hidden]) { order: 1; width: 100%; justify-content: center; }
+  .layouts button { flex: 1; max-width: 10rem; }
   #entwurf, #ansicht { flex: 1; width: auto; padding-left: .35rem; }
   #wechsel { min-width: 0; padding-inline: .3rem; }
 }

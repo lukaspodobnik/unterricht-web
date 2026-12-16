@@ -199,3 +199,58 @@
     .grade-group { grid-template-columns: minmax(0,1fr); }
   }
 }
+
+/* Die vorhandene geordnete Liste gibt Lese- und Tab-Reihenfolge vor.
+   Jeder Lernbereich zählt seine eigenen Einheiten ab 1. */
+:root[data-kurs] .curriculum-section {
+  .unit-list { counter-reset: einheit; }
+  .unit-list > li { counter-increment: einheit; min-width: 0; }
+  .unit-link {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start;
+    height: 100%; padding: 1rem; gap: .85rem;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .unit-link::before {
+    content: counter(einheit); display: grid; place-items: center; box-sizing: border-box;
+    min-width: 2.1rem; min-height: 2.1rem; padding: 0 .25rem;
+    font: 680 1.1rem/1.2 var(--sans); font-variant-numeric: tabular-nums;
+    background: var(--gold); color: var(--on-primary); border-radius: .24rem;
+  }
+  .unit-link::after { line-height: 1.25; align-self: center; margin: 0; }
+  .unit-copy h3 { margin: 0; color: var(--ink); }
+  .unit-copy p { margin-top: .3rem; }
+  .unit-link:hover { border-color: var(--accent); background: var(--tint); }
+  .unit-link:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }
+  @media (max-width: 640px) {
+    .unit-link { padding: .8rem; gap: .65rem; }
+    .unit-link::before { min-width: 1.75rem; min-height: 1.75rem; font-size: 1rem; }
+    .unit-copy h3 { font-size: 1.02rem; }
+    .unit-copy p { font-size: .9rem; }
+  }
+}
+:root[data-kurs=raster] .curriculum-section .unit-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-auto-flow: row; gap: .75rem;
+}
+:root[data-kurs=liste] .curriculum-section {
+  .unit-list {
+    grid-template-columns: minmax(0,1fr); gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .unit-list > li + li { border-top: 1px solid var(--line); }
+  .unit-list .unit-link {
+    align-items: center; border: 0; border-radius: 0; padding-block: .72rem;
+  }
+  .unit-link::before { background: var(--grade); }
+  .unit-link:hover::before, .unit-link:focus-visible::before { background: var(--gold); }
+  @media (min-width: 1150px) {
+    .unit-copy {
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: baseline; gap: 1.25rem;
+    }
+    .unit-copy p { margin: 0; }
+  }
+}
+@media (max-width: 640px) {
+  :root[data-kurs] .page-content:has(.curriculum-section) .page-header { padding-bottom: 5.65rem; }
+}
