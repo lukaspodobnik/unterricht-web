@@ -5,8 +5,9 @@ const designsMenu = document.querySelector("#entwurf");
 const pagesMenu = document.querySelector("#ansicht");
 const changeButton = document.querySelector("#wechsel");
 const homeControls = document.querySelector("#startseiten");
-const favorite = "lichtung";
-const variants = new Set([...designsMenu.querySelectorAll("#varianten option")].map(option => option.value));
+const favorite = "sonnengelb";
+const baseDesign = "lichtung";
+const variants = new Set([favorite, "sonnengelb-alt", "seeblick", "lesesaal", "arkaden"]);
 const appNames = new Map([
   ["raster", "Trainer & Spiele"],
   ["liste", "Anwendungen"],
@@ -15,10 +16,10 @@ const appNames = new Map([
 let home = appNames.has(params.get("start")) ? params.get("start") : "raster";
 designsMenu.value = params.get("entwurf");
 let design = designsMenu.value || favorite;
-let previous = design === favorite ? "kiesel-fein" : design;
+let previous = design === favorite ? baseDesign : design;
 
 function usesLayouts() {
-  return design === favorite || variants.has(design);
+  return design === baseDesign || variants.has(design);
 }
 
 function layout() {
@@ -96,8 +97,34 @@ function markLocation(doc) {
   return mark;
 }
 
-// Nur der übergeordnete Einstieg wechselt seinen Namen. Alle Links behalten
-// ihre ursprüngliche Adresse, auch beim Verschieben neben den Titel.
+// Die Jahrgänge behalten ihre Ziele und ihre Reihenfolge. Zum Vergleich
+// lässt sich der Fachblock wieder in die bisherige Startseite zurücklegen.
+function groupSubject(doc, heading) {
+  const subject = doc.querySelector(".subject-block");
+  const title = heading.querySelector("h1");
+  if (design === favorite && !subject) {
+    const author = doc.createElement("span");
+    author.className = "home-author";
+    author.textContent = "L. Podobnik";
+    doc.querySelector(".sidebar").append(author);
+    const block = doc.createElement("section");
+    block.className = "subject-block";
+    block.setAttribute("aria-labelledby", "subject-title");
+    const name = doc.createElement("h2");
+    name.id = "subject-title";
+    name.textContent = title.textContent;
+    title.textContent = "Unterrichtsmaterialien";
+    block.append(name, ...doc.querySelectorAll(".grade-group"));
+    for (const grade of block.querySelectorAll(".grade-heading")) grade.setAttribute("aria-level", "3");
+    heading.after(block);
+  } else if (design !== favorite && subject) {
+    doc.querySelector(".home-author").remove();
+    title.textContent = subject.querySelector("h2").textContent;
+    for (const grade of subject.querySelectorAll(".grade-heading")) grade.removeAttribute("aria-level");
+    subject.replaceWith(...subject.querySelectorAll(".grade-group"));
+  }
+}
+
 function placeAppLink(doc) {
   const link = doc.querySelector("a[data-app]") ||
     [...doc.querySelectorAll(".site-links a")].find(item => item.href === new URL("uebungen/", site).href);
@@ -105,22 +132,30 @@ function placeAppLink(doc) {
 
   const active = usesLayouts();
   const start = layout();
-  const name = active ? appNames.get(start) : "Übungen";
+  const name = design === favorite ? "Trainer & Spiele" : active ? appNames.get(start) : "Übungen";
   link.textContent = name;
   link.toggleAttribute("data-app", active);
   const title = doc.querySelector(".page-header h1");
   if (link.matches("[aria-current]")) title.textContent = name;
   const heading = doc.querySelector(".home-header");
   if (!heading) return;
+  groupSubject(doc, heading);
 
   // Die ursprüngliche Liste und das Listenelement bleiben für die Rückkehr erhalten.
   const list = doc.querySelector(".site-links");
   const item = list.querySelector("[data-app-item]") || link.parentElement;
   item.toggleAttribute("data-app-item", active);
   const grades = doc.querySelector(".grade-navigation");
-  if (active && start === "raster") heading.after(grades);
+  grades.hidden = design === favorite;
+  if (active && start === "raster" && design !== favorite) heading.after(grades);
   else doc.querySelector(".site-navigation").after(grades);
-  if (active && start !== "raster") {
+  if (design === favorite) {
+    item.hidden = true;
+    const scope = doc.createElement("span");
+    scope.textContent = "Alle Jahrgänge";
+    link.append(scope);
+    heading.after(link);
+  } else if (active && start !== "raster") {
     item.hidden = true;
     if (start === "liste") heading.after(link);
     else grades.after(link);
@@ -134,16 +169,16 @@ function applyDesign() {
   const doc = frame.contentDocument;
   if (!doc?.querySelector(".page-layout")) return;
   // Die oberste sichtbare Aufgabe bleibt beim Umbruch der Seite im Blick.
-  const section = [...doc.querySelectorAll("main > section[id]")].find(element => {
+  const section = [...doc.querySelectorAll("main > section[id], .subject-block > .grade-group")].find(element => {
     const rect = element.getBoundingClientRect();
     return rect.top <= 0 && rect.bottom > 0;
   });
   const offset = section?.getBoundingClientRect().top;
   const data = doc.documentElement.dataset;
-  // Die vier Varianten ergänzen Lichtungs Layout und Arbeitsbereiche.
+  // Die Varianten ergänzen Lichtungs Layout und Arbeitsbereiche.
   if (design === "ist") delete data.design;
-  else data.design = usesLayouts() ? favorite : design;
-  if (variants.has(design)) data.variante = design;
+  else data.design = usesLayouts() ? baseDesign : design;
+  if (variants.has(design)) data.variante = design === "sonnengelb-alt" ? "sonnengelb" : design;
   else delete data.variante;
   if (usesLayouts()) data.start = layout();
   else delete data.start;

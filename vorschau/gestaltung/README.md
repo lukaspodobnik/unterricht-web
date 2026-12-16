@@ -6,9 +6,9 @@ Im Projektverzeichnis starten und den [lokalen Vergleich](http://127.0.0.1:8419/
 python3 -m http.server 8419 --bind 127.0.0.1 --directory vorschau/gestaltung
 ```
 
-„Entwurf“ wechselt die Gestaltung auf der geöffneten Seite. ⇄ vergleicht den zuletzt gewählten Entwurf mit Lichtung. „Ansicht“ öffnet die wichtigsten Seiten. Die Adresse enthält Entwurf, Startseitenvariante, Seite und angesprungenen Abschnitt.
+„Entwurf“ wechselt die Gestaltung auf der geöffneten Seite. ⇄ vergleicht den zuletzt gewählten Entwurf mit Sonnengelb, anfangs Lichtung. „Ansicht“ öffnet die wichtigsten Seiten. Die Adresse enthält die gewählten Varianten, die Seite und den angesprungenen Abschnitt.
 
-[Sonnengelb](http://127.0.0.1:8419/?entwurf=sonnengelb), [Seeblick](http://127.0.0.1:8419/?entwurf=seeblick), [Lesesaal](http://127.0.0.1:8419/?entwurf=lesesaal) und [Arkaden](http://127.0.0.1:8419/?entwurf=arkaden) übernehmen Raster und Liste von Lichtung. Beim Wechsel aus der Seitenleiste zeigen sie das Raster.
+Sonnengelb gruppiert die Jahrgänge im Fachblock als [Raster](http://127.0.0.1:8419/?entwurf=sonnengelb&start=raster) oder [Liste](http://127.0.0.1:8419/?entwurf=sonnengelb&start=liste). „Trainer & Spiele“ führt in beiden Fällen zur Auswahl für alle Jahrgänge. [Sonnengelb bisher](http://127.0.0.1:8419/?entwurf=sonnengelb-alt) behält die frühere Anordnung.
 
 Lichtung zeigt die Auswahl der jahrgangsübergreifenden Angebote als „Trainer & Spiele“ im [Raster](http://127.0.0.1:8419/?entwurf=lichtung&start=raster), „Anwendungen“ in der [Liste](http://127.0.0.1:8419/?entwurf=lichtung&start=liste) oder „Lernwerkzeuge“ in der [Seitenleiste](http://127.0.0.1:8419/?entwurf=lichtung&start=spalte). Alle führen über die vorhandene Auswahl zum Zehnfingertrainer.
 

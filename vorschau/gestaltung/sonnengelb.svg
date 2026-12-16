@@ -12,7 +12,8 @@
   <path fill="#f3a818" d="M16 220v-22h110v-22h44v-22h44v-22h22v-22h44v22h22v22h44v22h88v44z"/>
   <path fill="#628b86" d="M192 220v-22h44v-22h44v-22h44v-22h44v-22h66V88h44V66h44V44h38v176z"/>
   <path fill="#24434b" d="M280 220v-22h88v-22h44v-22h44v-22h22v-22h44V88h38v132z"/>
-  <path fill="url(#points)" d="M412 220v-22h44v-22h44v-22h60v66z"/>
+  <!-- Ganze 8er-Rasterzellen, mit Luft zur rechten und unteren Kante. -->
+  <path fill="url(#points)" d="M416 208V192H456V176H504V152H544V208Z"/>
   <g stroke="#24434b" fill="none" stroke-width="2.5">
     <path d="M132 66h66v22h44V66h33M390 176v-22h44v-22h22M478 66V44h22V22h60"/>
     <g fill="#fff4cc">
