@@ -51,8 +51,7 @@ navigation:
   <p>Bestimme die Ergebnistabelle. Wähle links die passenden Zeilen und im Tabellenkopf die benötigten Spalten aus.</p>
   <div class="result-task" data-result-task data-task-id="db-abenteuer-auswahl" data-columns="Titel,Autor" data-rows="101,103">
     <pre class="work-query"><code><span>SELECT Titel, Autor</span><span>FROM Buch</span><span>WHERE Kategorie = 'Abenteuer';</span></code></pre>
-    <p class="sql-table-heading">Tabelle <strong><code>Buch</code></strong><span>Ausschnitt</span></p>
-    <div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) }}</table></div>
+    {{ template "components/sql-source-table" (dict "Name" "Buch" "Table" (table .Data.Buch "BuchID,Titel,Autor,Kategorie" 4) "Note" "Ausschnitt" "Selectable" true) }}
     <div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div>
     <button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p>
   </div>
@@ -64,7 +63,7 @@ navigation:
   <h2 id="abfrage-schreiben-titel">{{ .Title }}</h2>
   <div class="sql-task" id="{{ .ID }}" data-sql-task data-task-id="{{ .ID }}" data-requires="{{ range .Requires }}{{ . }} {{ end }}">
     <p class="sql-prompt">{{ .Prompt }}</p>
-    {{ template "components/sql-task-editor" (dict "Task" . "Solution" false) }}
+    {{ template "components/sql-task-editor" (dict "Task" . "Solution" false "SummaryCue" "Deine Abfrage kommt nur nach erfolgreicher Prüfung in die Sicherung.") }}
   </div>
 {{ end }}
 </section>
@@ -73,6 +72,7 @@ navigation:
   <p class="task-label">Erarbeitung · Aufgabe 3</p>
   <h2 id="festhalten-titel">Bedeutung von SELECT, FROM und WHERE</h2>
   <p>Beschreibe die Aufgabe der drei Bestandteile jeweils in einem kurzen Satz. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
+  {{ template "components/summary-cue" "Deine Erklärungen kommen ungeprüft in die Sicherung." }}
   {{ template "components/sql-meaning" . }}
 </section>
 

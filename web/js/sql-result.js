@@ -1,15 +1,25 @@
 // Gemeinsame, textbasierte Ergebnisdarstellung ohne HTML aus Schülerantworten.
 (() => {
   "use strict";
-  function showResult(container, result, title = "Ergebnistabelle") {
+  function showResult(container, result, tableName) {
     container.replaceChildren();
     const heading = document.createElement("h4");
-    heading.textContent = `${title} · ${result.values.length} ${result.values.length === 1 ? "Datensatz" : "Datensätze"}`;
+    if (tableName) {
+      const name = document.createElement("strong");
+      name.className = "sql-table-name";
+      const code = document.createElement("code");
+      code.textContent = tableName;
+      name.append(code);
+      heading.append(name);
+    } else {
+      heading.textContent = "Ergebnistabelle";
+    }
+    heading.append(` · ${result.values.length} ${result.values.length === 1 ? "Datensatz" : "Datensätze"}`);
     const scroll = document.createElement("div");
     scroll.className = "table-scroll";
     scroll.tabIndex = 0;
     scroll.setAttribute("role", "region");
-    scroll.setAttribute("aria-label", "Ergebnistabelle");
+    scroll.setAttribute("aria-label", tableName ? `Tabelle ${tableName}` : "Ergebnistabelle");
     const table = document.createElement("table");
     const header = table.createTHead().insertRow();
     for (const name of result.columns) {

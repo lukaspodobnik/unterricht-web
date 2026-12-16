@@ -62,7 +62,7 @@ navigation:
 );` "Rows" 8) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $steps 0).SQLForTeaching }}</code></pre><p>Die neue Tabelle enthält zunächst nur ihre Spalten, noch keine Datensätze.</p></details>
 </section>
 <section id="daten-einfuegen" class="lesson-section"><p class="task-label">Aufgabe 3</p><h2>Datensätze einfügen</h2>
-<p>Trage diese drei Exemplare mit <code>INSERT INTO</code> ein. Gib die Spalten an; die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge. Du kannst einen Datensatz pro Befehl oder mehrere Wertetupel durch Kommas getrennt einfügen.</p><div class="table-scroll work-table"><table><caption>Einzutragende Exemplare</caption>{{ template "components/table-content" .Data.Spiel }}</table></div><p>Der vorbereitete Befehl trägt S01 ein. Ergänze die weiteren Exemplare und prüfe anschließend die gespeicherte Tabelle.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-insert" "Number" 3 "Goal" "insert" "Starter" `INSERT INTO Spiel
+<p>Trage diese drei Exemplare mit <code>INSERT INTO</code> ein. Gib die Spalten an; die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge. Du kannst einen Datensatz pro Befehl oder mehrere Wertetupel durch Kommas getrennt einfügen.</p>{{ template "components/sql-source-table" (dict "Name" "Spiel" "Table" .Data.Spiel "Note" "Einzutragende Exemplare") }}<p>Der vorbereitete Befehl trägt S01 ein. Ergänze die weiteren Exemplare und prüfe anschließend die gespeicherte Tabelle.</p>{{ template "components/sql-lab-task" (dict "ID" "db-u-insert" "Number" 3 "Goal" "insert" "Starter" `INSERT INTO Spiel
   (Inventarnummer, Titel, SpielerMin, SpielerMax, Dauer)
 VALUES ('S01', 'Schach', 2, 2, 30);` "Rows" 6) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $steps 1).SQL }}</code></pre></details>
 </section>
@@ -95,7 +95,7 @@ WHERE Inventarnummer = 'S03';</code></pre></li>
   <li id="geraetetabelle-anlegen">Lege die Tabelle an.</li>
   <li id="geraetedaten-einfuegen">Füge die drei Geräte ein.</li>
 </ol>
-<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><div class="table-scroll work-table"><table>{{ template "components/table-content" .Data.Leihgeraet }}</table></div>{{ template "components/sql-lab-task" (dict "ID" "db-u-transfer" "Number" 7 "Goal" "transfer" "Starter" `` "Rows" 7) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 0).SQLForTeaching }}</code></pre><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 1).SQL }}</code></pre></details>
+<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div>{{ template "components/sql-source-table" (dict "Name" "Leihgeraet" "Table" .Data.Leihgeraet) }}{{ template "components/sql-lab-task" (dict "ID" "db-u-transfer" "Number" 7 "Goal" "transfer" "Starter" `` "Rows" 7) }}<details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 0).SQLForTeaching }}</code></pre><pre class="work-query"><code data-sql-code>{{ (index $deviceSteps 1).SQL }}</code></pre></details>
 </section>
 <section id="weiterarbeiten" class="lesson-section"><p class="task-label">Aufgabe 8</p><h2>Gezielt ändern und abfragen</h2>
 <ol class="subtasks" type="a">

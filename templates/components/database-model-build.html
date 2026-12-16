@@ -16,6 +16,6 @@
 <div class="model-schema"{{ if not (index . "Presentation") }} id="tabellenschema"{{ end }} data-model-reveal="2"><span>Tabellenschema</span><code><span data-schema-name>Spiel</span>(<span data-schema-attributes>Titel, SpielerMin, SpielerMax, Dauer</span>)</code></div>
 </div>
 </div>
-<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>Spiel</caption>{{ template "components/table-content" (table .Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0) }}</table></div>
+<div class="table-scroll reference-table" data-model-reveal="3" role="region" aria-label="Tabelle Spiel aus dem Klassendiagramm" tabindex="0"><table data-model-table><caption>{{ if index . "Presentation" }}Spiel{{ else }}{{ template "components/sql-table-name" "Spiel" }}{{ end }}</caption>{{ template "components/table-content" (table .Spiel "Titel,SpielerMin,SpielerMax,Dauer" 0) }}</table></div>
 </div>
 {{- end }}

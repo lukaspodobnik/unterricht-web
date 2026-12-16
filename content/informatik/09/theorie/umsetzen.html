@@ -64,7 +64,7 @@ WHERE SpielerMin <= 4 AND SpielerMax >= 4
 <div data-example-panel {{ if $i }}hidden{{ end }}>
 <h3>{{ if eq $i 0 }}1 · Tabelle anlegen{{ else if eq $i 1 }}2 · Spiele eintragen{{ else }}3 · Eine Angabe berichtigen{{ end }}</h3>
 <pre><code data-sql-code>{{ $step.SQLForTeaching }}</code></pre>
-<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption>{{ template "components/table-content" $step.Result }}</table>{{ if not $step.Result.Rows }}<p class="empty-table">Die Tabelle enthält noch keine Datensätze.</p>{{ end }}</div>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>{{ template "components/sql-table-name" "Spiel" }} · nach dem Befehl</caption>{{ template "components/table-content" $step.Result }}</table>{{ if not $step.Result.Rows }}<p class="empty-table">Die Tabelle enthält noch keine Datensätze.</p>{{ end }}</div>
 </div>
 {{ end }}
 </div></div>

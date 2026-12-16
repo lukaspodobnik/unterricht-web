@@ -7,18 +7,18 @@
     <title>Grundlagen von Datenbanken · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=1410b5727768">
     <link rel="stylesheet" href="../../../../css/sql-meaning.css?v=84af70745e43">
     <link rel="stylesheet" href="../../../../css/order-task.css?v=6ee91b5c0560">
     <link rel="stylesheet" href="../../../../css/library-catalog.css?v=1800c864bb19">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=c361da787d2f">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=486b2ba373a9">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/order-task.js?v=f99c1e555e24" defer></script>
     <script src="../../../../js/library-catalog.js?v=bba385808a51" defer></script>
     <script src="../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script>
-    <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../js/sql-result.js?v=c5fcfb2d814c" defer></script>
     <script src="../../../../js/sql-workbench.js?v=2cb6b62374a1" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
@@ -357,14 +357,16 @@
   <p>Bestimme die Ergebnistabelle. Wähle links die passenden Zeilen und im Tabellenkopf die benötigten Spalten aus.</p>
   <div class="result-task" data-result-task data-task-id="db-abenteuer-auswahl" data-columns="Titel,Autor" data-rows="101,103">
     <pre class="work-query"><code><span>SELECT Titel, Autor</span><span>FROM Buch</span><span>WHERE Kategorie = 'Abenteuer';</span></code></pre>
-    <p class="sql-table-heading">Tabelle <strong><code>Buch</code></strong><span>Ausschnitt</span></p>
-    <div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
+    <p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Buch</code></strong> <span class="table-caption">Ausschnitt</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0">
+  <table data-selection-source><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td></tr>
 <tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td></tr>
 <tr><td>103</td><td>Ein Sommer voller Rätsel</td><td>Nora Falk</td><td>Abenteuer</td></tr>
 <tr><td>104</td><td>Wie Computer denken</td><td>Leon Berger</td><td>Sachbuch</td></tr>
 </tbody>
-</table></div>
+</table>
+</div>
     <div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div>
     <button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p>
   </div>
@@ -376,7 +378,7 @@
   <h2 id="abfrage-schreiben-titel">Eine SQL-Abfrage schreiben</h2>
   <div class="sql-task" id="db-sql-erarbeitung-not" data-sql-task data-task-id="db-sql-erarbeitung-not" data-requires="AND NOT ">
     <p class="sql-prompt">Gib eine SQL-Abfrage an, die Titel und Autor aller verfügbaren Bücher ermittelt, die nicht auf Englisch sind. Verwende AND und NOT.</p>
-    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>Buch</code></strong></span><span class="sql-table-count">5 von 240 Datensätzen</span></summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong class="sql-table-name"><code>Buch</code></strong></span><span class="sql-table-count">5 von 240 Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus Buch" tabindex="0"><table><thead><tr><th scope="col">BuchID</th><th scope="col">Titel</th><th scope="col">Autor</th><th scope="col">Kategorie</th><th scope="col">Sprache</th><th scope="col">Verfügbar</th></tr></thead><tbody>
 <tr><td>101</td><td>Die Insel hinter dem Nebel</td><td>Mara Lenz</td><td>Abenteuer</td><td>Deutsch</td><td>ja</td></tr>
 <tr><td>102</td><td>Unser Sonnensystem</td><td>Timo Reuter</td><td>Sachbuch</td><td>Deutsch</td><td>ja</td></tr>
@@ -386,6 +388,7 @@
 </tbody>
 </table></div>
     </details>
+    <p class="summary-cue"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg>Deine Abfrage kommt nur nach erfolgreicher Prüfung in die Sicherung.</p>
     <label for="db-sql-erarbeitung-not-sql">Deine SQL-Abfrage</label>
     <div class="sql-code-editor">
       <pre class="sql-highlight" aria-hidden="true"><code></code></pre>
@@ -403,6 +406,7 @@
   <p class="task-label">Erarbeitung · Aufgabe 3</p>
   <h2 id="festhalten-titel">Bedeutung von SELECT, FROM und WHERE</h2>
   <p>Beschreibe die Aufgabe der drei Bestandteile jeweils in einem kurzen Satz. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
+  <p class="summary-cue"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg>Deine Erklärungen kommen ungeprüft in die Sicherung.</p>
   <div class="sql-meaning" data-meaning>
   <label for="meaning-select"><code>SELECT</code><textarea id="meaning-select" data-answer="meaning-select" maxlength="100" rows="2" aria-label="Bedeutung von SELECT" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>
   <label for="meaning-from"><code>FROM</code><textarea id="meaning-from" data-answer="meaning-from" maxlength="100" rows="2" aria-label="Bedeutung von FROM" title="Ein kurzer Satz, höchstens 100 Zeichen"></textarea></label>

@@ -36,7 +36,7 @@ Aus Theorie und Lernweg die Folien sowie die Arbeitsaufträge im Bereich „Unte
 
 Im Unterrichtsbereich keine abrufbaren Musterlösungen zu den Arbeitsaufträgen anbieten. Die Besprechung erfolgt gemeinsam; zugehörige Lösungen können in der Präsentation schrittweise eingeblendet werden. Automatische Rückmeldungen sowie separate ausgearbeitete Beispiele zu anderen Aufgaben bleiben möglich. Aufklappbare Aufgabenlösungen gehören auf die Übungsseite.
 
-Auch die Übernahme ausgewählter Ergebnisse in die Sicherung konkret gestalten. Vorgegebene Erläuterungen und persönliche Ergebnisse sollen eine übersichtliche gemeinsame Struktur ergeben.
+Übernommene Unterrichtsantworten direkt vor der Eingabe mit `components/summary-cue` kennzeichnen. Kurz sagen, ob die Übernahme eine erfolgreiche Prüfung voraussetzt.
 
 Ein möglicher Baustein sind gleich aufgebaute Eingabefelder auf Schülerseite und Präsentationsfolie: Die Schüler formulieren eigene Einträge, der Lehrer hält im Gespräch Vorschläge beziehungsweise eine abgestimmte Formulierung fest. Die Schüler vergleichen und korrigieren eigenverantwortlich. Die Eingaben bleiben getrennt; eine automatische Synchronisation ist dafür nicht erforderlich. Geeignete eigene Ergebnisse fließen in die Sicherung ein. Deren Reihenfolge kann von der Reihenfolge der Erarbeitung abweichen.
 
@@ -123,12 +123,14 @@ Je Lernbereich und Kursvariante eine Datei mit Stundenrahmen laut Lehrplan, Komp
 
 Geplant ist eine automatische Übersicht aus [Kursverzeichnis](../content/courses.yaml) und Planungen, einschließlich ungeplanter Lernbereiche. Bis dahin Tabelle und Detailplanung gemeinsam pflegen.
 
-Stand am 15. Dezember 2026.
+Stand am 16. Dezember 2026.
+
+Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise zur Sicherung](planung/datenbanken-09-pruefstand.md#offene-durchsicht).
 
 | Einheit | Stand | Wo weiterarbeiten? |
 | --- | --- | --- |
 | 9 · Grundlagen von Datenbanken | Theorie und Vorderseite der Sicherung freigegeben. Grundstand im Unterricht erprobt. | Die neue Arbeitsphasenfolge auf den Folien zusammen mit Unterrichtsaufgabe 2 durchsehen, anschließend die Rückseite der Sicherung. |
-| 9 · SQL-Abfragen verfeinern | Alle fünf Teile freigegeben. Einheit am 15. Dezember 2026 abgeschlossen. | In diesem Lernbereich weiter mit „Daten mit SQL auswerten“. |
+| 9 · SQL-Abfragen verfeinern | Alle fünf Teile am 15. Dezember 2026 abgeschlossen. Am 16. Dezember erprobt. | Tabellennamen und Hinweis bei Aufgabe 3 prüfen. Danach „Daten mit SQL auswerten“. |
 | 9 · Daten mit SQL auswerten | Theorie freigegeben. Unterricht, Übung und Präsentation liegen als Entwürfe vor. | Erarbeitung und Folien durchsehen, anschließend die Übungen auswählen und die Sicherung ausarbeiten. |
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |

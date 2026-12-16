@@ -48,13 +48,13 @@ navigation:
           <button type="button" class="secondary-button" data-term="value" aria-pressed="false">Attributwert</button>
         </div>
         <div class="table-scroll book-table" role="region" aria-label="Ausschnitt aus Buch, horizontal scrollbar" tabindex="0">
-<table id="buechertabelle" data-term-table><caption>Buch · Ausschnitt</caption>{{ template "components/table-content" (table .Data.Buch "" 3) }}</table>
+<table id="buechertabelle" data-term-table><caption>{{ template "components/sql-table-name" "Buch" }} · Ausschnitt</caption>{{ template "components/table-content" (table .Data.Buch "" 3) }}</table>
         </div>
         <p class="table-selection-note" data-term-note aria-live="polite" hidden></p>
         <details class="other-catalog">
           <summary>Tabelle Zeitschrift ansehen</summary>
           <div class="table-scroll catalog-scroll" role="region" aria-label="Tabelle Zeitschrift, scrollbar" tabindex="0">
-<table data-magazines><caption>Tabelle Zeitschrift · {{ len .Data.Zeitschrift.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table>
+<table data-magazines><caption>Tabelle {{ template "components/sql-table-name" "Zeitschrift" }} · {{ len .Data.Zeitschrift.Rows }} Datensätze</caption>{{ template "components/table-content" .Data.Zeitschrift }}</table>
           </div>
         </details>
       </section>

@@ -7,15 +7,15 @@
     <title>SQL-Abfragen verfeinern · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=1410b5727768">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=c361da787d2f">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=486b2ba373a9">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
     <link rel="stylesheet" href="../../../../css/sql-concepts.css?v=333d9012c32a">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/lesson-work.js?v=c34c3fa1c2cc" defer></script>
     <script src="../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script>
-    <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../js/sql-result.js?v=c5fcfb2d814c" defer></script>
     <script src="../../../../js/sql-workbench.js?v=2cb6b62374a1" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
@@ -82,23 +82,29 @@
 <ol class="subtasks" type="a">
   <li id="muster-zeichen"><p>Bestimme die Ergebnistabelle. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-muster" data-columns="Titel" data-rows="Nacht im Wald,Nacht am See,Das Meer"><pre class="work-query"><code data-sql-code>SELECT Titel
 FROM Buch
-WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Buch</code></strong> <span class="table-caption">Ausschnitt</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0">
+  <table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+</table>
+</div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
   <li id="muster-endung"><p>Bestimme die Ergebnistabelle. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p>
 <div class="result-task" data-result-task data-task-id="db-v-erarbeitung-muster-endung" data-columns="Titel,Seiten" data-rows="Das Meer"><pre class="work-query"><code data-sql-code>SELECT Titel, Seiten
 FROM Buch
-WHERE Titel LIKE '%ee_';</code></pre><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
+WHERE Titel LIKE '%ee_';</code></pre><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Buch</code></strong> <span class="table-caption">Ausschnitt</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Buch auswählen" tabindex="0">
+  <table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Kategorie</th><th scope="col">Seiten</th></tr></thead><tbody>
 <tr><td>Der Mond</td><td>Sachbuch</td><td>48</td></tr>
 <tr><td>Nacht im Wald</td><td>Abenteuer</td><td>120</td></tr>
 <tr><td>Nacht am See</td><td>Abenteuer</td><td>96</td></tr>
 <tr><td>Das Meer</td><td>Sachbuch</td><td>80</td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+</table>
+</div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
 </ol>
 </section>
 <section id="fehlende-werte" class="lesson-section" aria-labelledby="fehlende-werte-titel">
@@ -108,27 +114,34 @@ WHERE Titel LIKE '%ee_';</code></pre><p class="table-caption">Tabelle <code>Buch
 <ol class="subtasks" type="a">
   <li id="frist-fehlt"><p>Bestimme die Ergebnistabelle der Abfrage. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-null" data-columns="Titel" data-rows="Forscherzeit"><pre class="work-query"><code data-sql-code>SELECT Titel
 FROM Zeitschrift
-WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Zeitschrift</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+WHERE Ausleihfrist IS NULL;</code></pre><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Zeitschrift</code></strong> <span class="table-caption">Ausschnitt</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Zeitschrift auswählen" tabindex="0">
+  <table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+</table>
+</div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
   <li id="frist-vorhanden"><p>Bestimme die Ergebnistabelle der Abfrage. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p>
 <div class="result-task" data-result-task data-task-id="db-v-erarbeitung-not-null" data-columns="Titel,Ausleihfrist" data-rows="Schulblick,Wissen heute"><pre class="work-query"><code data-sql-code>SELECT Titel, Ausleihfrist
 FROM Zeitschrift
-WHERE Ausleihfrist IS NOT NULL;</code></pre><p class="table-caption">Tabelle <code>Zeitschrift</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
+WHERE Ausleihfrist IS NOT NULL;</code></pre><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Zeitschrift</code></strong> <span class="table-caption">Ausschnitt</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Zeilen und Spalten der Tabelle Zeitschrift auswählen" tabindex="0">
+  <table data-selection-source><thead><tr><th scope="col">Titel</th><th scope="col">Ausleihfrist</th></tr></thead><tbody>
 <tr><td>Schulblick</td><td>0</td></tr>
 <tr><td>Wissen heute</td><td>14</td></tr>
 <tr><td>Forscherzeit</td><td><span class="sql-null">NULL</span></td></tr>
 </tbody>
-</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+</table>
+</div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
 </ol>
 </section>
 <section id="festhalten" class="lesson-section" aria-labelledby="festhalten-titel" data-task-id="db-v-erweiterungen-festhalten">
 <p class="task-label">Erarbeitung · Aufgabe 3</p>
 <h2 id="festhalten-titel">SQL-Erweiterungen im Überblick</h2>
 <p>Halte zu jedem Eintrag kurz fest, was er bedeutet oder an der Abfrage verändert. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
+<p class="summary-cue"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg>Deine Erklärungen kommen ungeprüft in die Sicherung.</p>
 <div class="sql-concepts">
   <label for="db-v-concept-all"><code>SELECT *</code><textarea id="db-v-concept-all" data-answer="db-v-concept-all" rows="2" aria-label="Bedeutung von SELECT *"></textarea></label>
   <label for="db-v-concept-like"><code>LIKE</code><textarea id="db-v-concept-like" data-answer="db-v-concept-like" rows="2" aria-label="Bedeutung von LIKE"></textarea></label>

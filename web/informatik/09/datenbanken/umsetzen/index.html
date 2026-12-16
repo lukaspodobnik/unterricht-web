@@ -7,16 +7,16 @@
     <title>Datenbanken umsetzen · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=1410b5727768">
-    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=c361da787d2f">
+    <link rel="stylesheet" href="../../../../css/sql-workbench.css?v=486b2ba373a9">
     <link rel="stylesheet" href="../../../../css/sql-discovery.css?v=d5616aa8ac5f">
     <link rel="stylesheet" href="../../../../css/model-cards.css?v=a4863758e1b8">
     <link rel="stylesheet" href="../../../../css/database-work.css?v=25240b93c7e2">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/answer-check.js?v=a219edc4525d" defer></script>
     <script src="../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script>
-    <script src="../../../../js/sql-result.js?v=632a768cae3a" defer></script>
+    <script src="../../../../js/sql-result.js?v=c5fcfb2d814c" defer></script>
     <script src="../../../../js/sql-lab.js?v=b2bc19925ad8" defer></script>
     <script src="../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
   </head>
@@ -108,12 +108,15 @@
 );</code></pre><p>Die neue Tabelle enthält zunächst nur ihre Spalten, noch keine Datensätze.</p></details>
 </section>
 <section id="daten-einfuegen" class="lesson-section"><p class="task-label">Aufgabe 3</p><h2>Datensätze einfügen</h2>
-<p>Trage diese drei Exemplare mit <code>INSERT INTO</code> ein. Gib die Spalten an; die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge. Du kannst einen Datensatz pro Befehl oder mehrere Wertetupel durch Kommas getrennt einfügen.</p><div class="table-scroll work-table"><table><caption>Einzutragende Exemplare</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<p>Trage diese drei Exemplare mit <code>INSERT INTO</code> ein. Gib die Spalten an; die Werte nach <code>VALUES</code> stehen in derselben Reihenfolge. Du kannst einen Datensatz pro Befehl oder mehrere Wertetupel durch Kommas getrennt einfügen.</p><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Spiel</code></strong> <span class="table-caption">Einzutragende Exemplare</span></p>
+<div class="table-scroll work-table" role="region" aria-label="Tabelle Spiel" tabindex="0">
+  <table><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
 <tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
 </tbody>
-</table></div><p>Der vorbereitete Befehl trägt S01 ein. Ergänze die weiteren Exemplare und prüfe anschließend die gespeicherte Tabelle.</p><div class="sql-lab-task" data-lab-task data-lab-goal="insert">
+</table>
+</div><p>Der vorbereitete Befehl trägt S01 ein. Ergänze die weiteren Exemplare und prüfe anschließend die gespeicherte Tabelle.</p><div class="sql-lab-task" data-lab-task data-lab-goal="insert">
   <label for="db-u-insert-sql">Dein SQL-Befehl</label>
   <div class="sql-code-editor"><pre class="sql-highlight" aria-hidden="true"><code></code></pre><textarea id="db-u-insert-sql" class="sql-editor" data-sql-editor data-answer="db-u-insert:sql" rows="6" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Befehl zu Aufgabe 3" disabled>INSERT INTO Spiel
   (Inventarnummer, Titel, SpielerMin, SpielerMax, Dauer)
@@ -175,12 +178,15 @@ WHERE Inventarnummer = 'S03';</code></pre></li>
   <li id="geraetetabelle-anlegen">Lege die Tabelle an.</li>
   <li id="geraetedaten-einfuegen">Füge die drei Geräte ein.</li>
 </ol>
-<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><div class="table-scroll work-table"><table><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Bezeichnung</th><th scope="col">Geraeteart</th><th scope="col">Anschaffungsjahr</th></tr></thead><tbody>
+<div class="model-schema"><code>Leihgeraet(<u>Geraetenummer</u>, Bezeichnung, Geraeteart, Anschaffungsjahr)</code></div><p class="sql-table-heading">Tabelle <strong class="sql-table-name"><code>Leihgeraet</code></strong></p>
+<div class="table-scroll work-table" role="region" aria-label="Tabelle Leihgeraet" tabindex="0">
+  <table><thead><tr><th scope="col">Geraetenummer</th><th scope="col">Bezeichnung</th><th scope="col">Geraeteart</th><th scope="col">Anschaffungsjahr</th></tr></thead><tbody>
 <tr><td>G01</td><td>Kamera Nord</td><td>Kamera</td><td>2022</td></tr>
 <tr><td>G02</td><td>Kamera Sued</td><td>Kamera</td><td>2024</td></tr>
 <tr><td>G03</td><td>Mikrofon Aula</td><td>Mikrofon</td><td>2023</td></tr>
 </tbody>
-</table></div><div class="sql-lab-task" data-lab-task data-lab-goal="transfer">
+</table>
+</div><div class="sql-lab-task" data-lab-task data-lab-goal="transfer">
   <label for="db-u-transfer-sql">Dein SQL-Befehl</label>
   <div class="sql-code-editor"><pre class="sql-highlight" aria-hidden="true"><code></code></pre><textarea id="db-u-transfer-sql" class="sql-editor" data-sql-editor data-answer="db-u-transfer:sql" rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-Befehl zu Aufgabe 7" disabled></textarea></div>
   <div class="sql-actions"><button type="button" data-lab-run disabled>Ausführen</button><button type="button" class="quiet-button" data-lab-check disabled>Stand prüfen</button></div>

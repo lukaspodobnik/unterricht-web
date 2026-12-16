@@ -68,3 +68,48 @@ func TestSQLExtensionsUseTheoryExamplesAndGenerateLinkedLessons(t *testing.T) {
 	}
 	assertOutputUnchanged(t, before)
 }
+
+func TestSQLSourceNamesAndSummaryCues(t *testing.T) {
+	root := exampleProject(t)
+	for _, file := range []string{"datenbanken/sql-verfeinern.html", "datenbanken/sql-verfeinern/sicherung.html", "datenbanken/sql-verfeinern/uebung.html", "theorie/sql-verfeinern.html"} {
+		path := "content/informatik/09/" + file
+		writeTestFile(t, root, path, readTestFile(t, "../..", path))
+	}
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	fields := regexp.MustCompile(`data-print-(answer|task)="([^"]+)"`)
+	names := regexp.MustCompile(`class="sql-table-name"><code>([^<]+)</code>`)
+	for _, unit := range []struct {
+		id     string
+		tables []string
+	}{
+		{"einfuehrung", []string{"Buch", "Buch"}},
+		{"sql-verfeinern", []string{"Buch", "Buch", "Zeitschrift", "Zeitschrift"}},
+	} {
+		dir := "web/informatik/09/datenbanken/" + unit.id + "/"
+		lesson := readTestFile(t, root, dir+"index.html")
+		var got []string
+		for _, match := range names.FindAllStringSubmatch(lesson, -1) {
+			got = append(got, match[1])
+		}
+		if !reflect.DeepEqual(got, unit.tables) {
+			t.Errorf("%s: hervorgehobene Tabellen %v statt %v", unit.id, got, unit.tables)
+		}
+		summary := readTestFile(t, root, dir+"sicherung/index.html")
+		for _, section := range strings.Split(lesson, "<section ")[1:] {
+			want := 0
+			for _, field := range fields.FindAllStringSubmatch(summary, -1) {
+				if strings.Contains(section, `data-answer="`+field[2]+`"`) || strings.Contains(section, `data-task-id="`+field[2]+`"`) {
+					want = 1
+				}
+			}
+			if got := strings.Count(section, `class="summary-cue"`); got != want {
+				t.Errorf("%s: %d statt %d Sicherungshinweise für %.45s", unit.id, got, want, section)
+			}
+		}
+		if strings.Contains(readTestFile(t, root, dir+"uebung/index.html"), `class="summary-cue"`) {
+			t.Errorf("%s: Unterrichtshinweis auf der Übungsseite", unit.id)
+		}
+	}
+}

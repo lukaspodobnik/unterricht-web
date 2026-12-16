@@ -5,9 +5,12 @@
 {{ define "components/sql-task-editor" -}}
 {{- $solution := .Solution -}}
 {{- with .Task -}}
-    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle <strong><code>{{ .Table }}</code></strong></span><span class="sql-table-count">{{ len .Preview.Rows }} von {{ len .Source.Rows }} Datensätzen</span></summary>
+    <details class="sql-source" open><summary><span class="sql-table-label">Tabelle {{ template "components/sql-table-name" .Table }}</span><span class="sql-table-count">{{ len .Preview.Rows }} von {{ len .Source.Rows }} Datensätzen</span></summary>
       <div class="table-scroll" role="region" aria-label="Ausschnitt aus {{ .Table }}" tabindex="0"><table>{{ template "components/table-content" .Preview }}</table></div>
     </details>
+    {{- with index $ "SummaryCue" }}
+    {{ template "components/summary-cue" . }}
+    {{- end }}
     <label for="{{ .ID }}-sql">Deine SQL-Abfrage</label>
     <div class="sql-code-editor">
       <pre class="sql-highlight" aria-hidden="true"><code></code></pre>

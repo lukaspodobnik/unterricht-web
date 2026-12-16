@@ -1,6 +1,6 @@
 # Datenbanken 9: Freigaben und offene Durchsicht
 
-Stand 15. Dezember 2026. Nur ausdrückliche Freigaben des Nutzers zählen.
+Stand 16. Dezember 2026. Nur ausdrückliche Freigaben des Nutzers zählen.
 
 | Einheit | Theorie | Unterricht | Präsentation | Sicherung |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Die Übungen sind in drei Schwierigkeitsstufen gegliedert.
 | Einheit | Übung |
 | --- | --- |
 | 1 | Bestehende 12 SQL-Aufgaben verschoben; Einteilung in die Stufen I bis III durchzusehen. |
-| 2 | Alle 18 Übungen ohne Lösungshinweise und feste Befehlsvorgaben am 15. Dezember 2026 freigegeben. Damit ist die gesamte Einheit abgeschlossen. |
+| 2 | Alle 18 Übungen ohne Lösungshinweise und feste Befehlsvorgaben am 15. Dezember 2026 freigegeben. Damit war die Einheit vor der Darstellungsänderung abgeschlossen. |
 | 3 | 18 bestehende SQL-Aufgaben. Umfang und Einteilung noch durchzusehen. |
 | 4 | Neun neue Aufgaben zu Attributen, Schlüsseln und Modellen: Entwurf, noch durchzusehen. |
 | 5 | Neun neue Aufgaben mit einer eigenen Übungsdatenbank: Entwurf, noch durchzusehen. |
@@ -26,6 +26,7 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 
 ## Offene Durchsicht
 
+- 16. Dezember · Darstellung zur Durchsicht. Tabellennamen in Unterricht, Theorie und Übung vergleichen. Der Hinweis vor der Eingabe kennzeichnet in Block 1 die geprüfte Abfrage (Aufgabe 2) und in Block 1 und 2 die ungeprüften Erklärungen (jeweils Aufgabe 3). Die bisherigen inhaltlichen Freigaben bleiben bestehen.
 - Navigation: „Schlichte Rückwege“ ausdrücklich gewählt; die Theorieübersicht entfällt als Menü. Pfeile zur vorherigen und nächsten Einheit sind beauftragt und in Unterricht, Übung sowie eindeutig zugeordneter Theorie ergänzt. Die konkrete Darstellung ist noch durchzusehen. Der Abschlusslink heißt in allen fünf Unterrichtsseiten „Zur Übung“, in Modellieren und Umsetzen ist er ergänzt. Fachinhalte und Sicherungen bleiben unverändert.
 - Block 1: Die am 10. Dezember beauftragte Folienfolge ist umgesetzt und noch durchzusehen: Aufgaben 1/2 gemeinsam nach dem SQL-Beispiel, beide Lösungen auf der Folgefolie, dort Arbeitsbeginn für Aufgabe 3, anschließend die Eingabefelder. Datenbank und DBMS werden nach einem Problemimpuls gemeinsam eingeblendet und wandern ins Schaubild; dort erst Aufgabe 4 bearbeiten, dann den Ablauf schrittweise besprechen. Eine letzte Folie führt zur Übung. Der zusätzliche Beispielblock bei Unterrichtsaufgabe 2 ist entfernt. Theorie und Vorderseite der Sicherung bleiben freigegeben; die Rückseite mit Unterrichtsaufgabe 2 und den Übungen 1, 2, 3, 9 und 10 bleibt zur Durchsicht offen.
 - Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.

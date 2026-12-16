@@ -1,6 +1,6 @@
 # Informatik 9 (NTG): Datenbanken – Gesamtplanung
 
-Stand: 9. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Alle Einheiten besitzen ausgearbeitete Unterrichtsseiten, Theorie und Präsentationen. Neu angelegte und überarbeitete Teile bleiben bis zur Rückmeldung Entwürfe. Der verbindliche [Prüfstand](datenbanken-09-pruefstand.md) unterscheidet Freigaben, offene Durchsichten und noch fehlende Sicherungen.
+Stand 16. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Alle Einheiten besitzen ausgearbeitete Unterrichtsseiten, Theorie und Präsentationen. Neu angelegte und überarbeitete Teile bleiben bis zur Rückmeldung Entwürfe. Der verbindliche [Prüfstand](datenbanken-09-pruefstand.md) unterscheidet Freigaben, offene Durchsichten und noch fehlende Sicherungen.
 
 ## Grundlage und Umfang
 
@@ -102,7 +102,7 @@ Die Kursübersicht führt zu allen fünf Einheiten. Jede neue Einheit verweist �
 | Modellieren | `content/informatik/09/datenbanken/modellieren.html` | `content/informatik/09/theorie/modellieren.html` |
 | Umsetzen | `content/informatik/09/datenbanken/umsetzen.html` | `content/informatik/09/theorie/umsetzen.html` |
 
-Alle fünf Unterrichtsseiten verwenden HTML-Fragmente mit gemeinsamen Bausteinen. Die zugehörigen Präsentationen liegen jeweils unter `content/informatik/09/datenbanken/<Einheit>/praesentation.html`. Die Daten stehen in `data/`: `datenbanken-theorie.json` liefert die kleinen Theorie- und Folienbeispiele einschließlich Spiel und Leihgeraet; die umfangreicheren SQL-Übungen verwenden ihre eigenen Bestände. Theorie- und Folienergebnisse werden beim Build mit SQLite berechnet. Die SQL-Werkstatt in Block 5 führt dagegen die Befehle der Schüler im Browser aus; ihre persönlichen Daten sind vom Autorenbestand getrennt.
+Für Ausgangstabellen im Unterricht `components/sql-source-table` verwenden. Theorie und Übung teilen sich mit dem Unterricht die Hervorhebung über `components/sql-table-name`. Die zugehörigen Präsentationen liegen jeweils unter `content/informatik/09/datenbanken/<Einheit>/praesentation.html`. Die Daten stehen in `data/`: `datenbanken-theorie.json` liefert die kleinen Theorie- und Folienbeispiele einschließlich Spiel und Leihgeraet; die umfangreicheren SQL-Übungen verwenden ihre eigenen Bestände. Theorie- und Folienergebnisse werden beim Build mit SQLite berechnet. Die SQL-Werkstatt in Block 5 führt dagegen die Befehle der Schüler im Browser aus; ihre persönlichen Daten sind vom Autorenbestand getrennt.
 
 ## Bestätigte Ausrichtung der Theorie
 
@@ -135,4 +135,4 @@ Die folgenden konkreten Aufgabenfolgen sind neue Entwürfe zur Durchsicht; die f
 
 Block 2 enthält vierzehn, Block 3 zehn, Block 4 zehn und Block 5 zwölf Folien. Alle beginnen mit einer Titelfolie. Aufgabennummern und Links verweisen auf die zugehörigen Unterrichtsabschnitte. Ergebnisanzeigen und Lösungen werden manuell eingeblendet. Block 2 bündelt die Begriffsbesprechung auf einer Folie mit den gleichen Eingabefeldern wie Aufgabe 3 und verwendet die gemeinsamen Arbeitsphasenhinweise sowie den gemeinsamen Abschluss zur Übung. In Block 4 steuern die Folienpfeile zusätzlich die gemeinsame Animation von Objekten über Klasse und Schema zur Tabelle; Zurück nimmt denselben Schritt zurück. Theorie- und Unterrichtsdaten werden wiederverwendet.
 
-„SQL-Abfragen verfeinern“ ist seit dem 15. Dezember 2026 vollständig freigegeben. Für Block 3 und 5 ist die Theorie bestätigt, für Block 4 steht die letzte Fassung zur Durchsicht. Als Nächstes in Block 3 Unterricht und Präsentation durchsehen. Die einzelnen Freigaben stehen im [Prüfstand](datenbanken-09-pruefstand.md).
+„SQL-Abfragen verfeinern“ wurde am 15. Dezember 2026 freigegeben. Die neue Darstellung der Tabellennamen und die Hinweise zur Sicherung sind noch durchzusehen. Für Block 3 und 5 ist die Theorie bestätigt, für Block 4 steht die letzte Fassung zur Durchsicht. Als Nächstes in Block 3 Unterricht und Präsentation durchsehen. Die einzelnen Freigaben stehen im [Prüfstand](datenbanken-09-pruefstand.md).

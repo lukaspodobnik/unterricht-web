@@ -7,7 +7,7 @@
     <title>Datenbanken umsetzen · Theorie · unterricht-web</title>
     <link rel="stylesheet" href="../../../../css/site.css?v=e44ec318915a">
     <link rel="stylesheet" href="../../../../css/subtasks.css?v=2b559203dc47">
-    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=a15f66b8e071">
+    <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../css/database-theory.css?v=7ffbdb8c945f">
     <link rel="stylesheet" href="../../../../css/database-reference.css?v=99a4fe486794">
     <script src="../../../../js/sql-highlight.js?v=9b5f1b4a9ec6" defer></script>
@@ -94,7 +94,7 @@
   SpielerMax INTEGER NOT NULL,
   Dauer INTEGER NOT NULL
 );</code></pre>
-<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption><strong class="sql-table-name"><code>Spiel</code></strong> · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
 </tbody>
 </table><p class="empty-table">Die Tabelle enthält noch keine Datensätze.</p></div>
 </div>
@@ -107,7 +107,7 @@ VALUES
   (&#39;S01&#39;, &#39;Schach&#39;, 2, 2, 30),
   (&#39;S02&#39;, &#39;Schach&#39;, 2, 2, 30),
   (&#39;S03&#39;, &#39;Kniffel&#39;, 2, 8, 20);</code></pre>
-<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption><strong class="sql-table-name"><code>Spiel</code></strong> · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
 <tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>20</td></tr>
@@ -120,7 +120,7 @@ VALUES
 <pre><code data-sql-code>UPDATE Spiel
 SET Dauer = 25
 WHERE Inventarnummer = &#39;S03&#39;;</code></pre>
-<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption>Spiel · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
+<div class="table-scroll reference-table" tabindex="0" role="region" aria-label="Gespeicherte Tabelle nach dem SQL-Befehl"><table><caption><strong class="sql-table-name"><code>Spiel</code></strong> · nach dem Befehl</caption><thead><tr><th scope="col">Inventarnummer</th><th scope="col">Titel</th><th scope="col">SpielerMin</th><th scope="col">SpielerMax</th><th scope="col">Dauer</th></tr></thead><tbody>
 <tr><td>S01</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S02</td><td>Schach</td><td>2</td><td>2</td><td>30</td></tr>
 <tr><td>S03</td><td>Kniffel</td><td>2</td><td>8</td><td>25</td></tr>

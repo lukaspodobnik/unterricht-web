@@ -1,0 +1,11 @@
+{{ define "components/sql-table-name" -}}
+<strong class="sql-table-name"><code>{{ . }}</code></strong>
+{{- end }}
+
+{{ define "components/sql-source-table" -}}
+{{- $select := index . "Selectable" -}}
+<p class="sql-table-heading">Tabelle {{ template "components/sql-table-name" .Name }}{{ with index . "Note" }} <span class="table-caption">{{ . }}</span>{{ end }}</p>
+<div class="table-scroll work-table" role="region" aria-label="{{ if $select }}Zeilen und Spalten der Tabelle {{ .Name }} auswählen{{ else }}Tabelle {{ .Name }}{{ end }}" tabindex="0">
+  <table{{ if $select }} data-selection-source{{ end }}>{{ template "components/table-content" .Table }}</table>
+</div>
+{{- end }}

@@ -44,11 +44,11 @@ navigation:
 <ol class="subtasks" type="a">
   <li id="muster-zeichen"><p>Bestimme die Ergebnistabelle. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-muster" data-columns="Titel" data-rows="Nacht im Wald,Nacht am See,Das Meer"><pre class="work-query"><code data-sql-code>SELECT Titel
 FROM Buch
-WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "" 4) }}</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+WHERE Titel LIKE &#x27;_a%&#x27;;</code></pre>{{ template "components/sql-source-table" (dict "Name" "Buch" "Table" (table .Data.Buch "" 4) "Note" "Ausschnitt" "Selectable" true) }}<div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
   <li id="muster-endung"><p>Bestimme die Ergebnistabelle. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p>
 <div class="result-task" data-result-task data-task-id="db-v-erarbeitung-muster-endung" data-columns="Titel,Seiten" data-rows="Das Meer"><pre class="work-query"><code data-sql-code>SELECT Titel, Seiten
 FROM Buch
-WHERE Titel LIKE '%ee_';</code></pre><p class="table-caption">Tabelle <code>Buch</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Buch "" 4) }}</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+WHERE Titel LIKE '%ee_';</code></pre>{{ template "components/sql-source-table" (dict "Name" "Buch" "Table" (table .Data.Buch "" 4) "Note" "Ausschnitt" "Selectable" true) }}<div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
 </ol>
 </section>
 <section id="fehlende-werte" class="lesson-section" aria-labelledby="fehlende-werte-titel">
@@ -58,17 +58,18 @@ WHERE Titel LIKE '%ee_';</code></pre><p class="table-caption">Tabelle <code>Buch
 <ol class="subtasks" type="a">
   <li id="frist-fehlt"><p>Bestimme die Ergebnistabelle der Abfrage. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p><div class="result-task" data-result-task data-task-id="db-v-erarbeitung-null" data-columns="Titel" data-rows="Forscherzeit"><pre class="work-query"><code data-sql-code>SELECT Titel
 FROM Zeitschrift
-WHERE Ausleihfrist IS NULL;</code></pre><p class="table-caption">Tabelle <code>Zeitschrift</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Zeitschrift "" 3) }}</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+WHERE Ausleihfrist IS NULL;</code></pre>{{ template "components/sql-source-table" (dict "Name" "Zeitschrift" "Table" (table .Data.Zeitschrift "" 3) "Note" "Ausschnitt" "Selectable" true) }}<div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
   <li id="frist-vorhanden"><p>Bestimme die Ergebnistabelle der Abfrage. Wähle die passenden Zeilen und Spalten aus und prüfe deine Auswahl.</p>
 <div class="result-task" data-result-task data-task-id="db-v-erarbeitung-not-null" data-columns="Titel,Ausleihfrist" data-rows="Schulblick,Wissen heute"><pre class="work-query"><code data-sql-code>SELECT Titel, Ausleihfrist
 FROM Zeitschrift
-WHERE Ausleihfrist IS NOT NULL;</code></pre><p class="table-caption">Tabelle <code>Zeitschrift</code> · Ausschnitt</p><div class="table-scroll work-table" role="region" aria-label="Ergebnistabelle auswählen" tabindex="0"><table data-selection-source>{{ template "components/table-content" (table .Data.Zeitschrift "" 3) }}</table></div><div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
+WHERE Ausleihfrist IS NOT NULL;</code></pre>{{ template "components/sql-source-table" (dict "Name" "Zeitschrift" "Table" (table .Data.Zeitschrift "" 3) "Note" "Ausschnitt" "Selectable" true) }}<div class="selection-result"><h3>Deine Ergebnistabelle</h3><div data-selection-output></div></div><button type="button" data-check disabled>Prüfen</button><p class="work-feedback" data-feedback role="status"></p></div></li>
 </ol>
 </section>
 <section id="festhalten" class="lesson-section" aria-labelledby="festhalten-titel" data-task-id="db-v-erweiterungen-festhalten">
 <p class="task-label">Erarbeitung · Aufgabe 3</p>
 <h2 id="festhalten-titel">SQL-Erweiterungen im Überblick</h2>
 <p>Halte zu jedem Eintrag kurz fest, was er bedeutet oder an der Abfrage verändert. Gleiche deine Formulierungen anschließend mit der gemeinsamen Besprechung ab.</p>
+{{ template "components/summary-cue" "Deine Erklärungen kommen ungeprüft in die Sicherung." }}
 {{ template "components/sql-refinement-concepts" }}
 </section>
 {{ template "components/practice-link" (dict "ID" "sql-uebungen" "URL" (pageURL "db-sql-verfeinern-uebung")) }}

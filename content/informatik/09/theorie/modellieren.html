@@ -72,7 +72,7 @@ navigation:
 </div>
 <div class="key-comparison" data-key-comparison>
 <div class="term-controls" role="group" aria-label="Datensätze identifizieren" hidden><button type="button" class="secondary-button" data-key-column="Titel" data-key-value="Schach" aria-pressed="false">Titel: Schach</button><button type="button" class="secondary-button" data-key-column="Inventarnummer" data-key-value="S02" aria-pressed="false">Inventarnummer: S02</button></div>
-<div class="table-scroll reference-table" role="region" aria-label="Spiel mit Primärschlüssel" tabindex="0"><table class="primary-key-table"><caption>Spiel</caption>{{ template "components/table-content" .Data.Spiel }}</table></div>
+<div class="table-scroll reference-table" role="region" aria-label="Spiel mit Primärschlüssel" tabindex="0"><table class="primary-key-table"><caption>{{ template "components/sql-table-name" "Spiel" }}</caption>{{ template "components/table-content" .Data.Spiel }}</table></div>
 <p class="mapping-note" data-key-note aria-live="polite">Die Inventarnummer bleibt bei ihrem Exemplar, auch wenn die Tabelle anders sortiert wird.</p>
 </div>
 <p>Im Tabellenschema <strong>unterstreichen</strong> wir den Primärschlüssel. Die Klassenkarte erhält ebenfalls das zusätzliche Attribut:</p>

@@ -53,7 +53,7 @@ navigation:
 {{ template "components/practice-task" (practiceTask "db-u-uebung-einfuegen" "Material erfassen") }}
 {{ define "task/db-u-uebung-einfuegen" -}}
 <p>Füge die drei Datensätze ein und kontrolliere anschließend die gespeicherte Tabelle.</p>
-<div class="table-scroll"><table><thead><tr><th>Materialnummer</th><th>Bezeichnung</th><th>Bestand</th></tr></thead><tbody><tr><td>M01</td><td>Papier</td><td>20</td></tr><tr><td>M02</td><td>Stifte</td><td>12</td></tr><tr><td>M03</td><td>Kleber</td><td>5</td></tr></tbody></table></div>
+<div class="table-scroll"><table><caption>{{ template "components/sql-table-name" "Material" }}</caption><thead><tr><th>Materialnummer</th><th>Bezeichnung</th><th>Bestand</th></tr></thead><tbody><tr><td>M01</td><td>Papier</td><td>20</td></tr><tr><td>M02</td><td>Stifte</td><td>12</td></tr><tr><td>M03</td><td>Kleber</td><td>5</td></tr></tbody></table></div>
 {{ template "components/sql-lab-task" (dict "ID" .ID "Number" .Number "Goal" "" "Starter" "" "Rows" 5) }}
 <details class="sql-solution"><summary>Lösung anzeigen</summary><pre class="work-query"><code data-sql-code>INSERT INTO Material (Materialnummer, Bezeichnung, Bestand)
 VALUES (&#x27;M01&#x27;, &#x27;Papier&#x27;, 20), (&#x27;M02&#x27;, &#x27;Stifte&#x27;, 12), (&#x27;M03&#x27;, &#x27;Kleber&#x27;, 5);</code></pre><p>Die Tabelle enthält drei Datensätze mit den Beständen 20, 12 und 5.</p></details>
