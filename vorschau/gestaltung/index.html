@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gestaltungsvergleich · unterricht-web</title>
-  <link rel="stylesheet" href="vergleich.css">
-  <script src="vergleich.js" defer></script>
+  <link rel="stylesheet" href="vergleich.css?v=fachblock-1">
+  <script src="vergleich.js?v=fachblock-1" defer></script>
 </head>
 <body>
   <header aria-label="Gestaltungsvergleich">
     <label for="entwurf">Entwurf</label>
-    <select id="entwurf">
+    <select id="entwurf" autocomplete="off">
       <optgroup label="Favorit">
         <option value="sonnengelb">Sonnengelb</option>
       </optgroup>
       <optgroup label="Zum Vergleich">
         <option value="lichtung">Lichtung</option>
-        <option value="sonnengelb-alt">Sonnengelb bisher</option>
         <option value="seeblick">Seeblick</option>
         <option value="lesesaal">Lesesaal</option>
         <option value="arkaden">Arkaden</option>
@@ -36,6 +35,9 @@
         <option value="kiesel">Kiesel</option>
         <option value="register">Register</option>
       </optgroup>
+      <optgroup label="Frühere Fassung">
+        <option value="sonnengelb-alt">Sonnengelb bisher</option>
+      </optgroup>
     </select>
     <button id="wechsel" type="button"></button>
     <div class="layouts" id="startseiten" role="group" aria-label="Anordnung der Jahrgangsstufen" hidden>
@@ -48,7 +50,7 @@
       <button value="liste" type="button">Kursliste</button>
     </div>
     <label for="ansicht">Ansicht</label>
-    <select id="ansicht">
+    <select id="ansicht" autocomplete="off">
       <option value="">Startseite</option>
       <option value="informatik/09/">Informatik 9</option>
       <optgroup label="Grundlagen von Datenbanken">

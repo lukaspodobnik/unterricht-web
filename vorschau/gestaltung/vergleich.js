@@ -1,3 +1,4 @@
+const revision = "fachblock-1";
 const params = new URLSearchParams(location.search);
 const site = new URL("site/", location.href);
 const frame = document.querySelector("iframe");
@@ -60,7 +61,7 @@ function syncPage() {
   pagesMenu.value = path;
   homeControls.hidden = !usesLayouts() || !frame.contentDocument.querySelector(".home-header");
   courseControls.hidden = design !== favorite || !frame.contentDocument.querySelector(".curriculum-section .unit-link");
-  const state = new URLSearchParams({ entwurf: design });
+  const state = new URLSearchParams({ entwurf: design, v: revision });
   if (layout() !== "raster") state.set("start", layout());
   if (course !== "liste" || !courseControls.hidden) state.set("kurs", course);
   if (path || url.search || url.hash) state.set("seite", path + url.search + url.hash);
@@ -207,23 +208,6 @@ function switchDesign(id) {
   syncPage();
 }
 
-changeButton.addEventListener("click", () => switchDesign(changeButton.value));
-for (const button of homeControls.children) {
-  button.addEventListener("click", () => {
-    home = button.value;
-    switchDesign(design);
-  });
-}
-for (const button of courseControls.children) {
-  button.addEventListener("click", () => {
-    course = button.value;
-    switchDesign(design);
-  });
-}
-updateControls();
-designsMenu.addEventListener("change", () => switchDesign(designsMenu.value));
-pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value, site); });
-
 // WebKit beginnt sonst schon im ursprünglichen Layout zum Anker zu scrollen.
 const initialPage = new URL(params.get("seite") || "", site);
 let initialAnchor = "";
@@ -240,7 +224,7 @@ frame.addEventListener("load", () => {
     const link = doc.createElement("link");
     link.rel = "stylesheet";
     link.media = "screen";
-    link.href = new URL("stile/entwuerfe.css", location.href);
+    link.href = new URL(`stile/entwuerfe.css?v=${revision}`, location.href);
     // Nach dem ersten Layout mit Entwurfsstilen den ursprünglichen Anker ausrichten.
     const anchor = doc.location.hash;
     const mark = markLocation(doc);
@@ -262,6 +246,26 @@ frame.addEventListener("load", () => {
 });
 if (location.protocol === "file:") {
   location.replace("http://127.0.0.1:8419/" + location.search);
+} else if (!courseControls && params.get("v") !== revision) {
+  // Eine ältere Vergleichsseite aus dem Cache hat noch keine Kursauswahl.
+  params.set("v", revision);
+  location.replace("?" + params);
 } else {
+  changeButton.addEventListener("click", () => switchDesign(changeButton.value));
+  for (const button of homeControls.children) {
+    button.addEventListener("click", () => {
+      home = button.value;
+      switchDesign(design);
+    });
+  }
+  for (const button of courseControls.children) {
+    button.addEventListener("click", () => {
+      course = button.value;
+      switchDesign(design);
+    });
+  }
+  updateControls();
+  designsMenu.addEventListener("change", () => switchDesign(designsMenu.value));
+  pagesMenu.addEventListener("change", () => { frame.src = new URL(pagesMenu.value, site); });
   frame.src = initialPage.href.startsWith(site.href) ? initialPage : site;
 }

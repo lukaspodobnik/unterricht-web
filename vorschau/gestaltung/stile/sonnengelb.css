@@ -1,5 +1,5 @@
 :root[data-variante=sonnengelb] {
-  --art: url("../sonnengelb.svg");
+  --art: url("../sonnengelb.svg?v=fachblock-1");
   --page: #faf8ef;
   --surface: #fffef9;
   --sidebar: #edece1;

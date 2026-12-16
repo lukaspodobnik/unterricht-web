@@ -32,6 +32,7 @@ iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #faf7ee; }
   .layouts:not([hidden]) { order: 1; width: 100%; justify-content: center; }
   .layouts button { flex: 1; max-width: 10rem; }
   #entwurf, #ansicht { flex: 1; width: auto; padding-left: .35rem; }
+  #entwurf:has(option[value="sonnengelb-alt"]:checked) { min-width: 9.25rem; }
   #wechsel { min-width: 0; padding-inline: .3rem; }
 }
 @media (max-width: 420px) {
