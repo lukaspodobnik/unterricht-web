@@ -10,6 +10,8 @@ context: Übung
 styles:
   - css/lesson-work.css
   - css/program-theory.css
+  - css/model-cards.css
+  - css/object-theory.css
   - css/java-workspaces.css
   - css/practice.css
 scripts:
@@ -42,8 +44,9 @@ navigation:
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-methoden" "Methodenköpfe lesen") }}
 {{ define "task/oop-ko-uebung-methoden" -}}
+{{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte" }}
 <ol class="subtasks" type="a">
-  <li>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp.</li>
+  <li>Vergleiche die beiden öffentlichen Methoden der Klassenkarte. Nenne jeweils Parameter und Rückgabetyp.</li>
   <li>Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</li>
 </ol>
 {{ template "components/practice-response" (dict "ID" .ID "Solution" "heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();") }}

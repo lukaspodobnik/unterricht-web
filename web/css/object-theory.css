@@ -14,6 +14,11 @@
 .oop-object-explanation-text p:first-child { margin-top: 0; }
 .oop-object-explanation-text p:last-child { margin-bottom: 0; }
 .object-models .model-card--class { max-width: 26rem; }
+.ko-scheinwerfer { max-width: 26rem; margin: 1rem 0; }
+.ko-scheinwerfer figcaption, .ko-scheinwerfer > p { font-size: .8125rem; color: var(--muted); }
+.ko-scheinwerfer figcaption { margin-bottom: .35rem; }
+.ko-scheinwerfer > p { margin: .4rem 0 0; }
+.ko-scheinwerfer > p code { font-size: 1em; }
 .object-pair { display: grid; gap: .75rem; max-width: 26rem; }
 .object-slot { display: grid; min-height: 5rem; }
 .object-slot > * { grid-area: 1 / 1; align-self: start; }

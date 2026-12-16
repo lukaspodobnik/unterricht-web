@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Theorie am 15. Dezember 2026 vollständig freigegeben**, einschließlich der interaktiven Erklärungen zu Klassenaufbau, Methodenköpfen und Variablenvergleich. **Unterricht am 15. Dezember 2026 zur Durchsicht.**
+**Zur Durchsicht am 16. Dezember 2026** sind die neue Auswahlaufgabe, die erweiterten Aufgaben 3 und 4, der direkte Editorzugang und die Sichtbarkeiten auf den Klassenkarten in Theorie, Unterricht und Übung. Die Freigabe der übrigen Theorie vom 15. Dezember bleibt bestehen. Aufgabe 2 behält ihren Methodenschwerpunkt.
 
 ## Bestätigter Rahmen
 
@@ -8,9 +8,9 @@
 - Niedrig ansetzen: Klassen nach gegebenem Klassendiagramm umsetzen, Methoden definieren, Objekte erzeugen und verwenden. Vererbung folgt später.
 - Zuerst die Theorie ausarbeiten, danach gemeinsam die Unterrichtsseiten. Theorie dient dem eigenständigen Nachlesen, nicht als Voraussetzung für den geführten Unterricht.
 - Stil des ersten Blocks übernehmen: kurze Erklärungen, gezielte Stichpunkte, Code links, dazu passende Darstellung rechts, Syntaxfarben und bekannte Schrittsteuerung. Keine zusätzlichen Syntax-Merkkästen.
-- Klassenkarten eckig, Objektkarten mit runden Ecken darstellen; dies gilt auch für die Objektzustände in der Ablaufdarstellung.
+- Eckige Klassenkarten kennzeichnen öffentliche Einträge mit `+` und private mit `−`. Die Prüfung akzeptiert auch das Tastaturminus `-`. Abgerundete Objektkarten zeigen Werte ohne Sichtbarkeitszeichen.
 
-## Bestätigte Theorie
+## Theorie
 
 Der Lichtshow-Kontext wird fortgeführt. Eine kleine Klasse `Scheinwerfer` besitzt das Attribut `helligkeit`, einen Konstruktor mit Startwert sowie die Methoden `heller(int schritt)` und `gibHelligkeit()`.
 
@@ -61,13 +61,13 @@ Vorschlag für etwa drei Schulstunden. In der ersten Stunde Aufgaben 1 und 2 beg
 
 | Aufgabe | Arbeit der Schüler | Impuls und gemeinsame Besprechung auf den späteren Folien |
 | --- | --- | --- |
-| 1 · Klasse und Objekte | Klassenkarte und zwei Objektkarten vergleichen, neue Helligkeitswerte eintragen und prüfen. | Zwei baugleiche Geräte zeigen. Nach der Bearbeitung Datentyp und konkrete Werte gegenüberstellen. |
+| 1 · Klasse und Objekte | Für vier Änderungen zwischen Klassenerweiterung, Objekterzeugung und Zustandsänderung wählen. | Zwei baugleiche Geräte zeigen. Anschließend besprechen, warum auch eine Änderung an beiden Geräten nur deren Zustand betreffen kann. |
 | 2 · Methoden aufrufen | Aufrufe den Methodenköpfen zuordnen, Werte vorhersagen und das Hauptprogramm selbst erweitern. | Einen anderen Aufruf bis zur Rückgabe verfolgen. Nach 2a) Parameter und Wirkung klären. Nach 2b) und 2c) den gespeicherten Wert mit dem aktuellen Zustand vergleichen. |
-| 3 · Java → Klassenkarte | Zum Blitzlicht eine Klassenkarte ausfüllen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Eine Methode aus einem anderen Beispiel in Kartenschreibweise übertragen. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
-| 4 · Klassenkarte → Java | Die Nebelmaschine mit Konstruktor und beiden Methoden implementieren und an zwei Objekten testen. | Den Konstruktor an einem anderen Gerät in Erinnerung rufen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
+| 3 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Eine Methode aus einem anderen Beispiel in Kartenschreibweise übertragen. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
+| 4 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Den Konstruktor an einem anderen Gerät in Erinnerung rufen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 
-Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Die Vorlagen enthalten kurze Kommentare. Beide Programme sind unabhängig, die IDE nutzt die volle Breite. Die bisherigen Arbeitsbereichs-IDs für Scheinwerfer und Nebelmaschine bleiben erhalten. Entfallene Eingaben und Programme werden weder gelöscht noch für andere Aufgaben umgewidmet.
+Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Der Lesecode in Aufgabe 2 bleibt sichtbar. Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Für die Auswahl in Aufgabe 1 gelten neue Schlüssel.
 
 ## Als Nächstes
 
-Die vier Aufgaben gemeinsam sichten, insbesondere den Umfang der Hilfen beim Übergang zur eigenen Klasse. Die vorhandene Übung mit neun Aufgaben anschließend abstimmen. Präsentation und Sicherung ausarbeiten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Die Änderungen gemeinsam sichten, dann die Übung mit neun Aufgaben abstimmen. Präsentation und Sicherung ausarbeiten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.

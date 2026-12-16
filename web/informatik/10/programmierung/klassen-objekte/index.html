@@ -11,14 +11,16 @@
     <link rel="stylesheet" href="../../../../css/lesson-work.css?v=1410b5727768">
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=e4fe30fb2cac">
     <link rel="stylesheet" href="../../../../css/model-cards.css?v=a4863758e1b8">
-    <link rel="stylesheet" href="../../../../css/object-theory.css?v=bd12548db9ee">
+    <link rel="stylesheet" href="../../../../css/object-theory.css?v=6f9ec30234f1">
     <link rel="stylesheet" href="../../../../css/java-workspaces.css?v=8877783c4f9c">
+    <link rel="stylesheet" href="../../../../css/boolean-table.css?v=0120f9dd11b8">
     <link rel="stylesheet" href="../../../../css/output-exercise.css?v=aa637194826b">
     <link rel="stylesheet" href="../../../../css/oop-lesson.css?v=c513e153bf58">
-    <link rel="stylesheet" href="../../../../css/oop-objects-lesson.css?v=f30f0d376918">
+    <link rel="stylesheet" href="../../../../css/oop-objects-lesson.css?v=39ad8d944df5">
     <script src="../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
-    <script src="../../../../js/oop-class-exercise.js?v=7b0beb5cb1e4" defer></script>
+    <script src="../../../../js/oop-class-exercise.js?v=12b028ae535c" defer></script>
+    <script src="../../../../js/boolean-table.js?v=2598b64a0840" defer></script>
     <script src="../../../../js/output-exercise.js?v=440bde0d3852" defer></script>
     <script src="../../../../js/java-workspaces.js?v=5aa9ed3e1f35" defer></script>
     <script src="../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
@@ -84,14 +86,15 @@
   <p class="task-label">Aufgabe 1</p>
   <h2 id="modell-lesen-titel">Klasse und Objekte unterscheiden</h2>
   <div class="object-models">
-    <figure>
-      <figcaption>Klassenkarte</figcaption>
-      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
+    <figure class="ko-scheinwerfer">
+  <figcaption>Klassenkarte</figcaption>
+  <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
   <div class="model-card-title">Scheinwerfer</div>
-  <div class="model-card-section"><code>helligkeit: int</code></div>
-  <div class="model-card-section"><code>heller(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
+  <div class="model-card-section"><code>− helligkeit: int</code></div>
+  <div class="model-card-section"><code>&#43; heller(schritt: int): void</code><code>&#43; gibHelligkeit(): int</code></div>
 </div>
-    </figure>
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
     <figure>
       <figcaption>Objektkarten</figcaption>
       <div class="object-pair">
@@ -106,29 +109,50 @@
       </div>
     </figure>
   </div>
-  <ol class="subtasks" type="a">
-    <li>Benenne die Klasse und die beiden Objekte. Erkläre an <code>helligkeit</code>, warum auf der Klassenkarte ein Datentyp und auf den Objektkarten Zahlen stehen.</li>
-    <li>Die Helligkeit des rechten Scheinwerfers wird um 10 erhöht. Trage die anschließenden Attributwerte beider Objekte ein und prüfe sie. Begründe, warum sich nur ein Wert ändert.</li>
-  </ol>
-  <div class="output-exercise" data-output-exercise>
-    <div class="output-values">
-      <div class="output-answer" data-output-answer>
-  <label for="oop-ko-modell:links">Helligkeit von links</label>
-  <div class="output-entry">
-    <input id="oop-ko-modell:links" type="text" inputmode="numeric" data-answer="oop-ko-modell:links" data-expected="20" autocomplete="off" aria-describedby="oop-ko-modell:links-result">
-    <span class="output-result" id="oop-ko-modell:links-result" data-output-result></span>
-  </div>
-</div>
-      <div class="output-answer" data-output-answer>
-  <label for="oop-ko-modell:rechts">Helligkeit von rechts</label>
-  <div class="output-entry">
-    <input id="oop-ko-modell:rechts" type="text" inputmode="numeric" data-answer="oop-ko-modell:rechts" data-expected="90" autocomplete="off" aria-describedby="oop-ko-modell:rechts-result">
-    <span class="output-result" id="oop-ko-modell:rechts-result" data-output-result></span>
-  </div>
-</div>
+  <p>Gehe jeweils von den Karten oben aus. Kreuze an, was du für jede Änderung tun musst, und prüfe deine Auswahl.</p>
+  <div class="boolean-exercise ko-model-choice" data-boolean-table>
+    <div class="table-scroll">
+      <table class="boolean-table">
+        <thead><tr>
+          <th scope="col">Änderung für die Lichtshow</th>
+          <th scope="col" id="wahl-klasse">Klasse erweitern</th><th scope="col" id="wahl-objekt">Objekt erzeugen</th><th scope="col" id="wahl-zustand">Zustand ändern</th>
+          <th scope="col">Prüfung</th>
+        </tr></thead>
+        <tbody>
+          <tr data-boolean-row data-answer-key="oop-ko-modell:wahl-heller" data-correct="zustand">
+            <th scope="row" id="fall-heller">Der linke Scheinwerfer soll so hell leuchten wie der rechte.</th>
+            <td><label class="boolean-choice"><input type="radio" name="fall-heller" value="klasse" aria-labelledby="fall-heller wahl-klasse"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-heller" value="objekt" aria-labelledby="fall-heller wahl-objekt"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-heller" value="zustand" aria-labelledby="fall-heller wahl-zustand"></label></td>
+            <td class="boolean-result" data-boolean-result>—</td>
+          </tr>
+          <tr data-boolean-row data-answer-key="oop-ko-modell:wahl-farbe" data-correct="klasse">
+            <th scope="row" id="fall-farbe">Das Programm soll für jeden Scheinwerfer auch die Lichtfarbe speichern.</th>
+            <td><label class="boolean-choice"><input type="radio" name="fall-farbe" value="klasse" aria-labelledby="fall-farbe wahl-klasse"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-farbe" value="objekt" aria-labelledby="fall-farbe wahl-objekt"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-farbe" value="zustand" aria-labelledby="fall-farbe wahl-zustand"></label></td>
+            <td class="boolean-result" data-boolean-result>—</td>
+          </tr>
+          <tr data-boolean-row data-answer-key="oop-ko-modell:wahl-dritter" data-correct="objekt">
+            <th scope="row" id="fall-dritter">Ein dritter baugleicher Scheinwerfer kommt hinzu.</th>
+            <td><label class="boolean-choice"><input type="radio" name="fall-dritter" value="klasse" aria-labelledby="fall-dritter wahl-klasse"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-dritter" value="objekt" aria-labelledby="fall-dritter wahl-objekt"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-dritter" value="zustand" aria-labelledby="fall-dritter wahl-zustand"></label></td>
+            <td class="boolean-result" data-boolean-result>—</td>
+          </tr>
+          <tr data-boolean-row data-answer-key="oop-ko-modell:wahl-beide" data-correct="zustand">
+            <th scope="row" id="fall-beide">Die Helligkeit beider Scheinwerfer soll um 10 steigen.</th>
+            <td><label class="boolean-choice"><input type="radio" name="fall-beide" value="klasse" aria-labelledby="fall-beide wahl-klasse"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-beide" value="objekt" aria-labelledby="fall-beide wahl-objekt"></label></td>
+            <td><label class="boolean-choice"><input type="radio" name="fall-beide" value="zustand" aria-labelledby="fall-beide wahl-zustand"></label></td>
+            <td class="boolean-result" data-boolean-result>—</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <button type="button" data-output-check disabled>Antworten prüfen</button>
-    <p class="work-feedback" data-output-feedback role="status"></p>
+    <button type="button" data-boolean-check disabled>Antworten prüfen</button>
+    <button type="button" data-boolean-reset disabled>Auswahl zurücksetzen</button>
+    <p class="work-feedback" data-boolean-feedback role="status"></p>
   </div>
 </section>
 
@@ -190,17 +214,17 @@ public int gibHelligkeit() {
     <li>Erzeuge einen dritten Scheinwerfer <code>mitte</code> mit der Helligkeit 40. Erhöhe sie um 10 und gib den neuen Wert aus. Überprüfe deine Erweiterungen durch Ausführen.</li>
   </ol>
   <div class="java-task" data-java-task="oop-ko-verwenden-v1">
-  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(20);
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);
 links.heller(15);
 println(links.gibHelligkeit());
 println(rechts.gibHelligkeit());
 
 // b) Speichere die Helligkeit von rechts in vorher.
-// Erhöhe die Helligkeit um 5 und gib beide Werte aus.
+// Erhöhe sie am Objekt um 5. Gib beide Werte aus.
 
 // c) Erzeuge mitte mit dem Startwert 40.
-// Erhöhe die Helligkeit um 10 und gib den neuen Wert aus.
+// Erhöhe die Helligkeit um 10. Gib den Wert aus.
 
 class Scheinwerfer {
     private int helligkeit;
@@ -217,7 +241,7 @@ class Scheinwerfer {
     public int gibHelligkeit() {
         return helligkeit;
     }
-}</code></pre></details>
+}</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -227,9 +251,9 @@ class Scheinwerfer {
 <section id="klassenkarte-erstellen" class="lesson-section" data-task-id="oop-ko-klassenkarte-erstellen" aria-labelledby="klassenkarte-erstellen-titel">
   <p class="task-label">Aufgabe 3</p>
   <h2 id="klassenkarte-erstellen-titel">Vom Java-Code zur Klassenkarte</h2>
-  <p>Die Blitzrate gibt an, wie oft das Blitzlicht pro Sekunde aufleuchtet.</p>
+  <p>Die Blitzrate gibt an, wie oft das eingeschaltete Blitzlicht pro Sekunde aufleuchtet.</p>
   <ol class="subtasks" type="a">
-    <li>Erstelle zum Java-Code eine Klassenkarte wie in Aufgabe 1. Gib auch die Datentypen, Parameter und Rückgabetypen an. Lasse den Konstruktor weg und prüfe deine Karte.</li>
+    <li>Erstelle zum Java-Code eine Klassenkarte wie in Aufgabe 1. Gib Sichtbarkeiten (<code>+</code> oder <code>−</code>), Datentypen und Parameter an. Lasse den Konstruktor weg und prüfe deine Karte.</li>
     <li id="werte-zuordnen">Ordne <code>rate</code>, <code>sekunden</code> und <code>anzahl</code> den Begriffen Attribut, Parameter und lokale Variable zu. Begründe, welche der drei Angaben in die Klassenkarte gehören.</li>
   </ol>
   <div class="ko-comparison">
@@ -237,16 +261,25 @@ class Scheinwerfer {
       <figcaption>Java</figcaption>
       <pre class="java-example"><code data-java>class Blitzlicht {
     private int rate;
+    private boolean aktiv;
 
     public Blitzlicht(int startwert) {
         rate = startwert;
+        aktiv = false;
+    }
+
+    public void starten() {
+        aktiv = true;
     }
 
     public void stoppen() {
-        rate = 0;
+        aktiv = false;
     }
 
     public int blitzeIn(int sekunden) {
+        if (!aktiv) {
+            return 0;
+        }
         int anzahl = rate * sekunden;
         return anzahl;
     }
@@ -255,10 +288,16 @@ class Scheinwerfer {
     <figure>
       <figcaption>Klassenkarte</figcaption>
       <div class="output-exercise ko-card" data-class-exercise>
-        <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Klassenname">
-  <div class="model-card-title">Klassenname</div>
-  <div class="model-card-section"><code>Attribut mit Datentyp</code></div>
-  <div class="model-card-section"><code>Methode 1</code><code>Methode 2</code></div>
+        <div class="model-card model-card--class model-card--oop" role="group" aria-label="Eigene Klassenkarte">
+  <div class="model-card-title"><input type="text" data-answer="oop-ko-klassenkarte:name" data-card-part="name" data-card-expected="Blitzlicht"
+  aria-label="Klassenname" placeholder="Klassenname" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-klassenkarte:attribut" data-card-part="attribute" data-card-expected="− rate: int"
+  aria-label="Attribut 1" placeholder="Attribut 1" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-klassenkarte:attribut-2" data-card-part="attribute" data-card-expected="− aktiv: boolean"
+  aria-label="Attribut 2" placeholder="Attribut 2" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-klassenkarte:methode-1" data-card-part="method" data-card-expected="&#43; stoppen(): void"
+  aria-label="Methode 1" placeholder="Methode 1" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-klassenkarte:methode-2" data-card-part="method" data-card-expected="&#43; blitzeIn(sekunden: int): int"
+  aria-label="Methode 2" placeholder="Methode 2" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-klassenkarte:methode-3" data-card-part="method" data-card-expected="&#43; starten(): void"
+  aria-label="Methode 3" placeholder="Methode 3" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
 </div>
         <button type="button" data-card-check disabled>Klassenkarte prüfen</button>
         <p class="work-feedback" data-card-feedback role="status"></p>
@@ -274,24 +313,25 @@ class Scheinwerfer {
     <div class="oop-code-reference ko-implementation">
       <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Nebelmaschine">
   <div class="model-card-title">Nebelmaschine</div>
-  <div class="model-card-section"><code>fuellstand: int</code></div>
-  <div class="model-card-section"><code>spruehen(menge: int): void</code><code>gibFuellstand(): int</code></div>
+  <div class="model-card-section"><code>− fuellstand: int</code><code>− verbrauch: int</code></div>
+  <div class="model-card-section"><code>&#43; spruehen(menge: int): void</code><code>&#43; gibFuellstand(): int</code><code>&#43; gibVerbrauch(): int</code></div>
 </div>
       <ol class="subtasks" type="a">
-        <li id="klasse-ergaenzen">Implementiere die Klasse mit privatem Attribut. Der öffentliche Konstruktor übernimmt den Anfangsfüllstand.</li>
-        <li id="methode-ergaenzen">Definiere beide Methoden als öffentlich. <code>spruehen</code> verringert den Füllstand um <code>menge</code>. <code>gibFuellstand</code> liefert den aktuellen Wert zurück.</li>
-        <li>Erzeuge <code>buehne</code> mit Füllstand 80 und <code>eingang</code> mit 50. Lasse nur <code>buehne</code> die Menge 15 versprühen. Gib beide Füllstände aus und überprüfe die Werte.</li>
+        <li id="klasse-ergaenzen">Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt den Füllstand in Millilitern. Der Verbrauch beginnt bei 0.</li>
+        <li id="methode-ergaenzen">Bei jedem Aufruf von <code>spruehen</code> sinkt der Füllstand um <code>menge</code> und der Verbrauch steigt um denselben Wert. Die beiden anderen Methoden liefern die aktuellen Werte.</li>
+        <li>Erzeuge <code>buehne</code> mit 80 ml und <code>eingang</code> mit 50 ml. Lasse nur <code>buehne</code> erst 15 ml, dann 10 ml versprühen. Gib für beide Maschinen Füllstand und Verbrauch aus und prüfe die Ergebnisse.</li>
       </ol>
     </div>
     <div class="java-task" data-java-task="oop-ko-nebel-v1">
-  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>// c) Erzeuge buehne (80) und eingang (50).
-// Lasse buehne die Menge 15 versprühen. Gib beide Füllstände aus.
+  <pre class="java-example"><code data-java data-java-initial>// c) Erzeuge buehne (80) und eingang (50).
+// Lasse nur buehne erst 15 ml, dann 10 ml versprühen.
+// Gib für beide Maschinen Füllstand und Verbrauch aus.
 
 class Nebelmaschine {
-    // a) Deklariere das Attribut und definiere den Konstruktor.
+    // a) Ergänze Attribute und Konstruktor.
 
-    // b) Implementiere die beiden Methoden der Klassenkarte.
-}</code></pre></details>
+    // b) Implementiere die drei Methoden.
+}</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>

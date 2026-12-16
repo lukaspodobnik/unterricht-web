@@ -1,10 +1,19 @@
+{{/* Mit InputPrefix werden statt fester Texte bearbeitbare Einträge ausgegeben. */}}
+{{ define "components/oop-card-entry" -}}
+{{- if .Prefix -}}
+<input type="text" data-answer="{{ .Prefix }}:{{ .Entry.ID }}" data-card-part="{{ .Part }}" data-card-expected="{{ .Entry.Expected }}"
+  aria-label="{{ .Entry.Label }}" placeholder="{{ .Entry.Label }}" autocomplete="off" autocapitalize="none" spellcheck="false">
+{{- else -}}{{ .Entry }}{{- end -}}
+{{- end }}
+
 {{/* OOP-Notation: typisierte Attribute und ein optionaler Methodenbereich. */}}
 {{ define "components/oop-class-card" -}}
-<div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse {{ .Name }}">
-  <div class="model-card-title">{{ .Name }}</div>
-  <div class="model-card-section">{{ range .Attributes }}<code>{{ . }}</code>{{ end }}</div>
+{{ $prefix := index . "InputPrefix" -}}
+<div class="model-card model-card--class model-card--oop" role="group" aria-label="{{ if $prefix }}Eigene Klassenkarte{{ else }}Klasse {{ .Name }}{{ end }}">
+  <div class="model-card-title">{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "name" "Entry" .Name) }}</div>
+  <div class="model-card-section">{{ range .Attributes }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "attribute" "Entry" .) }}</code>{{ end }}</div>
   {{- with index . "Methods" }}
-  <div class="model-card-section">{{ range . }}<code>{{ . }}</code>{{ end }}</div>
+  <div class="model-card-section">{{ range . }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "method" "Entry" .) }}</code>{{ end }}</div>
   {{- end }}
 </div>
 {{- end }}

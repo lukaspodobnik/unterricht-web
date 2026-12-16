@@ -1,3 +1,11 @@
+{{ define "components/oop-ko/scheinwerfer-karte" -}}
+<figure class="ko-scheinwerfer">
+  <figcaption>{{ . }}</figcaption>
+  {{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "− helligkeit: int") "Methods" (list "+ heller(schritt: int): void" "+ gibHelligkeit(): int")) }}
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
+{{- end }}
+
 {{ define "components/oop-ko/scheinwerfer-rumpf" }}class Scheinwerfer {
     private int helligkeit;
 
@@ -37,18 +45,19 @@ println(rechts.gibHelligkeit());{{ end }}
 {{ define "components/oop-ko/verwenden-auftrag" }}{{ template "components/oop-ko/verwenden-start" }}
 
 // b) Speichere die Helligkeit von rechts in vorher.
-// Erhöhe die Helligkeit um 5 und gib beide Werte aus.
+// Erhöhe sie am Objekt um 5. Gib beide Werte aus.
 
 // c) Erzeuge mitte mit dem Startwert 40.
-// Erhöhe die Helligkeit um 10 und gib den neuen Wert aus.{{ end }}
+// Erhöhe die Helligkeit um 10. Gib den Wert aus.{{ end }}
 
 {{ define "components/oop-ko/nebel-start" }}// c) Erzeuge buehne (80) und eingang (50).
-// Lasse buehne die Menge 15 versprühen. Gib beide Füllstände aus.
+// Lasse nur buehne erst 15 ml, dann 10 ml versprühen.
+// Gib für beide Maschinen Füllstand und Verbrauch aus.
 
 class Nebelmaschine {
-    // a) Deklariere das Attribut und definiere den Konstruktor.
+    // a) Ergänze Attribute und Konstruktor.
 
-    // b) Implementiere die beiden Methoden der Klassenkarte.
+    // b) Implementiere die drei Methoden.
 }{{ end }}
 
 {{ define "components/oop-ko/hell-genug-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}

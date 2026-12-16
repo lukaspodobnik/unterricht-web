@@ -1,4 +1,8 @@
 .lesson-section { container-type: inline-size; }
+.ko-model-choice .table-scroll { margin: 0; }
+.ko-model-choice .boolean-table td:has(.boolean-choice) { width: 7rem; }
+/* Die Vorlage bleibt bei deaktiviertem JavaScript oder einem Ladefehler zugänglich. */
+.java-task:has(> [data-java-open]:enabled):has(> [data-java-status]:empty) > .java-example { display: none; }
 .ko-comparison, .ko-implementation {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

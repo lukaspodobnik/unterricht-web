@@ -1,6 +1,6 @@
 # Informatik 10 (NTG): OOP – Rahmenplanung
 
-Stand 15. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
+Stand 16. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
 
 Grundlage für die Vorbereitung einzelner Einheiten ist der [vereinbarte Vorbereitungsablauf](../unterricht-vorbereiten.md). Die Lehrpläne `INF09-NTG_LPP.pdf` und `INF10-NTG_LPP.pdf` dienen als fachliche Referenz.
 
@@ -68,7 +68,7 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die vier Unterrichtsaufgaben zur Durchsicht.
+[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die geänderten Aufgaben und Klassenkarten zur Durchsicht.
 
 ## Aktueller Materialstand
 
@@ -76,9 +76,9 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
-| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Am 15. Dezember 2026 vollständig freigegeben, einschließlich der interaktiven Erklärungen. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Vier Aufgaben mit beiden Richtungen zwischen Java-Code und Klassenkarte am 15. Dezember 2026 zur Durchsicht. |
-| Übung | Alle drei Übungsstufen bestätigt. | Älterer Entwurf mit neun Aufgaben in drei Stufen, einschließlich der beiden bisherigen Zusatzaufgaben; gemeinsame Durchsicht und Überarbeitung offen. |
+| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Am 16. Dezember 2026 sind die geänderten Aufgaben 1, 3 und 4 sowie der direkte Editorzugang zur Durchsicht bereit. |
+| Übung | Alle drei Übungsstufen bestätigt. | Klassenkarte in Aufgabe 3 zur Durchsicht. Die übrigen acht Aufgaben behalten ihren Entwurfsstand. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
 

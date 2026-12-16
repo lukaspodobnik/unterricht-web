@@ -125,7 +125,7 @@ Stand am 13. Dezember 2026.
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
 | 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Weiter mit „Klassen und Objekte“. |
-| 10 · Klassen und Objekte | Theorie einschließlich der interaktiven Erklärungen am 15. Dezember 2026 freigegeben. | Vier Unterrichtsaufgaben seit 15. Dezember 2026 zur Durchsicht. |
+| 10 · Klassen und Objekte | Theorie am 15. Dezember 2026 freigegeben. Nur die Klassenkarte wurde danach ergänzt. | Klassenkarten, Unterrichtsaufgaben 1, 3 und 4 sowie den Editorzugang vom 16. Dezember 2026 sichten. |
 
 Die einzelnen Freigaben für Informatik 9 stehen im [Prüfstand Datenbanken](planung/datenbanken-09-pruefstand.md). Die [Gesamtplanung](planung/datenbanken-09-ntg.md) und der [Lernweg der Einführung](planung/datenbanken-einfuehrung.md) erläutern die fachlichen Entscheidungen.
 
