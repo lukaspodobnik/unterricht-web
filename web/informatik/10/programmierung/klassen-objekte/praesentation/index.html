@@ -50,60 +50,10 @@
   </div>
 </section>
 
-<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
-  <header class="slide-heading slide-heading--task">
-  <h2 id="rueckgabe-titel">Einen Wert zurückgeben</h2>
-  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#maximum"><span>Bearbeitet jetzt</span><strong>Aufgabe 2a)</strong></a>
-</header>
-  <div class="ko-slide-pair ko-slide-method">
-    <div>
-      <pre><code data-java>public boolean istLauterAls(int grenze) {
-    return lautstaerke &gt; grenze;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
-    </div>
-    <div>
-      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
-  <div class="model-card-title"><code>links : Lautsprecher</code></div>
-  <div class="model-card-section"><code>lautstaerke = 60</code></div>
-</div>
-      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
-    </div>
-  </div>
-</section>
-
-<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
-  <header class="slide-heading slide-heading--task">
-  <h2 id="zustand-titel">Den Zustand ändern</h2>
-  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#aufblenden"><span>Bearbeitet jetzt</span><strong>Aufgabe 2b)</strong></a>
-</header>
-  <div class="ko-slide-pair ko-slide-method">
-    <div>
-      <pre><code data-java>public void leiser(int schritt) {
-    lautstaerke = lautstaerke - schritt;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
-    </div>
-    <div class="ko-slide-objects">
-      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
-  <div class="model-card-title"><code>links : Lautsprecher</code></div>
-  <div class="model-card-section"><code>lautstaerke = 60</code></div>
-</div>
-      <div data-reveal="2">
-        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
-        <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
-  <div class="model-card-title"><code>links : Lautsprecher</code></div>
-  <div class="model-card-section"><code>lautstaerke = 45</code></div>
-</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
   <header class="slide-heading slide-heading--task">
   <h2 id="karte-titel">Vom Java-Code zur Klassenkarte</h2>
-  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#klassenkarte-erstellen"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#klassenkarte-erstellen"><span>Bearbeitet jetzt</span><strong>Aufgabe 2</strong></a>
 </header>
   <div class="ko-slide-pair">
     <pre><code data-java>class Taktgeber {
@@ -127,7 +77,7 @@
 <section class="slide oop-slide" id="klasse" aria-labelledby="klasse-titel">
   <header class="slide-heading slide-heading--task">
   <h2 id="klasse-titel">Von der Klassenkarte zu Java</h2>
-  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#eigene-klasse"><span>Bearbeitet jetzt</span><strong>Aufgabe 4</strong></a>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#eigene-klasse"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
 </header>
   <div class="ko-slide-pair">
     <div>
@@ -149,6 +99,56 @@
         hoehe = 0;
     }</span>
 }</code></pre>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="rueckgabe-titel">Einen Wert zurückgeben</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#maximum"><span>Bearbeitet jetzt</span><strong>Aufgabe 4a)</strong></a>
+</header>
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public boolean istLauterAls(int grenze) {
+    return lautstaerke &gt; grenze;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+    </div>
+    <div>
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 60</code></div>
+</div>
+      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="zustand-titel">Den Zustand ändern</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#aufblenden"><span>Bearbeitet jetzt</span><strong>Aufgabe 4b)</strong></a>
+</header>
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public void leiser(int schritt) {
+    lautstaerke = lautstaerke - schritt;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+    </div>
+    <div class="ko-slide-objects">
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 60</code></div>
+</div>
+      <div data-reveal="2">
+        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
+        <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 45</code></div>
+</div>
+      </div>
+    </div>
   </div>
 </section>
 

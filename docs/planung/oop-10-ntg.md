@@ -77,8 +77,8 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Aufgabe 2 zur Durchsicht, Aufgaben 3 und 4 beibehalten. |
-| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben in drei Stufen mit Aufgabenauswahl und Lösungen vom 17. Dezember zur Durchsicht. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
+| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben in drei Stufen bleiben vorerst unverändert. Endgültige Freigabe offen. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
 

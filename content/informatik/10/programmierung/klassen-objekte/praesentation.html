@@ -40,43 +40,8 @@ scripts:
   </div>
 </section>
 
-<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
-  {{ template "components/presentation-heading" (dict "ID" "rueckgabe-titel" "Title" "Einen Wert zurückgeben" "Task" (dict "Label" "Aufgabe 2a)" "URL" (printf "%s#maximum" $lesson) "Step" 1 "After" true)) }}
-  <div class="ko-slide-pair ko-slide-method">
-    <div>
-      <pre><code data-java>public boolean istLauterAls(int grenze) {
-    return lautstaerke &gt; grenze;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
-    </div>
-    <div>
-      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
-      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
-    </div>
-  </div>
-</section>
-
-<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
-  {{ template "components/presentation-heading" (dict "ID" "zustand-titel" "Title" "Den Zustand ändern" "Task" (dict "Label" "Aufgabe 2b)" "URL" (printf "%s#aufblenden" $lesson) "Step" 1 "After" true)) }}
-  <div class="ko-slide-pair ko-slide-method">
-    <div>
-      <pre><code data-java>public void leiser(int schritt) {
-    lautstaerke = lautstaerke - schritt;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
-    </div>
-    <div class="ko-slide-objects">
-      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
-      <div data-reveal="2">
-        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
-        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 45))) }}
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
-  {{ template "components/presentation-heading" (dict "ID" "karte-titel" "Title" "Vom Java-Code zur Klassenkarte" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#klassenkarte-erstellen" $lesson) "Step" 1 "After" true)) }}
+  {{ template "components/presentation-heading" (dict "ID" "karte-titel" "Title" "Vom Java-Code zur Klassenkarte" "Task" (dict "Label" "Aufgabe 2" "URL" (printf "%s#klassenkarte-erstellen" $lesson) "Step" 1 "After" true)) }}
   <div class="ko-slide-pair">
     <pre><code data-java>class Taktgeber {
     private int tempo;
@@ -93,7 +58,7 @@ scripts:
 </section>
 
 <section class="slide oop-slide" id="klasse" aria-labelledby="klasse-titel">
-  {{ template "components/presentation-heading" (dict "ID" "klasse-titel" "Title" "Von der Klassenkarte zu Java" "Task" (dict "Label" "Aufgabe 4" "URL" (printf "%s#eigene-klasse" $lesson) "Step" 1 "After" true)) }}
+  {{ template "components/presentation-heading" (dict "ID" "klasse-titel" "Title" "Von der Klassenkarte zu Java" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#eigene-klasse" $lesson) "Step" 1 "After" true)) }}
   <div class="ko-slide-pair">
     <div>
       {{ template "components/oop-class-card" (dict "Name" "Vorhang" "Attributes" (list "− hoehe: int") "Methods" (list "+ schliessen(): void")) }}
@@ -110,6 +75,41 @@ scripts:
         hoehe = 0;
     }</span>
 }</code></pre>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
+  {{ template "components/presentation-heading" (dict "ID" "rueckgabe-titel" "Title" "Einen Wert zurückgeben" "Task" (dict "Label" "Aufgabe 4a)" "URL" (printf "%s#maximum" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public boolean istLauterAls(int grenze) {
+    return lautstaerke &gt; grenze;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+    </div>
+    <div>
+      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
+      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
+  {{ template "components/presentation-heading" (dict "ID" "zustand-titel" "Title" "Den Zustand ändern" "Task" (dict "Label" "Aufgabe 4b)" "URL" (printf "%s#aufblenden" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public void leiser(int schritt) {
+    lautstaerke = lautstaerke - schritt;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+    </div>
+    <div class="ko-slide-objects">
+      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
+      <div data-reveal="2">
+        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
+        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 45))) }}
+      </div>
+    </div>
   </div>
 </section>
 

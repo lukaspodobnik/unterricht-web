@@ -43,9 +43,9 @@
     <ol class="section-links">
       <li><a href="#einstieg">Einstieg</a></li>
       <li><a href="#modell-lesen">Aufgabe 1</a></li>
-      <li><a href="#objekte-verwenden">Aufgabe 2</a></li>
-      <li><a href="#klassenkarte-erstellen">Aufgabe 3</a></li>
-      <li><a href="#eigene-klasse">Aufgabe 4</a></li>
+      <li><a href="#klassenkarte-erstellen">Aufgabe 2</a></li>
+      <li><a href="#eigene-klasse">Aufgabe 3</a></li>
+      <li><a href="#objekte-verwenden">Aufgabe 4</a></li>
     </ol>
   </nav>
 </aside>
@@ -72,7 +72,7 @@
         <div class="storage-note" role="status"><span data-storage-warning hidden>Deine Eingaben können gerade nicht gespeichert werden. Kopiere sie, bevor du die Seite verlässt.</span></div>
         <details class="lesson-contents">
           <summary>Auf dieser Seite</summary>
-          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#modell-lesen">Aufgabe 1</a></li><li><a href="#objekte-verwenden">Aufgabe 2</a></li><li><a href="#klassenkarte-erstellen">Aufgabe 3</a></li><li><a href="#eigene-klasse">Aufgabe 4</a></li></ol>
+          <ol><li><a href="#einstieg">Einstieg</a></li><li><a href="#modell-lesen">Aufgabe 1</a></li><li><a href="#klassenkarte-erstellen">Aufgabe 2</a></li><li><a href="#eigene-klasse">Aufgabe 3</a></li><li><a href="#objekte-verwenden">Aufgabe 4</a></li></ol>
         </details>
 
         <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
@@ -155,68 +155,8 @@
   </div>
 </section>
 
-<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-methoden-definieren" aria-labelledby="objekte-verwenden-titel">
-  <p class="task-label">Aufgabe 2</p>
-  <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
-  <ol class="subtasks" type="a">
-    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt.
-      <div class="java-task" data-java-task="oop-ko-maximum-v1">
-  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(60);
-println(spot.maximumMit(40));
-println(spot.maximumMit(60));
-println(spot.maximumMit(80));
-println(spot.gibHelligkeit());
-
-class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    public int maximumMit(int vergleich) {
-        // a) Ersetze die vorläufige Rückgabe.
-        return 0;
-    }
-}</code></pre>
-  <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
-  <p class="work-feedback" data-java-status role="status"></p>
-</div>
-    </li>
-    <li id="aufblenden">Definiere die öffentliche Methode <code>aufblenden(int schritt)</code> ohne Rückgabewert. Sie erhöht die Helligkeit um den angegebenen Schritt, höchstens auf 100. Rufe sie bei Anfangshelligkeit 70 zweimal mit dem Wert 20 auf. Gib nach jedem Aufruf die Helligkeit aus und prüfe das Ergebnis.
-      <div class="java-task" data-java-task="oop-ko-aufblenden-v1">
-  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(70);
-// b) Blende zweimal um 20 auf.
-// Gib nach jedem Aufruf die Helligkeit aus.
-
-class Scheinwerfer {
-    private int helligkeit;
-
-    public Scheinwerfer(int startwert) {
-        helligkeit = startwert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
-
-    // b) Definiere hier aufblenden.
-}</code></pre>
-  <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
-  <p class="work-feedback" data-java-status role="status"></p>
-</div>
-    </li>
-  </ol>
-</section>
-
 <section id="klassenkarte-erstellen" class="lesson-section" data-task-id="oop-ko-klassenkarte-erstellen" aria-labelledby="klassenkarte-erstellen-titel">
-  <p class="task-label">Aufgabe 3</p>
+  <p class="task-label">Aufgabe 2</p>
   <h2 id="klassenkarte-erstellen-titel">Vom Java-Code zur Klassenkarte</h2>
   <p>Die Blitzrate gibt an, wie oft das eingeschaltete Blitzlicht pro Sekunde aufleuchtet.</p>
   <ol class="subtasks" type="a">
@@ -274,7 +214,7 @@ class Scheinwerfer {
 </section>
 
 <section id="eigene-klasse" class="lesson-section" data-task-id="oop-ko-eigene-klasse" aria-labelledby="eigene-klasse-titel">
-  <p class="task-label">Aufgabe 4</p>
+  <p class="task-label">Aufgabe 3</p>
   <h2 id="eigene-klasse-titel">Von der Klassenkarte zur Java-Klasse</h2>
   <div class="oop-code-workspace oop-code-workspace-stacked">
     <div class="oop-code-reference ko-implementation">
@@ -304,6 +244,66 @@ class Nebelmaschine {
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
   </div>
+</section>
+
+<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-methoden-definieren" aria-labelledby="objekte-verwenden-titel">
+  <p class="task-label">Aufgabe 4</p>
+  <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
+  <ol class="subtasks" type="a">
+    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt.
+      <div class="java-task" data-java-task="oop-ko-maximum-v1">
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(60);
+println(spot.maximumMit(40));
+println(spot.maximumMit(60));
+println(spot.maximumMit(80));
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+
+    public int maximumMit(int vergleich) {
+        // a) Ersetze die vorläufige Rückgabe.
+        return 0;
+    }
+}</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+    </li>
+    <li id="aufblenden">Definiere die öffentliche Methode <code>aufblenden(int schritt)</code> ohne Rückgabewert. Sie erhöht die Helligkeit um den angegebenen Schritt, höchstens auf 100. Rufe sie bei Anfangshelligkeit 70 zweimal mit dem Wert 20 auf. Gib nach jedem Aufruf die Helligkeit aus und prüfe das Ergebnis.
+      <div class="java-task" data-java-task="oop-ko-aufblenden-v1">
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(70);
+// b) Blende zweimal um 20 auf.
+// Gib nach jedem Aufruf die Helligkeit aus.
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+
+    // b) Definiere hier aufblenden.
+}</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+    </li>
+  </ol>
 </section>
 
 <p id="zusatzaufgaben"><a href="uebung/">Zur Übung</a></p>
