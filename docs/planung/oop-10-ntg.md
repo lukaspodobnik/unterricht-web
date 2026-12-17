@@ -79,8 +79,8 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
 | Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben bleiben inhaltlich bestehen. Ergänzte Tests zur Durchsicht. |
-| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
-| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Zwei A4-Seiten zu Klassendefinition und Methodenaufruf vom 17. Dezember zur Durchsicht. |
+| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien mit schrittweiser Übersetzung auf Folien 3 und 4 zur Durchsicht. |
+| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Gekürzte Fassung auf zwei A4-Seiten zur Durchsicht. |
 
 ## Beschluss zum Testen der Schülerprogramme
 

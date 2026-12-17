@@ -42,38 +42,38 @@ scripts:
 
 <section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
   {{ template "components/presentation-heading" (dict "ID" "karte-titel" "Title" "Vom Java-Code zur Klassenkarte" "Task" (dict "Label" "Aufgabe 2" "URL" (printf "%s#klassenkarte-erstellen" $lesson) "Step" 1 "After" true)) }}
-  <div class="ko-slide-pair">
-    <pre><code data-java>class Taktgeber {
-    private int tempo;
+  <div class="ko-slide-pair ko-from-java">
+    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
+    <span class="ko-attribute">private int tempo;</span>
 
-    public void schneller(int schritt) {
+    <span class="ko-method">public void schneller(int schritt)</span> {
         int neu = tempo + schritt;
         tempo = neu;
     }
 }</code></pre>
     <div data-reveal="1">
-      {{ template "components/oop-class-card" (dict "Name" "Taktgeber" "Attributes" (list "− tempo: int") "Methods" (list "+ schneller(schritt: int): void")) }}
+      {{ template "components/oop-class-card" (dict "Name" "Taktgeber" "NameStep" 1 "AttributesStep" 2 "MethodsStep" 3 "Attributes" (list "− tempo: int") "Methods" (list "+ schneller(schritt: int): void")) }}
     </div>
   </div>
 </section>
 
 <section class="slide oop-slide" id="klasse" aria-labelledby="klasse-titel">
   {{ template "components/presentation-heading" (dict "ID" "klasse-titel" "Title" "Von der Klassenkarte zu Java" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#eigene-klasse" $lesson) "Step" 1 "After" true)) }}
-  <div class="ko-slide-pair">
+  <div class="ko-slide-pair ko-from-card">
     <div>
       {{ template "components/oop-class-card" (dict "Name" "Vorhang" "Attributes" (list "− hoehe: int") "Methods" (list "+ schliessen(): void")) }}
-      <pre data-reveal="1"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
     </div>
     <pre data-reveal="1"><code data-java>class Vorhang {
-    private int hoehe;
-
+<span data-reveal="2">    private int hoehe;</span>
+<span data-reveal="3">
     public Vorhang(int start) {
         hoehe = start;
-    }
-<span data-reveal="2">
-    public void schliessen() {
-        hoehe = 0;
     }</span>
+<span data-reveal="4">
+    public void schliessen() {</span>
+<span data-reveal="5">        hoehe = 0;</span>
+<span data-reveal="4">    }</span>
 }</code></pre>
   </div>
 </section>

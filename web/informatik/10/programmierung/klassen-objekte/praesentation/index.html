@@ -6,7 +6,7 @@
     <meta name="description" content="Zwei Lautsprecher auf der Bühne, ihre Methoden und der Wechsel zwischen Java und Klassenkarte.">
     <title>Klassen und Objekte · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=e44ec318915a">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=e4fe30fb2cac"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=5f3df06b502b"><link rel="stylesheet" href="../../../../../css/oop-objects-slides.css?v=0390026ba176"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=e4fe30fb2cac"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=5f3df06b502b"><link rel="stylesheet" href="../../../../../css/oop-objects-slides.css?v=b81f8aa09df5"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="oop-klassen-objekte" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -55,20 +55,20 @@
   <h2 id="karte-titel">Vom Java-Code zur Klassenkarte</h2>
   <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#klassenkarte-erstellen"><span>Bearbeitet jetzt</span><strong>Aufgabe 2</strong></a>
 </header>
-  <div class="ko-slide-pair">
-    <pre><code data-java>class Taktgeber {
-    private int tempo;
+  <div class="ko-slide-pair ko-from-java">
+    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
+    <span class="ko-attribute">private int tempo;</span>
 
-    public void schneller(int schritt) {
+    <span class="ko-method">public void schneller(int schritt)</span> {
         int neu = tempo + schritt;
         tempo = neu;
     }
 }</code></pre>
     <div data-reveal="1">
       <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Taktgeber">
-  <div class="model-card-title">Taktgeber</div>
-  <div class="model-card-section"><code>− tempo: int</code></div>
-  <div class="model-card-section"><code>&#43; schneller(schritt: int): void</code></div>
+  <div class="model-card-title" data-reveal="1">Taktgeber</div>
+  <div class="model-card-section" data-reveal="2"><code>− tempo: int</code></div>
+  <div class="model-card-section" data-reveal="3"><code>&#43; schneller(schritt: int): void</code></div>
 </div>
     </div>
   </div>
@@ -79,25 +79,25 @@
   <h2 id="klasse-titel">Von der Klassenkarte zu Java</h2>
   <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#eigene-klasse"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
 </header>
-  <div class="ko-slide-pair">
+  <div class="ko-slide-pair ko-from-card">
     <div>
       <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Vorhang">
   <div class="model-card-title">Vorhang</div>
   <div class="model-card-section"><code>− hoehe: int</code></div>
   <div class="model-card-section"><code>&#43; schliessen(): void</code></div>
 </div>
-      <pre data-reveal="1"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
     </div>
     <pre data-reveal="1"><code data-java>class Vorhang {
-    private int hoehe;
-
+<span data-reveal="2">    private int hoehe;</span>
+<span data-reveal="3">
     public Vorhang(int start) {
         hoehe = start;
-    }
-<span data-reveal="2">
-    public void schliessen() {
-        hoehe = 0;
     }</span>
+<span data-reveal="4">
+    public void schliessen() {</span>
+<span data-reveal="5">        hoehe = 0;</span>
+<span data-reveal="4">    }</span>
 }</code></pre>
   </div>
 </section>

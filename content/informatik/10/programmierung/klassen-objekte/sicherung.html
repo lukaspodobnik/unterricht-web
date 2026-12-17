@@ -19,11 +19,11 @@ scripts:
 
   <section class="print-section">
     <h2>Eine Klasse, zwei Objekte</h2>
-    <p>Eine <strong>Klasse</strong> legt fest, welche Attribute und Methoden ihre Objekte besitzen. Ein <strong>Objekt</strong> ist ein einzelnes Exemplar der Klasse. Seine aktuellen Attributwerte beschreiben seinen <strong>Zustand</strong>.</p>
+    <p>Die <strong>Klasse</strong> legt Attribute und Methoden fest. Jedes <strong>Objekt</strong> ist ein Exemplar der Klasse. Seine Attributwerte bilden seinen <strong>Zustand</strong>.</p>
     <div class="ko-print-pair">
       {{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte" }}
       <figure>
-        <figcaption>Objektkarten der beiden Scheinwerfer</figcaption>
+        <figcaption>Objektkarten</figcaption>
         {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
         {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
       </figure>
@@ -37,26 +37,26 @@ scripts:
       <dl>
         <div>
           <dt>Attribut</dt>
-          <dd>Das Attribut <code>helligkeit</code> speichert einen Wert pro Objekt. Nur Code innerhalb der Klasse darf direkt auf das private Attribut zugreifen.</dd>
+          <dd>Jedes Objekt hat eine eigene <code>helligkeit</code>. Der direkte Zugriff ist hier auf die Klasse beschränkt.</dd>
         </div>
         <div>
           <dt>Konstruktor</dt>
-          <dd>Er heißt wie die Klasse und hat keinen Rückgabetyp. Hier setzt er die Helligkeit des neuen Objekts auf den Startwert.</dd>
+          <dd>Er heißt wie die Klasse, hat keinen Rückgabetyp und setzt hier die Anfangshelligkeit.</dd>
         </div>
         <div>
           <dt>Methoden</dt>
-          <dd><code>heller</code> erhöht die Helligkeit. <code>gibHelligkeit</code> liefert den aktuellen Wert. Beide Methoden sind <code>public</code> und können von außen aufgerufen werden.</dd>
+          <dd><code>heller</code> erhöht die Helligkeit, <code>gibHelligkeit</code> liest sie aus. Beide sind öffentlich.</dd>
         </div>
       </dl>
     </div>
-    <p>Die Karte zeigt für jede Methode den Namen, die Parameter und den Rückgabetyp. Den Konstruktor und den Code der Methoden lassen wir in der Karte weg.</p>
+    <p>Konstruktor und Methodenrümpfe lassen wir in der Klassenkarte weg.</p>
   </section>
 
   <section class="print-section">
     <h2>Objekte erzeugen</h2>
     <pre><code data-java>Scheinwerfer links = new Scheinwerfer(20);
 Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
-    <p>Mit <code data-java>new</code> entstehen zwei Objekte mit den Anfangswerten 20 und 80. Die Variablen <code>links</code> und <code>rechts</code> speichern je einen <strong>Verweis</strong> auf das zugehörige Objekt.</p>
+    <p>Mit <code data-java>new</code> entstehen zwei Objekte. <code>links</code> und <code>rechts</code> speichern je einen <strong>Verweis</strong> auf eines davon.</p>
   </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article>
@@ -66,7 +66,7 @@ Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
 
   <section class="print-section">
     <h2>Der Methodenkopf</h2>
-    <p>Der <strong>Methodenkopf</strong> steht vor der öffnenden geschweiften Klammer. Der <strong>Methodenrumpf</strong> enthält die Anweisungen, die bei einem Aufruf ausgeführt werden.</p>
+    <p>Auf den <strong>Methodenkopf</strong> folgt der <strong>Methodenrumpf</strong> mit den Anweisungen in geschweiften Klammern.</p>
     <table>
       <thead><tr><th>Sichtbarkeit</th><th>Rückgabetyp</th><th>Methodenname</th><th>Parameterliste</th></tr></thead>
       <tbody>
@@ -74,27 +74,27 @@ Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
         <tr><td><code data-java>public</code></td><td><code data-java>int</code></td><td><code>gibHelligkeit</code></td><td><code>()</code></td></tr>
       </tbody>
     </table>
-    <p>Die <strong>Signatur</strong> besteht hier aus dem Methodennamen und den Typen der Parameter in ihrer Reihenfolge. Die beiden Signaturen lauten <code>heller(int)</code> und <code>gibHelligkeit()</code>.</p>
+    <p>Name und Parametertypen bilden hier die <strong>Signatur</strong>, etwa <code>heller(int)</code> oder <code>gibHelligkeit()</code>.</p>
   </section>
 
   <section class="print-section">
-    <h2>Den Zustand eines Objekts ändern</h2>
+    <h2>Den Zustand ändern</h2>
     <div class="ko-print-call">
       <pre><code data-java>links.heller(15);</code></pre>
-      <p>Der Aufruf wirkt auf den linken Scheinwerfer. Das <strong>Argument</strong> <code>15</code> ist der Wert für den Parameter <code>schritt</code>.</p>
+      <p>Der Parameter <code>schritt</code> erhält das <strong>Argument</strong> <code>15</code>.</p>
     </div>
     <figure>
-      <figcaption>Ablauf bei einer Anfangshelligkeit von 20</figcaption>
+      <figcaption>Aufruf am linken Scheinwerfer</figcaption>
       <table>
-        <thead><tr><th>Variable</th><th>Rolle</th><th>Wert beim Aufruf von <code>heller</code></th></tr></thead>
+        <thead><tr><th>Variable</th><th>Rolle</th><th>Wert</th></tr></thead>
         <tbody>
-          <tr><td><code>helligkeit</code></td><td>Attribut</td><td>Zu Beginn 20, nach der Zuweisung 35.</td></tr>
-          <tr><td><code>schritt</code></td><td>Parameter</td><td>Der übergebene Wert ist 15.</td></tr>
-          <tr><td><code>neuerWert</code></td><td>Lokale Variable</td><td>Die Summe aus 20 und 15 ergibt 35.</td></tr>
+          <tr><td><code>helligkeit</code></td><td>Attribut</td><td><code>20 → 35</code></td></tr>
+          <tr><td><code>schritt</code></td><td>Parameter</td><td><code>15</code></td></tr>
+          <tr><td><code>neuerWert</code></td><td>Lokale Variable</td><td><code>20 + 15 = 35</code></td></tr>
         </tbody>
       </table>
     </figure>
-    <p>Der Parameter und die lokale Variable gehören nur zu diesem Aufruf. Der neue Attributwert bleibt im linken Scheinwerfer erhalten. Der rechte Scheinwerfer bleibt unverändert.</p>
+    <p>Parameter und lokale Variable gelten nur für diesen Aufruf. Der Attributwert bleibt erhalten.</p>
     <div class="ko-print-pair">
       {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 35))) }}
       {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
@@ -103,11 +103,11 @@ Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
 
   <section class="print-section">
     <h2>Einen Wert zurückgeben</h2>
-    <p><code data-java>void</code> bedeutet, dass die Methode keinen Wert zurückgibt. Bei <code>gibHelligkeit()</code> ist der <strong>Rückgabetyp</strong> <code data-java>int</code>. Mit <code data-java>return helligkeit;</code> gibt die Methode die aktuelle Helligkeit zurück.</p>
+    <p><code data-java>void</code> bedeutet „kein Rückgabewert“. <code data-java>return helligkeit;</code> liefert hier den gespeicherten <code data-java>int</code>-Wert.</p>
     <div class="ko-print-call">
       <pre><code data-java>int aktuell = links.gibHelligkeit();
 println(aktuell);</code></pre>
-      <p>Die Variable <code>aktuell</code> erhält den Wert <code>35</code>. <code>println</code> gibt ihn in der Online-IDE aus. Die Helligkeit bleibt unverändert.</p>
+      <p>Die Online-IDE gibt den <strong>Rückgabewert</strong> <code>35</code> aus.</p>
     </div>
   </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>

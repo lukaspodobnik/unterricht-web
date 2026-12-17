@@ -25,8 +25,8 @@
 .ko-print-definition { grid-template-columns: 102mm 1fr; }
 .ko-print-definition dl { display: grid; align-content: start; gap: 4mm; font-size: 9.5pt; }
 .ko-print-definition dt { font-weight: 500; color: var(--accent); margin-bottom: .5mm; }
-.ko-summary table { font-size: 9.5pt; }
-.ko-summary th, .ko-summary td { padding: 2mm 2.5mm; }
-.ko-summary td code { font-size: 9.5pt; }
+.ko-summary table { font-size: 10pt; }
+.ko-summary th, .ko-summary td { padding: 2.6mm 2.5mm; }
+.ko-summary td code { font-size: 10pt; }
 .ko-print-call { align-items: center; grid-template-columns: 82mm 1fr; }
 .ko-print-call + figure { margin-top: 4mm; }

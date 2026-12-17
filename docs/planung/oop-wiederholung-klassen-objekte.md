@@ -62,8 +62,8 @@ Vorschlag für etwa drei Schulstunden. In der ersten Stunde Klasse und Objekte u
 | Aufgabe | Arbeit der Schüler | Beispiel auf der Folie und gemeinsame Besprechung |
 | --- | --- | --- |
 | 1 · Klasse und Objekte | Für vier Änderungen zwischen Klassenerweiterung, Objekterzeugung und Zustandsänderung wählen. | Zwei Lautsprecher mit unterschiedlicher Lautstärke vergleichen und die Klassenkarte einblenden. Anschließend besprechen, warum auch eine Änderung an beiden Geräten nur deren Zustand betreffen kann. |
-| 2 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Am Taktgeber die lokale Variable `neu` vom Parameter `schritt` unterscheiden. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
-| 3 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Beim Vorhang zuerst den Konstruktor, dann die Methode ergänzen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
+| 2 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Am Taktgeber Klassenname, Attribut und Methode einzeln übertragen. Die lokale Variable `neu` vom Parameter `schritt` unterscheiden. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
+| 3 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Beim Vorhang Klassenrahmen, Attribut, Konstruktor mit Aufruf, Methodenkopf und Rumpf aufbauen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 | 4 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Den linken Lautsprecher aus dem Einstieg erneut aufgreifen. Bei 4a) den Rückgabewert bestimmen, bei 4b) die Zustandsänderung verfolgen. |
 
 Die sieben Folien vom 17. Dezember stehen zur Durchsicht. Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
@@ -86,7 +86,7 @@ Geprüft am 17. Dezember im Browser mit PC- und Tabletbreite, einschließlich Au
 
 ## [Sicherung](../../content/informatik/10/programmierung/klassen-objekte/sicherung.html)
 
-Entwurf vom 17. Dezember zur Durchsicht. Zwei A4-Seiten lassen Platz für die vollständige Java-Klasse und einen zusammenhängenden Methodenaufruf. Die erste Seite verbindet Klassen- und Objektkarten, Klassendefinition und Konstruktor. Die zweite Seite zeigt am selben Scheinwerfer Methodenkopf, Signatur, Zustandsänderung und Rückgabe. Feste Beispiele ohne eigene Eingaben. Druck-PDF mit zwei A4-Seiten und getrennten Kopf- und Fußzeilen geprüft.
+Entwurf vom 17. Dezember zur Durchsicht. Zwei A4-Seiten lassen Platz für die vollständige Java-Klasse und einen zusammenhängenden Methodenaufruf. Die erste Seite verbindet Klassen- und Objektkarten, Klassendefinition und Konstruktor. Auf Seite 2 zeigen die Methodenköpfe und eine gekürzte Wertetabelle Signatur, Zustandsänderung und Rückgabe. Feste Beispiele ohne eigene Eingaben. Druck-PDF mit zwei A4-Seiten und getrennten Kopf- und Fußzeilen geprüft.
 
 ## [Testklassen](../../templates/components/oop-objects-tests.html)
 
@@ -99,4 +99,4 @@ Alle 13 Startprogramme kompilierten in der eingebetteten IDE. Die sieben Testkla
 
 ## Als Nächstes
 
-Entwürfe gemeinsam sichten. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Die Veröffentlichung nach den Änderungen ist beauftragt und erfolgt im Hauptchat. Die inhaltliche Durchsicht bleibt offen. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
