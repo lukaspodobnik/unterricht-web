@@ -43,14 +43,14 @@ scripts:
 <section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
   {{ template "components/presentation-heading" (dict "ID" "karte-titel" "Title" "Vom Java-Code zur Klassenkarte" "Task" (dict "Label" "Aufgabe 2" "URL" (printf "%s#klassenkarte-erstellen" $lesson) "Step" 1 "After" true)) }}
   <div class="ko-slide-pair ko-from-java">
-    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
-    <span class="ko-attribute">private int tempo;</span>
-
-    <span class="ko-method">public void schneller(int schritt)</span> {
-        int neu = tempo + schritt;
-        tempo = neu;
-    }
-}</code></pre>
+    <pre class="trace-code"><code data-java><span class="trace-line" data-highlight-step="1">class Taktgeber {</span>
+<span class="trace-line" data-highlight-step="2">    private int tempo;</span>
+<span class="trace-line"></span>
+<span class="trace-line" data-highlight-step="3">    public void schneller(int schritt) {</span>
+<span class="trace-line">        int neu = tempo + schritt;</span>
+<span class="trace-line">        tempo = neu;</span>
+<span class="trace-line">    }</span>
+<span class="trace-line">}</span></code></pre>
     <div data-reveal="1">
       {{ template "components/oop-class-card" (dict "Name" "Taktgeber" "NameStep" 1 "AttributesStep" 2 "MethodsStep" 3 "Attributes" (list "− tempo: int") "Methods" (list "+ schneller(schritt: int): void")) }}
     </div>
@@ -62,19 +62,19 @@ scripts:
   <div class="ko-slide-pair ko-from-card">
     <div>
       {{ template "components/oop-class-card" (dict "Name" "Vorhang" "Attributes" (list "− hoehe: int") "Methods" (list "+ schliessen(): void")) }}
-      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+      <pre class="trace-code" data-reveal="3"><code data-java><span class="trace-line">Vorhang rot = new Vorhang(80);</span></code></pre>
     </div>
-    <pre data-reveal="1"><code data-java>class Vorhang {
-<span data-reveal="2">    private int hoehe;</span>
-<span data-reveal="3">
-    public Vorhang(int start) {
-        hoehe = start;
-    }</span>
-<span data-reveal="4">
-    public void schliessen() {</span>
-<span data-reveal="5">        hoehe = 0;</span>
-<span data-reveal="4">    }</span>
-}</code></pre>
+    <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">class Vorhang {</span>
+<span class="trace-line" data-reveal="2">    private int hoehe;</span>
+<span class="trace-line" data-reveal="3"></span>
+<span class="trace-line" data-reveal="3">    public Vorhang(int start) {</span>
+<span class="trace-line" data-reveal="3">        hoehe = start;</span>
+<span class="trace-line" data-reveal="3">    }</span>
+<span class="trace-line" data-reveal="4"></span>
+<span class="trace-line" data-reveal="4">    public void schliessen() {</span>
+<span class="trace-line" data-reveal="5">        hoehe = 0;</span>
+<span class="trace-line" data-reveal="4">    }</span>
+<span class="trace-line">}</span></code></pre>
   </div>
 </section>
 
@@ -82,10 +82,10 @@ scripts:
   {{ template "components/presentation-heading" (dict "ID" "rueckgabe-titel" "Title" "Einen Wert zurückgeben" "Task" (dict "Label" "Aufgabe 4a)" "URL" (printf "%s#maximum" $lesson) "Step" 1 "After" true)) }}
   <div class="ko-slide-pair ko-slide-method">
     <div>
-      <pre><code data-java>public boolean istLauterAls(int grenze) {
-    return lautstaerke &gt; grenze;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+      <pre class="trace-code"><code data-java><span class="trace-line">public boolean istLauterAls(int grenze) {</span>
+<span class="trace-line">    return lautstaerke &gt; grenze;</span>
+<span class="trace-line">}</span></code></pre>
+      <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">boolean laut = links.istLauterAls(40);</span></code></pre>
     </div>
     <div>
       {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
@@ -98,10 +98,10 @@ scripts:
   {{ template "components/presentation-heading" (dict "ID" "zustand-titel" "Title" "Den Zustand ändern" "Task" (dict "Label" "Aufgabe 4b)" "URL" (printf "%s#aufblenden" $lesson) "Step" 1 "After" true)) }}
   <div class="ko-slide-pair ko-slide-method">
     <div>
-      <pre><code data-java>public void leiser(int schritt) {
-    lautstaerke = lautstaerke - schritt;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+      <pre class="trace-code"><code data-java><span class="trace-line">public void leiser(int schritt) {</span>
+<span class="trace-line">    lautstaerke = lautstaerke - schritt;</span>
+<span class="trace-line">}</span></code></pre>
+      <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">links.leiser(15);</span></code></pre>
     </div>
     <div class="ko-slide-objects">
       {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}

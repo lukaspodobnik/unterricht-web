@@ -33,6 +33,7 @@
 
   const tracks = slides.map((slide) => {
     const parts = [];
+    const highlights = slide.querySelectorAll("[data-highlight-step]");
     const before = revealTrack(slide, "data-reveal");
     if (before) parts.push(before);
     for (const demo of slide.querySelectorAll("[data-query-demo], [data-term-demo]")) {
@@ -57,6 +58,12 @@
     const track = {
       get length() { return parts.reduce((sum, part) => sum + part.length, 0); },
       render(step) {
+        for (const line of highlights) {
+          const active = Number(line.dataset.highlightStep) === step;
+          line.classList.toggle("trace-active", active);
+          if (active) line.setAttribute("aria-current", "step");
+          else line.removeAttribute("aria-current");
+        }
         for (const part of parts) {
           part.render(Math.max(0, Math.min(step, part.length)));
           step -= part.length;

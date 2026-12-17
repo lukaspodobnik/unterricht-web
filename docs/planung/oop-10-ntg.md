@@ -81,7 +81,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
 | Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben bleiben inhaltlich bestehen. Ergänzte Tests zur Durchsicht. |
-| Präsentation | Acht Folien inhaltlich bestätigt. Sonnengelb zur Durchsicht. | Sieben Folien am 17. Dezember freigegeben. Sonnengelb zur Durchsicht. |
+| Präsentation | Acht Folien inhaltlich bestätigt. Sonnengelb und Markierung im Schleifenkopf zur Durchsicht. | Sieben Folien am 17. Dezember freigegeben. Sonnengelb und ganze markierte Codezeilen zur Durchsicht. |
 | Sicherung | Eine A4-Seite, Inhalt bestätigt. Sonnengelb seit 17. Dezember zur Durchsicht. | Zwei A4-Seiten. Sonnengelb seit 17. Dezember zur Durchsicht. |
 
 ## Beschluss zum Testen der Schülerprogramme

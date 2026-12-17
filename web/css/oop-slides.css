@@ -10,8 +10,6 @@
   font-weight: 550;
   margin-bottom: .4rem;
 }
-.oop-flow-slide .trace-code { font-size: clamp(1rem, 1.5vw, 1.4rem); line-height: 1.65; margin: 0; }
-.oop-flow-slide .trace-line { min-height: 1.65em; }
 .oop-flow-slide .structogram { font-size: clamp(.95rem, 1.35vw, 1.25rem); }
 .oop-flow-slide .ns-statement { padding: .5rem; }
 .oop-flow-slide .ns-decision { min-height: 4.3rem; }

@@ -4,6 +4,14 @@
 .presentation-page :focus-visible { outline-color: var(--focus); }
 .presentation-page :is(h1, h2, h3) { color: var(--ink); font-family: var(--heading); }
 .presentation-page :is(pre, code) { font-family: var(--mono); }
+/* Java-Abläufe und manuell markierte Beispiele verwenden dieselbe ganze Zeile. */
+.slide .trace-code { font-size: clamp(1rem, 1.5vw, 1.4rem); line-height: 1.65; margin: 0; }
+.slide .trace-code > code { white-space: normal; }
+.slide .trace-line { min-height: 1.65em; white-space: pre; }
+@media screen {
+  .slide .trace-line:has(.trace-active) { background: var(--tint); }
+  .slide .trace-line .trace-active { background: var(--gold); outline: none; }
+}
 .presentation-page .model-card { --model-card-border: var(--field-border); --model-card-heading: var(--sidebar); background: var(--surface); }
 .presentation-page .quiet-button {
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
@@ -44,7 +52,7 @@
 @media screen {
   .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) { --slide-content-opacity: .72; }
   .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) [data-program-trace] :is(.trace-active, .trace-branch-active, .trace-value-changed) { background: transparent; box-shadow: none; outline: none; }
-  .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) [data-program-trace] :is(.trace-line.trace-active, .trace-line:has(.trace-active)) { border-left-color: transparent; }
+  .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) [data-program-trace] :is(.trace-line.trace-active, .trace-line:has(.trace-active)) { border-left-color: transparent; background: transparent; }
   .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) [data-program-trace] .ns-loop:has(> .ns-loop-header.trace-active) { background: var(--sidebar); box-shadow: none; }
   .deck-ready .slide:has(.slide-task-cue:not(.fragment-pending)) [data-function-flow] .flow-column-kept { background: transparent; }
 }

@@ -19,9 +19,8 @@
 /* Die vorherige Ausgabe bleibt einen Klick lang als Vergleich stehen. */
 @media screen {
   .slide-query-flow:has(> .query-change-step:not(.fragment-pending)) .sql-change {
-    background: var(--gold);
+    background: var(--tint);
     color: var(--ink);
-    box-shadow: inset 0 -2px var(--accent);
     border-radius: .12em;
   }
   .slide-query-flow:has(> .query-change-step:not(.fragment-pending)) .sql-change > span { color: inherit; }

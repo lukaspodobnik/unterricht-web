@@ -6,8 +6,8 @@
     <meta name="description" content="Zwei Lautsprecher auf der Bühne, ihre Methoden und der Wechsel zwischen Java und Klassenkarte.">
     <title>Klassen und Objekte · Präsentation · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=c28d75fdf002">
-    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=32f58c7a1db2"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/presentation.css?v=d7a6f0739409"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=d1c467efd803"><link rel="stylesheet" href="../../../../../css/oop-objects-slides.css?v=2fca16c555f6">
-    <link rel="stylesheet" href="../../../../../css/sonnengelb-palette.css?v=d8d02f550498"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=32f58c7a1db2"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/presentation.css?v=2edea2761771"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=1eb8412c332a"><link rel="stylesheet" href="../../../../../css/oop-objects-slides.css?v=e28c23d0c164">
+    <link rel="stylesheet" href="../../../../../css/sonnengelb-palette.css?v=d8d02f550498"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=e626a06c88e1" defer></script>
   </head>
   <body class="presentation-page" data-unit-id="oop-klassen-objekte" data-work-role="teacher">
     <a class="skip-link" href="#folien">Zu den Folien</a>
@@ -57,14 +57,14 @@
   <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#klassenkarte-erstellen"><span>Bearbeitet jetzt</span><strong>Aufgabe 2</strong></a>
 </header>
   <div class="ko-slide-pair ko-from-java">
-    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
-    <span class="ko-attribute">private int tempo;</span>
-
-    <span class="ko-method">public void schneller(int schritt)</span> {
-        int neu = tempo + schritt;
-        tempo = neu;
-    }
-}</code></pre>
+    <pre class="trace-code"><code data-java><span class="trace-line" data-highlight-step="1">class Taktgeber {</span>
+<span class="trace-line" data-highlight-step="2">    private int tempo;</span>
+<span class="trace-line"></span>
+<span class="trace-line" data-highlight-step="3">    public void schneller(int schritt) {</span>
+<span class="trace-line">        int neu = tempo + schritt;</span>
+<span class="trace-line">        tempo = neu;</span>
+<span class="trace-line">    }</span>
+<span class="trace-line">}</span></code></pre>
     <div data-reveal="1">
       <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Taktgeber">
   <div class="model-card-title" data-reveal="1">Taktgeber</div>
@@ -87,19 +87,19 @@
   <div class="model-card-section"><code>− hoehe: int</code></div>
   <div class="model-card-section"><code>&#43; schliessen(): void</code></div>
 </div>
-      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+      <pre class="trace-code" data-reveal="3"><code data-java><span class="trace-line">Vorhang rot = new Vorhang(80);</span></code></pre>
     </div>
-    <pre data-reveal="1"><code data-java>class Vorhang {
-<span data-reveal="2">    private int hoehe;</span>
-<span data-reveal="3">
-    public Vorhang(int start) {
-        hoehe = start;
-    }</span>
-<span data-reveal="4">
-    public void schliessen() {</span>
-<span data-reveal="5">        hoehe = 0;</span>
-<span data-reveal="4">    }</span>
-}</code></pre>
+    <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">class Vorhang {</span>
+<span class="trace-line" data-reveal="2">    private int hoehe;</span>
+<span class="trace-line" data-reveal="3"></span>
+<span class="trace-line" data-reveal="3">    public Vorhang(int start) {</span>
+<span class="trace-line" data-reveal="3">        hoehe = start;</span>
+<span class="trace-line" data-reveal="3">    }</span>
+<span class="trace-line" data-reveal="4"></span>
+<span class="trace-line" data-reveal="4">    public void schliessen() {</span>
+<span class="trace-line" data-reveal="5">        hoehe = 0;</span>
+<span class="trace-line" data-reveal="4">    }</span>
+<span class="trace-line">}</span></code></pre>
   </div>
 </section>
 
@@ -110,10 +110,10 @@
 </header>
   <div class="ko-slide-pair ko-slide-method">
     <div>
-      <pre><code data-java>public boolean istLauterAls(int grenze) {
-    return lautstaerke &gt; grenze;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+      <pre class="trace-code"><code data-java><span class="trace-line">public boolean istLauterAls(int grenze) {</span>
+<span class="trace-line">    return lautstaerke &gt; grenze;</span>
+<span class="trace-line">}</span></code></pre>
+      <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">boolean laut = links.istLauterAls(40);</span></code></pre>
     </div>
     <div>
       <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
@@ -132,10 +132,10 @@
 </header>
   <div class="ko-slide-pair ko-slide-method">
     <div>
-      <pre><code data-java>public void leiser(int schritt) {
-    lautstaerke = lautstaerke - schritt;
-}</code></pre>
-      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+      <pre class="trace-code"><code data-java><span class="trace-line">public void leiser(int schritt) {</span>
+<span class="trace-line">    lautstaerke = lautstaerke - schritt;</span>
+<span class="trace-line">}</span></code></pre>
+      <pre class="trace-code" data-reveal="1"><code data-java><span class="trace-line">links.leiser(15);</span></code></pre>
     </div>
     <div class="ko-slide-objects">
       <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
