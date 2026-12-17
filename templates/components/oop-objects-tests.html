@@ -1,0 +1,165 @@
+{{/* Die Online-IDE kompiliert jede Klasse nur mit dem zugehörigen Programm. */}}
+{{ define "components/oop-ko/maximum-tests" -}}
+class Tests {
+    @Test
+    public void helligkeitGroesser() {
+        Scheinwerfer spot = new Scheinwerfer(70);
+        assertEquals(70, spot.maximumMit(30), "Die Helligkeit ist größer als der Vergleichswert.");
+    }
+
+    @Test
+    public void vergleichGroesser() {
+        Scheinwerfer spot = new Scheinwerfer(20);
+        assertEquals(90, spot.maximumMit(90), "Der Vergleichswert ist größer als die Helligkeit.");
+    }
+
+    @Test
+    public void gleicheWerte() {
+        Scheinwerfer spot = new Scheinwerfer(45);
+        assertEquals(45, spot.maximumMit(45), "Prüfe den Fall zweier gleicher Werte.");
+    }
+
+    @Test
+    public void helligkeitBleibtGleich() {
+        Scheinwerfer spot = new Scheinwerfer(35);
+        spot.maximumMit(100);
+        assertEquals(35, spot.gibHelligkeit(), "Der Vergleich darf den Scheinwerfer nicht heller stellen.");
+        spot.maximumMit(0);
+        assertEquals(35, spot.gibHelligkeit(), "Der Vergleich darf den Scheinwerfer nicht dunkler stellen.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/zaehler-tests" -}}
+class Tests {
+    @Test
+    public void ersterGast() {
+        Zaehler tor = new Zaehler();
+        assertEquals(0, tor.gibWert(), "Vor dem ersten Gast muss der Zähler auf 0 stehen.");
+        tor.erhoehen();
+        assertEquals(1, tor.gibWert(), "Ein Aufruf zählt genau einen Gast.");
+    }
+
+    @Test
+    public void weitereGaeste() {
+        Zaehler tor = new Zaehler();
+        tor.erhoehen();
+        tor.erhoehen();
+        tor.erhoehen();
+        assertEquals(3, tor.gibWert(), "Zähle bei jedem Aufruf vom bisherigen Stand weiter.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/konstruktor-tests" -}}
+class Tests {
+    @Test
+    public void startwert() {
+        Scheinwerfer spot = new Scheinwerfer(45);
+        assertEquals(45, spot.gibHelligkeit(), "Prüfe, wo der Konstruktor den Startwert speichert.");
+    }
+
+    @Test
+    public void zweiStartwerte() {
+        Scheinwerfer links = new Scheinwerfer(100);
+        Scheinwerfer rechts = new Scheinwerfer(0);
+        assertEquals(100, links.gibHelligkeit(), "Der linke Scheinwerfer muss seinen Startwert behalten.");
+        assertEquals(0, rechts.gibHelligkeit(), "Auch 0 ist ein möglicher Startwert.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/rueckgabe-tests" -}}
+class Tests {
+    @Test
+    public void zweimalLesen() {
+        Scheinwerfer spot = new Scheinwerfer(35);
+        assertEquals(35, spot.gibHelligkeit(), "Schon beim ersten Lesen muss der gespeicherte Wert erscheinen.");
+        assertEquals(35, spot.gibHelligkeit(), "Durch erneutes Lesen darf sich die Helligkeit nicht ändern.");
+    }
+
+    @Test
+    public void andererStartwert() {
+        Scheinwerfer spot = new Scheinwerfer(100);
+        assertEquals(100, spot.gibHelligkeit(), "Lies auch bei voller Helligkeit den tatsächlichen Wert aus.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/begrenzen-tests" -}}
+class Tests {
+    @Test
+    public void normalerSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(30);
+        spot.dunkler(10);
+        assertEquals(20, spot.gibHelligkeit(), "Prüfe, um wie viel die Helligkeit sinkt.");
+    }
+
+    @Test
+    public void genauBisNull() {
+        Scheinwerfer spot = new Scheinwerfer(15);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), "Sind Schritt und Helligkeit gleich, erlischt das Licht.");
+        spot.dunkler(5);
+        assertEquals(0, spot.gibHelligkeit(), "Ein ausgeschalteter Scheinwerfer bleibt bei 0.");
+    }
+
+    @Test
+    public void zuGrosserSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(10);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), "Der Schritt ist größer als die verbleibende Helligkeit.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/anzeige-tests" -}}
+class Tests {
+    @Test
+    public void keinPlatz() {
+        Anzeige saal = new Anzeige(0);
+        assertEquals("Ausverkauft", saal.meldung(), "Prüfe die Meldung für einen vollen Saal.");
+    }
+
+    @Test
+    public void einPlatz() {
+        Anzeige saal = new Anzeige(1);
+        assertEquals("1 Platz frei", saal.meldung(), "Bei einem Platz steht das Wort Platz im Singular.");
+    }
+
+    @Test
+    public void mehrerePlaetze() {
+        Anzeige saal = new Anzeige(12);
+        assertEquals("12 Plätze frei", saal.meldung(), "Verwende die aktuelle Anzahl und achte auf die Leerzeichen.");
+    }
+}
+{{- end }}
+
+{{ define "components/oop-ko/abblenden-tests" -}}
+class Tests {
+    @Test
+    public void schonDunkel() {
+        Scheinwerfer spot = new Scheinwerfer(0);
+        assertEquals(0, spot.schritteBisAus(10), "Bei Helligkeit 0 ist kein Schritt nötig.");
+    }
+
+    @Test
+    public void ganzeSchritte() {
+        Scheinwerfer spot = new Scheinwerfer(24);
+        assertEquals(4, spot.schritteBisAus(6), "Prüfe die Schrittzahl, wenn kein Rest bleibt.");
+    }
+
+    @Test
+    public void letzterSchrittKleiner() {
+        Scheinwerfer spot = new Scheinwerfer(25);
+        assertEquals(3, spot.schritteBisAus(10), "Zähle auch den letzten, kleineren Schritt mit.");
+    }
+
+    @Test
+    public void helligkeitBleibtGleich() {
+        Scheinwerfer spot = new Scheinwerfer(8);
+        spot.schritteBisAus(10);
+        assertEquals(8, spot.gibHelligkeit(), "Das Zählen darf die Helligkeit nicht verändern.");
+    }
+}
+{{- end }}

@@ -14,56 +14,169 @@ styles:
   - css/model-cards.css
   - css/object-theory.css
   - css/java-workspaces.css
+  - css/boolean-table.css
+  - css/output-exercise.css
+  - css/oop-lesson.css
+  - css/oop-objects-lesson.css
 scripts:
   - js/work-state.js
   - js/java-highlight.js
+  - js/oop-class-exercise.js
+  - js/boolean-table.js
   - js/java-workspaces.js
 navigation:
   - {id: einstieg, label: Einstieg}
   - {id: modell-lesen, label: Aufgabe 1}
-  - {id: objekte-verwenden, label: Aufgabe 2}
-  - {id: klasse-ergaenzen, label: Aufgabe 3}
-  - {id: methode-ergaenzen, label: Aufgabe 4}
-  - {id: werte-zuordnen, label: Aufgabe 5}
-  - {id: eigene-klasse, label: Aufgabe 6}
+  - {id: klassenkarte-erstellen, label: Aufgabe 2}
+  - {id: eigene-klasse, label: Aufgabe 3}
+  - {id: objekte-verwenden, label: Aufgabe 4}
 ---
 
 <section id="einstieg" class="lesson-section" aria-labelledby="einstieg-titel">
-<p class="task-label">Einstieg</p><h2 id="einstieg-titel">Mehrere Scheinwerfer steuern</h2>
-<p>Bei der Klassenparty sollen zwei Scheinwerfer unterschiedlich hell leuchten. Jeder hat seinen eigenen Zustand. Beide lassen sich mit denselben Methoden bedienen.</p>
-<p>Wir verwenden dafür Objekte der Klasse <code>Scheinwerfer</code>. Bearbeite die Programme direkt auf dieser Seite. Jede Aufgabe enthält eine eigene Vorlage; du brauchst keinen fertigen Code aus der vorherigen Aufgabe.</p>
-<details class="program-help"><summary>Programme und Notizen speichern</summary><p>Deine Änderungen und Notizen werden im selben Browser wiederhergestellt. Das Löschen der Browserdaten entfernt diese lokalen Arbeitsstände.</p></details>
+  <p class="task-label">Einstieg</p>
+  <h2 id="einstieg-titel">Zwei Scheinwerfer auf der Bühne</h2>
+  <p>Für die Klassenparty habt ihr zwei baugleiche Scheinwerfer. Wie kann ein Programm den linken Scheinwerfer heller stellen, ohne dass sich die Helligkeit des rechten ändert?</p>
 </section>
 
 <section id="modell-lesen" class="lesson-section" data-task-id="oop-ko-modell-lesen" aria-labelledby="modell-lesen-titel">
-<p class="task-label">Aufgabe 1</p><h2 id="modell-lesen-titel">Klasse und Objekte unterscheiden</h2>
-<div class="object-models"><figure><figcaption>Klassenkarte</figcaption>{{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "helligkeit: int") "Methods" (list "heller(schritt: int): void" "gibHelligkeit(): int")) }}</figure><figure><figcaption>Objektkarten</figcaption><div class="object-pair">{{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}{{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}</div></figure></div><ol class="subtasks" type="a"><li>Nenne die Klasse und die beiden Objekte. Welches Attribut besitzt jeder Scheinwerfer? Welche Werte hat es in den beiden Objekten?</li><li>Beschreibe, was die Methoden <code>heller</code> und <code>gibHelligkeit</code> tun sollen.</li><li>Der linke Scheinwerfer wird um 15 heller. Notiere die neuen Attributwerte beider Objekte.</li></ol><label class="program-answer">Deine Antworten<textarea rows="3" data-answer="oop-ko-modell:antwort"></textarea></label><details class="program-solution"><summary>Musterlösung</summary><p>Die Klasse heißt <code>Scheinwerfer</code>, die Objekte heißen <code>links</code> und <code>rechts</code>. Beide besitzen das Attribut <code>helligkeit</code>, mit den Werten 20 bzw. 80. <code>heller</code> erhöht die Helligkeit um den übergebenen Schritt; <code>gibHelligkeit</code> liefert den aktuellen Wert zurück. Nach der Änderung hat <code>links</code> den Wert 35, <code>rechts</code> weiterhin 80.</p></details>
+  <p class="task-label">Aufgabe 1</p>
+  <h2 id="modell-lesen-titel">Klasse und Objekte unterscheiden</h2>
+  <div class="object-models">
+    {{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte" }}
+    <figure>
+      <figcaption>Objektkarten</figcaption>
+      <div class="object-pair">
+        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
+        {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
+      </div>
+    </figure>
+  </div>
+  <p>Gehe jeweils von den Karten oben aus. Kreuze an, was du für jede Änderung tun musst, und prüfe deine Auswahl.</p>
+  {{- $choices := list
+    (dict "ID" "klasse" "Label" "Klasse erweitern")
+    (dict "ID" "objekt" "Label" "Objekt erzeugen")
+    (dict "ID" "zustand" "Label" "Zustand ändern")
+  }}
+  <div class="boolean-exercise ko-model-choice" data-boolean-table>
+    <div class="table-scroll">
+      <table class="boolean-table">
+        <thead><tr>
+          <th scope="col">Änderung für die Lichtshow</th>
+          {{ range $choices }}<th scope="col" id="wahl-{{ .ID }}">{{ .Label }}</th>{{ end }}
+          <th scope="col">Prüfung</th>
+        </tr></thead>
+        <tbody>
+        {{- range $row := list
+          (dict "ID" "heller" "Text" "Der linke Scheinwerfer soll so hell leuchten wie der rechte." "Correct" "zustand")
+          (dict "ID" "farbe" "Text" "Das Programm soll für jeden Scheinwerfer auch die Lichtfarbe speichern." "Correct" "klasse")
+          (dict "ID" "dritter" "Text" "Ein dritter baugleicher Scheinwerfer kommt hinzu." "Correct" "objekt")
+          (dict "ID" "beide" "Text" "Die Helligkeit beider Scheinwerfer soll um 10 steigen." "Correct" "zustand")
+        }}
+          <tr data-boolean-row data-answer-key="oop-ko-modell:wahl-{{ $row.ID }}" data-correct="{{ $row.Correct }}">
+            <th scope="row" id="fall-{{ $row.ID }}">{{ $row.Text }}</th>
+            {{- range $choices }}
+            <td><label class="boolean-choice"><input type="radio" name="fall-{{ $row.ID }}" value="{{ .ID }}" aria-labelledby="fall-{{ $row.ID }} wahl-{{ .ID }}"></label></td>
+            {{- end }}
+            <td class="boolean-result" data-boolean-result>—</td>
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+    </div>
+    <button type="button" data-boolean-check disabled>Antworten prüfen</button>
+    <button type="button" data-boolean-reset disabled>Auswahl zurücksetzen</button>
+    <p class="work-feedback" data-boolean-feedback role="status"></p>
+  </div>
 </section>
 
-<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-objekte-verwenden" aria-labelledby="objekte-verwenden-titel">
-<p class="task-label">Aufgabe 2</p><h2 id="objekte-verwenden-titel">Objekte erzeugen und verändern</h2>
-<p>Die Klasse ist vollständig vorgegeben. Im Hauptprogramm werden ihre Objekte erzeugt und verwendet:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/verwenden-start" }}</code></pre><ol class="subtasks" type="a"><li>Notiere die beiden Ausgaben, bevor du das Programm ausführst. Prüfe anschließend deine Vermutung.</li><li>Erhöhe danach auch die Helligkeit von <code>rechts</code> um 5 und gib seinen neuen Wert aus.</li><li>Erzeuge zusätzlich ein Objekt <code>mitte</code> mit der Anfangshelligkeit 40. Erhöhe sie um 10 und gib den neuen Wert aus.</li></ol><label class="program-answer">Deine vermuteten Ausgaben<textarea rows="2" data-answer="oop-ko-verwenden:vorhersage"></textarea></label><details class="program-help"><summary>Tipp</summary><p><code data-java>new Scheinwerfer(40)</code> erzeugt ein neues Objekt. Verwende für <code>mitte</code> dieselben Aufrufe wie für <code>links</code>.</p></details>{{ template "components/java-editor" (dict "ID" "oop-ko-verwenden-v1" "Starter" (javaSource "oop-ko/verwenden-start" "oop-ko/scheinwerfer") "Folded" true) }}<details class="program-solution"><summary>Musterlösung</summary><p>Die ursprünglichen Ausgaben sind 35 und 80. Die ergänzten Ausgaben sind 85 und 50. Die Klasse bleibt unverändert.</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/verwenden-loesung" }}</code></pre></details>
-</section>
+<section id="klassenkarte-erstellen" class="lesson-section" data-task-id="oop-ko-klassenkarte-erstellen" aria-labelledby="klassenkarte-erstellen-titel">
+  <p class="task-label">Aufgabe 2</p>
+  <h2 id="klassenkarte-erstellen-titel">Vom Java-Code zur Klassenkarte</h2>
+  <p>Die Blitzrate gibt an, wie oft das eingeschaltete Blitzlicht pro Sekunde aufleuchtet.</p>
+  <ol class="subtasks" type="a">
+    <li>Erstelle zum Java-Code eine Klassenkarte wie in Aufgabe 1. Gib Sichtbarkeiten (<code>+</code> oder <code>−</code>), Datentypen und Parameter an. Lasse den Konstruktor weg und prüfe deine Karte.</li>
+    <li id="werte-zuordnen">Ordne <code>rate</code>, <code>sekunden</code> und <code>anzahl</code> den Begriffen Attribut, Parameter und lokale Variable zu. Begründe, welche der drei Angaben in die Klassenkarte gehören.</li>
+  </ol>
+  <div class="ko-comparison">
+    <figure>
+      <figcaption>Java</figcaption>
+      <pre class="java-example"><code data-java>class Blitzlicht {
+    private int rate;
+    private boolean aktiv;
 
-<section id="klasse-ergaenzen" class="lesson-section" data-task-id="oop-ko-klasse-ergaenzen" aria-labelledby="klasse-ergaenzen-titel">
-<p class="task-label">Aufgabe 3</p><h2 id="klasse-ergaenzen-titel">Eine Klasse vervollständigen</h2>
-<div class="program-diagram">{{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "helligkeit: int") "Methods" (list "heller(schritt: int): void" "gibHelligkeit(): int")) }}</div><ol class="subtasks" type="a"><li>Ergänze in der Klassenvorlage das private Attribut <code>helligkeit</code> mit dem Datentyp <code>int</code>.</li><li>Der Konstruktor erhält <code>startwert</code>. Weise diesen Wert dem Attribut zu.</li><li>Ergänze <code>heller(int schritt)</code>: Der übergebene Wert soll zur Helligkeit addiert werden.</li><li>Ersetze in <code>gibHelligkeit()</code> die vorläufige Rückgabe <code>0</code> durch den aktuellen Attributwert. Führe das vorgegebene Hauptprogramm aus. Es soll zuerst 30, danach 40 ausgeben.</li></ol><details class="program-help"><summary>Tipp</summary><p>Im Konstruktor lautet die Zuweisung <code data-java>helligkeit = startwert;</code>. Die Methode <code>heller</code> verändert dasselbe Attribut. Die Methode <code>gibHelligkeit</code> gibt dessen Wert mit <code>return</code> zurück.</p></details>{{ template "components/java-editor" (dict "ID" "oop-ko-klasse-v1" "Starter" (javaSource "oop-ko/klasse-test" "oop-ko/klasse-start") "Folded" true) }}<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>{{ template "components/oop-ko/scheinwerfer" }}</code></pre><p>Der Konstruktor setzt die Helligkeit auf 30. <code>heller(10)</code> verändert sie auf 40. Beide Werte werden über <code>gibHelligkeit()</code> abgefragt.</p></details>
-</section>
+    public Blitzlicht(int startwert) {
+        rate = startwert;
+        aktiv = false;
+    }
 
-<section id="methode-ergaenzen" class="lesson-section" data-task-id="oop-ko-methode-ergaenzen" aria-labelledby="methode-ergaenzen-titel">
-<p class="task-label">Aufgabe 4</p><h2 id="methode-ergaenzen-titel">Eine eigene Methode ergänzen</h2>
-<p>Ein Scheinwerfer soll auch dunkler werden können. Die vollständige Klasse aus Aufgabe 3 ist wieder vorgegeben.</p><div class="program-diagram">{{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "helligkeit: int") "Methods" (list "heller(schritt: int): void" "dunkler(schritt: int): void" "gibHelligkeit(): int")) }}</div><ol class="subtasks" type="a"><li>Definiere in der Klasse die öffentliche Methode <code>dunkler(int schritt)</code>. Sie soll die Helligkeit um den übergebenen Wert verringern und keinen Wert zurückgeben.</li><li>Speichere das Ergebnis der Subtraktion zunächst in einer lokalen Variable <code>neuerWert</code>. Weise es anschließend dem Attribut zu.</li><li>Im Hauptprogramm beginnt <code>links</code> mit Helligkeit 30. Rufe <code>dunkler</code> zuerst mit 10, danach mit 15 auf. Gib nach jedem Aufruf die Helligkeit aus. Erwartet werden 20 und 5.</li></ol><details class="program-help"><summary>Tipp</summary><p>Orientiere dich an <code>heller</code>. Verwende für den Methodenkopf <code data-java>public void dunkler(int schritt)</code> und im Rumpf eine Subtraktion.</p></details>{{ template "components/java-editor" (dict "ID" "oop-ko-dimmen-v1" "Starter" (javaSource "oop-ko/dimmen-test-start" "oop-ko/dimmen-start") "Folded" true) }}<details class="program-solution"><summary>Musterlösung</summary><p>Die neue Methode gehört innerhalb der Klasse hinter eine der vorhandenen Methoden:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/dimmen-methode" }}</code></pre><p>Das Hauptprogramm:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/dimmen-test" }}</code></pre></details>
-</section>
+    public void starten() {
+        aktiv = true;
+    }
 
-<section id="werte-zuordnen" class="lesson-section" data-task-id="oop-ko-werte-zuordnen" aria-labelledby="werte-zuordnen-titel">
-<p class="task-label">Aufgabe 5</p><h2 id="werte-zuordnen-titel">Attribut, Parameter und lokale Variable</h2>
-<p>Wir betrachten die fertige Methode aus Aufgabe 4:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/dimmen-methode" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/werte-test" }}</code></pre><ol class="subtasks" type="a"><li>Ordne <code>helligkeit</code>, <code>schritt</code> und <code>neuerWert</code> den Begriffen Attribut, Parameter und lokale Variable zu.</li><li>Notiere die beiden Ausgaben. Welche Werte hat <code>schritt</code> beim ersten und beim zweiten Aufruf?</li><li>Welche der drei Variablen gehört dauerhaft zum Objekt? Erkläre, was mit den beiden anderen nach dem Ende eines Methodenaufrufs geschieht.</li><li>Benenne in der Methode den Parameter <code>schritt</code> in <code>betrag</code> um und passe seine Verwendung im Methodenrumpf an. Führe das Programm aus. Prüfe, ob die Aufrufe im Hauptprogramm unverändert funktionieren.</li></ol><label class="program-answer">Zuordnung, Werte und Erklärung<textarea rows="5" data-answer="oop-ko-werte:antwort"></textarea></label>{{ template "components/java-editor" (dict "ID" "oop-ko-werte-v1" "Starter" (javaSource "oop-ko/werte-test" "oop-ko/scheinwerfer-dimmen") "Folded" true) }}<details class="program-solution"><summary>Musterlösung</summary><p><code>helligkeit</code> ist das Attribut, <code>schritt</code> der Parameter und <code>neuerWert</code> die lokale Variable. Die Ausgaben sind 20 und 10. Der Parameter erhält beim ersten Aufruf 5, beim zweiten 10. Das Attribut behält seinen Wert nach dem Aufruf; Parameter und lokale Variable gehören nur zum jeweiligen Methodenaufruf.</p><p>Beim Aufruf wird ein Wert übergeben. Deshalb ändert die Umbenennung des Parameters im Methodenkopf und im Rumpf nichts an den Aufrufen:</p><pre class="java-example"><code data-java>{{ template "components/oop-ko/werte-methode" }}</code></pre></details>
+    public void stoppen() {
+        aktiv = false;
+    }
+
+    public int blitzeIn(int sekunden) {
+        if (!aktiv) {
+            return 0;
+        }
+        int anzahl = rate * sekunden;
+        return anzahl;
+    }
+}</code></pre>
+    </figure>
+    <figure>
+      <figcaption>Klassenkarte</figcaption>
+      <div class="output-exercise ko-card" data-class-exercise>
+        {{ template "components/oop-class-card" (dict
+          "InputPrefix" "oop-ko-klassenkarte"
+          "Name" (dict "ID" "name" "Label" "Klassenname" "Expected" "Blitzlicht")
+          "Attributes" (list
+            (dict "ID" "attribut" "Label" "Attribut 1" "Expected" "− rate: int")
+            (dict "ID" "attribut-2" "Label" "Attribut 2" "Expected" "− aktiv: boolean"))
+          "Methods" (list
+            (dict "ID" "methode-1" "Label" "Methode 1" "Expected" "+ stoppen(): void")
+            (dict "ID" "methode-2" "Label" "Methode 2" "Expected" "+ blitzeIn(sekunden: int): int")
+            (dict "ID" "methode-3" "Label" "Methode 3" "Expected" "+ starten(): void"))
+        ) }}
+        <button type="button" data-card-check disabled>Klassenkarte prüfen</button>
+        <p class="work-feedback" data-card-feedback role="status"></p>
+      </div>
+    </figure>
+  </div>
 </section>
 
 <section id="eigene-klasse" class="lesson-section" data-task-id="oop-ko-eigene-klasse" aria-labelledby="eigene-klasse-titel">
-<p class="task-label">Aufgabe 6</p><h2 id="eigene-klasse-titel">Eine weitere Klasse umsetzen</h2>
-<p>Zur Lichtshow kommen zwei Nebelmaschinen. Wir betrachten ihren Füllstand als ganze Zahl von 0 bis 100.</p><div class="program-diagram">{{ template "components/oop-class-card" (dict "Name" "Nebelmaschine" "Attributes" (list "fuellstand: int") "Methods" (list "spruehen(menge: int): void" "gibFuellstand(): int")) }}</div><ol class="subtasks" type="a"><li>Implementiere die Klasse nach der Klassenkarte. Das Attribut ist privat; Konstruktor und Methoden sind öffentlich. Der Konstruktor <code>Nebelmaschine(int startwert)</code> setzt den Anfangsfüllstand.</li><li>Die Methode <code>spruehen(int menge)</code> verringert den Füllstand um <code>menge</code>. <code>gibFuellstand()</code> liefert den aktuellen Wert zurück. Eine Prüfung der Grenzen ist hier nicht nötig; verwende nur die vorgegebenen Werte.</li><li>Erzeuge im Hauptprogramm <code>buehne</code> mit Füllstand 80 und <code>eingang</code> mit Füllstand 50. Lasse nur <code>buehne</code> die Menge 15 versprühen. Gib beide Füllstände aus und prüfe: 65 und 50.</li></ol><details class="program-help"><summary>Tipp</summary><p>Die Klasse ist wie <code>Scheinwerfer</code> aufgebaut. Verwende für <code>spruehen</code> eine Subtraktion wie in <code>dunkler</code>. Übernimm jeweils die Namen aus der neuen Klassenkarte.</p></details>{{ template "components/java-editor" (dict "ID" "oop-ko-nebel-v1" "Starter" (javaSource "oop-ko/nebel-start") "Folded" true) }}<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>{{ template "components/oop-ko/nebel-loesung" }}</code></pre><p>Nur <code>buehne</code> verändert seinen Zustand. <code>eingang</code> behält den Füllstand 50.</p></details>
+  <p class="task-label">Aufgabe 3</p>
+  <h2 id="eigene-klasse-titel">Von der Klassenkarte zur Java-Klasse</h2>
+  <div class="oop-code-workspace oop-code-workspace-stacked">
+    <div class="oop-code-reference ko-implementation">
+      {{ template "components/oop-class-card" (dict "Name" "Nebelmaschine"
+        "Attributes" (list "− fuellstand: int" "− verbrauch: int")
+        "Methods" (list "+ spruehen(menge: int): void" "+ gibFuellstand(): int" "+ gibVerbrauch(): int")) }}
+      <ol class="subtasks" type="a">
+        <li id="klasse-ergaenzen">Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt den Füllstand in Millilitern. Der Verbrauch beginnt bei 0.</li>
+        <li id="methode-ergaenzen">Bei jedem Aufruf von <code>spruehen</code> sinkt der Füllstand um <code>menge</code> und der Verbrauch steigt um denselben Wert. Die beiden anderen Methoden liefern die aktuellen Werte.</li>
+        <li>Erzeuge <code>buehne</code> mit 80 ml und <code>eingang</code> mit 50 ml. Lasse nur <code>buehne</code> erst 15 ml, dann 10 ml versprühen. Gib für beide Maschinen Füllstand und Verbrauch aus und prüfe die Ergebnisse.</li>
+      </ol>
+    </div>
+    {{ template "components/java-editor" (dict "ID" "oop-ko-nebel-v1" "Starter" (javaSource "oop-ko/nebel-start")) }}
+  </div>
+</section>
+
+<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-methoden-definieren" aria-labelledby="objekte-verwenden-titel">
+  <p class="task-label">Aufgabe 4</p>
+  <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
+  <ol class="subtasks" type="a">
+    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt. Starte anschließend die Tests im <strong>Testrunner</strong>.
+      {{ template "components/java-editor" (dict "ID" "oop-ko-maximum-v1" "Tests" (javaSource "oop-ko/maximum-tests") "Starter" (javaSource "oop-ko/maximum-start")) }}
+    </li>
+    <li id="aufblenden">Definiere die öffentliche Methode <code>aufblenden(int schritt)</code> ohne Rückgabewert. Sie erhöht die Helligkeit um den angegebenen Schritt, höchstens auf 100. Rufe sie bei Anfangshelligkeit 70 zweimal mit dem Wert 20 auf. Gib nach jedem Aufruf die Helligkeit aus und prüfe das Ergebnis.
+      {{ template "components/java-editor" (dict "ID" "oop-ko-aufblenden-v1" "Starter" (javaSource "oop-ko/aufblenden-start")) }}
+    </li>
+  </ol>
 </section>
 
 {{ template "components/practice-link" (dict "ID" "zusatzaufgaben" "URL" (pageURL "oop-klassen-objekte-uebung")) }}
-<noscript><p>Zum Bearbeiten und Ausführen der Programme benötigst du JavaScript. Aufgaben, Vorlagen und Musterlösungen bleiben lesbar.</p></noscript>
+<noscript><p>Für die Eingabefelder und die Online-IDE benötigst du JavaScript.</p></noscript>

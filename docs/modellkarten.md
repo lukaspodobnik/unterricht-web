@@ -43,7 +43,9 @@ Alle Werte werden weiterhin durch `html/template` als Text maskiert.
   "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
 ```
 
-`Methods` ist optional; ohne Methoden entfällt der gesamte Bereich.
+Ohne `Methods` entfällt der Methodenbereich. Auf Folien legen die optionalen
+Parameter `NameStep`, `AttributesStep` und `MethodsStep` fest, mit welchem
+Schritt die jeweiligen Teile einer OOP-Klassenkarte erscheinen.
 Für eine Datenbank-Objektkarte sind `Name`, `Attributes` (geordnete Namen)
 und `Values` (Datensatz mit Werten zu diesen Namen) erforderlich.
 

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../css/program-theory.css?v=e4fe30fb2cac">
     <link rel="stylesheet" href="../../../../css/model-cards.css?v=a4863758e1b8">
-    <link rel="stylesheet" href="../../../../css/object-theory.css?v=bd12548db9ee">
+    <link rel="stylesheet" href="../../../../css/object-theory.css?v=6f9ec30234f1">
     <link rel="stylesheet" href="../../../../css/code-explorer.css?v=47d4205abf41">
     <link rel="stylesheet" media="screen" href="../../../../css/sonnengelb.css?v=f02ab83a71ef">
     <script src="../../../../js/section-navigation.js?v=a7642dccc6cf" defer></script>
@@ -79,14 +79,15 @@
     <li><strong>Methoden</strong> beschreiben, was ein Objekt tun kann: zum Beispiel seine Helligkeit erhöhen oder ihren Wert zurückgeben.</li>
   </ul>
   <div class="object-models">
-    <figure>
-      <figcaption>Klassendiagramm</figcaption>
-      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
+    <figure class="ko-scheinwerfer">
+  <figcaption>Klassendiagramm</figcaption>
+  <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
   <div class="model-card-title">Scheinwerfer</div>
-  <div class="model-card-section"><code>helligkeit: int</code></div>
-  <div class="model-card-section"><code>heller(schritt: int): void</code><code>gibHelligkeit(): int</code></div>
+  <div class="model-card-section"><code>− helligkeit: int</code></div>
+  <div class="model-card-section"><code>&#43; heller(schritt: int): void</code><code>&#43; gibHelligkeit(): int</code></div>
 </div>
-    </figure>
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
     <figure>
       <figcaption>Zwei Objekte mit unterschiedlichen Zuständen</figcaption>
       <div class="object-pair">

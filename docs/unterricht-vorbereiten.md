@@ -123,7 +123,7 @@ Je Lernbereich und Kursvariante eine Datei mit Stundenrahmen laut Lehrplan, Komp
 
 Geplant ist eine automatische Übersicht aus [Kursverzeichnis](../content/courses.yaml) und Planungen, einschließlich ungeplanter Lernbereiche. Bis dahin Tabelle und Detailplanung gemeinsam pflegen.
 
-Stand am 16. Dezember 2026.
+Stand am 17. Dezember 2026.
 
 Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise zur Sicherung](planung/datenbanken-09-pruefstand.md#offene-durchsicht).
 
@@ -135,7 +135,7 @@ Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise 
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
 | 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Weiter mit „Klassen und Objekte“. |
-| 10 · Klassen und Objekte | Theorie einschließlich der interaktiven Erklärungen am 15. Dezember 2026 freigegeben. | Die sechs Unterrichtsaufgaben überarbeiten. |
+| 10 · Klassen und Objekte | Am 17. Dezember 2026 mit gekürzter Sicherung und schrittweisen Folien zur Veröffentlichung freigegeben. | Im Unterricht erproben und die Testklassen auf Schulgeräten prüfen. |
 
 Die einzelnen Freigaben für Informatik 9 stehen im [Prüfstand Datenbanken](planung/datenbanken-09-pruefstand.md). Die [Gesamtplanung](planung/datenbanken-09-ntg.md) und der [Lernweg der Einführung](planung/datenbanken-einfuehrung.md) erläutern die fachlichen Entscheidungen.
 

@@ -1,6 +1,6 @@
 # Informatik 10 (NTG): OOP – Rahmenplanung
 
-Stand 15. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
+Stand 17. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
 
 Grundlage für die Vorbereitung einzelner Einheiten ist der [vereinbarte Vorbereitungsablauf](../unterricht-vorbereiten.md). Die Lehrpläne `INF09-NTG_LPP.pdf` und `INF10-NTG_LPP.pdf` dienen als fachliche Referenz.
 
@@ -68,7 +68,7 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen als Nächstes die Unterrichtsaufgaben an.
+[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die geänderten Aufgaben, die Klassenkarten und die Präsentation zur Durchsicht.
 
 ## Aktueller Materialstand
 
@@ -76,21 +76,21 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
-| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Am 15. Dezember 2026 vollständig freigegeben, einschließlich der interaktiven Erklärungen. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Älterer Entwurf vorhanden; Aufgaben, Lösungen, Tipps und Rückmeldungen noch an die inzwischen beschlossenen Regeln anpassen. |
-| Übung | Alle drei Übungsstufen bestätigt. | Älterer Entwurf mit neun Aufgaben in drei Stufen, einschließlich der beiden bisherigen Zusatzaufgaben; gemeinsame Durchsicht und Überarbeitung offen. |
-| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |
-| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
+| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
+| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben bleiben inhaltlich bestehen. Ergänzte Tests zur Durchsicht. |
+| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien mit schrittweiser Übersetzung auf Folien 3 und 4 zur Durchsicht. |
+| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Gekürzte Fassung auf zwei A4-Seiten zur Durchsicht. |
 
 ## Beschluss zum Testen der Schülerprogramme
 
 Im ersten Wiederholungsblock keine Unit-Tests und keinen automatischen Vergleich der Programmausgaben einführen. Die Schüler prüfen ihre Programme durch Ausführen mit den vorgegebenen Anfangswerten und anhand der Struktogramme. Dafür keine Klassen oder Methoden allein als Testrahmen vorgeben. Die vorhandenen Prüfungen eingetragener Antworten bleiben bestehen.
 
-Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine mögliche spätere Ergänzung. Noch keine Testklassen oder zusätzliche Ausgabeschnittstelle eingerichtet und keine flächendeckende Einführung beschlossen.
+In „Klassen und Objekte“ manuell gestartete, schreibgeschützte Testklassen bei bereits vorhandenen Methodenköpfen verwenden. Die Auswahl der Aufgaben und Prüfergebnisse stehen in der [Einheitenplanung](oop-wiederholung-klassen-objekte.md#testklassen).
 
 ## Nächste Arbeitsschritte
 
-1. Zweiten Wiederholungsblock fertigstellen: Unterricht und vorhandene Übung überarbeiten, Präsentation und Sicherung erstellen und gemeinsam sichten.
+1. Im zweiten Wiederholungsblock die geänderten Materialien und die Sicherung gemeinsam prüfen.
 2. Vor dem Unterrichtseinsatz die gemeinsame IDE-Einbettung auf PC und Tablet prüfen, die bekannte Worker-/Laufzeitbereitstellung klären und den Umgang mit laufenden Bearbeitungen und Datei-Export/-Import festlegen. Dafür sind weder neue Logins noch ein eigener Server beschlossen.
 3. Anschließend den Lerntrainer nach der oben festgehaltenen Reihenfolge planen, technisch erproben und als kleine Referenzanwendung entwickeln.
 
@@ -98,7 +98,7 @@ Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine m�
 
 ## Noch offene Planungsentscheidungen
 
-- Lernziele, Unterrichtsverlauf und Zeitbedarf anhand der aktuellen Materialien abschließend abstimmen; fehlende Bestandteile des zweiten Blocks ausarbeiten.
+- Lernziele, Unterrichtsverlauf und Zeitbedarf anhand der aktuellen Materialien abschließend abstimmen.
 - Der genaue Mindestumfang des Lerntrainers. Ein möglicher Kern ist: Frage anzeigen, Antwort aufdecken und den eigenen Wissensstand einschätzen. Kartenverwaltung und weitere Funktionen sind noch festzulegen.
 - Sinnvolle Anlässe für die neuen OOP-Inhalte. Insbesondere Vererbung und Polymorphismus ergeben sich nicht automatisch aus einer einfachen Vorderseite-Rückseite-Kartei. Unterschiedliche Fragetypen oder ein ergänzendes unabhängiges Beispiel erst didaktisch prüfen.
 - Die vorhandene IDE-Einbettung für den Unterrichtseinsatz vervollständigen und prüfen: lokale Laufzeit/Worker, Tabletbedienung, Erhalt der Quelltexte sowie Export und Import. Eine zusätzliche automatische Ausgabeprüfung ist für den ersten Block ausdrücklich nicht vorgesehen.

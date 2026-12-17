@@ -65,3 +65,28 @@ func TestTemplateDictRejectsInvalidArguments(t *testing.T) {
 		}
 	}
 }
+
+func TestOOPClassCardRevealStepsAreOptional(t *testing.T) {
+	root := exampleProject(t)
+	source := readTestFile(t, root, theorySource) + `
+{{ template "components/oop-class-card" (dict "Name" "A" "Attributes" (list "wert: int") "Methods" (list "lesen(): int")) }}
+{{ template "components/oop-class-card" (dict "Name" "B" "NameStep" 1 "AttributesStep" 2 "MethodsStep" 3 "Attributes" (list "wert: int") "Methods" (list "lesen(): int")) }}
+`
+	writeTestFile(t, root, theorySource, source)
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	output := readTestFile(t, root, theoryOutput)
+	for _, fragment := range []string{
+		`class="model-card-title">A</div>`,
+		`class="model-card-section"><code>wert: int</code>`,
+		`class="model-card-section"><code>lesen(): int</code>`,
+		`class="model-card-title" data-reveal="1">B</div>`,
+		`class="model-card-section" data-reveal="2"><code>wert: int</code>`,
+		`class="model-card-section" data-reveal="3"><code>lesen(): int</code>`,
+	} {
+		if !strings.Contains(output, fragment) {
+			t.Errorf("Unerwartete Einblendung der Klassenkarte, vermisse %s", fragment)
+		}
+	}
+}
