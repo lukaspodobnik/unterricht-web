@@ -13,7 +13,15 @@
   <template data-java-tests>{{ . }}</template>
   {{- end }}
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
-  <div data-java-frame></div>
+  <button type="button" data-java-expand aria-haspopup="dialog" hidden>Großansicht</button>
+  <dialog data-java-frame hidden aria-label="Java-Editor">
+    <div class="java-toolbar">
+      <button type="button" data-java-back>← Zurück</button>
+      <strong data-java-label></strong>
+      <button type="button" data-java-toggle aria-expanded="false" aria-controls="{{ .ID }}-auftrag">Auftrag anzeigen</button>
+    </div>
+    <div class="java-brief" id="{{ .ID }}-auftrag" role="region" aria-label="Arbeitsauftrag" tabindex="0" hidden></div>
+  </dialog>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
 {{- end }}

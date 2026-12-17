@@ -5,14 +5,66 @@
 .java-example code { padding: 0; background: transparent; font-size: inherit; }
 .java-task { margin-block: 1.25rem; }
 .java-task > details:has(pre[hidden]) { display: none; }
-.java-task [data-java-open] { margin-bottom: .65rem; min-height: 44px; }
+.java-task > button { margin-bottom: .65rem; min-height: 44px; }
+.java-task [data-java-expand] { margin-left: .35rem; background: var(--gold); color: var(--ink); }
+.java-task [data-java-expand]:hover { background: var(--primary-hover); }
 .java-task .work-feedback:empty { display: none; }
 .java-workspace { display: block; width: 100%; height: 30rem; border: 1px solid var(--line); border-radius: .25rem; }
+[data-java-frame] {
+  position: static; width: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; color: inherit; background: transparent;
+}
+.java-toolbar { display: none; }
+html:has([data-java-frame]:modal) { overflow: hidden; }
+[data-java-frame]:modal {
+  position: fixed; inset: 0; height: 100dvh; overflow: hidden; background: var(--page);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  .java-toolbar {
+    display: flex; align-items: center; gap: 1rem; grid-column: 1 / -1;
+    padding: .3rem .85rem; border-bottom: 1px solid var(--line);
+  }
+  button { min-height: 44px; padding: .5rem .85rem; }
+  [data-java-back] { background: transparent; color: var(--accent); }
+  [data-java-back]:hover { background: var(--tint); }
+  [data-java-label] { font-size: .95rem; color: var(--ink); }
+  [data-java-toggle] { margin-left: auto; }
+  [data-java-toggle][aria-expanded=true] { background: var(--gold); color: var(--ink); }
+  .java-workspace { grid-area: 2 / 1; height: 100%; min-height: 0; min-width: 0; border: 0; border-radius: 0; }
+  .work-feedback { grid-column: 1 / -1; margin: .4rem 1rem; }
+  .java-brief {
+    grid-area: 2 / 2; overflow: auto; overscroll-behavior: contain; padding: 1.15rem;
+    font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; border-left: 1px solid var(--line);
+  }
+  .java-brief:focus-visible { outline-offset: -3px; }
+  .java-brief > :first-child { margin-top: 0; }
+  .java-brief > :last-child { margin-bottom: 0; }
+  .oop-code-prompt::before { content: none; }
+  &:has(.java-brief:not([hidden])) { grid-template-columns: minmax(0, 1fr) clamp(20rem, 27vw, 27rem); }
+  @media (max-width: 64rem) {
+    &:has(.java-brief:not([hidden])) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto fit-content(36dvh) minmax(0, 1fr) auto;
+      .java-workspace { grid-row: 3; }
+    }
+    .java-brief { grid-area: 2 / 1; border: 0; border-bottom: 1px solid var(--line); padding: .8rem 1rem; }
+    @media (min-width: 44rem) {
+      .java-brief:has(> .model-card) {
+        display: grid; grid-template-columns: minmax(17rem, 1fr) minmax(0, 1.6fr); gap: 1.25rem; align-items: start;
+      }
+      .java-brief > .subtasks { margin-top: 0; }
+    }
+  }
+  @media (max-width: 30rem) {
+    .java-toolbar { gap: .25rem; padding: .25rem; }
+    button { padding-inline: .5rem; }
+    [data-java-label] { font-size: .85rem; }
+  }
+}
 .program-solution, .program-help { margin-top: 1rem; }
 .program-solution summary, .program-help summary { min-height: 44px; align-content: center; }
 .program-solution > :last-child { margin-bottom: 0; }
 .program-diagram { max-width: 29rem; margin-block: 1.25rem; }
 .program-extra + .program-extra { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 @media print {
-  .java-workspace, [data-java-open], .program-help { display: none; }
+  [data-java-frame], [data-java-open], [data-java-expand], .program-help { display: none; }
 }
