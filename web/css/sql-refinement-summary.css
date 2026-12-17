@@ -20,12 +20,12 @@
   margin-bottom: 1mm;
   font-size: 12pt;
   font-weight: 600;
-  color: #303543;
+  color: var(--ink);
 }
 .sql-refinement-summary table { font-size: 9pt; }
 .sql-refinement-summary th,
 .sql-refinement-summary td { padding: .65mm 1.7mm; }
-.sql-refinement-summary .sql-null { font-style: italic; color: #575d68; }
+.sql-refinement-summary .sql-null { font-style: italic; color: var(--muted); }
 
 .reference-labels,
 .sql-reference > section {
@@ -33,7 +33,7 @@
   grid-template-columns: var(--reference-columns);
   column-gap: var(--reference-gap);
 }
-.reference-labels { padding-bottom: 1.4mm; color: #555b69; font-size: 8.5pt; font-weight: 500; }
+.reference-labels { padding-bottom: 1.4mm; color: var(--muted); font-size: 8.5pt; font-weight: 500; }
 .sql-reference > section {
   border-top: .2mm solid var(--line);
   padding: 2.4mm 0;
@@ -49,6 +49,4 @@
   line-height: 1.33;
 }
 .reference-query { font-size: 9.2pt; line-height: 1.42; white-space: pre; }
-.reference-note { margin-top: 1.3mm; color: #535965; font-size: 8.5pt; line-height: 1.35; }
-.sql-token-keyword, .sql-token-operator { color: #63468b; font-weight: 500; }
-.sql-token-string { color: #286c64; }
+.reference-note { margin-top: 1.3mm; color: var(--muted); font-size: 8.5pt; line-height: 1.35; }

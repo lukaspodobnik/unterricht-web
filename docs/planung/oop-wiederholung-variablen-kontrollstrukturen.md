@@ -4,6 +4,8 @@
 
 Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
 
+17. Dezember 2026 · Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
+
 ## Bestätigter Rahmen
 
 - Erste von zwei Wiederholungseinheiten; anschließend folgen Klassen und Objekte.

@@ -129,13 +129,13 @@ Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise 
 
 | Einheit | Stand | Wo weiterarbeiten? |
 | --- | --- | --- |
-| 9 · Grundlagen von Datenbanken | Theorie und Vorderseite der Sicherung freigegeben. Grundstand im Unterricht erprobt. | Die neue Arbeitsphasenfolge auf den Folien zusammen mit Unterrichtsaufgabe 2 durchsehen, anschließend die Rückseite der Sicherung. |
-| 9 · SQL-Abfragen verfeinern | Alle fünf Teile am 15. Dezember 2026 abgeschlossen. Am 16. Dezember erprobt. | Tabellennamen und Hinweis bei Aufgabe 3 prüfen. Danach „Daten mit SQL auswerten“. |
+| 9 · Grundlagen von Datenbanken | Theorie und Vorderseite freigegeben. Sonnengelb für beide Seiten am 17. Dezember bestätigt. | Die neue Arbeitsphasenfolge auf den Folien zusammen mit Unterrichtsaufgabe 2 durchsehen, anschließend die Rückseite der Sicherung. |
+| 9 · SQL-Abfragen verfeinern | Alle fünf Teile am 15. Dezember 2026 abgeschlossen. Am 16. Dezember erprobt. | Sicherung in Sonnengelb, Tabellennamen und Hinweis bei Aufgabe 3 prüfen. Danach „Daten mit SQL auswerten“. |
 | 9 · Daten mit SQL auswerten | Theorie freigegeben. Unterricht, Übung und Präsentation liegen als Entwürfe vor. | Erarbeitung und Folien durchsehen, anschließend die Übungen auswählen und die Sicherung ausarbeiten. |
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
-| 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Weiter mit „Klassen und Objekte“. |
-| 10 · Klassen und Objekte | Am 17. Dezember 2026 mit gekürzter Sicherung und schrittweisen Folien zur Veröffentlichung freigegeben. | Im Unterricht erproben und die Testklassen auf Schulgeräten prüfen. |
+| 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Sicherung in Sonnengelb durchsehen. |
+| 10 · Klassen und Objekte | Am 17. Dezember 2026 mit gekürzter Sicherung und schrittweisen Folien zur Veröffentlichung freigegeben. | Sicherung in Sonnengelb durchsehen und Testklassen auf Schulgeräten prüfen. |
 
 Die einzelnen Freigaben für Informatik 9 stehen im [Prüfstand Datenbanken](planung/datenbanken-09-pruefstand.md). Die [Gesamtplanung](planung/datenbanken-09-ntg.md) und der [Lernweg der Einführung](planung/datenbanken-einfuehrung.md) erläutern die fachlichen Entscheidungen.
 

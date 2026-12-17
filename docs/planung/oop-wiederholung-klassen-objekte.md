@@ -2,6 +2,8 @@
 
 **Am 17. Dezember 2026 zur Veröffentlichung freigegeben.** Theorie vom 15. Dezember und Unterrichtsaufgabe 1 sind fachlich bestätigt. Die Rückmeldungen zu den Folien und zur Sicherung sind umgesetzt.
 
+17. Dezember 2026 · Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
+
 ## Bestätigter Rahmen
 
 - Zweiter Wiederholungsblock nach „Variablen und Kontrollstrukturen“; zusammen flexibel vier bis sechs Schulstunden.

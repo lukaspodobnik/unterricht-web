@@ -1,5 +1,23 @@
-/* Eigenständiger A4-Satz, unabhängig vom Bildschirm-Layout der Website. */
-:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10pt; color: #303543; --line: #cbd0da; --accent: #63468b; }
+/* Sonnengelb für A4 auf weißem Papier. */
+:root {
+  color-scheme: light;
+  font-size: 10pt;
+  --text: #263638;
+  --ink: #172f36;
+  --accent: #244650;
+  --muted: #505b58;
+  --line: #c4cbc4;
+  --rule: #8c9f9e;
+  --arrow: #456773;
+  --gold: #ffce1b;
+  --gold-line: #d3a215;
+  --mark: #ffe587;
+  --code: #faf8ef;
+  --sand: #fff1bd;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: white; line-height: 1.4; }
 /* Der Seitenrand gehört zum Blatt, damit Browser dort keine eigenen Angaben
@@ -7,23 +25,34 @@ body { margin: 0; background: white; line-height: 1.4; }
 .print-page { position: relative; width: 210mm; height: 296mm; padding: 17mm 17mm 26mm; break-after: page; page-break-after: always; }
 .print-page:last-child { break-after: auto; page-break-after: auto; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, strong { color: var(--ink); }
 h1, h2, h3 { font-weight: 600; }
 strong { font-weight: 500; }
-h1 { margin-top: 1mm; font-size: 22pt; letter-spacing: -.6pt; line-height: 1.2; }
-h2 { font-size: 12.5pt; margin-bottom: 2mm; line-height: 1.25; }
-h3 { font-size: 10pt; margin-bottom: 2mm; line-height: 1.35; }
-.print-header { padding-bottom: 3mm; border-bottom: 1px solid var(--line); margin-bottom: 4mm; }
-.print-context { text-align: right; font-size: 8pt; line-height: 1.3; color: #656b7b; margin-bottom: 1.5mm; }
+h1 { margin-top: 1mm; font-size: 22pt; letter-spacing: -.04em; line-height: 1.2; }
+h2 { font-size: 12.5pt; letter-spacing: -.025em; margin-bottom: 2mm; line-height: 1.25; }
+h3 { font-size: 10pt; letter-spacing: -.019em; margin-bottom: 2mm; line-height: 1.35; }
+.print-header { padding-bottom: 3mm; border-bottom: 1px solid var(--gold-line); margin-bottom: 4mm; }
+.print-context { text-align: right; font-size: 8pt; line-height: 1.3; color: var(--accent); font-family: var(--mono); font-weight: 500; margin-bottom: 1.5mm; }
 .print-section + .print-section { margin-top: 4mm; }
 .print-section > p { margin-bottom: 2mm; }
 code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .92em; }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 pre code { font-size: inherit; }
-figcaption { font-size: 8.5pt; margin-bottom: 1.5mm; color: #555b69; }
+figcaption { font-size: 8.5pt; margin-bottom: 1.5mm; color: var(--muted); }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.35; }
 th, td { padding: 1.5mm; border-bottom: .2mm solid var(--line); vertical-align: top; text-align: left; }
-th { background: #f0f1f5; font-weight: 500; }
+th { background: var(--sand); color: var(--ink); font-weight: 500; }
 tr { break-inside: avoid; }
-.print-footer { display: flex; justify-content: space-between; gap: 5mm; position: absolute; bottom: 17mm; left: 17mm; right: 17mm; padding-top: 2mm; border-top: .2mm solid var(--line); color: #656b7b; font-size: 8pt; }
+.print-footer { display: flex; justify-content: space-between; gap: 5mm; position: absolute; bottom: 17mm; left: 17mm; right: 17mm; padding-top: 2mm; border-top: .2mm solid var(--line); color: var(--muted); font-size: 8pt; }
+figcaption code { font-weight: 500; color: var(--accent); }
+.print-page .model-card { --model-card-heading: var(--sand); --model-card-border: var(--rule); }
+
+[data-sql-code], [data-java] { font-family: var(--mono); }
+.sql-token-keyword, .java-keyword { color: #045a76; font-weight: 500; }
+.sql-token-operator, .java-operator { color: #305274; font-weight: 500; }
+.sql-token-string, .java-string { color: #8d3931; }
+.sql-token-number, .java-number { color: #805307; }
+.sql-token-comment, .java-comment { color: var(--muted); }
+
 @page { size: A4 portrait; margin: 0; }
 @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

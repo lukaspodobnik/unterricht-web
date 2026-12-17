@@ -6,33 +6,29 @@
 .oop-summary-statements td code { font-size: 9pt; white-space: nowrap; }
 .oop-summary-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; font-size: 8.5pt; }
 .oop-summary-types dt { font-weight: 500; margin-bottom: .3mm; }
-.oop-summary-controls { margin-top: 3mm; padding-top: 2mm; border-top: .3mm solid #bba8d0; }
+.oop-summary-controls { margin-top: 3mm; padding-top: 2mm; border-top: .3mm solid var(--rule); }
 .oop-summary-controls > h2 { margin-bottom: 2mm; }
 .oop-summary-control { break-inside: avoid; }
 .oop-summary-control + .oop-summary-control { margin-top: 2mm; }
 .oop-summary-control h3 { margin-bottom: .5mm; font-size: 10pt; }
 .oop-summary-control > p { font-size: 9pt; margin-bottom: 1mm; }
 .oop-summary-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: center; }
-.oop-summary-pair > pre { padding: 1.5mm 2mm; background: #f6f4f9; border-radius: 1mm; font-size: 9pt; line-height: 1.25; white-space: pre; overflow-wrap: normal; }
-.java-keyword, .java-operator { color: #63468b; font-weight: 500; }
-.java-string { color: #286c64; }
-.java-number { color: #865124; }
-.java-comment { color: #656b7b; }
+.oop-summary-pair > pre { padding: 1.5mm 2mm; background: var(--code); border-radius: 1mm; font-size: 9pt; line-height: 1.25; white-space: pre; overflow-wrap: normal; }
 
 /* Druckmaße für die gemeinsamen Struktogramm-Bausteine. */
-.oop-summary .structogram { border: .25mm solid #858193; font-size: 8pt; line-height: 1.3; }
+.oop-summary .structogram { border: .25mm solid var(--arrow); font-size: 8pt; line-height: 1.3; }
 .oop-summary .structogram code { font-size: 1em; }
 .oop-summary .ns-statement { padding: 1.5mm 1mm; text-align: center; }
-.oop-summary .ns-decision { position: relative; min-height: 9mm; display: grid; grid-template-rows: 1fr auto; text-align: center; background: #f3eff8; }
+.oop-summary .ns-decision { position: relative; min-height: 9mm; display: grid; grid-template-rows: 1fr auto; text-align: center; background: var(--sand); }
 .oop-summary .ns-decision > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.oop-summary .ns-decision > svg path { fill: none; stroke: #858193; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.oop-summary .ns-decision > svg path { fill: none; stroke: var(--arrow); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .oop-summary .ns-condition { position: relative; padding: .5mm .5mm 2.5mm; align-self: start; }
 .oop-summary .ns-branch-labels { position: relative; display: flex; justify-content: space-between; padding: .5mm 1.5mm; font-size: 7pt; }
-.oop-summary .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: .2mm solid #858193; }
+.oop-summary .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: .2mm solid var(--arrow); }
 .oop-summary .ns-branches-multiple { grid-template-columns: 1fr 2fr; }
-.oop-summary .ns-branches > * + * { border-left: .2mm solid #858193; }
+.oop-summary .ns-branches > * + * { border-left: .2mm solid var(--arrow); }
 .oop-summary .ns-branches .ns-statement { display: flex; align-items: center; justify-content: center; min-height: 6.5mm; }
-.oop-summary .ns-empty { color: #656b7b; }
-.oop-summary .ns-loop { padding-left: 5mm; background: #f3eff8; }
+.oop-summary .ns-empty { color: var(--muted); }
+.oop-summary .ns-loop { padding-left: 5mm; background: var(--sand); }
 .oop-summary .ns-loop-header { margin-left: -5mm; padding: 1.5mm 1mm; text-align: center; }
-.oop-summary .ns-loop > .ns-body { border-top: .2mm solid #858193; border-left: .2mm solid #858193; background: white; }
+.oop-summary .ns-loop > .ns-body { border-top: .2mm solid var(--arrow); border-left: .2mm solid var(--arrow); background: white; }

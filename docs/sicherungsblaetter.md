@@ -16,7 +16,7 @@ Diese Regeln gelten für neue und überarbeitete Sicherungen. Die Datenbankeinf�
 - Der Lernbereich stammt aus dem Lehrplan und darf sinnvoll gekürzt werden. Im Kurskatalog `content/courses.yaml` stehen der volle Titel und eine Kurzform (`navigation_label`). Die Kopfzeile wiederholt nicht den Titel der Unterrichtseinheit.
 - Darunter steht der eigentliche Blatttitel. Der Haupttitel stimmt mit dem Titel der Website-Einheit überein; eine Übungsrückseite darf einen passenden eigenen Titel tragen.
 - In der Fußzeile steht links `L. Podobnik`. Eine feine Linie trennt sie vom Inhalt. Keine Seitenzahlen und keine Wiederholung von Kopfzeile oder Blatttitel.
-- Die Schriftfamilie der Website beibehalten. Fließtext in Regular (400), zentrale Fachbegriffe und fachliche Beschriftungen in Medium (500), Überschriften in Halbfett (600).
+- Sonnengelb auf weißem Papier verwenden. Schrift, Farben für Tabellen, Karten und Code sowie Linien zentral in `web/css/summary-print.css` pflegen. Einheitenspezifische Stile greifen auf diese Farben zurück. Fließtext in Regular (400), zentrale Fachbegriffe und fachliche Beschriftungen in Medium (500), Überschriften in Halbfett (600).
 - Fachbegriffe gezielt hervorheben; nicht ganze erklärende Sätze. Dezente Akzentfarben, dünne Linien und zurückhaltende Rahmen verwenden.
 
 ## Abbildungen und eigene Ergebnisse

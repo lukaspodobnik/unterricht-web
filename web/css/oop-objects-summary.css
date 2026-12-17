@@ -2,7 +2,7 @@
 .ko-summary .print-section + .print-section {
   margin-top: 5mm;
   padding-top: 4mm;
-  border-top: .3mm solid #bba8d0;
+  border-top: .3mm solid var(--rule);
 }
 .ko-summary .print-section > p { margin-block: 0 3mm; }
 .ko-summary .print-section > :not(h2) + p { margin-top: 3mm; }
@@ -17,7 +17,7 @@
 .ko-summary .ko-scheinwerfer p { margin-top: 2mm; font-size: 9pt; }
 .ko-summary pre {
   padding: 3mm;
-  background: #f6f4f9;
+  background: var(--code);
   border-radius: 1mm;
   font-size: 9.5pt;
   line-height: 1.5;

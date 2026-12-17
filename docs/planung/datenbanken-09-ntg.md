@@ -1,6 +1,6 @@
 # Informatik 9 (NTG): Datenbanken – Gesamtplanung
 
-Stand 16. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Alle Einheiten besitzen ausgearbeitete Unterrichtsseiten, Theorie und Präsentationen. Neu angelegte und überarbeitete Teile bleiben bis zur Rückmeldung Entwürfe. Der verbindliche [Prüfstand](datenbanken-09-pruefstand.md) unterscheidet Freigaben, offene Durchsichten und noch fehlende Sicherungen.
+Stand 17. Dezember 2026. Die fünf Einheiten und ihre fachliche Reihenfolge sind bestätigt. Alle Einheiten besitzen ausgearbeitete Unterrichtsseiten, Theorie und Präsentationen. Neu angelegte und überarbeitete Teile bleiben bis zur Rückmeldung Entwürfe. Der verbindliche [Prüfstand](datenbanken-09-pruefstand.md) unterscheidet Freigaben, offene Durchsichten und noch fehlende Sicherungen.
 
 ## Grundlage und Umfang
 
@@ -88,7 +88,7 @@ Grundsätzlich ist eine DIN-A4-Seite Theorie mit einer Aufgabenrückseite vorges
 | Modellieren | Zusammenhang zwischen Objekten, Klasse und Tabellenschema sowie die Rolle des Primärschlüssels. | Ausgewählte bearbeitete Modellierungsaufgaben. |
 | Umsetzen | Zusammenhang von Schema, Datentypen und SQL-Befehlen anhand eines kleinen Beispiels. | Ausgewählte Schritte der Tabellenanlage, Datenänderung und Prüfung. |
 
-Bei SQL-Aufgaben nur aktuell erfolgreich geprüfte eigene Lösungen übernehmen, andernfalls Musterlösungen. Freie Beiträge können ungeprüft übernommen werden, wenn das fachlich sinnvoll ist und im festen Layout funktioniert. Die genaue Auswahl wird mit den Aufgaben ausgearbeitet. Die Präsentationen aller fünf Einheiten sind über den Seitenfuß erreichbar. Die einseitige Sicherung für Block 2 ist freigegeben und über die Druckaktion erreichbar. Die Sicherungen für Block 3–5 fehlen noch und werden bis zur Ausarbeitung nicht verlinkt.
+Bei SQL-Aufgaben nur aktuell erfolgreich geprüfte eigene Lösungen übernehmen, andernfalls Musterlösungen. Freie Beiträge können ungeprüft übernommen werden, wenn das fachlich sinnvoll ist und im festen Layout funktioniert. Die genaue Auswahl wird mit den Aufgaben ausgearbeitet. Die Präsentationen aller fünf Einheiten sind über den Seitenfuß erreichbar. Für Block 2 ist der Inhalt der einseitigen Sicherung freigegeben. Die neue Farbgebung steht zur Durchsicht. Die Sicherungen für Block 3–5 fehlen noch und werden bis zur Ausarbeitung nicht verlinkt.
 
 ## Seitenstruktur und nächste Schritte
 
