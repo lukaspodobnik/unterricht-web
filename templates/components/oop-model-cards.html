@@ -10,10 +10,10 @@
 {{ define "components/oop-class-card" -}}
 {{ $prefix := index . "InputPrefix" -}}
 <div class="model-card model-card--class model-card--oop" role="group" aria-label="{{ if $prefix }}Eigene Klassenkarte{{ else }}Klasse {{ .Name }}{{ end }}">
-  <div class="model-card-title">{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "name" "Entry" .Name) }}</div>
-  <div class="model-card-section">{{ range .Attributes }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "attribute" "Entry" .) }}</code>{{ end }}</div>
+  <div class="model-card-title"{{ with index . "NameStep" }} data-reveal="{{ . }}"{{ end }}>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "name" "Entry" .Name) }}</div>
+  <div class="model-card-section"{{ with index . "AttributesStep" }} data-reveal="{{ . }}"{{ end }}>{{ range .Attributes }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "attribute" "Entry" .) }}</code>{{ end }}</div>
   {{- with index . "Methods" }}
-  <div class="model-card-section">{{ range . }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "method" "Entry" .) }}</code>{{ end }}</div>
+  <div class="model-card-section"{{ with index $ "MethodsStep" }} data-reveal="{{ . }}"{{ end }}>{{ range . }}<code>{{ template "components/oop-card-entry" (dict "Prefix" $prefix "Part" "method" "Entry" .) }}</code>{{ end }}</div>
   {{- end }}
 </div>
 {{- end }}
