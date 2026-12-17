@@ -1,0 +1,62 @@
+/* Der geschlossene Hinweis teilt sich die Zeile mit der Fachüberschrift. */
+.subject-block:has(.home-help) #subject-title {
+  grid-row: 1;
+  place-self: start;
+}
+.home-help { grid-area: 1 / 1 / auto / -1; min-width: 0; }
+.home-help summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .96rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.home-help summary { margin: .25rem 0 0 auto; padding-inline: .62rem; list-style: none; border-radius: var(--radius); }
+.home-help summary::-webkit-details-marker { display: none; }
+.home-help summary::after {
+  content: "";
+  width: .47rem;
+  height: .47rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.home-help[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.home-help summary:hover, .home-help[open] summary { background: var(--tint); }
+
+.guide { line-height: 1.5; overflow-wrap: anywhere; }
+.guide dl, .guide dd, .guide p { margin: 0; }
+.guide dt { display: flex; align-items: center; gap: .55rem; font-weight: 650; color: var(--ink); }
+.guide svg {
+  width: 1.32em;
+  height: 1.32em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+.guide p { font-size: .92rem; color: var(--muted); text-wrap: balance; }
+.home-help .guide { margin-top: .6rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.home-help dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.home-help dd { margin-top: .4rem; font-size: .96rem; }
+.home-help .guide p { margin-top: .95rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+
+@container inhalt (max-width: 50rem) {
+  .home-help dl { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+@container inhalt (max-width: 34rem) {
+  .home-help summary { font-size: .9rem; margin-top: .1rem; padding-inline: .35rem; }
+  .home-help .guide { padding: .95rem; }
+  .home-help dl { grid-template-columns: 1fr; }
+  .home-help dd { margin: .15rem 0 0 1.95rem; }
+}
+@container inhalt (max-width: 20rem) {
+  .home-help { grid-row: 2; }
+  .home-help summary { margin: 0; }
+}

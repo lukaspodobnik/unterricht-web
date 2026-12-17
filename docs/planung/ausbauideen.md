@@ -50,11 +50,6 @@ Unter „Trainer & Spiele“ teilen sich Grifftraining, fallende Buchstaben und 
 
 ## Mausübungen
 
-**Als Idee ausgewählt:** Ein Trainer für die Bedienung einer Maus. Touchbedienung ist für dieses Trainingsmodul ausgeschlossen.
-
-- Ziele unterschiedlicher Größe und Position anklicken; zunächst Genauigkeit, später zusätzlich Geschwindigkeit berücksichtigen.
-- Doppelklick, Ziehen und Ablegen, Scrollen und gezieltes Markieren von Text üben.
-- Zeitdruck erst nach grundlegender Sicherheit ergänzen.
-- Konkrete Übungsformen, Schwierigkeitsstufen und Rückmeldungen sind noch auszuarbeiten.
+**17.12.2026 · Beschlossen** – Den [Maustrainer](maustrainer.md) mit allen vier Stufen am Schul-PC erproben. Scrollen, Text markieren und späteres Üben auf Zeit bleiben Ideen.
 
 Der Ausschluss von Touch gilt für die hier festgehaltenen Tastatur- und Maustrainer. Für die übrigen Unterrichtsbereiche gelten weiterhin die allgemeinen Anforderungen an die Bedienung mit Touch sowie Maus und Tastatur.

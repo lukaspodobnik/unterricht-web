@@ -4,17 +4,25 @@
   padding-top: 4mm;
   border-top: .3mm solid var(--rule);
 }
-.ko-summary .print-section > p { margin-block: 0 3mm; }
-.ko-summary .print-section > :not(h2) + p { margin-top: 3mm; }
-.ko-summary .print-section > :last-child { margin-bottom: 0; }
-.ko-print-pair, .ko-print-definition, .ko-print-call {
+.ko-summary h2 { margin-bottom: 3mm; }
+.ko-print-pair, .ko-print-definition, .ko-create {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6mm;
 }
 .ko-summary .model-card { font-size: 9.5pt; }
-.ko-summary figure .model-card + .model-card { margin-top: 2mm; }
 .ko-summary .ko-scheinwerfer p { margin-top: 2mm; font-size: 9pt; }
+.ko-cards { grid-template-columns: 80mm 1fr; gap: 9mm; }
+.ko-cards figcaption { font-size: 9pt; margin-bottom: 2mm; }
+.ko-art { position: absolute; }
+.ko-light-20 { color: var(--sand); }
+.ko-light-35 { color: var(--mark); }
+.ko-light-80 { color: var(--gold); }
+.ko-lamp { display: grid; grid-template-columns: 1fr 22mm; gap: 4mm; align-items: center; }
+.ko-lamp + .ko-lamp { margin-top: 2mm; }
+.ko-lamp svg { width: 22mm; height: 17mm; }
+.ko-summary .ko-state { margin: 4mm 0 0; }
+.ko-state strong, .ko-return strong { color: var(--accent); }
 .ko-summary pre {
   padding: 3mm;
   background: var(--code);
@@ -22,11 +30,103 @@
   font-size: 9.5pt;
   line-height: 1.5;
 }
-.ko-print-definition { grid-template-columns: 102mm 1fr; }
-.ko-print-definition dl { display: grid; align-content: start; gap: 4mm; font-size: 9.5pt; }
-.ko-print-definition dt { font-weight: 500; color: var(--accent); margin-bottom: .5mm; }
-.ko-summary table { font-size: 10pt; }
-.ko-summary th, .ko-summary td { padding: 2.6mm 2.5mm; }
-.ko-summary td code { font-size: 10pt; }
-.ko-print-call { align-items: center; grid-template-columns: 82mm 1fr; }
-.ko-print-call + figure { margin-top: 4mm; }
+.ko-print-definition, .ko-create { grid-template-columns: 102mm 1fr; gap: 10mm; }
+/* Die Randnotizen beginnen an den Deklarationen im gemeinsamen Klassenbeispiel. */
+.ko-print-definition { --ko-line: 5.55mm; }
+.ko-print-definition pre { line-height: var(--ko-line); }
+.ko-print-definition dl {
+  display: grid;
+  grid-template-rows: 2fr 4fr 5fr 4fr;
+  padding: calc(3mm + var(--ko-line)) 0 3mm;
+  font-size: 9.5pt;
+}
+.ko-print-definition dt { position: relative; font-weight: 500; color: var(--accent); line-height: var(--ko-line); }
+.ko-print-definition dt::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2mm);
+  top: 50%;
+  width: 11mm;
+  border-top: .3mm solid var(--arrow);
+}
+.ko-print-definition dd + dd { margin-top: .5mm; }
+.ko-create { align-items: center; }
+.ko-create pre { padding: 13mm 3mm 4mm; line-height: 6mm; }
+.ko-create p { line-height: 1.55; }
+
+/* Die Beschriftungen sitzen direkt an der jeweiligen Codestelle. */
+.ko-method-example {
+  display: grid;
+  grid-template-columns: 1fr 40mm;
+  background: var(--code);
+  border-radius: 1mm;
+  padding: 14mm 4mm 4mm 6mm;
+}
+.ko-method-example pre { padding: 0; font-size: 12pt; line-height: 8mm; white-space: pre; }
+.ko-part { position: relative; display: inline-block; }
+.ko-method-example .ko-part:nth-child(-n+2) { margin-right: 9mm; }
+.ko-part::before {
+  content: attr(data-label);
+  white-space: nowrap;
+  position: absolute;
+  bottom: calc(100% + 5mm);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent);
+  font: 500 9pt/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ko-part::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1mm);
+  height: 5mm;
+  border-left: .25mm solid var(--rule);
+}
+.ko-signature { text-decoration: underline solid var(--accent) .45mm; text-underline-offset: 1mm; }
+.ko-method-labels { display: grid; grid-template-rows: 8mm 1fr; color: var(--accent); }
+.ko-method-labels strong, .ko-trace p { position: relative; display: flex; align-items: center; padding-left: 5mm; }
+.ko-method-labels strong::before, .ko-trace p::before {
+  content: "";
+  position: absolute;
+  inset: .7mm auto .7mm 0;
+  width: 2mm;
+  border: .3mm solid var(--rule);
+  border-left: none;
+}
+.ko-signature-key, .ko-call-title { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; }
+.ko-signature-key { margin: 4mm 2mm 0 0; }
+.ko-signature-key dt { font-weight: 500; color: var(--accent); }
+.ko-signature-key code, .ko-print-call code { font-size: 11pt; }
+.ko-change {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 51mm 1fr;
+  gap: 5mm;
+  margin: 2mm 0 5mm;
+  text-align: center;
+}
+.ko-change figure { display: grid; grid-template-columns: 1fr 1fr; }
+.ko-change figcaption { grid-column: 1 / -1; font-weight: 500; font-size: 10pt; }
+.ko-change figure svg { display: block; width: 26mm; height: 21mm; margin: 1mm auto 1.5mm; }
+.ko-change figure code { font-size: 10pt; }
+.ko-change strong { font-size: 11pt; color: var(--accent); }
+.ko-print-call svg { width: 100%; margin-top: 1mm; color: var(--accent); display: block; }
+.ko-trace { display: grid; grid-template-columns: 1fr 57mm; grid-template-rows: 2fr 1fr; }
+.ko-trace ol { counter-reset: step; grid-row: 1 / 3; margin: 0; padding: 0; list-style: none; }
+.ko-trace li { counter-increment: step; display: grid; grid-template-columns: 10mm 37mm 33mm 1fr; align-items: center; min-height: 11mm; }
+.ko-trace li::before {
+  content: counter(step);
+  color: var(--accent);
+  font-weight: 500;
+  width: 6mm;
+  line-height: 6mm;
+  text-align: center;
+  border: .3mm solid var(--rule);
+  border-radius: 50%;
+}
+.ko-trace code { font-size: 10pt; }
+.ko-trace p { font-size: 9.5pt; }
+.ko-return figure { display: grid; grid-template-rows: 1fr auto; }
+.ko-return p { margin-top: 2mm; }
+.ko-return p code { margin-left: 2mm; font-size: 11pt; }

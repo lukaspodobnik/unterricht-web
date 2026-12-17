@@ -17,97 +17,150 @@ scripts:
 <article class="print-page ko-summary" aria-label="Klassen und Objekte">
   <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>{{ .Metadata.Title }}</h1></header>
 
+  <svg width="0" height="0" aria-hidden="true" class="ko-art">
+    <symbol id="ko-spot" viewBox="0 0 96 76">
+      <path d="M20 37 41 25 91 66Q57 76 19 66Z" fill="currentColor" opacity=".54"/>
+      <ellipse cx="55" cy="66" rx="36" ry="7" fill="currentColor"/>
+      <g stroke="var(--ink)" stroke-linejoin="round" stroke-width="2">
+        <path d="M6 2h36M24 2v13" stroke-linecap="round"/>
+        <g transform="rotate(-30 24 19)">
+          <rect x="14" y="6" width="20" height="9" rx="3" fill="var(--arrow)"/>
+          <rect x="10" y="11" width="28" height="22" rx="4" fill="var(--accent)"/>
+          <path d="M10 26 5 35 14 33H34L43 35 38 26" fill="var(--arrow)"/>
+          <rect x="10" y="29" width="28" height="5" rx="2" fill="var(--sand)"/>
+          <path d="M14 16h4m-4 4h4m12-4h4m-4 4h4" stroke="var(--line)" stroke-width="1.5"/>
+        </g>
+        <path d="M22 3h4v16h-4z" fill="var(--rule)"/>
+        <circle cx="24" cy="19" r="4" fill="var(--sand)"/>
+      </g>
+    </symbol>
+  </svg>
+
   <section class="print-section">
     <h2>Eine Klasse, zwei Objekte</h2>
-    <p>Die <strong>Klasse</strong> legt Attribute und Methoden fest. Jedes <strong>Objekt</strong> ist ein Exemplar der Klasse. Seine Attributwerte bilden seinen <strong>Zustand</strong>.</p>
-    <div class="ko-print-pair">
-      {{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte" }}
+    <div class="ko-print-pair ko-cards">
+      {{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte · Attribute und Methoden" }}
       <figure>
-        <figcaption>Objektkarten</figcaption>
-        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
-        {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
+        <figcaption>Objektkarten · zwei Exemplare derselben Klasse</figcaption>
+        <div class="ko-lamp">
+          {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 20))) }}
+          <svg class="ko-light-20" aria-hidden="true"><use href="#ko-spot"/></svg>
+        </div>
+        <div class="ko-lamp">
+          {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
+          <svg class="ko-light-80" aria-hidden="true"><use href="#ko-spot"/></svg>
+        </div>
       </figure>
     </div>
+    <p class="ko-state">Eine <strong>Klasse</strong> ist der Bauplan für ihre <strong>Objekte</strong>. Sie legt deren Attribute und Methoden fest.<br>Jedes Objekt hat eigene <strong>Attributwerte</strong>. Sie bilden seinen <strong>Zustand</strong>.</p>
   </section>
 
   <section class="print-section">
-    <h2>Die Klasse in Java definieren</h2>
+    <h2>Die Klasse in Java</h2>
     <div class="ko-print-definition">
       <pre><code data-java>{{ template "components/oop-ko/scheinwerfer" }}</code></pre>
       <dl>
         <div>
           <dt>Attribut</dt>
-          <dd>Jedes Objekt hat eine eigene <code>helligkeit</code>. Der direkte Zugriff ist hier auf die Klasse beschränkt.</dd>
+          <dd>Direkter Zugriff nur in der Klasse</dd>
         </div>
         <div>
           <dt>Konstruktor</dt>
-          <dd>Er heißt wie die Klasse, hat keinen Rückgabetyp und setzt hier die Anfangshelligkeit.</dd>
+          <dd>Name der Klasse, kein Rückgabetyp</dd>
+          <dd><code>20 → startwert → helligkeit</code></dd>
         </div>
         <div>
-          <dt>Methoden</dt>
-          <dd><code>heller</code> erhöht die Helligkeit, <code>gibHelligkeit</code> liest sie aus. Beide sind öffentlich.</dd>
+          <dt>Methode ohne Rückgabewert</dt>
+          <dd>Erhöht die Helligkeit um <code>schritt</code>.</dd>
+        </div>
+        <div>
+          <dt>Methode mit Rückgabewert</dt>
+          <dd>Liefert die aktuelle Helligkeit.</dd>
         </div>
       </dl>
     </div>
-    <p>Konstruktor und Methodenrümpfe lassen wir in der Klassenkarte weg.</p>
   </section>
 
   <section class="print-section">
     <h2>Objekte erzeugen</h2>
-    <pre><code data-java>Scheinwerfer links = new Scheinwerfer(20);
+    <div class="ko-create">
+      <pre><code data-java><span class="ko-part" data-label="Typ">Scheinwerfer</span> <span class="ko-part" data-label="Variable">links</span>  = new Scheinwerfer(<span class="ko-part" data-label="Startwert">20</span>);
 Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
-    <p>Mit <code data-java>new</code> entstehen zwei Objekte. <code>links</code> und <code>rechts</code> speichern je einen <strong>Verweis</strong> auf eines davon.</p>
+      <p><code data-java>new</code> erzeugt ein Objekt und ruft den Konstruktor auf.<br>Die Variable speichert einen <strong>Verweis</strong> auf das Objekt.</p>
+    </div>
   </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article>
 
-<article class="print-page ko-summary" aria-label="Methoden definieren und aufrufen">
+<article class="print-page ko-summary ko-methods" id="methoden" aria-label="Methoden definieren und aufrufen">
   <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>Methoden definieren und aufrufen</h1></header>
 
   <section class="print-section">
-    <h2>Der Methodenkopf</h2>
-    <p>Auf den <strong>Methodenkopf</strong> folgt der <strong>Methodenrumpf</strong> mit den Anweisungen in geschweiften Klammern.</p>
-    <table>
-      <thead><tr><th>Sichtbarkeit</th><th>Rückgabetyp</th><th>Methodenname</th><th>Parameterliste</th></tr></thead>
-      <tbody>
-        <tr><td><code data-java>public</code></td><td><code data-java>void</code></td><td><code>heller</code></td><td><code data-java>(int schritt)</code></td></tr>
-        <tr><td><code data-java>public</code></td><td><code data-java>int</code></td><td><code>gibHelligkeit</code></td><td><code>()</code></td></tr>
-      </tbody>
-    </table>
-    <p>Name und Parametertypen bilden hier die <strong>Signatur</strong>, etwa <code>heller(int)</code> oder <code>gibHelligkeit()</code>.</p>
+    <h2>Aufbau einer Methode</h2>
+    <div class="ko-method-example">
+      <pre><code data-java><span class="ko-part" data-label="Sichtbarkeit">public</span> <span class="ko-part" data-label="Rückgabetyp">void</span> <span class="ko-part ko-signature" data-label="Name">heller</span><span class="ko-part" data-label="Parameterliste">(<span class="ko-signature">int</span> schritt)</span>
+{
+    int neuerWert = helligkeit + schritt;
+    helligkeit = neuerWert;
+}</code></pre>
+      <div class="ko-method-labels">
+        <strong>Methodenkopf</strong>
+        <strong>Methodenrumpf</strong>
+      </div>
+    </div>
+    <dl class="ko-signature-key">
+      <dt>Signatur</dt>
+      <dd>Methodenname + Parametertypen in ihrer Reihenfolge</dd>
+      <dd><code class="ko-signature">heller(int)</code></dd>
+    </dl>
   </section>
 
   <section class="print-section">
-    <h2>Den Zustand ändern</h2>
-    <div class="ko-print-call">
-      <pre><code data-java>links.heller(15);</code></pre>
-      <p>Der Parameter <code>schritt</code> erhält das <strong>Argument</strong> <code>15</code>.</p>
+    <div class="ko-call-title">
+      <h2>Aufruf am linken Scheinwerfer</h2>
+      <p><code data-java>void</code> → kein Rückgabewert</p>
     </div>
-    <figure>
-      <figcaption>Aufruf am linken Scheinwerfer</figcaption>
-      <table>
-        <thead><tr><th>Variable</th><th>Rolle</th><th>Wert</th></tr></thead>
-        <tbody>
-          <tr><td><code>helligkeit</code></td><td>Attribut</td><td><code>20 → 35</code></td></tr>
-          <tr><td><code>schritt</code></td><td>Parameter</td><td><code>15</code></td></tr>
-          <tr><td><code>neuerWert</code></td><td>Lokale Variable</td><td><code>20 + 15 = 35</code></td></tr>
-        </tbody>
-      </table>
-    </figure>
-    <p>Parameter und lokale Variable gelten nur für diesen Aufruf. Der Attributwert bleibt erhalten.</p>
-    <div class="ko-print-pair">
-      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 35))) }}
-      {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Scheinwerfer" "Attributes" (list (dict "Name" "helligkeit" "Value" 80))) }}
+    <div class="ko-change">
+      <figure>
+        <figcaption>Vorher</figcaption>
+        <div><svg class="ko-light-20" aria-hidden="true"><use href="#ko-spot"/></svg><code>links <strong>20</strong></code></div>
+        <div><svg class="ko-light-80" aria-hidden="true"><use href="#ko-spot"/></svg><code>rechts 80</code></div>
+      </figure>
+      <div class="ko-print-call">
+        <code data-java>links.heller(15);</code>
+        <svg viewBox="0 0 196 14" aria-hidden="true"><path d="M1 7H193M184 1l10 6-10 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <figure>
+        <figcaption>Nachher</figcaption>
+        <div><svg class="ko-light-35" aria-hidden="true"><use href="#ko-spot"/></svg><code>links <strong>35</strong></code></div>
+        <div><svg class="ko-light-80" aria-hidden="true"><use href="#ko-spot"/></svg><code>rechts 80</code></div>
+      </figure>
+    </div>
+    <div class="ko-trace">
+      <ol>
+        <li><strong>Parameter</strong><code>schritt</code><span><code>15</code> (Argument)</span></li>
+        <li><strong>Lokale Variable</strong><code>neuerWert</code><code>20 + 15 = 35</code></li>
+        <li><strong>Attribut</strong><code>helligkeit</code><code>20 → 35</code></li>
+      </ol>
+      <p>nur während des Aufrufs</p>
+      <p>bleibt im Objekt gespeichert</p>
     </div>
   </section>
 
   <section class="print-section">
-    <h2>Einen Wert zurückgeben</h2>
-    <p><code data-java>void</code> bedeutet „kein Rückgabewert“. <code data-java>return helligkeit;</code> liefert hier den gespeicherten <code data-java>int</code>-Wert.</p>
-    <div class="ko-print-call">
-      <pre><code data-java>int aktuell = links.gibHelligkeit();
+    <h2>Rückgabe und Ausgabe</h2>
+    <div class="ko-print-pair ko-return">
+      <figure>
+        <pre><code data-java>public int gibHelligkeit() {
+    return helligkeit;
+}</code></pre>
+        <p><strong>Rückgabewert</strong> <code>35</code></p>
+      </figure>
+      <figure>
+        <pre><code data-java>int aktuell = links.gibHelligkeit();
 println(aktuell);</code></pre>
-      <p>Erst <code>println</code> gibt den <strong>Rückgabewert</strong> <code>35</code> aus.</p>
+        <p><strong>Ausgabe</strong> <code>35</code></p>
+      </figure>
     </div>
   </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>

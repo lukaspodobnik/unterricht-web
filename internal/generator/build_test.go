@@ -11,6 +11,9 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
+// Startseite, Trainerübersicht, zwei Trainer und elf Kurse.
+const pagesWithoutLessons = 1 + 1 + 2 + 11
+
 const lessonSource = "content/informatik/09/datenbanken/einfuehrung.html"
 const practiceSource = "content/informatik/09/datenbanken/einfuehrung/uebung.html"
 const practiceOutput = "web/informatik/09/datenbanken/einfuehrung/uebung/index.html"
@@ -24,7 +27,7 @@ func TestBuildExistingLesson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 22 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
+	if len(files) != pagesWithoutLessons+8 || !slices.Contains(files, filepath.Join(root, lessonOutput)) {
 		t.Fatalf("unerwartete Ausgabedateien: %v", files)
 	}
 	output := readTestFile(t, root, lessonOutput)
@@ -77,8 +80,8 @@ Ein **Knoten** und eine Kante.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 23 {
-		t.Fatalf("23 Dateien erwartet, erhalten: %d", len(files))
+	if len(files) != pagesWithoutLessons+9 {
+		t.Fatalf("%d Dateien erwartet, erhalten: %d", pagesWithoutLessons+9, len(files))
 	}
 	output := readTestFile(t, root, "web/informatik/12/spaet-beginnend/graphen/einstieg/index.html")
 	for _, expected := range []string{

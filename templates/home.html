@@ -7,6 +7,7 @@
     <title>Unterrichtsmaterialien · unterricht-web</title>
     <link rel="stylesheet" href="{{ asset "css/site.css" }}">
     {{ template "components/screen-design" .Sidebar }}
+    <link rel="stylesheet" media="screen" href="{{ asset "css/home-help.css" }}">
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -24,6 +25,7 @@
 
         <section class="subject-block" aria-labelledby="subject-title">
           <h2 id="subject-title">Informatik</h2>
+          {{ template "components/home-help" . }}
           {{- range .Years }}
           <section id="jahrgang-{{ .Number }}" class="grade-group" aria-labelledby="jahrgang-{{ .Number }}-titel">
             <h3 id="jahrgang-{{ .Number }}-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">{{ .Number }}</span></h3>

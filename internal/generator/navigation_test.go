@@ -135,8 +135,8 @@ func TestBuildWithoutLessonsAndAfterRemovingLesson(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(files) != 14 {
-			t.Fatalf("Startseite, zwei Übungsseiten und 11 Kurse erwartet, erhalten: %d", len(files))
+		if len(files) != pagesWithoutLessons {
+			t.Fatalf("Startseite, Trainerübersicht, zwei Trainer und 11 Kurse erwartet, erhalten: %d", len(files))
 		}
 		output := readTestFile(t, root, "web/informatik/09/index.html")
 		if strings.Contains(output, "datenbanken/einfuehrung/") ||
@@ -166,12 +166,18 @@ func TestScreenNavigation(t *testing.T) {
 	home := readTestFile(t, root, "web/index.html")
 	assertInOrder(t, home, []string{
 		"<h1>Unterrichtsmaterialien</h1>", `href="uebungen/">Trainer &amp; Spiele`,
-		`<h2 id="subject-title">Informatik</h2>`, `id="jahrgang-9"`, `href="informatik/09/"`,
+		`<h2 id="subject-title">Informatik</h2>`, `<details class="home-help">`,
+		`<summary>So arbeitest du hier</summary>`, "Theorie</dt>", "Unterricht</dt>",
+		"Übung</dt>", "Sicherung</dt>", "</details>", `id="jahrgang-9"`, `href="informatik/09/"`,
 	})
-	if strings.Contains(home, "grade-navigation") || strings.Contains(home, "zehnfingertrainer/") {
+	if strings.Contains(home, "grade-navigation") || strings.Contains(home, "zehnfingertrainer/") ||
+		strings.Contains(home, "maustrainer/") {
 		t.Error("Doppelte Jahrgangsauswahl oder direkter Trainerlink auf der Startseite")
 	}
-	for _, file := range []string{"web/index.html", "web/uebungen/index.html", "web/uebungen/zehnfingertrainer/index.html",
+	trainers := readTestFile(t, root, "web/uebungen/index.html")
+	assertInOrder(t, trainers, []string{`href="zehnfingertrainer/"`, `href="maustrainer/"`})
+	for _, file := range []string{"web/index.html", "web/uebungen/index.html",
+		"web/uebungen/zehnfingertrainer/index.html", "web/uebungen/maustrainer/index.html",
 		"web/informatik/09/index.html", lessonOutput, practiceOutput, theoryOutput, summaryOutput, presentationOutput} {
 		out := readTestFile(t, root, file)
 		screen := file != summaryOutput && file != presentationOutput

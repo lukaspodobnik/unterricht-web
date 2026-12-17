@@ -1,8 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Am 17. Dezember 2026 zur Veröffentlichung freigegeben.** Theorie vom 15. Dezember und Unterrichtsaufgabe 1 sind fachlich bestätigt. Die Rückmeldungen zu den Folien und zur Sicherung sind umgesetzt.
-
-17. Dezember 2026 · Präsentation, Ablaufmarkierungen und Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
+**Am 17. Dezember 2026 beschlossen** – alle sieben Folien einschließlich Inhalt und Gestaltung sowie beide Seiten der überarbeiteten Sicherung.
 
 ## Bestätigter Rahmen
 
@@ -68,7 +66,7 @@ Vorschlag für etwa drei Schulstunden. In der ersten Stunde Klasse und Objekte u
 | 3 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Beim Vorhang Klassenrahmen, Attribut, Konstruktor mit Aufruf, Methodenkopf und Rumpf aufbauen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 | 4 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Den linken Lautsprecher aus dem Einstieg erneut aufgreifen. Bei 4a) den Rückgabewert bestimmen, bei 4b) die Zustandsänderung verfolgen. |
 
-Die sieben Folien sind inhaltlich freigegeben. Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
+Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
 
 Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Die Umstellung vom 17. Dezember erhält alle Sprungziele, Aufgaben- und Arbeitsbereichs-IDs. Eingaben aus der früheren Ausgabeaufgabe bleiben getrennt von den beiden Methodenaufträgen.
 
@@ -88,7 +86,7 @@ Geprüft am 17. Dezember im Browser mit PC- und Tabletbreite, einschließlich Au
 
 ## [Sicherung](../../content/informatik/10/programmierung/klassen-objekte/sicherung.html)
 
-Entwurf vom 17. Dezember zur Durchsicht. Zwei A4-Seiten lassen Platz für die vollständige Java-Klasse und einen zusammenhängenden Methodenaufruf. Die erste Seite verbindet Klassen- und Objektkarten, Klassendefinition und Konstruktor. Auf Seite 2 zeigen die Methodenköpfe und eine gekürzte Wertetabelle Signatur, Zustandsänderung und Rückgabe. Feste Beispiele ohne eigene Eingaben. Druck-PDF mit zwei A4-Seiten und getrennten Kopf- und Fußzeilen geprüft.
+Seite 1 zeigt die Scheinwerfer neben ihren Objektkarten und beschriftet die Java-Klasse direkt am Code. Seite 2 markiert die Signatur `heller(int)` am Methodenkopf und vergleicht beide Objekte vor und nach `links.heller(15)`. Die Schritte zeigen Parameterübergabe, Berechnung und Zuweisung in dieser Reihenfolge. Rückgabewert und Ausgabe stehen nebeneinander. Feste Beispiele ohne eigene Eingaben. Druck auf zwei A4-Seiten geprüft.
 
 ## [Testklassen](../../templates/components/oop-objects-tests.html)
 
@@ -101,4 +99,4 @@ Alle 13 Startprogramme kompilierten in der eingebetteten IDE. Die sieben Testkla
 
 ## Als Nächstes
 
-Die Einheit im Unterricht erproben, insbesondere den Wechsel zwischen Klassenkarte und Java sowie die Testklassen auf Schulgeräten. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Den Theorieeinstieg mit der Klasse als Bauplan und die Sichtbarkeiten auf der Klassenkarte durchsehen. Den Wechsel zwischen Klassenkarte und Java sowie die Testklassen auf Schulgeräten erproben. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.

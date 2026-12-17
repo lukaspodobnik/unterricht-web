@@ -123,7 +123,7 @@ Je Lernbereich und Kursvariante eine Datei mit Stundenrahmen laut Lehrplan, Komp
 
 Geplant ist eine automatische Übersicht aus [Kursverzeichnis](../content/courses.yaml) und Planungen, einschließlich ungeplanter Lernbereiche. Bis dahin Tabelle und Detailplanung gemeinsam pflegen.
 
-Stand am 17. Dezember 2026. Die Sonnengelb-Gestaltung aller sieben Präsentationen steht zur Durchsicht. Bisherige inhaltliche Beschlüsse bleiben bestehen.
+Stand am 17. Dezember 2026. Alle sieben Präsentationen und vier Sicherungen dürfen in Sonnengelb veröffentlicht werden. Außer bei „Klassen und Objekte“ bleiben die bisherigen Freigaben unverändert. Die Gestaltung der übrigen sechs Präsentationen steht zur Durchsicht.
 
 Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise zur Sicherung](planung/datenbanken-09-pruefstand.md#offene-durchsicht).
 
@@ -135,7 +135,7 @@ Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise 
 | 9 · Datenbanken modellieren | Überarbeitete Theorie und weitere Materialien zur Durchsicht. | Den Übergang von den Objekten zur Klasse und die Erklärung des Primärschlüssels prüfen, danach die Modellierungsaufgaben. |
 | 9 · Datenbanken umsetzen | Theorie freigegeben. Unterricht, Übung und Präsentation zur Durchsicht. | Aufträge, Hilfen und Bedienung der SQL-Werkstatt durchspielen. |
 | 10 · Variablen und Kontrollstrukturen | Einheit am 13. Dezember abgeschlossen. | Sicherung in Sonnengelb durchsehen. |
-| 10 · Klassen und Objekte | Am 17. Dezember 2026 mit gekürzter Sicherung und schrittweisen Folien zur Veröffentlichung freigegeben. | Sicherung in Sonnengelb durchsehen und Testklassen auf Schulgeräten prüfen. |
+| 10 · Klassen und Objekte | Präsentation und zweiseitige Sicherung am 17. Dezember 2026 beschlossen. | Bauplan-Erklärung und Sichtbarkeiten auf der Klassenkarte durchsehen. Testklassen auf Schulgeräten erproben. |
 
 Die einzelnen Freigaben für Informatik 9 stehen im [Prüfstand Datenbanken](planung/datenbanken-09-pruefstand.md). Die [Gesamtplanung](planung/datenbanken-09-ntg.md) und der [Lernweg der Einführung](planung/datenbanken-einfuehrung.md) erläutern die fachlichen Entscheidungen.
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de" class="sonnengelb">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maustrainer · unterricht-web</title>
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/zehnfingertrainer.css" }}">
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/maustrainer.css" }}">
+    {{ template "components/screen-design" . }}
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+    <div class="page-layout">
+      {{ template "components/sidebar" . }}
+      <main id="inhalt" class="page-content trainer mouse-trainer" tabindex="-1">
+        <header class="page-header">
+          <h1>Maustrainer</h1>
+          <p class="page-intro">Übe mit der Maus in deinem Tempo. Das Zeichen im Kreis zeigt dir, was du tun sollst.</p>
+        </header>
+        <noscript>Aktiviere JavaScript, um den Trainer zu verwenden.</noscript>
+        <p id="load-status" role="status" hidden>Der Trainer wird geladen.</p>
+        <button id="retry-load" type="button" class="secondary" hidden>Erneut laden</button>
+        <div id="training" hidden>
+          <section id="workspace" class="trainer-panel" aria-labelledby="round-title">
+            <header class="round-heading">
+              <h2 id="round-title">Ziele treffen</h2>
+              <span id="counter"></span>
+            </header>
+            <div class="trainer-settings">
+              <div class="form-actions round-actions">
+                <button id="start" type="button">Training starten</button>
+                <button id="cancel" class="secondary" type="button" hidden>Abbrechen</button>
+              </div>
+              <label class="inline-field">Schwierigkeit
+                <select id="level">
+                  <option>Leicht</option>
+                  <option>Mittel</option>
+                  <option>Schwer</option>
+                  <option>Extrem</option>
+                </select>
+              </label>
+            </div>
+            <svg width="0" height="0" aria-hidden="true" class="symbols">
+              <symbol id="move" viewBox="0 0 32 32">
+                <path d="M16 3v26M3 16h26M11 8l5-5 5 5M11 24l5 5 5-5M8 11l-5 5 5 5M24 11l5 5-5 5"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </symbol>
+            </svg>
+            <div id="field" role="group" aria-label="Übungsfläche" aria-describedby="instructions">
+              <ul id="examples">
+                <li><span class="disc single" aria-hidden="true">1×</span>Einmal klicken</li>
+                <li><span class="disc double" aria-hidden="true">2×</span>Doppelklicken</li>
+                <li><span class="disc drag" aria-hidden="true"><svg><use href="#move"/></svg></span>In den Ring ziehen</li>
+              </ul>
+              <div id="ring" hidden></div>
+              <div id="target" class="disc" hidden aria-hidden="true">
+                <span></span><svg hidden><use href="#move"/></svg>
+              </div>
+            </div>
+            <div id="feedback" role="status" aria-atomic="true">
+              <p id="hint"></p>
+              <p id="instructions">Benutze die linke Maustaste.</p>
+            </div>
+          </section>
+          <section id="results" class="trainer-panel" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" tabindex="-1">Auswertung</h2>
+            <p id="result-context"></p>
+            <dl id="metrics">
+              <div><dt>Beim ersten Versuch</dt><dd id="first"></dd></div>
+              <div><dt>Trefferquote</dt><dd id="rate"></dd></div>
+            </dl>
+            <p id="breakdown"></p>
+            <div class="form-actions">
+              <button id="again" type="button">Noch einmal</button>
+              <button id="focused" class="secondary" type="button" hidden></button>
+              <button id="back" class="secondary" type="button">Zur Auswahl</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module">
+      const status = document.getElementById("load-status");
+      const retry = document.getElementById("retry-load");
+      status.hidden = false;
+      retry.addEventListener("click", () => location.reload());
+      const slow = setTimeout(() => {
+        status.textContent = "Das Laden dauert länger.";
+        retry.hidden = false;
+      }, 12000);
+      try {
+        const { startTrainer } = await import({{ printf "%s%s" .RootPath (asset "js/maustrainer/app.js") }});
+        await startTrainer();
+        document.getElementById("training").hidden = false;
+        status.hidden = true;
+        retry.hidden = true;
+      } catch (error) {
+        status.textContent = "Der Trainer konnte nicht geladen werden.";
+        retry.hidden = false;
+        console.error(error);
+      } finally {
+        clearTimeout(slow);
+      }
+    </script>
+  </body>
+</html>

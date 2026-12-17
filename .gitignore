@@ -15,3 +15,4 @@
 
 # Lokale Rust-Builds
 /trainer/target/
+/maustrainer/target/

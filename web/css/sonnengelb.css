@@ -344,13 +344,15 @@
   }
 
   /* Jahrgangsübergreifende Auswahl */
-  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+  .trainer-list [href="zehnfingertrainer/"] { --trainer-image: url("../bilder/tasten.png"); }
+  .trainer-list [href="maustrainer/"] { --trainer-image: url("../bilder/maus.svg"); }
+  .page-content > .trainer-list .unit-link {
     display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.6rem;
     padding: 1.45rem 1.9rem 1.45rem 1.45rem; border-color: #c9d0bc;
   }
-  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before {
+  .page-content > .trainer-list .unit-link::before {
     content: ''; width: 100%; aspect-ratio: 1.5;
-    background: #e7ecdc url("../bilder/tasten.png") center / 85% auto no-repeat; border-radius: .3rem;
+    background-position: center;
   }
   .page-content > .unit-list .unit-copy h3 { font: 600 1.45rem/1.2 var(--heading); letter-spacing: -.035em; }
   .page-content > .unit-list .unit-copy p { margin-top: .4rem; font-size: 1rem; }
@@ -399,10 +401,10 @@
     #drill-panel, #rain-panel { grid-column: 1/-1; }
   }
   @media (max-width: 640px) {
-    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    .page-content > .trainer-list .unit-link {
       grid-template-columns: minmax(0,1fr) auto; gap: .8rem; padding: 1rem;
     }
-    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"]::before {
+    .page-content > .trainer-list .unit-link::before {
       grid-column: 1/-1; aspect-ratio: 2.4; background-size: auto 80%;
     }
     .page-content > .unit-list .unit-copy h3 { font-size: 1.22rem; }
@@ -535,11 +537,11 @@
   #keyboard { background: var(--ink); }
   .keycap { border-color: var(--ink); }
   .keycap.target-key { box-shadow: 0 2px #bf9000; }
-  .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+  .page-content > .trainer-list .unit-link {
     padding: 0 1.5rem 0 0; gap: 1.5rem; border-color: var(--line); overflow: hidden;
     &::before {
       align-self: stretch; min-height: 100%; border-radius: 0; background-color: var(--gold);
-      background-image: url("../bilder/tasten.png"),
+      background-image: var(--trainer-image),
         linear-gradient(90deg, #cd9a1966 1px, transparent 1px),
         linear-gradient(#cd9a1966 1px, transparent 1px);
       background-size: 80% auto, 1rem 1rem, 1rem 1rem;
@@ -549,7 +551,7 @@
     &:hover { border-color: var(--ink); }
   }
   @media (max-width: 640px) {
-    .page-content > .unit-list .unit-link[href="zehnfingertrainer/"] {
+    .page-content > .trainer-list .unit-link {
       padding: 0; gap: .9rem .2rem;
       &::before { background-size: auto 76%, 1rem 1rem, 1rem 1rem; }
       &::after { width: 34px; height: 34px; margin: 0 .75rem .9rem 0; }

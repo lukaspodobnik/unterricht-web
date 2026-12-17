@@ -68,7 +68,7 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die geänderten Aufgaben, die Klassenkarten und die Präsentation zur Durchsicht.
+[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die Theorieergänzungen zur Durchsicht.
 
 ## Aktueller Materialstand
 
@@ -78,11 +78,11 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
-| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
-| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben bleiben inhaltlich bestehen. Ergänzte Tests zur Durchsicht. |
-| Präsentation | Acht Folien inhaltlich bestätigt. Sonnengelb und Markierung im Schleifenkopf zur Durchsicht. | Sieben Folien am 17. Dezember freigegeben. Sonnengelb und ganze markierte Codezeilen zur Durchsicht. |
-| Sicherung | Eine A4-Seite, Inhalt bestätigt. Sonnengelb seit 17. Dezember zur Durchsicht. | Zwei A4-Seiten. Sonnengelb seit 17. Dezember zur Durchsicht. |
+| Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Ergänzung zur Klasse als Bauplan und Klassenkarte mit Sichtbarkeiten zur Durchsicht. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Veröffentlicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
+| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben veröffentlicht. Testklassen auf Schulgeräten erproben. |
+| Präsentation | Acht Folien inhaltlich bestätigt. Sonnengelb und Markierung im Schleifenkopf zur Durchsicht. | Alle sieben Folien am 17. Dezember 2026 beschlossen. |
+| Sicherung | Eine A4-Seite, Inhalt bestätigt. Sonnengelb seit 17. Dezember zur Durchsicht. | Beide überarbeiteten A4-Seiten am 17. Dezember 2026 beschlossen. |
 
 ## Beschluss zum Testen der Schülerprogramme
 
@@ -92,7 +92,7 @@ In „Klassen und Objekte“ manuell gestartete, schreibgeschützte Testklassen 
 
 ## Nächste Arbeitsschritte
 
-1. Im zweiten Wiederholungsblock die geänderten Materialien und die Sicherung gemeinsam prüfen.
+1. Im zweiten Wiederholungsblock die Theorieergänzungen prüfen.
 2. Vor dem Unterrichtseinsatz die gemeinsame IDE-Einbettung auf PC und Tablet prüfen, die bekannte Worker-/Laufzeitbereitstellung klären und den Umgang mit laufenden Bearbeitungen und Datei-Export/-Import festlegen. Dafür sind weder neue Logins noch ein eigener Server beschlossen.
 3. Anschließend den Lerntrainer nach der oben festgehaltenen Reihenfolge planen, technisch erproben und als kleine Referenzanwendung entwickeln.
 
