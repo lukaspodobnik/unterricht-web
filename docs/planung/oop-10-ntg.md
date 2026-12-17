@@ -68,7 +68,7 @@ Die Grenze bezeichnet den Schwerpunkt, keine vollständige Trennung der Konzepte
 
 Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, gezielt verändern und anschließend ähnliche Aufgaben mit weniger Hilfen lösen. Kleine Einstiegsaufgaben gehören zum regulären Lernweg; eine zusätzliche Diagnosephase wird nicht geplant. Die Wiederholung soll in beiden Teilen überwiegend Gelegenheit zum Lesen, Erklären, Ausführen und eigenen Schreiben von Code bieten.
 
-[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die geänderten Aufgaben und Klassenkarten zur Durchsicht.
+[Variablen und Kontrollstrukturen](oop-wiederholung-variablen-kontrollstrukturen.md) ist abgeschlossen. Bei [Klassen und Objekten](oop-wiederholung-klassen-objekte.md) stehen die geänderten Aufgaben, die Klassenkarten und die Präsentation zur Durchsicht.
 
 ## Aktueller Materialstand
 
@@ -79,7 +79,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Aufgabe 2 zur Durchsicht, Aufgaben 3 und 4 beibehalten. |
 | Übung | Alle drei Übungsstufen bestätigt. | Klassenkarte in Aufgabe 3 zur Durchsicht. Die übrigen acht Aufgaben behalten ihren Entwurfsstand. |
-| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |
+| Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
 
 ## Beschluss zum Testen der Schülerprogramme
@@ -90,7 +90,7 @@ Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine m�
 
 ## Nächste Arbeitsschritte
 
-1. Im zweiten Wiederholungsblock zuerst den Unterrichtsentwurf gemeinsam prüfen, dann die Übung überarbeiten und Präsentation sowie Sicherung erstellen.
+1. Im zweiten Wiederholungsblock die Übungen überarbeiten, Unterricht und Präsentation gemeinsam prüfen und die Sicherung ausarbeiten.
 2. Vor dem Unterrichtseinsatz die gemeinsame IDE-Einbettung auf PC und Tablet prüfen, die bekannte Worker-/Laufzeitbereitstellung klären und den Umgang mit laufenden Bearbeitungen und Datei-Export/-Import festlegen. Dafür sind weder neue Logins noch ein eigener Server beschlossen.
 3. Anschließend den Lerntrainer nach der oben festgehaltenen Reihenfolge planen, technisch erproben und als kleine Referenzanwendung entwickeln.
 

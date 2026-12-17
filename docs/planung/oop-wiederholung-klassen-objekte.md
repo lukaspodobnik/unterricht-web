@@ -55,19 +55,21 @@ Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf ko
 - Automatisierte Ablaufprüfung: getrennte Objektzustände, Entstehung beim jeweiligen Konstruktoraufruf, unveränderte frühere Schritte, Rückgabe und Ausgabe.
 - Browserprüfung: Zugang über Kursübersicht und Unterrichtsreiter, Syntaxfarben, Vorwärts-/Rückwärtsschritte und Zurücksetzen; Darstellung bei 1280 und 820 Pixel Breite ohne seitlichen Seitenüberlauf. In der Tabletansicht stehen Code und Begleitdarstellung untereinander. Die neun Tests für Ablaufdarstellung und Syntaxfarben bestehen.
 
-## [Unterrichtsentwurf](../../content/informatik/10/programmierung/klassen-objekte.html) und spätere Folien
+## [Unterrichtsentwurf](../../content/informatik/10/programmierung/klassen-objekte.html) und [Präsentation](../../content/informatik/10/programmierung/klassen-objekte/praesentation.html)
 
 Vorschlag für etwa drei Schulstunden. In der ersten Stunde Aufgaben 1 und 2 beginnen, in der zweiten die eigenen Methoden besprechen und Aufgabe 3 bearbeiten. Die dritte Stunde möglichst für Aufgabe 4 und den gemeinsamen Test freihalten.
 
-| Aufgabe | Arbeit der Schüler | Impuls und gemeinsame Besprechung auf den späteren Folien |
+| Aufgabe | Arbeit der Schüler | Beispiel auf der Folie und gemeinsame Besprechung |
 | --- | --- | --- |
-| 1 · Klasse und Objekte | Für vier Änderungen zwischen Klassenerweiterung, Objekterzeugung und Zustandsänderung wählen. | Zwei baugleiche Geräte zeigen. Anschließend besprechen, warum auch eine Änderung an beiden Geräten nur deren Zustand betreffen kann. |
-| 2 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Zunächst eine Rückgabe, danach eine Zustandsänderung am Beispiel zeigen. Die Aufrufe am Ende vergleichen. |
-| 3 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Eine Methode aus einem anderen Beispiel in Kartenschreibweise übertragen. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
-| 4 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Den Konstruktor an einem anderen Gerät in Erinnerung rufen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
+| 1 · Klasse und Objekte | Für vier Änderungen zwischen Klassenerweiterung, Objekterzeugung und Zustandsänderung wählen. | Zwei Lautsprecher mit unterschiedlicher Lautstärke vergleichen und die Klassenkarte einblenden. Anschließend besprechen, warum auch eine Änderung an beiden Geräten nur deren Zustand betreffen kann. |
+| 2 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Am linken Lautsprecher erst die Lautstärke mit einer Grenze vergleichen, dann die Lautstärke verringern. Wirkung der Aufrufe vergleichen. |
+| 3 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Am Taktgeber die lokale Variable `neu` vom Parameter `schritt` unterscheiden. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
+| 4 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Beim Vorhang zuerst den Konstruktor, dann die Methode ergänzen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 
-Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Die neuen Methodenaufträge erhalten eigene IDE-Arbeitsbereiche. Der frühere Stand von Aufgabe 2 wird weder eingelesen noch überschrieben.
+Die sieben Folien vom 17. Dezember stehen zur Durchsicht. Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
+
+Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Die neuen Methodenaufträge erhalten eigene IDE-Arbeitsbereiche. Der frühere Stand von Aufgabe 2 wird weder eingelesen noch überschrieben.
 
 ## Als Nächstes
 
-Aufgabe 2 vom 17. Dezember steht zur Durchsicht. Präsentation und Übungen ausarbeiten, danach die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Aufgabe 2 und Präsentation sichten, Übungen überarbeiten, danach die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.

@@ -1,0 +1,23 @@
+.ko-slide-question { font-size: clamp(1.25rem, 2vw, 2rem); margin: 0 0 1.5rem; }
+.ko-slide-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+}
+.ko-slide-method { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.ko-slide-pair > * { min-width: 0; }
+.ko-slide-pair pre { padding: .8em 1em; line-height: 1.55; }
+.ko-slide-pair pre, .ko-slide-pair code, .ko-slide-pair .model-card { font-size: inherit; }
+.ko-slide-pair pre + pre, .ko-slide-pair .model-card + pre { margin-top: 1.25em; }
+.ko-slide-objects { display: grid; gap: .75em; }
+.ko-slide-arrow { text-align: center; color: var(--accent); margin: -.25em 0 .4em; }
+.ko-slide-key, .ko-slide-result { display: flex; justify-content: center; gap: 1em; margin: 1em 0 0; }
+.ko-slide-result { align-items: center; color: var(--accent-hover); }
+@media (max-width: 990px) {
+  .ko-slide-pair { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 991px) and (max-width: 1100px) {
+  .ko-slide-pair { font-size: .9375rem; gap: 1.25rem; }
+}
