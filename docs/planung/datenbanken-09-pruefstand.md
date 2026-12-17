@@ -26,6 +26,7 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 
 ## Offene Durchsicht
 
+- 17. Dezember · Alle fünf Präsentationen in Sonnengelb zur Durchsicht. Inhaltliche Freigaben und der Entwurfsstand der Einheiten 3–5 bleiben bestehen.
 - 16. Dezember · Darstellung zur Durchsicht. Tabellennamen in Unterricht, Theorie und Übung vergleichen. Der Hinweis vor der Eingabe kennzeichnet in Block 1 die geprüfte Abfrage (Aufgabe 2) und in Block 1 und 2 die ungeprüften Erklärungen (jeweils Aufgabe 3). Die bisherigen inhaltlichen Freigaben bleiben bestehen.
 - Block 1: Die am 10. Dezember beauftragte Folienfolge ist umgesetzt und noch durchzusehen: Aufgaben 1/2 gemeinsam nach dem SQL-Beispiel, beide Lösungen auf der Folgefolie, dort Arbeitsbeginn für Aufgabe 3, anschließend die Eingabefelder. Datenbank und DBMS werden nach einem Problemimpuls gemeinsam eingeblendet und wandern ins Schaubild; dort erst Aufgabe 4 bearbeiten, dann den Ablauf schrittweise besprechen. Eine letzte Folie führt zur Übung. Der zusätzliche Beispielblock bei Unterrichtsaufgabe 2 ist entfernt. Theorie und Vorderseite der Sicherung bleiben freigegeben; die Rückseite mit Unterrichtsaufgabe 2 und den Übungen 1, 2, 3, 9 und 10 bleibt zur Durchsicht offen.
 - Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.

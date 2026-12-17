@@ -34,11 +34,11 @@
 .slide .slide-heading h2 { margin-bottom: .35rem; }
 .slide-task-reference { color: var(--muted); font-size: 1rem; line-height: 1.4; margin: 0; }
 /* Gemeinsamer Arbeitsbeginn: fester Platz, umkehrbare Einblendung und ruhiger Kontext. */
-.slide .slide-heading--task { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; align-items: start; min-height: 4.5rem; }
+.slide .slide-heading--task { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; align-items: start; min-height: 4.5rem; }
 .slide .slide-heading--task h2 { margin: 0; align-self: center; }
 .slide .slide-task-cue { display: grid; gap: .1rem; width: 100%; margin: 0; padding: .5rem .85rem; border-left: .35rem solid var(--gold); border-radius: var(--radius); background: var(--tint); color: var(--ink); line-height: 1.35; }
 .slide-task-cue > span { font-size: .9375rem; font-weight: 500; }
-.slide-task-cue > strong { font-size: 1.25rem; font-weight: 600; }
+.slide-task-cue > strong { font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
 .slide:has(.slide-task-cue) > :not(.slide-heading):not([data-reveal]):not([data-reveal-after]),
 .slide .slide-heading--task h2 { opacity: var(--slide-content-opacity, 1); transition: opacity 180ms ease; }
 @media screen {
