@@ -48,8 +48,7 @@ export function prepareExam({ stage, on, finish }) {
   const sample = document.getElementById("sample");
   const duration = document.getElementById("exam-duration");
   const counter = document.getElementById("counter");
-  document.getElementById("instructions").textContent =
-    "Schreibe ab, bis die Zeit abläuft. Bis dahin kannst du deine Eingabe korrigieren.";
+  const instructions = document.getElementById("instructions");
   let limit, block, started, timer;
   let accepted = "";
 
@@ -57,6 +56,9 @@ export function prepareExam({ stage, on, finish }) {
     const minutes = Number(duration.querySelector(":checked").value);
     limit = minutes * 60_000;
     block = exam_text(stage, minutes);
+    instructions.textContent = "Schreibe ab, bis die Zeit abläuft. " + (block.includes("\n")
+      ? "Trenne die Zeilen mit einem Leerzeichen."
+      : "Bis dahin kannst du deine Eingabe korrigieren.");
     sample.textContent = block;
     sample.scrollTop = 0;
     counter.textContent = clockLabel(limit);
@@ -68,8 +70,10 @@ export function prepareExam({ stage, on, finish }) {
     clearTimeout(timer);
     input.disabled = submit.disabled = true;
     const seconds = elapsed / 1000;
-    const reference = sample.textContent;
-    const result = assess(stage, reference, accepted, seconds);
+    // Ein Zeilenwechsel in den kurzen Vorlagen zählt wie ein Leerzeichen.
+    const reference = sample.textContent.replaceAll("\n", " ");
+    const answer = block.includes("\n") ? accepted.replaceAll("\n", " ") : accepted;
+    const result = assess(stage, reference, answer, seconds);
     const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
     finish([
       ["Anschläge/min", number.format(result.per_minute)],
@@ -80,7 +84,7 @@ export function prepareExam({ stage, on, finish }) {
     timing.textContent = limit / 60_000 + "-Minuten-Test. " + (elapsed < limit ? "Vorzeitig abgegeben. " : "") + result.strokes +
       " Vorlagenanschläge in " + number.format(seconds) + " Sekunden. Erforderliche Umschaltungen zählen mit.";
     timing.hidden = false;
-    showComparison(result.alignment(), reference, accepted);
+    showComparison(result.alignment(), reference, answer);
     result.free();
   }
 
@@ -115,7 +119,9 @@ export function prepareExam({ stage, on, finish }) {
     if (expired()) { input.value = accepted; return; }
     accepted = input.value;
     submit.disabled = !accepted.trim();
-    if (accepted.length + 80 >= sample.firstChild.length) sample.firstChild.appendData(" " + block);
+    if (accepted.length + 80 >= sample.firstChild.length) {
+      sample.firstChild.appendData((block.includes("\n") ? "\n" : " ") + block);
+    }
     followCaret(sample, input.selectionStart);
   });
   on(submit, "click", () => { if (!expired()) end(Math.min(limit, performance.now() - started)); });

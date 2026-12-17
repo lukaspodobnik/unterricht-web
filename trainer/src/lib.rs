@@ -10,6 +10,12 @@ use std::collections::BTreeMap;
 struct Random(u32);
 
 impl Random {
+    fn shuffle<T>(&mut self, values: &mut [T]) {
+        for end in (1..values.len()).rev() {
+            values.swap(end, self.index(end + 1));
+        }
+    }
+
     fn index(&mut self, length: usize) -> usize {
         self.0 = self.0.wrapping_mul(1664525).wrapping_add(1013904223);
         ((u64::from(self.0) * length as u64) >> 32) as usize
