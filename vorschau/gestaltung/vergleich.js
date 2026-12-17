@@ -1,4 +1,4 @@
-const revision = "fachblock-1";
+const revision = "kurs-2";
 const params = new URLSearchParams(location.search);
 const site = new URL("site/", location.href);
 const frame = document.querySelector("iframe");
@@ -19,6 +19,8 @@ let home = appNames.has(params.get("start")) ? params.get("start") : "raster";
 let course = params.get("kurs") === "raster" ? "raster" : "liste";
 designsMenu.value = params.get("entwurf");
 let design = designsMenu.value || favorite;
+// Die Startliste bleibt in Sonnengelb ausdrücklich zum Vergleich erreichbar.
+let selectedHome = design === favorite && home === "liste" ? "liste" : "raster";
 let previous = design === favorite ? baseDesign : design;
 
 function usesLayouts() {
@@ -26,6 +28,7 @@ function usesLayouts() {
 }
 
 function layout() {
+  if (design === favorite) return selectedHome;
   // Lichtung behält beim Rückwechsel auch die dritte Anordnung.
   return home === "spalte" && variants.has(design) ? "raster" : home;
 }
@@ -39,6 +42,7 @@ function updateControls() {
   changeButton.title = "Wechseln zu " + option.text;
   changeButton.setAttribute("aria-label", changeButton.title);
   for (const button of homeControls.children) {
+    if (button.value === "raster") button.textContent = design === favorite ? "Raster ✓" : "Raster";
     button.hidden = variants.has(design) && button.value === "spalte";
     button.setAttribute("aria-pressed", String(usesLayouts() && button.value === layout()));
   }
@@ -254,7 +258,8 @@ if (location.protocol === "file:") {
   changeButton.addEventListener("click", () => switchDesign(changeButton.value));
   for (const button of homeControls.children) {
     button.addEventListener("click", () => {
-      home = button.value;
+      if (design === favorite) selectedHome = button.value;
+      else home = button.value;
       switchDesign(design);
     });
   }

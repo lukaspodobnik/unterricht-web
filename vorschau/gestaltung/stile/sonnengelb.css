@@ -116,6 +116,7 @@
 
 /* Die Fachauswahl und der jahrgangsübergreifende Einstieg haben eigene Bereiche. */
 :root[data-variante=sonnengelb][data-start] .page-layout:has(.subject-block) {
+  container: start / inline-size;
   .sidebar { padding-block: .72rem; }
   .site-navigation, .grade-navigation { display: none; }
   .home-author { margin-left: auto; font-size: .96rem; font-weight: 500; color: var(--muted); }
@@ -146,7 +147,8 @@
   }
   .grade-number { font-weight: 730; letter-spacing: -.035em; }
   .course-link { padding-block: .85rem; }
-  @media (max-width: 930px) {
+  .course-link, a[data-app], .grade-heading, .home-header { overflow-wrap: anywhere; }
+  @container start (max-width: 58rem) {
     .page-content { grid-template-columns: minmax(0,1fr); gap: .72rem; }
     .page-content > a[data-app] {
       display: flex; align-items: center; gap: .75rem; padding: .8rem 1.1rem; font-size: 1.08rem;
@@ -155,7 +157,7 @@
       span { border-left: 1px solid #628b86; padding-left: .75rem; }
     }
   }
-  @media (max-width: 640px) {
+  @container start (max-width: 40rem) {
     .page-content { padding-top: .95rem; }
     .home-header { padding: 1.15rem 1rem; }
     .home-header h1 { font-size: clamp(1.35rem, 6.85vw, 2.05rem); }
@@ -164,7 +166,7 @@
     .sidebar { gap: .3rem; padding-block: .45rem; }
     .subject-block { gap: .65rem; }
   }
-  @media (max-width: 540px) {
+  @container start (max-width: 34rem) {
     .home-header { padding-bottom: 5.2rem; }
     .home-header .page-intro { max-width: none; }
     .home-header::after { width: min(81%, 13rem); }
@@ -182,12 +184,14 @@
   .grade-group { grid-template-columns: 8.3rem minmax(0,1fr); }
   .grade-heading { gap: .25rem; }
   .grade-number { font-size: 2.1rem; }
-  @media (max-width: 860px) {
+  @container start (max-width: 54rem) {
     grid-template-columns: minmax(0,1fr);
+    .grade-group:has(li + li) .course-list { display: block; }
+    .course-list > li + li { border-top: 1px solid var(--line); border-left: 0; }
   }
-  @media (max-width: 540px) {
+  @container start (max-width: 34rem) {
     .grade-group { grid-template-columns: minmax(0,1fr); }
-    .grade-heading { gap: .5rem; padding-block: .45rem; }
+    .grade-heading { flex-direction: row; flex-wrap: wrap; gap: .5rem; padding-block: .45rem; }
     .grade-number { font-size: 1.24rem; }
   }
 }
@@ -200,13 +204,69 @@
   }
 }
 
+/* Auch bei größerer Schrift zählt der verfügbare Platz im Inhaltsbereich. */
+:root[data-kurs] {
+  --gutter: clamp(min(1.2rem, 6vw), 3.6vw, 3rem);
+  .brand { font-size: min(1.19rem, 10vw); }
+  .page-content { container: inhalt / inline-size; }
+  .page-header:not(.home-header), .curriculum-section h2, .section-links { hyphens: auto; overflow-wrap: anywhere; }
+  @container inhalt (max-width: 38rem) {
+    .page-content:has(.curriculum-section) .page-header { padding: .95rem min(1.2rem, 5cqi) min(5.65rem, 38cqi); }
+    .page-content:has(.curriculum-section) .page-header::before { width: min(90%, 13.5rem); }
+    .course-subtitle { max-width: 100%; }
+  }
+  @container inhalt (max-width: 28rem) {
+    .lesson-section { overflow-wrap: anywhere; }
+    .demo-controls button { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .sql-task-navigation { display: block; padding: .7rem; }
+    .sql-task-navigation select { min-width: 0; }
+    .library-filters { grid-template-columns: minmax(0, 1fr); }
+    .data-flow, .database-exchange-layout { overflow-x: auto; }
+  }
+}
+
+/* Die Markierung sitzt an der Trennlinie, die ganze Zeile bleibt antippbar. */
+:root[data-kurs] .view-navigation {
+  margin-top: .8rem; padding-bottom: 0; gap: 0 .45rem;
+  .view-group + .view-group::before { height: 1.12rem; margin-right: .45rem; border-color: var(--rule); }
+  .view-group--work .view-group-links { padding: 0; gap: .3rem; background: transparent; }
+  a {
+    position: relative; min-height: 44px; padding: .3rem .6rem;
+    color: var(--muted); border-radius: .2rem .2rem 0 0;
+  }
+  a + a::before {
+    content: ""; position: absolute; left: -.15rem; top: 50%; transform: translate(-50%, -50%);
+    width: 3px; height: 3px; border-radius: 50%; background: var(--muted);
+  }
+  a[aria-current=page] {
+    color: var(--ink); background: transparent;
+    box-shadow: inset 0 -3px var(--gold); font-weight: 650;
+  }
+  a:hover, a[aria-current=page]:hover { color: var(--ink); background: var(--sand); }
+  a:focus-visible, .summary-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; }
+  @media (max-width: 640px) {
+    column-gap: .22rem;
+    .view-group + .view-group::before { margin-right: .22rem; }
+    a { padding-inline: .4rem; }
+  }
+  @container inhalt (max-width: 14rem) {
+    .view-group--work { flex-basis: 100%; }
+    .view-group + .view-group::before { display: none; }
+    a { padding-inline: .22rem; }
+  }
+  @media (forced-colors: active) {
+    a[aria-current=page] { text-decoration: underline; }
+  }
+}
+
 /* Die vorhandene geordnete Liste gibt Lese- und Tab-Reihenfolge vor.
    Jeder Lernbereich zählt seine eigenen Einheiten ab 1. */
 :root[data-kurs] .curriculum-section {
+  container: lernbereich / inline-size;
   .unit-list { counter-reset: einheit; }
   .unit-list > li { counter-increment: einheit; min-width: 0; }
   .unit-link {
-    display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start;
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
     height: 100%; padding: 1rem; gap: .85rem;
     border: 1px solid var(--line); background: var(--surface);
   }
@@ -217,40 +277,49 @@
     background: var(--gold); color: var(--on-primary); border-radius: .24rem;
   }
   .unit-link::after { line-height: 1.25; align-self: center; margin: 0; }
+  .unit-copy { min-width: 0; overflow-wrap: anywhere; }
   .unit-copy h3 { margin: 0; color: var(--ink); }
   .unit-copy p { margin-top: .3rem; }
   .unit-link:hover { border-color: var(--accent); background: var(--tint); }
   .unit-link:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }
-  @media (max-width: 640px) {
-    .unit-link { padding: .8rem; gap: .65rem; }
+  /* Mit Platz für zwei Spalten bestimmt der längste Eintrag die gemeinsame Höhe. */
+  @container lernbereich (min-width: 45rem) {
+    .unit-list { grid-auto-rows: 1fr; }
+  }
+  @container lernbereich (max-width: 28rem) {
+    .unit-link { padding: min(.8rem, 4cqi); gap: .4rem min(.65rem, 3cqi); }
     .unit-link::before { min-width: 1.75rem; min-height: 1.75rem; font-size: 1rem; }
+    .unit-link::after { grid-area: 1 / 3; }
+    .unit-copy { display: contents; hyphens: auto; }
     .unit-copy h3 { font-size: 1.02rem; }
-    .unit-copy p { font-size: .9rem; }
+    .unit-copy p { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
   }
 }
 :root[data-kurs=raster] .curriculum-section .unit-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  grid-auto-flow: row; gap: .75rem;
+  grid-template-columns: minmax(0, 1fr); gap: .75rem;
+  @container lernbereich (min-width: 45rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .unit-link { grid-template-rows: auto 1fr; row-gap: .3rem; padding-block: .8rem; }
+    .unit-link::after { grid-area: 1 / 3; }
+    .unit-copy { display: contents; }
+    .unit-copy p { grid-column: 2 / -1; align-self: start; margin: 0; }
+  }
 }
 :root[data-kurs=liste] .curriculum-section {
   .unit-list {
-    grid-template-columns: minmax(0,1fr); gap: 0;
-    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    grid-template-columns: minmax(0,1fr); gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius);
   }
-  .unit-list > li + li { border-top: 1px solid var(--line); }
-  .unit-list .unit-link {
-    align-items: center; border: 0; border-radius: 0; padding-block: .72rem;
-  }
+  .unit-link { border: 0; border-radius: 0; padding-block: .72rem; }
+  li:first-child .unit-link { border-start-start-radius: var(--radius); border-start-end-radius: var(--radius); }
+  li:last-child .unit-link { border-end-start-radius: var(--radius); border-end-end-radius: var(--radius); }
   .unit-link::before { background: var(--grade); }
   .unit-link:hover::before, .unit-link:focus-visible::before { background: var(--gold); }
-  @media (min-width: 1150px) {
+  @container lernbereich (min-width: 45rem) {
     .unit-copy {
-      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      align-items: baseline; gap: 1.25rem;
+      display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+      align-items: center; gap: 1.25rem;
     }
     .unit-copy p { margin: 0; }
   }
-}
-@media (max-width: 640px) {
-  :root[data-kurs] .page-content:has(.curriculum-section) .page-header { padding-bottom: 5.65rem; }
 }
