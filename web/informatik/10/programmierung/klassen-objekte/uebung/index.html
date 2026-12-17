@@ -3,21 +3,31 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Aufgaben zum selbstständigen Festigen und Vertiefen.">
+    <meta name="description" content="Zustände verfolgen, Klassenkarten und Java-Code ineinander übersetzen und Methoden für die Bühne programmieren.">
     <title>Klassen und Objekte · Übung · unterricht-web</title>
     <link rel="stylesheet" href="../../../../../css/site.css?v=c28d75fdf002">
     <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47">
     <link rel="stylesheet" href="../../../../../css/lesson-preview.css?v=952ed3eb68d0">
     <link rel="stylesheet" href="../../../../../css/lesson-work.css?v=1410b5727768">
     <link rel="stylesheet" href="../../../../../css/program-theory.css?v=e4fe30fb2cac">
+    <link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8">
+    <link rel="stylesheet" href="../../../../../css/object-theory.css?v=6f9ec30234f1">
     <link rel="stylesheet" href="../../../../../css/java-workspaces.css?v=8877783c4f9c">
     <link rel="stylesheet" href="../../../../../css/practice.css?v=3822701b14d7">
+    <link rel="stylesheet" href="../../../../../css/output-exercise.css?v=aa637194826b">
+    <link rel="stylesheet" href="../../../../../css/oop-lesson.css?v=c513e153bf58">
+    <link rel="stylesheet" href="../../../../../css/oop-objects-lesson.css?v=fd95b879edb6">
+    <link rel="stylesheet" href="../../../../../css/practice-picker.css?v=18f7635fdde9">
+    <link rel="stylesheet" href="../../../../../css/oop-objects-practice.css?v=ad908912dd52">
     <link rel="stylesheet" media="screen" href="../../../../../css/sonnengelb.css?v=f02ab83a71ef">
     <script src="../../../../../js/section-navigation.js?v=a7642dccc6cf" defer></script>
     <script src="../../../../../js/work-state.js?v=295251c1c125" defer></script>
     <script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
-    <script src="../../../../../js/java-workspaces.js?v=5aa9ed3e1f35" defer></script>
+    <script src="../../../../../js/java-workspaces.js?v=9c07a8562324" defer></script>
     <script src="../../../../../js/work-transfer.js?v=ca9d3dd03692" defer></script>
+    <script src="../../../../../js/output-exercise.js?v=440bde0d3852" defer></script>
+    <script src="../../../../../js/oop-class-exercise.js?v=12b028ae535c" defer></script>
+    <script src="../../../../../js/practice-picker.js?v=04ab5651eebf" defer></script>
     <script src="../../../../../js/summary-print.js?v=d2ddec9a8c2c" defer></script>
   </head>
   <body class="preview-page lesson-page practice-page">
@@ -69,52 +79,495 @@
           <ol><li><a href="#basis">Stufe I</a></li><li><a href="#standard">Stufe II</a></li><li><a href="#vertiefung">Stufe III</a></li></ol>
         </details>
 
-        <section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">Stufe I</h2>
+        <section id="basis" class="lesson-section" data-practice-picker aria-labelledby="basis-titel">
+<h2 id="basis-titel">Stufe I</h2>
+
 <article class="practice-task" id="oop-ko-uebung-zustaende" data-task-id="oop-ko-uebung-zustaende">
   <p class="task-label">Aufgabe 1</p>
   <h3>Zustände auseinanderhalten</h3>
-  <p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p>
-<label class="practice-answer" for="oop-ko-uebung-zustaende-answer">Deine Antwort<textarea id="oop-ko-uebung-zustaende-answer" data-answer="oop-ko-uebung-zustaende:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Nach dem ersten Aufruf: links = 30, rechts = 70. Danach: links = 30, rechts = 75. Am Ende: links = 40, rechts = 75.</p></details>
+  <p>Die Methode <code>heller</code> erhöht die Helligkeit des angesprochenen Scheinwerfers um den angegebenen Wert. Trage nach jedem Aufruf beide Helligkeiten ein und prüfe deine Werte.</p>
+
+<div class="output-exercise" data-output-exercise>
+  <div class="table-scroll oop-prediction-table">
+    <table>
+      <thead><tr><th scope="col">Aufruf</th><th scope="col"><code>links</code></th><th scope="col"><code>rechts</code></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anfangswerte</th><td>10</td><td>70</td></tr>
+        <tr>
+          <th scope="row"><code data-java>links.heller(20);</code></th>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:links-20-links" class="sr-only">Helligkeit links nach links.heller(20);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:links-20-links" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:links-20-links" data-expected="30" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:links-20-links-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:links-20-links-result" data-output-result></span>
+  </div>
+</div></td>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:links-20-rechts" class="sr-only">Helligkeit rechts nach links.heller(20);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:links-20-rechts" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:links-20-rechts" data-expected="70" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:links-20-rechts-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:links-20-rechts-result" data-output-result></span>
+  </div>
+</div></td>
+        </tr>
+        <tr>
+          <th scope="row"><code data-java>rechts.heller(5);</code></th>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:rechts-5-links" class="sr-only">Helligkeit links nach rechts.heller(5);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:rechts-5-links" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:rechts-5-links" data-expected="30" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:rechts-5-links-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:rechts-5-links-result" data-output-result></span>
+  </div>
+</div></td>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:rechts-5-rechts" class="sr-only">Helligkeit rechts nach rechts.heller(5);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:rechts-5-rechts" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:rechts-5-rechts" data-expected="75" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:rechts-5-rechts-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:rechts-5-rechts-result" data-output-result></span>
+  </div>
+</div></td>
+        </tr>
+        <tr>
+          <th scope="row"><code data-java>links.heller(10);</code></th>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:links-10-links" class="sr-only">Helligkeit links nach links.heller(10);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:links-10-links" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:links-10-links" data-expected="40" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:links-10-links-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:links-10-links-result" data-output-result></span>
+  </div>
+</div></td>
+          <td><div class="output-answer" data-output-answer>
+  <label for="oop-ko-uebung-zustaende:links-10-rechts" class="sr-only">Helligkeit rechts nach links.heller(10);</label>
+  <div class="output-entry">
+    <input id="oop-ko-uebung-zustaende:links-10-rechts" type="text" inputmode="numeric" data-answer="oop-ko-uebung-zustaende:links-10-rechts" data-expected="75" autocomplete="off" aria-describedby="oop-ko-uebung-zustaende:links-10-rechts-result">
+    <span class="output-result" id="oop-ko-uebung-zustaende:links-10-rechts-result" data-output-result></span>
+  </div>
+</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" data-output-check disabled>Antworten prüfen</button>
+<p class="work-feedback" data-output-feedback role="status"></p>
+  <details class="practice-solution"><summary>Lösung anzeigen</summary>
+    <ul><li>Nach <code>links.heller(20);</code> hat <code>links</code> die Helligkeit 30 und <code>rechts</code> die Helligkeit 70.</li><li>Nach <code>rechts.heller(5);</code> hat <code>links</code> die Helligkeit 30 und <code>rechts</code> die Helligkeit 75.</li><li>Nach <code>links.heller(10);</code> hat <code>links</code> die Helligkeit 40 und <code>rechts</code> die Helligkeit 75.</li></ul>
+  </details>
+</div>
 </article>
 
 
 <article class="practice-task" id="oop-ko-uebung-begriffe" data-task-id="oop-ko-uebung-begriffe">
   <p class="task-label">Aufgabe 2</p>
   <h3>Attribut und Parameter unterscheiden</h3>
-  <p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;.</p>
-<ol class="subtasks" type="a">
-  <li>Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu.</li>
-  <li>Welche Werte bleiben nach dem Methodenaufruf erhalten?</li>
-</ol>
-<label class="practice-answer" for="oop-ko-uebung-begriffe-answer">Deine Antwort<textarea id="oop-ko-uebung-begriffe-answer" data-answer="oop-ko-uebung-begriffe:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.</p></details>
+  <p>Ordne den drei Variablen ihre Rolle zu. Wähle aus, welche Variable nach dem Methodenaufruf im Objekt erhalten bleibt. Prüfe deine Zuordnung.</p>
+<div class="ko-comparison">
+  <pre class="java-example"><code data-java>class Scheinwerfer {
+    private int helligkeit;
+
+    public void heller(int schritt) {
+        int neu = helligkeit + schritt;
+        helligkeit = neu;
+    }
+}</code></pre>
+  <div class="output-exercise ko-choice" data-output-exercise>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-begriffe:helligkeit">helligkeit</label>
+      <select id="oop-ko-uebung-begriffe:helligkeit" data-answer="oop-ko-uebung-begriffe:helligkeit" data-expected="Attribut" aria-describedby="oop-ko-uebung-begriffe:helligkeit-result">
+        <option value="">Auswählen …</option>
+        <option>Attribut</option><option>Parameter</option><option>lokale Variable</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-begriffe:helligkeit-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-begriffe:schritt">schritt</label>
+      <select id="oop-ko-uebung-begriffe:schritt" data-answer="oop-ko-uebung-begriffe:schritt" data-expected="Parameter" aria-describedby="oop-ko-uebung-begriffe:schritt-result">
+        <option value="">Auswählen …</option>
+        <option>Attribut</option><option>Parameter</option><option>lokale Variable</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-begriffe:schritt-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-begriffe:neu">neu</label>
+      <select id="oop-ko-uebung-begriffe:neu" data-answer="oop-ko-uebung-begriffe:neu" data-expected="lokale Variable" aria-describedby="oop-ko-uebung-begriffe:neu-result">
+        <option value="">Auswählen …</option>
+        <option>Attribut</option><option>Parameter</option><option>lokale Variable</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-begriffe:neu-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-begriffe:dauer">Bleibt im Objekt</label>
+      <select id="oop-ko-uebung-begriffe:dauer" data-answer="oop-ko-uebung-begriffe:dauer" data-expected="helligkeit" aria-describedby="oop-ko-uebung-begriffe:dauer-result">
+        <option value="">Auswählen …</option>
+        <option>schritt</option><option>neu</option><option>helligkeit</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-begriffe:dauer-result" data-output-result></span>
+    </div>
+  <button type="button" data-output-check disabled>Antworten prüfen</button>
+<p class="work-feedback" data-output-feedback role="status"></p>
+</div>
+</div>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Das Attribut <code>helligkeit</code> behält seinen neuen Wert. Der Parameter <code>schritt</code> und die lokale Variable <code>neu</code> gehören nur zu diesem Aufruf.</p></details>
 </article>
 
 
 <article class="practice-task" id="oop-ko-uebung-methoden" data-task-id="oop-ko-uebung-methoden">
   <p class="task-label">Aufgabe 3</p>
   <h3>Methodenköpfe lesen</h3>
-  <ol class="subtasks" type="a">
-  <li>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp.</li>
-  <li>Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</li>
-</ol>
-<label class="practice-answer" for="oop-ko-uebung-methoden-answer">Deine Antwort<textarea id="oop-ko-uebung-methoden-answer" data-answer="oop-ko-uebung-methoden:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();</p></details>
+  <p>Bestimme für beide Methoden den Parameter und den Rückgabetyp. Ergänze die letzte Zeile mit einem passenden Aufruf für den Scheinwerfer <code>links</code> und prüfe deine Auswahl.</p>
+<div class="ko-comparison">
+  <figure class="ko-scheinwerfer">
+  <figcaption>Klassenkarte</figcaption>
+  <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
+  <div class="model-card-title">Scheinwerfer</div>
+  <div class="model-card-section"><code>− helligkeit: int</code></div>
+  <div class="model-card-section"><code>&#43; heller(schritt: int): void</code><code>&#43; gibHelligkeit(): int</code></div>
+</div>
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
+  <div class="output-exercise ko-choice" data-output-exercise>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-methoden:heller-parameter">heller · Parameter</label>
+      <select id="oop-ko-uebung-methoden:heller-parameter" data-answer="oop-ko-uebung-methoden:heller-parameter" data-expected="int schritt" aria-describedby="oop-ko-uebung-methoden:heller-parameter-result">
+        <option value="">Auswählen …</option>
+        <option>kein Parameter</option><option>int schritt</option><option>int helligkeit</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-methoden:heller-parameter-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-methoden:heller-typ">heller · Rückgabetyp</label>
+      <select id="oop-ko-uebung-methoden:heller-typ" data-answer="oop-ko-uebung-methoden:heller-typ" data-expected="void" aria-describedby="oop-ko-uebung-methoden:heller-typ-result">
+        <option value="">Auswählen …</option>
+        <option>int</option><option>boolean</option><option>void</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-methoden:heller-typ-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-methoden:gib-parameter">gibHelligkeit · Parameter</label>
+      <select id="oop-ko-uebung-methoden:gib-parameter" data-answer="oop-ko-uebung-methoden:gib-parameter" data-expected="kein Parameter" aria-describedby="oop-ko-uebung-methoden:gib-parameter-result">
+        <option value="">Auswählen …</option>
+        <option>kein Parameter</option><option>int schritt</option><option>int helligkeit</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-methoden:gib-parameter-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-methoden:gib-typ">gibHelligkeit · Rückgabetyp</label>
+      <select id="oop-ko-uebung-methoden:gib-typ" data-answer="oop-ko-uebung-methoden:gib-typ" data-expected="int" aria-describedby="oop-ko-uebung-methoden:gib-typ-result">
+        <option value="">Auswählen …</option>
+        <option>int</option><option>boolean</option><option>void</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-methoden:gib-typ-result" data-output-result></span>
+    </div>
+    <div class="output-answer" data-output-answer>
+      <label for="oop-ko-uebung-methoden:aufruf">int wert =</label>
+      <select id="oop-ko-uebung-methoden:aufruf" data-answer="oop-ko-uebung-methoden:aufruf" data-expected="links.gibHelligkeit();" aria-describedby="oop-ko-uebung-methoden:aufruf-result">
+        <option value="">Auswählen …</option>
+        <option>links.heller(5);</option><option>links.gibHelligkeit();</option><option>links.gibHelligkeit(5);</option>
+      </select>
+      <span class="output-result" id="oop-ko-uebung-methoden:aufruf-result" data-output-result></span>
+    </div>
+  <button type="button" data-output-check disabled>Antworten prüfen</button>
+<p class="work-feedback" data-output-feedback role="status"></p>
+</div>
+</div>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p><code>heller</code> erhält <code>int schritt</code> und liefert keinen Wert (<code>void</code>). <code>gibHelligkeit</code> hat keinen Parameter und liefert einen <code>int</code>.</p>
+<pre class="java-example"><code data-java>int wert = links.gibHelligkeit();</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-mikrofon" data-task-id="oop-ko-uebung-mikrofon">
+  <p class="task-label">Aufgabe 4</p>
+  <h3>Vom Java-Code zur Klassenkarte eines Mikrofons</h3>
+  <p>Erstelle zum Java-Code die Klassenkarte und prüfe sie. Gib Sichtbarkeiten (<code>+</code> für <code>public</code>, <code>−</code> für <code>private</code>), Datentypen und Parameter an. Lasse den Konstruktor weg.</p>
+<div class="ko-comparison">
+  <figure>
+    <figcaption>Java</figcaption>
+    <pre class="java-example"><code data-java>class Mikrofon {
+    private boolean aktiv = false;
+
+    public void einschalten() {
+        aktiv = true;
+    }
+
+    public boolean istAktiv() {
+        return aktiv;
+    }
+}</code></pre>
+  </figure>
+  <figure>
+    <figcaption>Klassenkarte</figcaption>
+    <div class="output-exercise ko-card" data-class-exercise>
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Eigene Klassenkarte">
+  <div class="model-card-title"><input type="text" data-answer="oop-ko-uebung-mikrofon:name" data-card-part="name" data-card-expected="Mikrofon"
+  aria-label="Klassenname" placeholder="Klassenname" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-uebung-mikrofon:attribut-1" data-card-part="attribute" data-card-expected="− aktiv: boolean"
+  aria-label="Attribut" placeholder="Attribut" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-uebung-mikrofon:methode-1" data-card-part="method" data-card-expected="&#43; einschalten(): void"
+  aria-label="Methode 1" placeholder="Methode 1" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-uebung-mikrofon:methode-2" data-card-part="method" data-card-expected="&#43; istAktiv(): boolean"
+  aria-label="Methode 2" placeholder="Methode 2" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
+</div>
+      <button type="button" data-card-check disabled>Klassenkarte prüfen</button>
+      <p class="work-feedback" data-card-feedback role="status"></p>
+    </div>
+    <details class="practice-solution"><summary>Lösung anzeigen</summary>
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Mikrofon">
+  <div class="model-card-title">Mikrofon</div>
+  <div class="model-card-section"><code>− aktiv: boolean</code></div>
+  <div class="model-card-section"><code>&#43; einschalten(): void</code><code>&#43; istAktiv(): boolean</code></div>
+</div>
+    </details>
+  </figure>
+</div>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler">
+  <p class="task-label">Aufgabe 5</p>
+  <h3>Einen Zähler erhöhen</h3>
+  <p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+
+<div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1">
+  <pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
+z.erhoehen();
+z.erhoehen();
+println(z.gibWert());
+
+class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        // Erhöhe den Zähler um eins.
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void ersterGast() {
+        Zaehler tor = new Zaehler();
+        assertEquals(0, tor.gibWert(), &#34;Vor dem ersten Gast muss der Zähler auf 0 stehen.&#34;);
+        tor.erhoehen();
+        assertEquals(1, tor.gibWert(), &#34;Ein Aufruf zählt genau einen Gast.&#34;);
+    }
+
+    @Test
+    public void weitereGaeste() {
+        Zaehler tor = new Zaehler();
+        tor.erhoehen();
+        tor.erhoehen();
+        tor.erhoehen();
+        assertEquals(3, tor.gibWert(), &#34;Zähle bei jedem Aufruf vom bisherigen Stand weiter.&#34;);
+    }
+}</template>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler z = new Zaehler();
+z.erhoehen();
+z.erhoehen();
+println(z.gibWert());
+
+class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        wert = wert &#43; 1;
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}</code></pre></details>
 </article>
 
 
 </section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">Stufe II</h2>
+
+<section id="standard" class="lesson-section" data-practice-picker aria-labelledby="standard-titel">
+<h2 id="standard-titel">Stufe II</h2>
+
+<article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor">
+  <p class="task-label">Aufgabe 6</p>
+  <h3>Einen Konstruktor korrigieren</h3>
+  <p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+
+<div class="java-task" data-java-task="oop-ko-uebung-konstruktor-v1">
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(45);
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        int helligkeit = startwert;  // Prüfe diese Zeile.
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void startwert() {
+        Scheinwerfer spot = new Scheinwerfer(45);
+        assertEquals(45, spot.gibHelligkeit(), &#34;Prüfe, wo der Konstruktor den Startwert speichert.&#34;);
+    }
+
+    @Test
+    public void zweiStartwerte() {
+        Scheinwerfer links = new Scheinwerfer(100);
+        Scheinwerfer rechts = new Scheinwerfer(0);
+        assertEquals(100, links.gibHelligkeit(), &#34;Der linke Scheinwerfer muss seinen Startwert behalten.&#34;);
+        assertEquals(0, rechts.gibHelligkeit(), &#34;Auch 0 ist ein möglicher Startwert.&#34;);
+    }
+}</template>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Mit <code>int</code> deklariert Bob eine lokale Variable. Ohne <code>int</code> erhält das Attribut den Startwert.</p>
+  <pre class="java-example"><code data-java>Scheinwerfer spot = new Scheinwerfer(45);
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+}</code></pre>
+</details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe">
+  <p class="task-label">Aufgabe 7</p>
+  <h3>Lesen ohne Nebenwirkung</h3>
+  <p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+
+<div class="java-task" data-java-task="oop-ko-uebung-rueckgabe-v1">
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(35);
+println(spot.gibHelligkeit());
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        // Korrigiere den Methodenrumpf.
+        helligkeit = helligkeit &#43; 1;
+        return helligkeit;
+    }
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void zweimalLesen() {
+        Scheinwerfer spot = new Scheinwerfer(35);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Schon beim ersten Lesen muss der gespeicherte Wert erscheinen.&#34;);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Durch erneutes Lesen darf sich die Helligkeit nicht ändern.&#34;);
+    }
+
+    @Test
+    public void andererStartwert() {
+        Scheinwerfer spot = new Scheinwerfer(100);
+        assertEquals(100, spot.gibHelligkeit(), &#34;Lies auch bei voller Helligkeit den tatsächlichen Wert aus.&#34;);
+    }
+}</template>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Die Zuweisung erhöht die Helligkeit bei jedem Aufruf. Deshalb erschienen zuerst 36 und dann 37. Zum Lesen genügt <code>return helligkeit;</code>.</p>
+  <pre class="java-example"><code data-java>Scheinwerfer spot = new Scheinwerfer(35);
+println(spot.gibHelligkeit());
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+}</code></pre>
+</details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler">
+  <p class="task-label">Aufgabe 8</p>
+  <h3>Zwei Objekte testen</h3>
+  <p>Alice und Bob zählen die Gäste an zwei Eingängen. Erzeuge zwei Objekte <code>alice</code> und <code>bob</code> der Klasse <code>Zaehler</code>. Erhöhe den Zähler von Alice dreimal und den von Bob einmal. Gib beide Zählerstände aus und prüfe sie.</p>
+
+<div class="java-task" data-java-task="oop-ko-uebung-zwei-zaehler-v1">
+  <pre class="java-example"><code data-java data-java-initial>// Erzeuge die beiden Zähler.
+
+// Zähle die Gäste an jedem Eingang.
+
+// Gib beide Zählerstände aus.
+
+class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        wert = wert &#43; 1;
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}</code></pre>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler alice = new Zaehler();
+Zaehler bob = new Zaehler();
+alice.erhoehen();
+alice.erhoehen();
+alice.erhoehen();
+bob.erhoehen();
+println(alice.gibWert());  // 3
+println(bob.gibWert());    // 1
+
+class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        wert = wert &#43; 1;
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}</code></pre></details>
+</article>
+
+
 <article class="practice-task" id="oop-ko-hell-genug" data-task-id="oop-ko-hell-genug">
-  <p class="task-label">Aufgabe 4</p>
+  <p class="task-label">Aufgabe 9</p>
   <h3>Einen Wahrheitswert zurückgeben</h3>
   <ol class="subtasks" type="a">
-  <li>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>.</li>
-  <li>Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</li>
+  <li>Definiere in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>.</li>
+  <li>Teste den Scheinwerfer mit Helligkeit 60 an den Grenzen 50, 60 und 70. Gib die drei Rückgabewerte aus und prüfe sie.</li>
 </ol>
 <div class="java-task" data-java-task="oop-ko-hell-genug-v1">
-  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(60);
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(60);
 // b) Prüfe die Grenzen 50, 60 und 70.
 
 class Scheinwerfer {
@@ -134,13 +587,19 @@ class Scheinwerfer {
     }
 
     // a) Ergänze hier istHellGenug(int grenze).
-}</code></pre></details>
+}</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p>
-<pre class="java-example"><code data-java>class Scheinwerfer {
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Der Vergleich liefert für die drei Grenzen <code>true</code>, <code>true</code> und <code>false</code>. Auch bei Gleichheit ist der Scheinwerfer hell genug.</p>
+  <pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
+println(links.istHellGenug(50));
+println(links.istHellGenug(60));
+println(links.istHellGenug(70));
+
+class Scheinwerfer {
     private int helligkeit;
 
     public Scheinwerfer(int startwert) {
@@ -148,7 +607,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -159,72 +618,75 @@ class Scheinwerfer {
     public boolean istHellGenug(int grenze) {
         return helligkeit &gt;= grenze;
     }
-}</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(60);
-println(links.istHellGenug(50));
-println(links.istHellGenug(60));
-println(links.istHellGenug(70));</code></pre></details>
+}</code></pre>
+</details>
 </article>
 
 
-<article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler">
-  <p class="task-label">Aufgabe 5</p>
-  <h3>Eine kleine Klasse ergänzen</h3>
-  <p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p>
-<div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1">
-  <pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
-z.erhoehen();
-z.erhoehen();
-println(z.gibWert());
+<article class="practice-task" id="oop-ko-uebung-eintritt" data-task-id="oop-ko-uebung-eintritt">
+  <p class="task-label">Aufgabe 10</p>
+  <h3>Die Klasse Tarif nach Karte implementieren</h3>
+  <div class="oop-code-workspace oop-code-workspace-stacked">
+  <div class="oop-code-reference ko-implementation">
+    <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Tarif">
+  <div class="model-card-title">Tarif</div>
+  <div class="model-card-section"><code>− einzelpreis: double</code></div>
+  <div class="model-card-section"><code>&#43; preisFuer(anzahl: int): double</code></div>
+</div>
+    <ol class="subtasks" type="a">
+      <li>Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt den Preis für eine Eintrittskarte in Euro.</li>
+      <li>Die Methode <code>preisFuer</code> gibt den Gesamtpreis für die angegebene Anzahl an Karten zurück. Teste die Methode für eine und für vier Karten zu je 3,50 €. Gib beide Preise aus und prüfe sie.</li>
+    </ol>
+  </div>
+  <div class="java-task" data-java-task="oop-ko-uebung-eintritt-v1">
+  <pre class="java-example"><code data-java data-java-initial>// b) Erzeuge einen Tarif für 3,50 Euro.
+// Gib die Preise für eine und für vier Karten aus.
 
-class Zaehler {
-  private int wert = 0;
-  public void erhoehen() {
-    // Ergänzen.
-  }
-  public int gibWert() { return wert; }
+class Tarif {
+    // a) Ergänze Attribut und Konstruktor.
+
+    // b) Definiere die Methode preisFuer.
 }</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler z = new Zaehler();
-z.erhoehen();
-z.erhoehen();
-println(z.gibWert());
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Eine Karte kostet 3,50 €, vier Karten kosten zusammen 14,00 €.</p>
+  <pre class="java-example"><code data-java>Tarif schule = new Tarif(3.50);
+println(schule.preisFuer(1));
+println(schule.preisFuer(4));
 
-class Zaehler {
-  private int wert = 0;
-  public void erhoehen() { wert = wert &#43; 1; }
-  public int gibWert() { return wert; }
-}</code></pre></details>
-</article>
+class Tarif {
+    private double einzelpreis;
 
+    public Tarif(double preis) {
+        einzelpreis = preis;
+    }
 
-<article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor">
-  <p class="task-label">Aufgabe 6</p>
-  <h3>Einen Konstruktor untersuchen</h3>
-  <p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;.</p>
-<ol class="subtasks" type="a">
-  <li>Erkläre den Fehler.</li>
-  <li>Korrigiere die Anweisung.</li>
-</ol>
-<label class="practice-answer" for="oop-ko-uebung-konstruktor-answer">Deine Antwort<textarea id="oop-ko-uebung-konstruktor-answer" data-answer="oop-ko-uebung-konstruktor:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.</p></details>
+    public double preisFuer(int anzahl) {
+        return einzelpreis * anzahl;
+    }
+}</code></pre>
+</details>
 </article>
 
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">Stufe III</h2>
+
+<section id="vertiefung" class="lesson-section" data-practice-picker aria-labelledby="vertiefung-titel">
+<h2 id="vertiefung-titel">Stufe III</h2>
+
 <article class="practice-task" id="oop-ko-begrenzen" data-task-id="oop-ko-begrenzen">
-  <p class="task-label">Aufgabe 7</p>
+  <p class="task-label">Aufgabe 11</p>
   <h3>Die Helligkeit begrenzen</h3>
-  <p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen.</p>
-<ol class="subtasks" type="a">
-  <li>Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt.</li>
-  <li>Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</li>
+  <ol class="subtasks" type="a">
+  <li>Ändere <code>dunkler(int schritt)</code> so, dass die Helligkeit um den angegebenen Wert sinkt, aber nie unter 0 fällt.</li>
+  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
 <div class="java-task" data-java-task="oop-ko-begrenzen-v1">
-  <details class="program-help"><summary>Programmvorlage</summary><pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
+  <pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
 links.dunkler(15);
 println(links.gibHelligkeit());
 // b) Prüfe danach auch helligkeit = 30 mit schritt = 10.
@@ -247,16 +709,49 @@ class Scheinwerfer {
     }
 
     public void dunkler(int schritt) {
+        // a) Begrenze den neuen Wert.
         int neuerWert = helligkeit - schritt;
         helligkeit = neuerWert;
     }
-}</code></pre></details>
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void normalerSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(30);
+        spot.dunkler(10);
+        assertEquals(20, spot.gibHelligkeit(), &#34;Prüfe, um wie viel die Helligkeit sinkt.&#34;);
+    }
+
+    @Test
+    public void genauBisNull() {
+        Scheinwerfer spot = new Scheinwerfer(15);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Sind Schritt und Helligkeit gleich, erlischt das Licht.&#34;);
+        spot.dunkler(5);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Ein ausgeschalteter Scheinwerfer bleibt bei 0.&#34;);
+    }
+
+    @Test
+    public void zuGrosserSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(10);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Der Schritt ist größer als die verbleibende Helligkeit.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p>
-<pre class="java-example"><code data-java>class Scheinwerfer {
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Der erste Scheinwerfer erreicht die Untergrenze 0. Beim zweiten sinkt die Helligkeit auf 20.</p>
+  <pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(10);
+links.dunkler(15);
+println(links.gibHelligkeit());
+Scheinwerfer rechts = new Scheinwerfer(30);
+rechts.dunkler(10);
+println(rechts.gibHelligkeit());
+
+class Scheinwerfer {
     private int helligkeit;
 
     public Scheinwerfer(int startwert) {
@@ -264,7 +759,7 @@ class Scheinwerfer {
     }
 
     public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
+        int neuerWert = helligkeit &#43; schritt;
         helligkeit = neuerWert;
     }
 
@@ -279,58 +774,301 @@ class Scheinwerfer {
         }
         helligkeit = neuerWert;
     }
-}</code></pre><pre class="java-example"><code data-java>Scheinwerfer links = new Scheinwerfer(10);
-links.dunkler(15);
-println(links.gibHelligkeit());
-Scheinwerfer rechts = new Scheinwerfer(30);
-rechts.dunkler(10);
-println(rechts.gibHelligkeit());</code></pre></details>
+}</code></pre>
+</details>
 </article>
 
 
-<article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe">
-  <p class="task-label">Aufgabe 8</p>
-  <h3>Lesen ohne Nebenwirkung</h3>
-  <p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;.</p>
+<article class="practice-task" id="oop-ko-uebung-anzeige" data-task-id="oop-ko-uebung-anzeige">
+  <p class="task-label">Aufgabe 12</p>
+  <h3>Freie Plätze anzeigen</h3>
+  <p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+<ul>
+  <li>Bei 0 freien Plätzen lautet die Meldung „Ausverkauft“.</li>
+  <li>Bei einem freien Platz lautet sie „1 Platz frei“.</li>
+  <li>Ab zwei freien Plätzen enthält die Meldung die Anzahl, zum Beispiel „8 Plätze frei“.</li>
+</ul>
+
+<div class="java-task" data-java-task="oop-ko-uebung-anzeige-v1">
+  <pre class="java-example"><code data-java data-java-initial>Anzeige a = new Anzeige(0);
+Anzeige b = new Anzeige(1);
+Anzeige c = new Anzeige(8);
+println(a.meldung());
+println(b.meldung());
+println(c.meldung());
+
+class Anzeige {
+    private int frei;
+
+    public Anzeige(int anzahl) {
+        frei = anzahl;
+    }
+
+    public String meldung() {
+        // Ersetze die vorläufige Rückgabe durch die passende Meldung.
+        return &#34;&#34;;
+    }
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void keinPlatz() {
+        Anzeige saal = new Anzeige(0);
+        assertEquals(&#34;Ausverkauft&#34;, saal.meldung(), &#34;Prüfe die Meldung für einen vollen Saal.&#34;);
+    }
+
+    @Test
+    public void einPlatz() {
+        Anzeige saal = new Anzeige(1);
+        assertEquals(&#34;1 Platz frei&#34;, saal.meldung(), &#34;Bei einem Platz steht das Wort Platz im Singular.&#34;);
+    }
+
+    @Test
+    public void mehrerePlaetze() {
+        Anzeige saal = new Anzeige(12);
+        assertEquals(&#34;12 Plätze frei&#34;, saal.meldung(), &#34;Verwende die aktuelle Anzahl und achte auf die Leerzeichen.&#34;);
+    }
+}</template>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Anzeige a = new Anzeige(0);
+Anzeige b = new Anzeige(1);
+Anzeige c = new Anzeige(8);
+println(a.meldung());
+println(b.meldung());
+println(c.meldung());
+
+class Anzeige {
+    private int frei;
+
+    public Anzeige(int anzahl) {
+        frei = anzahl;
+    }
+
+    public String meldung() {
+        if (frei == 0) {
+            return &#34;Ausverkauft&#34;;
+        }
+        if (frei == 1) {
+            return &#34;1 Platz frei&#34;;
+        }
+        return frei &#43; &#34; Plätze frei&#34;;
+    }
+}</code></pre></details>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-lichtpult" data-task-id="oop-ko-uebung-lichtpult">
+  <p class="task-label">Aufgabe 13</p>
+  <h3>Eine Klassenkarte für das Lichtpult erstellen</h3>
+  <p>Erstelle zum Java-Code die Klassenkarte und prüfe sie. Gib Sichtbarkeiten (<code>+</code> für <code>public</code>, <code>−</code> für <code>private</code>), Datentypen und Parameter an. Lasse den Konstruktor weg.</p>
+<div class="ko-comparison">
+  <figure>
+    <figcaption>Java</figcaption>
+    <pre class="java-example"><code data-java>class Lichtpult {
+    private int wert;
+    private int grenze;
+
+    public Lichtpult(int limit) {
+        wert = 0;
+        grenze = limit;
+    }
+
+    private boolean erlaubt(int ziel) {
+        return ziel &lt;= grenze;
+    }
+
+    public void heller(int schritt) {
+        int neu = wert &#43; schritt;
+        if (erlaubt(neu)) {
+            wert = neu;
+        }
+    }
+}</code></pre>
+  </figure>
+  <figure>
+    <figcaption>Klassenkarte</figcaption>
+    <div class="output-exercise ko-card" data-class-exercise>
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Eigene Klassenkarte">
+  <div class="model-card-title"><input type="text" data-answer="oop-ko-uebung-lichtpult:name" data-card-part="name" data-card-expected="Lichtpult"
+  aria-label="Klassenname" placeholder="Klassenname" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-uebung-lichtpult:attribut-1" data-card-part="attribute" data-card-expected="− wert: int"
+  aria-label="Attribut 1" placeholder="Attribut 1" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-uebung-lichtpult:attribut-2" data-card-part="attribute" data-card-expected="− grenze: int"
+  aria-label="Attribut 2" placeholder="Attribut 2" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
+  <div class="model-card-section"><code><input type="text" data-answer="oop-ko-uebung-lichtpult:methode-1" data-card-part="method" data-card-expected="− erlaubt(ziel: int): boolean"
+  aria-label="Methode 1" placeholder="Methode 1" autocomplete="off" autocapitalize="none" spellcheck="false"></code><code><input type="text" data-answer="oop-ko-uebung-lichtpult:methode-2" data-card-part="method" data-card-expected="&#43; heller(schritt: int): void"
+  aria-label="Methode 2" placeholder="Methode 2" autocomplete="off" autocapitalize="none" spellcheck="false"></code></div>
+</div>
+      <button type="button" data-card-check disabled>Klassenkarte prüfen</button>
+      <p class="work-feedback" data-card-feedback role="status"></p>
+    </div>
+    <details class="practice-solution"><summary>Lösung anzeigen</summary>
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Lichtpult">
+  <div class="model-card-title">Lichtpult</div>
+  <div class="model-card-section"><code>− wert: int</code><code>− grenze: int</code></div>
+  <div class="model-card-section"><code>− erlaubt(ziel: int): boolean</code><code>&#43; heller(schritt: int): void</code></div>
+</div>
+    </details>
+  </figure>
+</div>
+</article>
+
+
+<article class="practice-task" id="oop-ko-uebung-abblenden" data-task-id="oop-ko-uebung-abblenden">
+  <p class="task-label">Aufgabe 14</p>
+  <h3>Schritte bis zur Dunkelheit zählen</h3>
+  <p>Ein Scheinwerfer wird in gleich großen Schritten dunkler. Die letzte Verringerung kann kleiner ausfallen. Bei Helligkeit 25 und Schrittweite 10 durchläuft er die Werte 25 → 15 → 5 → 0.</p>
 <ol class="subtasks" type="a">
-  <li>Erkläre, weshalb sie ihren Namen nicht erfüllt.</li>
-  <li>Gib einen passenden Methodenrumpf an.</li>
+  <li>Vervollständige die öffentliche Methode <code>schritteBisAus(int schritt)</code>. Sie gibt die Anzahl der nötigen Schritte als <code>int</code> zurück, ohne die Helligkeit zu ändern. Verwende eine Schleife. Die Schrittweite ist immer positiv.</li>
+  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
-<label class="practice-answer" for="oop-ko-uebung-rueckgabe-answer">Deine Antwort<textarea id="oop-ko-uebung-rueckgabe-answer" data-answer="oop-ko-uebung-rueckgabe:antwort" rows="3"></textarea></label>
-<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.</p></details>
+
+<div class="java-task" data-java-task="oop-ko-uebung-abblenden-v1">
+  <pre class="java-example"><code data-java data-java-initial>// b) Ändere zum Testen den Startwert.
+Scheinwerfer spot = new Scheinwerfer(25);
+println(spot.schritteBisAus(10));
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+
+    public int schritteBisAus(int schritt) {
+        // a) Zähle die Schritte und ersetze die vorläufige Rückgabe.
+        return 0;
+    }
+}</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void schonDunkel() {
+        Scheinwerfer spot = new Scheinwerfer(0);
+        assertEquals(0, spot.schritteBisAus(10), &#34;Bei Helligkeit 0 ist kein Schritt nötig.&#34;);
+    }
+
+    @Test
+    public void ganzeSchritte() {
+        Scheinwerfer spot = new Scheinwerfer(24);
+        assertEquals(4, spot.schritteBisAus(6), &#34;Prüfe die Schrittzahl, wenn kein Rest bleibt.&#34;);
+    }
+
+    @Test
+    public void letzterSchrittKleiner() {
+        Scheinwerfer spot = new Scheinwerfer(25);
+        assertEquals(3, spot.schritteBisAus(10), &#34;Zähle auch den letzten, kleineren Schritt mit.&#34;);
+    }
+
+    @Test
+    public void helligkeitBleibtGleich() {
+        Scheinwerfer spot = new Scheinwerfer(8);
+        spot.schritteBisAus(10);
+        assertEquals(8, spot.gibHelligkeit(), &#34;Das Zählen darf die Helligkeit nicht verändern.&#34;);
+    }
+}</template>
+  <button type="button" data-java-open disabled>Programm bearbeiten</button>
+  <div data-java-frame></div>
+  <p class="work-feedback" data-java-status role="status"></p>
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Bei 25 sind es drei Schritte, bei 20 zwei und bei 0 keiner. Nur die lokale Variable <code>rest</code> sinkt. Die Helligkeit bleibt jeweils unverändert.</p>
+  <pre class="java-example"><code data-java>Scheinwerfer spot = new Scheinwerfer(25);
+println(spot.schritteBisAus(10));
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+
+    public int schritteBisAus(int schritt) {
+        int rest = helligkeit;
+        int anzahl = 0;
+        while (rest &gt; 0) {
+            rest = rest - schritt;
+            anzahl = anzahl + 1;
+        }
+        return anzahl;
+    }
+}</code></pre>
+</details>
 </article>
 
 
-<article class="practice-task" id="oop-ko-uebung-zwei-zaehler" data-task-id="oop-ko-uebung-zwei-zaehler">
-  <p class="task-label">Aufgabe 9</p>
-  <h3>Zwei Objekte testen</h3>
-  <p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p>
-<div class="java-task" data-java-task="oop-ko-uebung-zwei-zaehler-v1">
-  <pre class="java-example"><code data-java data-java-initial>// Ergänze das Hauptprogramm.
+<article class="practice-task" id="oop-ko-uebung-saal" data-task-id="oop-ko-uebung-saal">
+  <p class="task-label">Aufgabe 15</p>
+  <h3>Plätze im Saal reservieren</h3>
+  <div class="oop-code-workspace oop-code-workspace-stacked">
+  <div class="oop-code-reference ko-implementation">
+    <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Saal">
+  <div class="model-card-title">Saal</div>
+  <div class="model-card-section"><code>− frei: int</code></div>
+  <div class="model-card-section"><code>&#43; reservieren(anzahl: int): boolean</code><code>&#43; gibFreiePlaetze(): int</code></div>
+</div>
+    <ol class="subtasks" type="a">
+      <li>Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt die Zahl der freien Plätze. <code>gibFreiePlaetze()</code> liefert den aktuellen Stand.</li>
+      <li><code>reservieren</code> nimmt nur positive Anzahlen an, die noch in den Saal passen. Dann sinkt die Zahl freier Plätze und die Methode gibt <code>true</code> zurück. Sonst bleibt der Stand gleich und sie gibt <code>false</code> zurück.</li>
+      <li>Starte mit 10 freien Plätzen. Reserviere nacheinander 6, 5, 0 und 4 Plätze. Gib nach jedem Versuch den Rückgabewert und die Zahl der freien Plätze aus.</li>
+    </ol>
+  </div>
+  <div class="java-task" data-java-task="oop-ko-uebung-saal-v1">
+  <pre class="java-example"><code data-java data-java-initial>// c) Erzeuge einen Saal mit 10 freien Plätzen.
+// Prüfe die vier Reservierungen am selben Objekt.
 
-class Zaehler {
-  private int wert = 0;
-  public void erhoehen() { wert = wert &#43; 1; }
-  public int gibWert() { return wert; }
+class Saal {
+    // a) Ergänze Attribut, Konstruktor und gibFreiePlaetze.
+
+    // b) Definiere die Methode reservieren.
 }</code></pre>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
 </div>
-<details class="program-solution"><summary>Musterlösung</summary><pre class="java-example"><code data-java>Zaehler alice = new Zaehler();
-Zaehler bob = new Zaehler();
-alice.erhoehen();
-alice.erhoehen();
-alice.erhoehen();
-bob.erhoehen();
-println(alice.gibWert());
-println(bob.gibWert());
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Nach der ersten Reservierung sind noch vier Plätze frei. Die beiden nächsten Versuche scheitern. Die letzte Gruppe bekommt genau die restlichen vier Plätze.</p>
+  <pre class="java-example"><code data-java>Saal kino = new Saal(10);
+println(kino.reservieren(6));   // true
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(5));   // false
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(0));   // false
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(4));   // true
+println(kino.gibFreiePlaetze()); // 0
 
-class Zaehler {
-  private int wert = 0;
-  public void erhoehen() { wert = wert &#43; 1; }
-  public int gibWert() { return wert; }
-}</code></pre></details>
+class Saal {
+    private int frei;
+
+    public Saal(int plaetze) {
+        frei = plaetze;
+    }
+
+    public int gibFreiePlaetze() {
+        return frei;
+    }
+
+    public boolean reservieren(int anzahl) {
+        if (anzahl &gt; 0 &amp;&amp; anzahl &lt;= frei) {
+            frei = frei - anzahl;
+            return true;
+        }
+        return false;
+    }
+}</code></pre>
+</details>
 </article>
 
 

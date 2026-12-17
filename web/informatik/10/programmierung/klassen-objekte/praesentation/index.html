@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Zwei Lautsprecher auf der Bühne, ihre Methoden und der Wechsel zwischen Java und Klassenkarte.">
+    <title>Klassen und Objekte · Präsentation · unterricht-web</title>
+    <link rel="stylesheet" href="../../../../../css/site.css?v=c28d75fdf002">
+    <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/program-theory.css?v=e4fe30fb2cac"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/presentation.css?v=ab04bd741065"><link rel="stylesheet" href="../../../../../css/oop-slides.css?v=5f3df06b502b"><link rel="stylesheet" href="../../../../../css/oop-objects-slides.css?v=b81f8aa09df5"><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script><script src="../../../../../js/presentation.js?v=1131e779c9a3" defer></script>
+  </head>
+  <body class="presentation-page" data-unit-id="oop-klassen-objekte" data-work-role="teacher">
+    <a class="skip-link" href="#folien">Zu den Folien</a>
+    <header class="deck-header">
+      <a href="../">← Unterricht</a>
+      <div class="deck-storage-status" role="status"><span data-storage-warning hidden>Deine Eingaben können gerade nicht gespeichert werden. Kopiere sie, bevor du die Seite verlässt.</span></div>
+      <button type="button" class="quiet-button" data-fullscreen hidden>Vollbild</button>
+    </header>
+    <main id="folien" class="deck" aria-label="Präsentation" tabindex="-1"><section class="slide oop-slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
+  <p class="oop-slide-kicker">Wiederholung</p>
+  <h1 id="titel-heading">Klassen und<br><span>Objekte</span></h1>
+</section>
+
+
+
+<section class="slide oop-slide" id="lautsprecher" aria-labelledby="lautsprecher-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="lautsprecher-titel">Zwei Lautsprecher auf der Bühne</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#modell-lesen"><span>Bearbeitet jetzt</span><strong>Aufgabe 1</strong></a>
+</header>
+  <p class="ko-slide-question">Was haben beide Lautsprecher gemeinsam, worin unterscheiden sie sich?</p>
+  <div class="ko-slide-pair">
+    <div class="ko-slide-objects">
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 60</code></div>
+</div>
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt rechts der Klasse Lautsprecher">
+  <div class="model-card-title"><code>rechts : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 30</code></div>
+</div>
+    </div>
+    <div data-reveal="1">
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Lautsprecher">
+  <div class="model-card-title">Lautsprecher</div>
+  <div class="model-card-section"><code>− lautstaerke: int</code></div>
+  <div class="model-card-section"><code>&#43; istLauterAls(grenze: int): boolean</code><code>&#43; leiser(schritt: int): void</code></div>
+</div>
+      <p class="ko-slide-key"><code>− private</code><code>+ public</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="karte-titel">Vom Java-Code zur Klassenkarte</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#klassenkarte-erstellen"><span>Bearbeitet jetzt</span><strong>Aufgabe 2</strong></a>
+</header>
+  <div class="ko-slide-pair ko-from-java">
+    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
+    <span class="ko-attribute">private int tempo;</span>
+
+    <span class="ko-method">public void schneller(int schritt)</span> {
+        int neu = tempo + schritt;
+        tempo = neu;
+    }
+}</code></pre>
+    <div data-reveal="1">
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Taktgeber">
+  <div class="model-card-title" data-reveal="1">Taktgeber</div>
+  <div class="model-card-section" data-reveal="2"><code>− tempo: int</code></div>
+  <div class="model-card-section" data-reveal="3"><code>&#43; schneller(schritt: int): void</code></div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="klasse" aria-labelledby="klasse-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="klasse-titel">Von der Klassenkarte zu Java</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#eigene-klasse"><span>Bearbeitet jetzt</span><strong>Aufgabe 3</strong></a>
+</header>
+  <div class="ko-slide-pair ko-from-card">
+    <div>
+      <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Vorhang">
+  <div class="model-card-title">Vorhang</div>
+  <div class="model-card-section"><code>− hoehe: int</code></div>
+  <div class="model-card-section"><code>&#43; schliessen(): void</code></div>
+</div>
+      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+    </div>
+    <pre data-reveal="1"><code data-java>class Vorhang {
+<span data-reveal="2">    private int hoehe;</span>
+<span data-reveal="3">
+    public Vorhang(int start) {
+        hoehe = start;
+    }</span>
+<span data-reveal="4">
+    public void schliessen() {</span>
+<span data-reveal="5">        hoehe = 0;</span>
+<span data-reveal="4">    }</span>
+}</code></pre>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="rueckgabe-titel">Einen Wert zurückgeben</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#maximum"><span>Bearbeitet jetzt</span><strong>Aufgabe 4a)</strong></a>
+</header>
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public boolean istLauterAls(int grenze) {
+    return lautstaerke &gt; grenze;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+    </div>
+    <div>
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 60</code></div>
+</div>
+      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
+  <header class="slide-heading slide-heading--task">
+  <h2 id="zustand-titel">Den Zustand ändern</h2>
+  <a class="slide-task-link slide-task-cue" data-reveal-after="1" href="../#aufblenden"><span>Bearbeitet jetzt</span><strong>Aufgabe 4b)</strong></a>
+</header>
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public void leiser(int schritt) {
+    lautstaerke = lautstaerke - schritt;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+    </div>
+    <div class="ko-slide-objects">
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 60</code></div>
+</div>
+      <div data-reveal="2">
+        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
+        <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Lautsprecher">
+  <div class="model-card-title"><code>links : Lautsprecher</code></div>
+  <div class="model-card-section"><code>lautstaerke = 45</code></div>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide practice-slide" id="ueben" aria-labelledby="ueben-titel">
+  <header class="slide-heading"><h2 id="ueben-titel">Bearbeitet jetzt die Aufgaben<br>auf der Übungsseite.</h2></header>
+  <a class="slide-task-link practice-slide-link" href="../uebung/">Übungsseite öffnen <span aria-hidden="true">→</span></a>
+</section></main>
+    <nav class="deck-controls" aria-label="Foliennavigation" hidden>
+      <button type="button" class="quiet-button" data-slide-previous aria-label="Zurück">←</button>
+      <span data-slide-count role="status" aria-live="polite"></span>
+      <button type="button" class="quiet-button" data-slide-next aria-label="Weiter">→</button>
+    </nav>
+    <noscript><p>Ohne JavaScript werden alle Folien untereinander angezeigt. Die interaktiven Beispiele benötigen JavaScript.</p></noscript>
+  </body>
+</html>

@@ -1,3 +1,11 @@
+{{ define "components/oop-ko/scheinwerfer-karte" -}}
+<figure class="ko-scheinwerfer">
+  <figcaption>{{ . }}</figcaption>
+  {{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "− helligkeit: int") "Methods" (list "+ heller(schritt: int): void" "+ gibHelligkeit(): int")) }}
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
+{{- end }}
+
 {{ define "components/oop-ko/scheinwerfer-rumpf" }}class Scheinwerfer {
     private int helligkeit;
 
@@ -5,15 +13,17 @@
         helligkeit = startwert;
     }
 
-    public void heller(int schritt) {
-        int neuerWert = helligkeit + schritt;
-        helligkeit = neuerWert;
-    }
-
-    public int gibHelligkeit() {
-        return helligkeit;
-    }
+{{ template "components/oop-ko/steuerung" "    " }}
 {{ end }}
+
+{{ define "components/oop-ko/steuerung" }}{{ . }}public void heller(int schritt) {
+{{ . }}    int neuerWert = helligkeit + schritt;
+{{ . }}    helligkeit = neuerWert;
+{{ . }}}
+
+{{ . }}public int gibHelligkeit() {
+{{ . }}    return helligkeit;
+{{ . }}}{{ end }}
 
 {{/* Programme der zweiten OOP-Wiederholung: gemeinsame Klassenvorlagen, eigene Aufgabenstände. */}}
 
@@ -21,6 +31,7 @@
 
 {{ define "components/oop-ko/scheinwerfer-dimmen" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
     public void dunkler(int schritt) {
+        // a) Begrenze den neuen Wert.
         int neuerWert = helligkeit - schritt;
         helligkeit = neuerWert;
     }
@@ -32,94 +43,47 @@ links.heller(15);
 println(links.gibHelligkeit());
 println(rechts.gibHelligkeit());{{ end }}
 
-{{ define "components/oop-ko/verwenden-loesung" }}Scheinwerfer links = new Scheinwerfer(20);
-Scheinwerfer rechts = new Scheinwerfer(80);
-links.heller(15);
-println(links.gibHelligkeit());
-println(rechts.gibHelligkeit());
-rechts.heller(5);
-println(rechts.gibHelligkeit());
-Scheinwerfer mitte = new Scheinwerfer(40);
-mitte.heller(10);
-println(mitte.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/klasse-test" }}Scheinwerfer probe = new Scheinwerfer(30);
-println(probe.gibHelligkeit());
-probe.heller(10);
-println(probe.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/klasse-start" }}class Scheinwerfer {
-    // a) Deklariere hier das private Attribut.
+{{ define "components/oop-ko/spot-rumpf" }}class Scheinwerfer {
+    private int helligkeit;
 
     public Scheinwerfer(int startwert) {
-        // b) Lege die Anfangshelligkeit fest.
-    }
-
-    public void heller(int schritt) {
-        // c) Erhöhe die Helligkeit um schritt.
+        helligkeit = startwert;
     }
 
     public int gibHelligkeit() {
-        return 0; // d) Ersetze die vorläufige Rückgabe.
+        return helligkeit;
+    }
+{{ end }}
+
+{{ define "components/oop-ko/maximum-start" }}Scheinwerfer spot = new Scheinwerfer(60);
+println(spot.maximumMit(40));
+println(spot.maximumMit(60));
+println(spot.maximumMit(80));
+println(spot.gibHelligkeit());
+
+{{ template "components/oop-ko/spot-rumpf" }}
+    public int maximumMit(int vergleich) {
+        // a) Ersetze die vorläufige Rückgabe.
+        return 0;
     }
 }{{ end }}
 
-{{ define "components/oop-ko/dimmen-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}
-    // a) Ergänze hier die Methode dunkler.
+{{ define "components/oop-ko/aufblenden-start" }}Scheinwerfer spot = new Scheinwerfer(70);
+// b) Blende zweimal um 20 auf.
+// Gib nach jedem Aufruf die Helligkeit aus.
+
+{{ template "components/oop-ko/spot-rumpf" }}
+    // b) Definiere hier aufblenden.
 }{{ end }}
 
-{{ define "components/oop-ko/dimmen-test-start" }}Scheinwerfer links = new Scheinwerfer(30);
-// c) Rufe dunkler zuerst mit 10, danach mit 15 auf.
-// Gib nach jedem Aufruf die Helligkeit aus.{{ end }}
-
-{{ define "components/oop-ko/dimmen-test" }}Scheinwerfer links = new Scheinwerfer(30);
-links.dunkler(10);
-println(links.gibHelligkeit());
-links.dunkler(15);
-println(links.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/dimmen-methode" }}    public void dunkler(int schritt) {
-        int neuerWert = helligkeit - schritt;
-        helligkeit = neuerWert;
-    }{{ end }}
-
-{{ define "components/oop-ko/werte-test" }}Scheinwerfer links = new Scheinwerfer(25);
-links.dunkler(5);
-println(links.gibHelligkeit());
-links.dunkler(10);
-println(links.gibHelligkeit());{{ end }}
-
-{{ define "components/oop-ko/werte-methode" }}    public void dunkler(int betrag) {
-        int neuerWert = helligkeit - betrag;
-        helligkeit = neuerWert;
-    }{{ end }}
-
-{{ define "components/oop-ko/nebel-start" }}// c) Erzeuge hier die zwei Objekte und teste ihre Methoden.
+{{ define "components/oop-ko/nebel-start" }}// c) Erzeuge buehne (80) und eingang (50).
+// Lasse nur buehne erst 15 ml, dann 10 ml versprühen.
+// Gib für beide Maschinen Füllstand und Verbrauch aus.
 
 class Nebelmaschine {
-    // Ergänze Attribut, Konstruktor und Methoden.
-}{{ end }}
+    // a) Ergänze Attribute und Konstruktor.
 
-{{ define "components/oop-ko/nebel-loesung" }}Nebelmaschine buehne = new Nebelmaschine(80);
-Nebelmaschine eingang = new Nebelmaschine(50);
-buehne.spruehen(15);
-println(buehne.gibFuellstand());
-println(eingang.gibFuellstand());
-
-class Nebelmaschine {
-    private int fuellstand;
-
-    public Nebelmaschine(int startwert) {
-        fuellstand = startwert;
-    }
-
-    public void spruehen(int menge) {
-        fuellstand = fuellstand - menge;
-    }
-
-    public int gibFuellstand() {
-        return fuellstand;
-    }
+    // b) Implementiere die drei Methoden.
 }{{ end }}
 
 {{ define "components/oop-ko/hell-genug-start" }}{{ template "components/oop-ko/scheinwerfer-rumpf" }}

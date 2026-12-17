@@ -2,7 +2,7 @@
 id: oop-klassen-objekte-uebung
 type: practice
 title: Klassen und Objekte
-description: Aufgaben zum selbstständigen Festigen und Vertiefen.
+description: Zustände verfolgen, Klassenkarten und Java-Code ineinander übersetzen und Methoden für die Bühne programmieren.
 course: informatik-10-ntg
 area: programmierung
 lesson: oop-klassen-objekte
@@ -10,105 +10,528 @@ context: Übung
 styles:
   - css/lesson-work.css
   - css/program-theory.css
+  - css/model-cards.css
+  - css/object-theory.css
   - css/java-workspaces.css
   - css/practice.css
+  - css/output-exercise.css
+  - css/oop-lesson.css
+  - css/oop-objects-lesson.css
+  - css/practice-picker.css
+  - css/oop-objects-practice.css
 scripts:
   - js/work-state.js
   - js/java-highlight.js
   - js/java-workspaces.js
   - js/work-transfer.js
+  - js/output-exercise.js
+  - js/oop-class-exercise.js
+  - js/practice-picker.js
 navigation:
   - {id: basis}
   - {id: standard}
   - {id: vertiefung}
 ---
 
-<section id="basis" class="lesson-section" aria-labelledby="basis-titel"><h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
+<section id="basis" class="lesson-section" data-practice-picker aria-labelledby="basis-titel">
+<h2 id="basis-titel">{{ practiceLevelLabel "basis" }}</h2>
+
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zustaende" "Zustände auseinanderhalten") }}
 {{ define "task/oop-ko-uebung-zustaende" -}}
-<p>Die Objekte links und rechts der Klasse Scheinwerfer beginnen mit den Helligkeiten 10 und 70. heller(schritt) erhöht die Helligkeit des aufgerufenen Objekts. Notiere beide Zustände nach links.heller(20), rechts.heller(5) und links.heller(10).</p>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Nach dem ersten Aufruf: links = 30, rechts = 70. Danach: links = 30, rechts = 75. Am Ende: links = 40, rechts = 75.") }}
+<p>Die Methode <code>heller</code> erhöht die Helligkeit des angesprochenen Scheinwerfers um den angegebenen Wert. Trage nach jedem Aufruf beide Helligkeiten ein und prüfe deine Werte.</p>
+{{ $rows := list
+  (dict "ID" "links-20" "Code" "links.heller(20);" "Links" 30 "Rechts" 70)
+  (dict "ID" "rechts-5" "Code" "rechts.heller(5);" "Links" 30 "Rechts" 75)
+  (dict "ID" "links-10" "Code" "links.heller(10);" "Links" 40 "Rechts" 75)
+}}
+<div class="output-exercise" data-output-exercise>
+  <div class="table-scroll oop-prediction-table">
+    <table>
+      <thead><tr><th scope="col">Aufruf</th><th scope="col"><code>links</code></th><th scope="col"><code>rechts</code></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anfangswerte</th><td>10</td><td>70</td></tr>
+        {{- range $rows }}
+        <tr>
+          <th scope="row"><code data-java>{{ .Code }}</code></th>
+          <td>{{ template "components/output-field" (dict "ID" (printf "%s:%s-links" $.ID .ID) "Label" (printf "Helligkeit links nach %s" .Code) "Expected" .Links "Inline" true "Multiline" false) }}</td>
+          <td>{{ template "components/output-field" (dict "ID" (printf "%s:%s-rechts" $.ID .ID) "Label" (printf "Helligkeit rechts nach %s" .Code) "Expected" .Rechts "Inline" true "Multiline" false) }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  {{ template "components/oop-ko/antworten-pruefen" }}
+  <details class="practice-solution"><summary>Lösung anzeigen</summary>
+    <ul>{{ range $rows }}<li>Nach <code>{{ .Code }}</code> hat <code>links</code> die Helligkeit {{ .Links }} und <code>rechts</code> die Helligkeit {{ .Rechts }}.</li>{{ end }}</ul>
+  </details>
+</div>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-begriffe" "Attribut und Parameter unterscheiden") }}
 {{ define "task/oop-ko-uebung-begriffe" -}}
-<p>In der Methode heller(int schritt) wird int neu = helligkeit + schritt; ausgeführt und danach helligkeit = neu;.</p>
-<ol class="subtasks" type="a">
-  <li>Ordne helligkeit, schritt und neu den Begriffen Attribut, Parameter und lokale Variable zu.</li>
-  <li>Welche Werte bleiben nach dem Methodenaufruf erhalten?</li>
-</ol>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "helligkeit ist das Attribut des Objekts; sein neuer Wert bleibt erhalten. schritt ist der Parameter und neu eine lokale Variable. Beide gehören nur zum jeweiligen Methodenaufruf.") }}
+<p>Ordne den drei Variablen ihre Rolle zu. Wähle aus, welche Variable nach dem Methodenaufruf im Objekt erhalten bleibt. Prüfe deine Zuordnung.</p>
+{{- $rollen := list "Attribut" "Parameter" "lokale Variable" }}
+<div class="ko-comparison">
+  <pre class="java-example"><code data-java>class Scheinwerfer {
+    private int helligkeit;
+
+    public void heller(int schritt) {
+        int neu = helligkeit + schritt;
+        helligkeit = neu;
+    }
+}</code></pre>
+  {{ template "components/oop-ko/zuordnung" (dict "ID" .ID "Fields" (list
+    (dict "ID" "helligkeit" "Label" "helligkeit" "Options" $rollen "Expected" "Attribut")
+    (dict "ID" "schritt" "Label" "schritt" "Options" $rollen "Expected" "Parameter")
+    (dict "ID" "neu" "Label" "neu" "Options" $rollen "Expected" "lokale Variable")
+    (dict "ID" "dauer" "Label" "Bleibt im Objekt" "Options" (list "schritt" "neu" "helligkeit") "Expected" "helligkeit")
+  )) }}
+</div>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p>Das Attribut <code>helligkeit</code> behält seinen neuen Wert. Der Parameter <code>schritt</code> und die lokale Variable <code>neu</code> gehören nur zu diesem Aufruf.</p></details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-methoden" "Methodenköpfe lesen") }}
 {{ define "task/oop-ko-uebung-methoden" -}}
-<ol class="subtasks" type="a">
-  <li>Vergleiche void heller(int schritt) und int gibHelligkeit(). Nenne jeweils Parameter und Rückgabetyp.</li>
-  <li>Welchen Aufruf kannst du rechts von einer Zuweisung an eine int-Variable verwenden?</li>
-</ol>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "heller besitzt den int-Parameter schritt und den Rückgabetyp void; es liefert keinen Wert. gibHelligkeit hat keinen Parameter und liefert int. Beispielsweise: int wert = links.gibHelligkeit();") }}
+<p>Bestimme für beide Methoden den Parameter und den Rückgabetyp. Ergänze die letzte Zeile mit einem passenden Aufruf für den Scheinwerfer <code>links</code> und prüfe deine Auswahl.</p>
+{{- $parameter := list "kein Parameter" "int schritt" "int helligkeit" }}
+{{- $typen := list "int" "boolean" "void" }}
+<div class="ko-comparison">
+  {{ template "components/oop-ko/scheinwerfer-karte" "Klassenkarte" }}
+  {{ template "components/oop-ko/zuordnung" (dict "ID" .ID "Fields" (list
+    (dict "ID" "heller-parameter" "Label" "heller · Parameter" "Options" $parameter "Expected" "int schritt")
+    (dict "ID" "heller-typ" "Label" "heller · Rückgabetyp" "Options" $typen "Expected" "void")
+    (dict "ID" "gib-parameter" "Label" "gibHelligkeit · Parameter" "Options" $parameter "Expected" "kein Parameter")
+    (dict "ID" "gib-typ" "Label" "gibHelligkeit · Rückgabetyp" "Options" $typen "Expected" "int")
+    (dict "ID" "aufruf" "Label" "int wert =" "Options" (list "links.heller(5);" "links.gibHelligkeit();" "links.gibHelligkeit(5);") "Expected" "links.gibHelligkeit();")
+  )) }}
+</div>
+<details class="practice-solution"><summary>Lösung anzeigen</summary><p><code>heller</code> erhält <code>int schritt</code> und liefert keinen Wert (<code>void</code>). <code>gibHelligkeit</code> hat keinen Parameter und liefert einen <code>int</code>.</p>
+<pre class="java-example"><code data-java>int wert = links.gibHelligkeit();</code></pre></details>
 {{- end }}
 
-</section>
-<section id="standard" class="lesson-section" aria-labelledby="standard-titel"><h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
-{{ template "components/practice-task" (practiceTask "oop-ko-hell-genug" "Einen Wahrheitswert zurückgeben") }}
-{{ define "task/oop-ko-hell-genug" -}}
-<ol class="subtasks" type="a">
-  <li>Ergänze in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>.</li>
-  <li>Prüfe ein Objekt mit Helligkeit 60 an den Grenzen 50, 60 und 70.</li>
-</ol>
-{{ template "components/java-editor" (dict "ID" "oop-ko-hell-genug-v1" "Starter" (javaSource "oop-ko/hell-genug-test-start" "oop-ko/hell-genug-start") "Folded" true) }}
-<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind <code>true</code>, <code>true</code> und <code>false</code>. Eine Vergleichsoperation liefert bereits einen Wahrheitswert:</p>
-<pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/hell-genug-test" }}</code></pre></details>
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-mikrofon" "Vom Java-Code zur Klassenkarte eines Mikrofons") }}
+{{ define "task/oop-ko-uebung-mikrofon" -}}
+{{- $name := "Mikrofon" }}
+{{- $a1 := "− aktiv: boolean" }}
+{{- $m1 := "+ einschalten(): void" }} {{- $m2 := "+ istAktiv(): boolean" }}
+{{- template "components/oop-ko/kartenaufgabe" (dict
+  "Code" `class Mikrofon {
+    private boolean aktiv = false;
+
+    public void einschalten() {
+        aktiv = true;
+    }
+
+    public boolean istAktiv() {
+        return aktiv;
+    }
+}`
+  "Input" (dict "InputPrefix" .ID
+    "Name" (dict "ID" "name" "Label" "Klassenname" "Expected" $name)
+    "Attributes" (list
+      (dict "ID" "attribut-1" "Label" "Attribut" "Expected" $a1))
+    "Methods" (list
+      (dict "ID" "methode-1" "Label" "Methode 1" "Expected" $m1)
+      (dict "ID" "methode-2" "Label" "Methode 2" "Expected" $m2)))
+  "Solution" (dict "Name" $name "Attributes" (list $a1) "Methods" (list $m1 $m2))
+) }}
 {{- end }}
 
-{{ template "components/practice-task" (practiceTask "oop-ko-uebung-zaehler" "Eine kleine Klasse ergänzen") }}
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-zaehler" "Einen Zähler erhöhen") }}
 {{ define "task/oop-ko-uebung-zaehler" -}}
-<p>Ergänze die Methode erhoehen(): Sie erhöht das Attribut wert um eins. Das Testprogramm muss 2 ausgeben.</p>
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Starter" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nprintln(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() {\n    // Ergänzen.\n  }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler z = new Zaehler();\nz.erhoehen();\nz.erhoehen();\nprintln(z.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
-{{- end }}
+<p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+{{ $vorlage := `Zaehler z = new Zaehler();
+z.erhoehen();
+z.erhoehen();
+println(z.gibWert());
 
-{{ template "components/practice-task" (practiceTask "oop-ko-uebung-konstruktor" "Einen Konstruktor untersuchen") }}
-{{ define "task/oop-ko-uebung-konstruktor" -}}
-<p>Bob schreibt im Konstruktor Scheinwerfer(int startwert) die Anweisung int helligkeit = startwert;. Die Klasse besitzt bereits das Attribut private int helligkeit;.</p>
-<ol class="subtasks" type="a">
-  <li>Erkläre den Fehler.</li>
-  <li>Korrigiere die Anweisung.</li>
-</ol>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Die Deklaration erzeugt eine lokale Variable und weist dem Attribut keinen Wert zu. Richtig ist helligkeit = startwert;. Damit erhält das bereits deklarierte Attribut den Startwert.") }}
+class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        %s
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}` }}
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Tests" (javaSource "oop-ko/zaehler-tests")
+  "Starter" (printf $vorlage "// Erhöhe den Zähler um eins.")
+  "Solution" (printf $vorlage "wert = wert + 1;")) }}
 {{- end }}
 
 </section>
-<section id="vertiefung" class="lesson-section" aria-labelledby="vertiefung-titel"><h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
-{{ template "components/practice-task" (practiceTask "oop-ko-begrenzen" "Die Helligkeit begrenzen") }}
-{{ define "task/oop-ko-begrenzen" -}}
-<p>Die vorgegebene Methode <code>dunkler</code> kann einen negativen Wert erzeugen.</p>
-<ol class="subtasks" type="a">
-  <li>Ändere sie so, dass die Helligkeit höchstens bis 0 sinkt.</li>
-  <li>Prüfe die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10.</li>
-</ol>
-{{ template "components/java-editor" (dict "ID" "oop-ko-begrenzen-v1" "Starter" (javaSource "oop-ko/begrenzen-test-start" "oop-ko/scheinwerfer-dimmen") "Folded" true) }}
-<details class="program-solution"><summary>Musterlösung</summary><p>Die Ausgaben sind 0 und 20. Begrenze das berechnete Ergebnis vor der Zuweisung an das Attribut:</p>
-<pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-loesung" }}</code></pre><pre class="java-example"><code data-java>{{ template "components/oop-ko/begrenzen-test" }}</code></pre></details>
+
+<section id="standard" class="lesson-section" data-practice-picker aria-labelledby="standard-titel">
+<h2 id="standard-titel">{{ practiceLevelLabel "standard" }}</h2>
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-konstruktor" "Einen Konstruktor korrigieren") }}
+{{ define "task/oop-ko-uebung-konstruktor" -}}
+<p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+{{ $vorlage := `Scheinwerfer spot = new Scheinwerfer(45);
+println(spot.gibHelligkeit());
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        %s
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+}` }}
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-konstruktor-v1" "Tests" (javaSource "oop-ko/konstruktor-tests") "Starter" (printf $vorlage "int helligkeit = startwert;  // Prüfe diese Zeile.")) }}
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Mit <code>int</code> deklariert Bob eine lokale Variable. Ohne <code>int</code> erhält das Attribut den Startwert.</p>
+  <pre class="java-example"><code data-java>{{ printf $vorlage "helligkeit = startwert;" }}</code></pre>
+</details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-rueckgabe" "Lesen ohne Nebenwirkung") }}
 {{ define "task/oop-ko-uebung-rueckgabe" -}}
-<p>Eine Methode int gibHelligkeit() enthält helligkeit = helligkeit + 1; und danach return helligkeit;.</p>
-<ol class="subtasks" type="a">
-  <li>Erkläre, weshalb sie ihren Namen nicht erfüllt.</li>
-  <li>Gib einen passenden Methodenrumpf an.</li>
-</ol>
-{{ template "components/practice-response" (dict "ID" .ID "Solution" "Die Methode verändert den Zustand bei jedem Aufruf. Zum reinen Lesen genügt return helligkeit;. Die Zuweisung muss entfallen.") }}
+<p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+{{ $probe := `Scheinwerfer spot = new Scheinwerfer(35);
+println(spot.gibHelligkeit());
+println(spot.gibHelligkeit());` }}
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-rueckgabe-v1" "Tests" (javaSource "oop-ko/rueckgabe-tests") "Starter" (print $probe `
+
+class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public int gibHelligkeit() {
+        // Korrigiere den Methodenrumpf.
+        helligkeit = helligkeit + 1;
+        return helligkeit;
+    }
+}`)) }}
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Die Zuweisung erhöht die Helligkeit bei jedem Aufruf. Deshalb erschienen zuerst 36 und dann 37. Zum Lesen genügt <code>return helligkeit;</code>.</p>
+  <pre class="java-example"><code data-java>{{ $probe }}
+
+{{ template "components/oop-ko/spot-rumpf" }}}</code></pre>
+</details>
 {{- end }}
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zwei-zaehler" "Zwei Objekte testen") }}
 {{ define "task/oop-ko-uebung-zwei-zaehler" -}}
-<p>Die Klasse Zaehler ist vollständig vorgegeben. Erzeuge zwei Objekte alice und bob. Erhöhe alice dreimal und bob einmal. Gib beide Werte aus. Erwartet werden 3 und 1.</p>
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zwei-zaehler-v1" "Starter" "// Ergänze das Hauptprogramm.\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}" "Solution" "Zaehler alice = new Zaehler();\nZaehler bob = new Zaehler();\nalice.erhoehen();\nalice.erhoehen();\nalice.erhoehen();\nbob.erhoehen();\nprintln(alice.gibWert());\nprintln(bob.gibWert());\n\nclass Zaehler {\n  private int wert = 0;\n  public void erhoehen() { wert = wert + 1; }\n  public int gibWert() { return wert; }\n}") }}
+<p>Alice und Bob zählen die Gäste an zwei Eingängen. Erzeuge zwei Objekte <code>alice</code> und <code>bob</code> der Klasse <code>Zaehler</code>. Erhöhe den Zähler von Alice dreimal und den von Bob einmal. Gib beide Zählerstände aus und prüfe sie.</p>
+{{ $klasse := `class Zaehler {
+    private int wert = 0;
+
+    public void erhoehen() {
+        wert = wert + 1;
+    }
+
+    public int gibWert() {
+        return wert;
+    }
+}` }}
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zwei-zaehler-v1"
+  "Starter" (print `// Erzeuge die beiden Zähler.
+
+// Zähle die Gäste an jedem Eingang.
+
+// Gib beide Zählerstände aus.
+
+` $klasse)
+  "Solution" (print `Zaehler alice = new Zaehler();
+Zaehler bob = new Zaehler();
+alice.erhoehen();
+alice.erhoehen();
+alice.erhoehen();
+bob.erhoehen();
+println(alice.gibWert());  // 3
+println(bob.gibWert());    // 1
+
+` $klasse)) }}
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-hell-genug" "Einen Wahrheitswert zurückgeben") }}
+{{ define "task/oop-ko-hell-genug" -}}
+<ol class="subtasks" type="a">
+  <li>Definiere in <code>Scheinwerfer</code> die öffentliche Methode <code>istHellGenug(int grenze)</code> mit Rückgabetyp <code>boolean</code>. Sie liefert <code>true</code>, wenn die Helligkeit mindestens der Grenze entspricht, andernfalls <code>false</code>.</li>
+  <li>Teste den Scheinwerfer mit Helligkeit 60 an den Grenzen 50, 60 und 70. Gib die drei Rückgabewerte aus und prüfe sie.</li>
+</ol>
+{{ template "components/java-editor" (dict "ID" "oop-ko-hell-genug-v1" "Starter" (javaSource "oop-ko/hell-genug-test-start" "oop-ko/hell-genug-start")) }}
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Der Vergleich liefert für die drei Grenzen <code>true</code>, <code>true</code> und <code>false</code>. Auch bei Gleichheit ist der Scheinwerfer hell genug.</p>
+  <pre class="java-example"><code data-java>{{ javaSource "oop-ko/hell-genug-test" "oop-ko/hell-genug-loesung" }}</code></pre>
+</details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-eintritt" "Die Klasse Tarif nach Karte implementieren") }}
+{{ define "task/oop-ko-uebung-eintritt" -}}
+<div class="oop-code-workspace oop-code-workspace-stacked">
+  <div class="oop-code-reference ko-implementation">
+    {{ template "components/oop-class-card" (dict "Name" "Tarif" "Attributes" (list "− einzelpreis: double") "Methods" (list "+ preisFuer(anzahl: int): double")) }}
+    <ol class="subtasks" type="a">
+      <li>Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt den Preis für eine Eintrittskarte in Euro.</li>
+      <li>Die Methode <code>preisFuer</code> gibt den Gesamtpreis für die angegebene Anzahl an Karten zurück. Teste die Methode für eine und für vier Karten zu je 3,50 €. Gib beide Preise aus und prüfe sie.</li>
+    </ol>
+  </div>
+  {{ template "components/java-editor" (dict "ID" "oop-ko-uebung-eintritt-v1" "Starter" `// b) Erzeuge einen Tarif für 3,50 Euro.
+// Gib die Preise für eine und für vier Karten aus.
+
+class Tarif {
+    // a) Ergänze Attribut und Konstruktor.
+
+    // b) Definiere die Methode preisFuer.
+}`) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Eine Karte kostet 3,50 €, vier Karten kosten zusammen 14,00 €.</p>
+  <pre class="java-example"><code data-java>Tarif schule = new Tarif(3.50);
+println(schule.preisFuer(1));
+println(schule.preisFuer(4));
+
+class Tarif {
+    private double einzelpreis;
+
+    public Tarif(double preis) {
+        einzelpreis = preis;
+    }
+
+    public double preisFuer(int anzahl) {
+        return einzelpreis * anzahl;
+    }
+}</code></pre>
+</details>
+{{- end }}
+
+</section>
+
+<section id="vertiefung" class="lesson-section" data-practice-picker aria-labelledby="vertiefung-titel">
+<h2 id="vertiefung-titel">{{ practiceLevelLabel "vertiefung" }}</h2>
+
+{{ template "components/practice-task" (practiceTask "oop-ko-begrenzen" "Die Helligkeit begrenzen") }}
+{{ define "task/oop-ko-begrenzen" -}}
+<ol class="subtasks" type="a">
+  <li>Ändere <code>dunkler(int schritt)</code> so, dass die Helligkeit um den angegebenen Wert sinkt, aber nie unter 0 fällt.</li>
+  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
+</ol>
+{{ template "components/java-editor" (dict "ID" "oop-ko-begrenzen-v1" "Tests" (javaSource "oop-ko/begrenzen-tests") "Starter" (javaSource "oop-ko/begrenzen-test-start" "oop-ko/scheinwerfer-dimmen")) }}
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Der erste Scheinwerfer erreicht die Untergrenze 0. Beim zweiten sinkt die Helligkeit auf 20.</p>
+  <pre class="java-example"><code data-java>{{ javaSource "oop-ko/begrenzen-test" "oop-ko/begrenzen-loesung" }}</code></pre>
+</details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-anzeige" "Freie Plätze anzeigen") }}
+{{ define "task/oop-ko-uebung-anzeige" -}}
+<p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
+<ul>
+  <li>Bei 0 freien Plätzen lautet die Meldung „Ausverkauft“.</li>
+  <li>Bei einem freien Platz lautet sie „1 Platz frei“.</li>
+  <li>Ab zwei freien Plätzen enthält die Meldung die Anzahl, zum Beispiel „8 Plätze frei“.</li>
+</ul>
+{{ $vorlage := `Anzeige a = new Anzeige(0);
+Anzeige b = new Anzeige(1);
+Anzeige c = new Anzeige(8);
+println(a.meldung());
+println(b.meldung());
+println(c.meldung());
+
+class Anzeige {
+    private int frei;
+
+    public Anzeige(int anzahl) {
+        frei = anzahl;
+    }
+
+    public String meldung() {
+        %s
+    }
+}` }}
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-anzeige-v1" "Tests" (javaSource "oop-ko/anzeige-tests")
+  "Starter" (printf $vorlage `// Ersetze die vorläufige Rückgabe durch die passende Meldung.
+        return "";`)
+  "Solution" (printf $vorlage `if (frei == 0) {
+            return "Ausverkauft";
+        }
+        if (frei == 1) {
+            return "1 Platz frei";
+        }
+        return frei + " Plätze frei";`)) }}
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-lichtpult" "Eine Klassenkarte für das Lichtpult erstellen") }}
+{{ define "task/oop-ko-uebung-lichtpult" -}}
+{{- $name := "Lichtpult" }}
+{{- $a1 := "− wert: int" }} {{- $a2 := "− grenze: int" }}
+{{- $m1 := "− erlaubt(ziel: int): boolean" }} {{- $m2 := "+ heller(schritt: int): void" }}
+{{- template "components/oop-ko/kartenaufgabe" (dict
+  "Code" `class Lichtpult {
+    private int wert;
+    private int grenze;
+
+    public Lichtpult(int limit) {
+        wert = 0;
+        grenze = limit;
+    }
+
+    private boolean erlaubt(int ziel) {
+        return ziel <= grenze;
+    }
+
+    public void heller(int schritt) {
+        int neu = wert + schritt;
+        if (erlaubt(neu)) {
+            wert = neu;
+        }
+    }
+}`
+  "Input" (dict "InputPrefix" .ID
+    "Name" (dict "ID" "name" "Label" "Klassenname" "Expected" $name)
+    "Attributes" (list
+      (dict "ID" "attribut-1" "Label" "Attribut 1" "Expected" $a1)
+      (dict "ID" "attribut-2" "Label" "Attribut 2" "Expected" $a2))
+    "Methods" (list
+      (dict "ID" "methode-1" "Label" "Methode 1" "Expected" $m1)
+      (dict "ID" "methode-2" "Label" "Methode 2" "Expected" $m2)))
+  "Solution" (dict "Name" $name "Attributes" (list $a1 $a2) "Methods" (list $m1 $m2))
+) }}
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-abblenden" "Schritte bis zur Dunkelheit zählen") }}
+{{ define "task/oop-ko-uebung-abblenden" -}}
+<p>Ein Scheinwerfer wird in gleich großen Schritten dunkler. Die letzte Verringerung kann kleiner ausfallen. Bei Helligkeit 25 und Schrittweite 10 durchläuft er die Werte 25 → 15 → 5 → 0.</p>
+<ol class="subtasks" type="a">
+  <li>Vervollständige die öffentliche Methode <code>schritteBisAus(int schritt)</code>. Sie gibt die Anzahl der nötigen Schritte als <code>int</code> zurück, ohne die Helligkeit zu ändern. Verwende eine Schleife. Die Schrittweite ist immer positiv.</li>
+  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
+</ol>
+{{ $probe := `Scheinwerfer spot = new Scheinwerfer(25);
+println(spot.schritteBisAus(10));
+println(spot.gibHelligkeit());` }}
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-abblenden-v1" "Tests" (javaSource "oop-ko/abblenden-tests") "Starter" (print `// b) Ändere zum Testen den Startwert.
+` $probe "\n\n" (javaSource "oop-ko/spot-rumpf") `
+    public int schritteBisAus(int schritt) {
+        // a) Zähle die Schritte und ersetze die vorläufige Rückgabe.
+        return 0;
+    }
+}`)) }}
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Bei 25 sind es drei Schritte, bei 20 zwei und bei 0 keiner. Nur die lokale Variable <code>rest</code> sinkt. Die Helligkeit bleibt jeweils unverändert.</p>
+  <pre class="java-example"><code data-java>{{ $probe }}
+
+{{ template "components/oop-ko/spot-rumpf" }}
+    public int schritteBisAus(int schritt) {
+        int rest = helligkeit;
+        int anzahl = 0;
+        while (rest &gt; 0) {
+            rest = rest - schritt;
+            anzahl = anzahl + 1;
+        }
+        return anzahl;
+    }
+}</code></pre>
+</details>
+{{- end }}
+
+{{ template "components/practice-task" (practiceTask "oop-ko-uebung-saal" "Plätze im Saal reservieren") }}
+{{ define "task/oop-ko-uebung-saal" -}}
+<div class="oop-code-workspace oop-code-workspace-stacked">
+  <div class="oop-code-reference ko-implementation">
+    {{ template "components/oop-class-card" (dict "Name" "Saal" "Attributes" (list "− frei: int") "Methods" (list "+ reservieren(anzahl: int): boolean" "+ gibFreiePlaetze(): int")) }}
+    <ol class="subtasks" type="a">
+      <li>Implementiere die Klasse nach der Karte. Der öffentliche Konstruktor übernimmt die Zahl der freien Plätze. <code>gibFreiePlaetze()</code> liefert den aktuellen Stand.</li>
+      <li><code>reservieren</code> nimmt nur positive Anzahlen an, die noch in den Saal passen. Dann sinkt die Zahl freier Plätze und die Methode gibt <code>true</code> zurück. Sonst bleibt der Stand gleich und sie gibt <code>false</code> zurück.</li>
+      <li>Starte mit 10 freien Plätzen. Reserviere nacheinander 6, 5, 0 und 4 Plätze. Gib nach jedem Versuch den Rückgabewert und die Zahl der freien Plätze aus.</li>
+    </ol>
+  </div>
+  {{ template "components/java-editor" (dict "ID" "oop-ko-uebung-saal-v1" "Starter" `// c) Erzeuge einen Saal mit 10 freien Plätzen.
+// Prüfe die vier Reservierungen am selben Objekt.
+
+class Saal {
+    // a) Ergänze Attribut, Konstruktor und gibFreiePlaetze.
+
+    // b) Definiere die Methode reservieren.
+}`) }}
+</div>
+<details class="program-solution"><summary>Musterlösung</summary>
+  <p>Nach der ersten Reservierung sind noch vier Plätze frei. Die beiden nächsten Versuche scheitern. Die letzte Gruppe bekommt genau die restlichen vier Plätze.</p>
+  <pre class="java-example"><code data-java>Saal kino = new Saal(10);
+println(kino.reservieren(6));   // true
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(5));   // false
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(0));   // false
+println(kino.gibFreiePlaetze()); // 4
+println(kino.reservieren(4));   // true
+println(kino.gibFreiePlaetze()); // 0
+
+class Saal {
+    private int frei;
+
+    public Saal(int plaetze) {
+        frei = plaetze;
+    }
+
+    public int gibFreiePlaetze() {
+        return frei;
+    }
+
+    public boolean reservieren(int anzahl) {
+        if (anzahl &gt; 0 &amp;&amp; anzahl &lt;= frei) {
+            frei = frei - anzahl;
+            return true;
+        }
+        return false;
+    }
+}</code></pre>
+</details>
 {{- end }}
 
 </section>
 
 <p class="sql-note">Java-Programme speicherst du über die Dateifunktionen im jeweiligen Editor. Der Arbeitsstand enthält deine übrigen Eingaben aus Unterricht und Übung.</p>
 {{ template "components/work-transfer" . }}
+
+{{ define "components/oop-ko/antworten-pruefen" -}}
+<button type="button" data-output-check disabled>Antworten prüfen</button>
+<p class="work-feedback" data-output-feedback role="status"></p>
+{{- end }}
+
+{{ define "components/oop-ko/zuordnung" -}}
+<div class="output-exercise ko-choice" data-output-exercise>
+  {{- range .Fields }}
+    {{- $key := printf "%s:%s" $.ID .ID }}
+    <div class="output-answer" data-output-answer>
+      <label for="{{ $key }}">{{ .Label }}</label>
+      <select id="{{ $key }}" data-answer="{{ $key }}" data-expected="{{ .Expected }}" aria-describedby="{{ $key }}-result">
+        <option value="">Auswählen …</option>
+        {{ range .Options }}<option>{{ . }}</option>{{ end }}
+      </select>
+      <span class="output-result" id="{{ $key }}-result" data-output-result></span>
+    </div>
+  {{- end }}
+  {{ template "components/oop-ko/antworten-pruefen" }}
+</div>
+{{- end }}
+
+{{ define "components/oop-ko/kartenaufgabe" -}}
+<p>Erstelle zum Java-Code die Klassenkarte und prüfe sie. Gib Sichtbarkeiten (<code>+</code> für <code>public</code>, <code>−</code> für <code>private</code>), Datentypen und Parameter an. Lasse den Konstruktor weg.</p>
+<div class="ko-comparison">
+  <figure>
+    <figcaption>Java</figcaption>
+    <pre class="java-example"><code data-java>{{ .Code }}</code></pre>
+  </figure>
+  <figure>
+    <figcaption>Klassenkarte</figcaption>
+    <div class="output-exercise ko-card" data-class-exercise>
+      {{ template "components/oop-class-card" .Input }}
+      <button type="button" data-card-check disabled>Klassenkarte prüfen</button>
+      <p class="work-feedback" data-card-feedback role="status"></p>
+    </div>
+    <details class="practice-solution"><summary>Lösung anzeigen</summary>
+      {{ template "components/oop-class-card" .Solution }}
+    </details>
+  </figure>
+</div>
+{{- end }}

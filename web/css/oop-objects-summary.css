@@ -1,0 +1,32 @@
+/* A4-Rahmen und Karten bleiben in den gemeinsamen Druck- und Modellvorlagen. */
+.ko-summary .print-section + .print-section {
+  margin-top: 5mm;
+  padding-top: 4mm;
+  border-top: .3mm solid #bba8d0;
+}
+.ko-summary .print-section > p { margin-block: 0 3mm; }
+.ko-summary .print-section > :not(h2) + p { margin-top: 3mm; }
+.ko-summary .print-section > :last-child { margin-bottom: 0; }
+.ko-print-pair, .ko-print-definition, .ko-print-call {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm;
+}
+.ko-summary .model-card { font-size: 9.5pt; }
+.ko-summary figure .model-card + .model-card { margin-top: 2mm; }
+.ko-summary .ko-scheinwerfer p { margin-top: 2mm; font-size: 9pt; }
+.ko-summary pre {
+  padding: 3mm;
+  background: #f6f4f9;
+  border-radius: 1mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+.ko-print-definition { grid-template-columns: 102mm 1fr; }
+.ko-print-definition dl { display: grid; align-content: start; gap: 4mm; font-size: 9.5pt; }
+.ko-print-definition dt { font-weight: 500; color: var(--accent); margin-bottom: .5mm; }
+.ko-summary table { font-size: 10pt; }
+.ko-summary th, .ko-summary td { padding: 2.6mm 2.5mm; }
+.ko-summary td code { font-size: 10pt; }
+.ko-print-call { align-items: center; grid-template-columns: 82mm 1fr; }
+.ko-print-call + figure { margin-top: 4mm; }

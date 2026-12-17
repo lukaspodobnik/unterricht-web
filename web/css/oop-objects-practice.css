@@ -1,0 +1,30 @@
+/* Zuordnungen stehen direkt neben dem Code oder der Klassenkarte. */
+.ko-comparison .ko-choice { margin: 0; min-width: 0; }
+.ko-choice .output-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 1.15fr);
+  column-gap: .6rem;
+  align-items: center;
+  font-size: .9375rem;
+}
+.ko-choice select {
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  font: inherit;
+  color: inherit;
+  background: var(--page);
+}
+.ko-choice select[aria-invalid="false"] { border-color: #226b4f; }
+.ko-choice select[aria-invalid="true"] { border-color: #9c3d3d; }
+.ko-choice .output-result { grid-column: 2; padding: 0; min-height: 1.35rem; }
+.ko-choice > button { margin-top: 0; }
+@container (max-width: 54rem) {
+  .ko-comparison:has(.ko-choice) { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 26rem) {
+  .ko-choice .output-answer { grid-template-columns: minmax(0, 1fr); }
+  .ko-choice .output-result { grid-column: 1; }
+}

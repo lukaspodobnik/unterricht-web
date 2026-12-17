@@ -34,10 +34,7 @@ navigation:
     <li><strong>Methoden</strong> beschreiben, was ein Objekt tun kann: zum Beispiel seine Helligkeit erhöhen oder ihren Wert zurückgeben.</li>
   </ul>
   <div class="object-models">
-    <figure>
-      <figcaption>Klassendiagramm</figcaption>
-      {{ template "components/oop-class-card" (dict "Name" "Scheinwerfer" "Attributes" (list "helligkeit: int") "Methods" (list "heller(schritt: int): void" "gibHelligkeit(): int")) }}
-    </figure>
+    {{ template "components/oop-ko/scheinwerfer-karte" "Klassendiagramm" }}
     <figure>
       <figcaption>Zwei Objekte mit unterschiedlichen Zuständen</figcaption>
       <div class="object-pair">

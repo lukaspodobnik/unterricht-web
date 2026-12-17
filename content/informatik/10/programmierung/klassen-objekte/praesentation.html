@@ -1,0 +1,117 @@
+---
+id: oop-klassen-objekte-praesentation
+type: presentation
+title: Klassen und Objekte
+description: Zwei Lautsprecher auf der Bühne, ihre Methoden und der Wechsel zwischen Java und Klassenkarte.
+course: informatik-10-ntg
+area: programmierung
+lesson: oop-klassen-objekte
+styles:
+  - css/program-theory.css
+  - css/model-cards.css
+  - css/presentation.css
+  - css/oop-slides.css
+  - css/oop-objects-slides.css
+scripts:
+  - js/java-highlight.js
+  - js/presentation.js
+---
+{{ define "components/presentation-title" }}
+<section class="slide oop-slide" id="titel" aria-labelledby="titel-heading" data-title-slide>
+  <p class="oop-slide-kicker">Wiederholung</p>
+  <h1 id="titel-heading">Klassen und<br><span>Objekte</span></h1>
+</section>
+{{ end }}
+
+{{ define "presentation/slides" }}
+{{ $lesson := pageURL "oop-klassen-objekte" }}
+<section class="slide oop-slide" id="lautsprecher" aria-labelledby="lautsprecher-titel">
+  {{ template "components/presentation-heading" (dict "ID" "lautsprecher-titel" "Title" "Zwei Lautsprecher auf der Bühne" "Task" (dict "Label" "Aufgabe 1" "URL" (printf "%s#modell-lesen" $lesson) "Step" 1 "After" true)) }}
+  <p class="ko-slide-question">Was haben beide Lautsprecher gemeinsam, worin unterscheiden sie sich?</p>
+  <div class="ko-slide-pair">
+    <div class="ko-slide-objects">
+      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
+      {{ template "components/oop-object-card" (dict "Name" "rechts" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 30))) }}
+    </div>
+    <div data-reveal="1">
+      {{ template "components/oop-class-card" (dict "Name" "Lautsprecher" "Attributes" (list "− lautstaerke: int") "Methods" (list "+ istLauterAls(grenze: int): boolean" "+ leiser(schritt: int): void")) }}
+      <p class="ko-slide-key"><code>− private</code><code>+ public</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="karte" aria-labelledby="karte-titel">
+  {{ template "components/presentation-heading" (dict "ID" "karte-titel" "Title" "Vom Java-Code zur Klassenkarte" "Task" (dict "Label" "Aufgabe 2" "URL" (printf "%s#klassenkarte-erstellen" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-from-java">
+    <pre><code data-java>class <span class="ko-name">Taktgeber</span> {
+    <span class="ko-attribute">private int tempo;</span>
+
+    <span class="ko-method">public void schneller(int schritt)</span> {
+        int neu = tempo + schritt;
+        tempo = neu;
+    }
+}</code></pre>
+    <div data-reveal="1">
+      {{ template "components/oop-class-card" (dict "Name" "Taktgeber" "NameStep" 1 "AttributesStep" 2 "MethodsStep" 3 "Attributes" (list "− tempo: int") "Methods" (list "+ schneller(schritt: int): void")) }}
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="klasse" aria-labelledby="klasse-titel">
+  {{ template "components/presentation-heading" (dict "ID" "klasse-titel" "Title" "Von der Klassenkarte zu Java" "Task" (dict "Label" "Aufgabe 3" "URL" (printf "%s#eigene-klasse" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-from-card">
+    <div>
+      {{ template "components/oop-class-card" (dict "Name" "Vorhang" "Attributes" (list "− hoehe: int") "Methods" (list "+ schliessen(): void")) }}
+      <pre data-reveal="3"><code data-java>Vorhang rot = new Vorhang(80);</code></pre>
+    </div>
+    <pre data-reveal="1"><code data-java>class Vorhang {
+<span data-reveal="2">    private int hoehe;</span>
+<span data-reveal="3">
+    public Vorhang(int start) {
+        hoehe = start;
+    }</span>
+<span data-reveal="4">
+    public void schliessen() {</span>
+<span data-reveal="5">        hoehe = 0;</span>
+<span data-reveal="4">    }</span>
+}</code></pre>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="rueckgabe" aria-labelledby="rueckgabe-titel">
+  {{ template "components/presentation-heading" (dict "ID" "rueckgabe-titel" "Title" "Einen Wert zurückgeben" "Task" (dict "Label" "Aufgabe 4a)" "URL" (printf "%s#maximum" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public boolean istLauterAls(int grenze) {
+    return lautstaerke &gt; grenze;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>boolean laut = links.istLauterAls(40);</code></pre>
+    </div>
+    <div>
+      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
+      <p class="ko-slide-result" data-reveal="2"><code>60 &gt; 40</code> → <code data-java>laut = true</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide oop-slide" id="zustand" aria-labelledby="zustand-titel">
+  {{ template "components/presentation-heading" (dict "ID" "zustand-titel" "Title" "Den Zustand ändern" "Task" (dict "Label" "Aufgabe 4b)" "URL" (printf "%s#aufblenden" $lesson) "Step" 1 "After" true)) }}
+  <div class="ko-slide-pair ko-slide-method">
+    <div>
+      <pre><code data-java>public void leiser(int schritt) {
+    lautstaerke = lautstaerke - schritt;
+}</code></pre>
+      <pre data-reveal="1"><code data-java>links.leiser(15);</code></pre>
+    </div>
+    <div class="ko-slide-objects">
+      {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 60))) }}
+      <div data-reveal="2">
+        <div class="ko-slide-arrow" aria-label="Danach">↓</div>
+        {{ template "components/oop-object-card" (dict "Name" "links" "Class" "Lautsprecher" "Attributes" (list (dict "Name" "lautstaerke" "Value" 45))) }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ template "components/presentation-practice" (dict "ID" "ueben" "URL" (pageURL "oop-klassen-objekte-uebung")) }}
+{{ end }}
