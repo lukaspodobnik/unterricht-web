@@ -72,6 +72,8 @@ Als didaktischer Ausgangspunkt: kurze ausgearbeitete Beispiele nachvollziehen, g
 
 ## Aktueller Materialstand
 
+Am 17. Dezember 2026 für beide Einheiten bestätigt und integriert. „Programm bearbeiten“ → „Großansicht“ füllt das Browserfenster. Auftrag und Klassenkarte lassen sich einblenden. Als Nächstes auf dem Schul-iPad erproben.
+
 Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitzen Theorie, Unterricht und Übung sowie die Druckaktion Sicherung. Ein vorhandener Seitenrahmen bedeutet noch nicht, dass der Inhalt fertig ausgearbeitet ist. Details und frühere technische Prüfungen stehen ausschließlich in den jeweiligen Einheitenplanungen.
 
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
