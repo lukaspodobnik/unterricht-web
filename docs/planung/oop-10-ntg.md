@@ -1,6 +1,6 @@
 # Informatik 10 (NTG): OOP – Rahmenplanung
 
-Stand 16. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
+Stand 17. Dezember 2026. Noch nicht abgestimmte Einzelheiten sind als Vorschlag oder offen gekennzeichnet.
 
 Grundlage für die Vorbereitung einzelner Einheiten ist der [vereinbarte Vorbereitungsablauf](../unterricht-vorbereiten.md). Die Lehrpläne `INF09-NTG_LPP.pdf` und `INF10-NTG_LPP.pdf` dienen als fachliche Referenz.
 
@@ -77,7 +77,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Bestandteil | Variablen und Kontrollstrukturen | Klassen und Objekte |
 | --- | --- | --- |
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
-| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Am 16. Dezember 2026 sind die geänderten Aufgaben 1, 3 und 4 sowie der direkte Editorzugang zur Durchsicht bereit. |
+| Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Aufgabe 2 zur Durchsicht, Aufgaben 3 und 4 beibehalten. |
 | Übung | Alle drei Übungsstufen bestätigt. | Klassenkarte in Aufgabe 3 zur Durchsicht. Die übrigen acht Aufgaben behalten ihren Entwurfsstand. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Noch nicht angelegt. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |

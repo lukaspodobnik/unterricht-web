@@ -42,13 +42,38 @@ links.heller(15);
 println(links.gibHelligkeit());
 println(rechts.gibHelligkeit());{{ end }}
 
-{{ define "components/oop-ko/verwenden-auftrag" }}{{ template "components/oop-ko/verwenden-start" }}
+{{ define "components/oop-ko/spot-rumpf" }}class Scheinwerfer {
+    private int helligkeit;
 
-// b) Speichere die Helligkeit von rechts in vorher.
-// Erhöhe sie am Objekt um 5. Gib beide Werte aus.
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
 
-// c) Erzeuge mitte mit dem Startwert 40.
-// Erhöhe die Helligkeit um 10. Gib den Wert aus.{{ end }}
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+{{ end }}
+
+{{ define "components/oop-ko/maximum-start" }}Scheinwerfer spot = new Scheinwerfer(60);
+println(spot.maximumMit(40));
+println(spot.maximumMit(60));
+println(spot.maximumMit(80));
+println(spot.gibHelligkeit());
+
+{{ template "components/oop-ko/spot-rumpf" }}
+    public int maximumMit(int vergleich) {
+        // a) Ersetze die vorläufige Rückgabe.
+        return 0;
+    }
+}{{ end }}
+
+{{ define "components/oop-ko/aufblenden-start" }}Scheinwerfer spot = new Scheinwerfer(70);
+// b) Blende zweimal um 20 auf.
+// Gib nach jedem Aufruf die Helligkeit aus.
+
+{{ template "components/oop-ko/spot-rumpf" }}
+    // b) Definiere hier aufblenden.
+}{{ end }}
 
 {{ define "components/oop-ko/nebel-start" }}// c) Erzeuge buehne (80) und eingang (50).
 // Lasse nur buehne erst 15 ml, dann 10 ml versprühen.

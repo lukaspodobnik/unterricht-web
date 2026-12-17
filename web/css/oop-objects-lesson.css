@@ -3,6 +3,8 @@
 .ko-model-choice .boolean-table td:has(.boolean-choice) { width: 7rem; }
 /* Die Vorlage bleibt bei deaktiviertem JavaScript oder einem Ladefehler zugänglich. */
 .java-task:has(> [data-java-open]:enabled):has(> [data-java-status]:empty) > .java-example { display: none; }
+#objekte-verwenden .java-task { margin-inline-start: -1.65em; margin-block: .8rem; }
+#objekte-verwenden li { scroll-margin-top: 2rem; }
 .ko-comparison, .ko-implementation {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -34,9 +36,6 @@
 @container (max-width: 51rem) {
   .ko-comparison, .ko-implementation { gap: 1rem; }
   .ko-comparison .java-example { font-size: .8125rem; padding-inline: .5rem; }
-}
-@container (max-width: 45.5rem) {
-  #objekte-verwenden .ko-comparison { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 43rem) {
   .ko-comparison, .ko-implementation { grid-template-columns: minmax(0, 1fr); gap: 1rem; }

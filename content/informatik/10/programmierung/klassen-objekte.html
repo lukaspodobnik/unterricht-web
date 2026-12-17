@@ -23,7 +23,6 @@ scripts:
   - js/java-highlight.js
   - js/oop-class-exercise.js
   - js/boolean-table.js
-  - js/output-exercise.js
   - js/java-workspaces.js
 navigation:
   - {id: einstieg, label: Einstieg}
@@ -90,35 +89,17 @@ navigation:
   </div>
 </section>
 
-<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-objekte-verwenden" aria-labelledby="objekte-verwenden-titel">
+<section id="objekte-verwenden" class="lesson-section" data-task-id="oop-ko-methoden-definieren" aria-labelledby="objekte-verwenden-titel">
   <p class="task-label">Aufgabe 2</p>
-  <h2 id="objekte-verwenden-titel">Methoden aufrufen und Rückgabewerte nutzen</h2>
-  <div class="ko-comparison">
-    <figure>
-      <figcaption>Hauptprogramm</figcaption>
-      <pre class="java-example"><code data-java>{{ template "components/oop-ko/verwenden-start" }}</code></pre>
-    </figure>
-    <figure>
-      <figcaption>Methoden der Klasse Scheinwerfer</figcaption>
-      <pre class="java-example"><code data-java>{{ template "components/oop-ko/steuerung" "" }}</code></pre>
-    </figure>
-  </div>
+  <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
   <ol class="subtasks" type="a">
-    <li>Ordne die Aufrufe den Methodenköpfen zu. Welche Methode verändert ein Objekt, welche liefert einen Wert zurück? Trage den Wert des Parameters und die beiden Ausgaben ein. Prüfe deine Vorhersage.
-      <div class="output-exercise" data-output-exercise>
-        <div class="output-values">
-          {{ template "components/output-field" (dict "ID" "oop-ko-verwenden:schritt" "Label" "Wert von schritt" "Expected" "15" "Multiline" false "Inline" false) }}
-          {{ template "components/output-field" (dict "ID" "oop-ko-verwenden:links" "Label" "Erste Ausgabe" "Expected" "35" "Multiline" false "Inline" false) }}
-          {{ template "components/output-field" (dict "ID" "oop-ko-verwenden:rechts" "Label" "Zweite Ausgabe" "Expected" "80" "Multiline" false "Inline" false) }}
-        </div>
-        <button type="button" data-output-check disabled>Antworten prüfen</button>
-        <p class="work-feedback" data-output-feedback role="status"></p>
-      </div>
+    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt.
+      {{ template "components/java-editor" (dict "ID" "oop-ko-maximum-v1" "Starter" (javaSource "oop-ko/maximum-start")) }}
     </li>
-    <li>Erweitere das Hauptprogramm. Speichere die Helligkeit von <code>rechts</code> in der Variable <code>vorher</code>. Erhöhe die Helligkeit des rechten Scheinwerfers um 5. Gib anschließend <code>vorher</code> und die aktuelle Helligkeit aus. Erkläre den Unterschied.</li>
-    <li>Erzeuge einen dritten Scheinwerfer <code>mitte</code> mit der Helligkeit 40. Erhöhe sie um 10 und gib den neuen Wert aus. Überprüfe deine Erweiterungen durch Ausführen.</li>
+    <li id="aufblenden">Definiere die öffentliche Methode <code>aufblenden(int schritt)</code> ohne Rückgabewert. Sie erhöht die Helligkeit um den angegebenen Schritt, höchstens auf 100. Rufe sie bei Anfangshelligkeit 70 zweimal mit dem Wert 20 auf. Gib nach jedem Aufruf die Helligkeit aus und prüfe das Ergebnis.
+      {{ template "components/java-editor" (dict "ID" "oop-ko-aufblenden-v1" "Starter" (javaSource "oop-ko/aufblenden-start")) }}
+    </li>
   </ol>
-  {{ template "components/java-editor" (dict "ID" "oop-ko-verwenden-v1" "Starter" (javaSource "oop-ko/verwenden-auftrag" "oop-ko/scheinwerfer")) }}
 </section>
 
 <section id="klassenkarte-erstellen" class="lesson-section" data-task-id="oop-ko-klassenkarte-erstellen" aria-labelledby="klassenkarte-erstellen-titel">

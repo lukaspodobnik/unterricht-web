@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Zur Durchsicht am 16. Dezember 2026** sind die neue Auswahlaufgabe, die erweiterten Aufgaben 3 und 4, der direkte Editorzugang und die Sichtbarkeiten auf den Klassenkarten in Theorie, Unterricht und Übung. Die Freigabe der übrigen Theorie vom 15. Dezember bleibt bestehen. Aufgabe 2 behält ihren Methodenschwerpunkt.
+**Freigegeben am 17. Dezember 2026** ist Unterrichtsaufgabe 1. Aufgaben 3 und 4 bleiben wie am 16. Dezember. Die Theorie ist seit 15. Dezember bis auf die nachträglich ergänzten Sichtbarkeiten freigegeben. Als Nächstes Aufgabe 2 mit eigener Methodendefinition, die Präsentation und die Übungsreihe sichten.
 
 ## Bestätigter Rahmen
 
@@ -57,17 +57,17 @@ Diese Punkte beschreiben den Block insgesamt. Der folgende Unterrichtsentwurf ko
 
 ## [Unterrichtsentwurf](../../content/informatik/10/programmierung/klassen-objekte.html) und spätere Folien
 
-Vorschlag für etwa drei Schulstunden. In der ersten Stunde Aufgaben 1 und 2 beginnen, in der zweiten die eigenen Aufrufe besprechen und Aufgabe 3 bearbeiten. Die dritte Stunde möglichst für Aufgabe 4 und den gemeinsamen Test freihalten.
+Vorschlag für etwa drei Schulstunden. In der ersten Stunde Aufgaben 1 und 2 beginnen, in der zweiten die eigenen Methoden besprechen und Aufgabe 3 bearbeiten. Die dritte Stunde möglichst für Aufgabe 4 und den gemeinsamen Test freihalten.
 
 | Aufgabe | Arbeit der Schüler | Impuls und gemeinsame Besprechung auf den späteren Folien |
 | --- | --- | --- |
 | 1 · Klasse und Objekte | Für vier Änderungen zwischen Klassenerweiterung, Objekterzeugung und Zustandsänderung wählen. | Zwei baugleiche Geräte zeigen. Anschließend besprechen, warum auch eine Änderung an beiden Geräten nur deren Zustand betreffen kann. |
-| 2 · Methoden aufrufen | Aufrufe den Methodenköpfen zuordnen, Werte vorhersagen und das Hauptprogramm selbst erweitern. | Einen anderen Aufruf bis zur Rückgabe verfolgen. Nach 2a) Parameter und Wirkung klären. Nach 2b) und 2c) den gespeicherten Wert mit dem aktuellen Zustand vergleichen. |
+| 2 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Zunächst eine Rückgabe, danach eine Zustandsänderung am Beispiel zeigen. Die Aufrufe am Ende vergleichen. |
 | 3 · Java → Klassenkarte | Zum Blitzlicht mit Blitzrate und Betriebszustand die Klassenkarte erstellen und prüfen. Attribut, Parameter und lokale Variable unterscheiden. | Eine Methode aus einem anderen Beispiel in Kartenschreibweise übertragen. Nach der Bearbeitung klären, warum `anzahl` entfällt. |
 | 4 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Den Konstruktor an einem anderen Gerät in Erinnerung rufen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 
-Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Der Lesecode in Aufgabe 2 bleibt sichtbar. Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Für die Auswahl in Aufgabe 1 gelten neue Schlüssel.
+Die Folien sind noch offen. Arbeitsphasen nach dem jeweiligen Beispiel einblenden. Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Die neuen Methodenaufträge erhalten eigene IDE-Arbeitsbereiche. Der frühere Stand von Aufgabe 2 wird weder eingelesen noch überschrieben.
 
 ## Als Nächstes
 
-Die Änderungen gemeinsam sichten, dann die Übung mit neun Aufgaben abstimmen. Präsentation und Sicherung ausarbeiten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Aufgabe 2 vom 17. Dezember steht zur Durchsicht. Präsentation und Übungen ausarbeiten, danach die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
