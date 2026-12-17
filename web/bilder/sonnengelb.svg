@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#d7bb5d" stroke-width="1"/>
+    </pattern>
+    <pattern id="points" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.45" fill="#fff3c1"/>
+    </pattern>
+  </defs>
+  <path fill="url(#grid)" d="M22 0h538v220H22z"/>
+  <circle cx="358" cy="129" r="105" fill="#ffcc16"/>
+  <path fill="#f3a818" d="M16 220v-22h110v-22h44v-22h44v-22h22v-22h44v22h22v22h44v22h88v44z"/>
+  <path fill="#628b86" d="M192 220v-22h44v-22h44v-22h44v-22h44v-22h66V88h44V66h44V44h38v176z"/>
+  <path fill="#24434b" d="M280 220v-22h88v-22h44v-22h44v-22h22v-22h44V88h38v132z"/>
+  <!-- Ganze 8er-Rasterzellen, mit Luft zur rechten und unteren Kante. -->
+  <path fill="url(#points)" d="M416 208V192H456V176H504V152H544V208Z"/>
+  <g stroke="#24434b" fill="none" stroke-width="2.5">
+    <path d="M132 66h66v22h44V66h33M390 176v-22h44v-22h22M478 66V44h22V22h60"/>
+    <g fill="#fff4cc">
+      <circle cx="132" cy="66" r="5"/><circle cx="275" cy="66" r="5"/><circle cx="390" cy="176" r="5"/>
+      <circle cx="456" cy="132" r="5"/><circle cx="478" cy="66" r="5"/>
+    </g>
+  </g>
+  <path fill="#24434b" d="M214 33h11v11h-11zM302 99h11v11h-11zM335 77h11v11h-11zM324 99h11v11h-11z"/>
+</svg>

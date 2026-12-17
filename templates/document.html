@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="sonnengelb">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
     {{- range .Styles }}
     <link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">
     {{- end }}
+    {{ template "components/screen-design" .Sidebar }}
     {{- range .Scripts }}
     <script src="{{ $.RootPath }}{{ asset . }}" defer></script>
     {{- end }}

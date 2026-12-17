@@ -1,0 +1,6 @@
+{{ define "components/screen-design" -}}
+<link rel="stylesheet" media="screen" href="{{ .RootPath }}{{ asset "css/sonnengelb.css" }}">
+    {{- if .Sections }}
+    <script src="{{ .RootPath }}{{ asset "js/section-navigation.js" }}" defer></script>
+    {{- end }}
+{{- end }}

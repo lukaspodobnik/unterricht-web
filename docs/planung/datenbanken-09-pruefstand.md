@@ -1,6 +1,6 @@
 # Datenbanken 9: Freigaben und offene Durchsicht
 
-Stand 16. Dezember 2026. Nur ausdrückliche Freigaben des Nutzers zählen.
+Stand 17. Dezember 2026. Nur ausdrückliche Freigaben des Nutzers zählen.
 
 | Einheit | Theorie | Unterricht | Präsentation | Sicherung |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,6 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 ## Offene Durchsicht
 
 - 16. Dezember · Darstellung zur Durchsicht. Tabellennamen in Unterricht, Theorie und Übung vergleichen. Der Hinweis vor der Eingabe kennzeichnet in Block 1 die geprüfte Abfrage (Aufgabe 2) und in Block 1 und 2 die ungeprüften Erklärungen (jeweils Aufgabe 3). Die bisherigen inhaltlichen Freigaben bleiben bestehen.
-- Navigation: „Schlichte Rückwege“ ausdrücklich gewählt; die Theorieübersicht entfällt als Menü. Pfeile zur vorherigen und nächsten Einheit sind beauftragt und in Unterricht, Übung sowie eindeutig zugeordneter Theorie ergänzt. Die konkrete Darstellung ist noch durchzusehen. Der Abschlusslink heißt in allen fünf Unterrichtsseiten „Zur Übung“, in Modellieren und Umsetzen ist er ergänzt. Fachinhalte und Sicherungen bleiben unverändert.
 - Block 1: Die am 10. Dezember beauftragte Folienfolge ist umgesetzt und noch durchzusehen: Aufgaben 1/2 gemeinsam nach dem SQL-Beispiel, beide Lösungen auf der Folgefolie, dort Arbeitsbeginn für Aufgabe 3, anschließend die Eingabefelder. Datenbank und DBMS werden nach einem Problemimpuls gemeinsam eingeblendet und wandern ins Schaubild; dort erst Aufgabe 4 bearbeiten, dann den Ablauf schrittweise besprechen. Eine letzte Folie führt zur Übung. Der zusätzliche Beispielblock bei Unterrichtsaufgabe 2 ist entfernt. Theorie und Vorderseite der Sicherung bleiben freigegeben; die Rückseite mit Unterrichtsaufgabe 2 und den Übungen 1, 2, 3, 9 und 10 bleibt zur Durchsicht offen.
 - Block 3: Unterricht einschließlich Erarbeitung, Umfang der Übungen und Präsentation durchsehen.
 - Block 4: letzte Theoriefassung, Modellierungsaufgaben und Präsentation. Besonders prüfen: Eingabewerkzeug für Klassenkarten und Schema sowie Aufgaben zur Wahl des Primärschlüssels.
@@ -36,5 +35,7 @@ Die Aufgaben mit Präsentationsbezug bleiben unter Unterricht. Die Theorie- und 
 - Die neue Regel „keine abrufbaren Aufgabenlösungen im Unterricht“ ist für Block 2 umgesetzt. Bestehende Lösungsblöcke der übrigen Unterrichtsentwürfe bei deren Durchsicht entfernen; separate Lösungsbeispiele zu anderen Aufgaben bleiben möglich.
 
 ## Bestätigte gemeinsame Entscheidungen
+
+Sonnengelb wurde am 17. Dezember 2026 zur Veröffentlichung freigegeben. Die Startseite nutzt das Jahrgangsraster, die Kursübersicht die voreingestellte nummerierte Liste. Rückwege, Einheitspfeile und „Zur Übung“ bleiben erhalten.
 
 Fünf Einheiten nach PULT, SELECT * erst in Block 2, eine Tabelle je FROM, keine Beziehungen oder Verbundabfragen und keine GROUP-BY-Erweiterung. Spielebestand als gemeinsamer Kontext für Modellierung und Umsetzung. Umsetzung im Browser ohne LibreOffice Base. Unterricht und Theorie bleiben getrennt. Die Präsentationen erhalten Titelfolien, knappe Aufträge und manuell umkehrbare Einblendungen. Grundsätzlich ist eine Theorie-Vorderseite mit Aufgabenrückseite vorgesehen; Einheit 2 nutzt eine Seite mit einer gemeinsamen Eingabetabelle und sechs konkreten SQL-Beispielen samt Ergebnistabellen; ein zusätzlicher Aufgabenexport entfällt.

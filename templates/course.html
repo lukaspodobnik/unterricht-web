@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="sonnengelb">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ .Course.Description }}">
     <title>{{ .Course.Title }}{{ with .Course.Variant }} · {{ . }}{{ end }} · unterricht-web</title>
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
+    {{ template "components/screen-design" .Sidebar }}
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>

@@ -8,11 +8,11 @@ type sidebar struct {
 	Course       courseLinks
 	SectionLabel string
 	Sections     []navigationItem
-	Years        []yearGroup
+	Home         bool
 }
 
 func (s site) Sidebar() sidebar {
-	return sidebar{RootPath: "./", ExercisesURL: "uebungen/", Years: s.Years}
+	return sidebar{RootPath: "./", ExercisesURL: "uebungen/", Home: true}
 }
 
 func (p coursePage) Sidebar() sidebar {

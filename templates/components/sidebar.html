@@ -3,26 +3,19 @@
   <a class="brand" href="{{ .RootPath }}" aria-label="unterricht-web · Startseite">
     <span>unterricht<span class="brand-suffix">-web</span></span>
   </a>
+  {{- if .Home }}
+  <span class="home-author">L. Podobnik</span>
+  {{- else }}
   <nav class="site-navigation" aria-label="Hauptnavigation">
     <ul class="site-links">
       {{- if .Course.URL }}
       <li><a class="site-course-link" href="{{ .Course.URL }}"{{ if eq .Course.URL "./" }} aria-current="page"{{ end }}>{{ if ne .Course.URL "./" }}<span aria-hidden="true">←</span> {{ end }}{{ .Course.Title }}{{ with .Course.Variant }} <span class="site-course-context">{{ . }}</span>{{ end }}</a></li>
       <li><a class="site-years-link" href="{{ .Course.YearURL }}">Alle Jahrgänge</a></li>
       {{- else }}
-      <li><a href="{{ .RootPath }}"{{ if .Years }} aria-current="page"{{ end }}>Startseite</a></li>
+      <li><a href="{{ .RootPath }}">Startseite</a></li>
       {{- end }}
       {{- with .ExercisesURL }}
-      <li><a href="{{ . }}"{{ if eq . "./" }} aria-current="page"{{ end }}>Übungen</a></li>
-      {{- end }}
-    </ul>
-  </nav>
-
-  {{- with .Years }}
-  <nav class="section-navigation grade-navigation" aria-label="Jahrgangsstufen">
-    <p class="nav-title">Jahrgangsstufen</p>
-    <ul class="grade-jumps">
-      {{- range . }}
-      <li><a href="#jahrgang-{{ .Number }}" aria-label="Jahrgangsstufe {{ .Number }}">{{ .Number }}</a></li>
+      <li><a data-app href="{{ . }}"{{ if eq . "./" }} aria-current="page"{{ end }}>Trainer &amp; Spiele</a></li>
       {{- end }}
     </ul>
   </nav>

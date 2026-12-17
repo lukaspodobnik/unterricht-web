@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="sonnengelb startseite">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Unterrichtsmaterialien für Informatik, nach Jahrgangsstufe geordnet.">
     <title>Unterrichtsmaterialien · unterricht-web</title>
     <link rel="stylesheet" href="{{ asset "css/site.css" }}">
+    {{ template "components/screen-design" .Sidebar }}
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -15,27 +16,32 @@
 
       <main id="inhalt" class="page-content" tabindex="-1">
         <header class="page-header home-header">
-          <h1>Informatik</h1>
+          <h1>Unterrichtsmaterialien</h1>
           <p class="page-intro">Die Materialien auf dieser Seite begleiten unseren Unterricht. Du kannst sie auch zum Nacharbeiten und Wiederholen nutzen.</p>
         </header>
 
-        {{- range .Years }}
-        <section id="jahrgang-{{ .Number }}" class="grade-group" aria-labelledby="jahrgang-{{ .Number }}-titel">
-          <h2 id="jahrgang-{{ .Number }}-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">{{ .Number }}</span></h2>
-          <ul class="course-list">
-            {{- $year := .Number }}
-            {{- range .Courses }}
-            <li>
-              <a class="course-link" href="{{ .Course.Path }}/" aria-labelledby="jahrgang-{{ $year }}-titel kurs-{{ .Course.ID }}-titel" aria-describedby="kurs-{{ .Course.ID }}-themen">
-                <span id="kurs-{{ .Course.ID }}-titel" class="course-title">{{ .Course.HomeLabel }}</span>
-                <span id="kurs-{{ .Course.ID }}-themen" class="course-description">{{ .Course.Topics }}</span>
-                <span class="course-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            {{- end }}
-          </ul>
+        <a data-app href="{{ .Sidebar.ExercisesURL }}">Trainer &amp; Spiele<span>Alle Jahrgänge</span></a>
+
+        <section class="subject-block" aria-labelledby="subject-title">
+          <h2 id="subject-title">Informatik</h2>
+          {{- range .Years }}
+          <section id="jahrgang-{{ .Number }}" class="grade-group" aria-labelledby="jahrgang-{{ .Number }}-titel">
+            <h3 id="jahrgang-{{ .Number }}-titel" class="grade-heading">Jahrgangsstufe <span class="grade-number">{{ .Number }}</span></h3>
+            <ul class="course-list">
+              {{- $year := .Number }}
+              {{- range .Courses }}
+              <li>
+                <a class="course-link" href="{{ .Course.Path }}/" aria-labelledby="jahrgang-{{ $year }}-titel kurs-{{ .Course.ID }}-titel" aria-describedby="kurs-{{ .Course.ID }}-themen">
+                  <span id="kurs-{{ .Course.ID }}-titel" class="course-title">{{ .Course.HomeLabel }}</span>
+                  <span id="kurs-{{ .Course.ID }}-themen" class="course-description">{{ .Course.Topics }}</span>
+                  <span class="course-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              {{- end }}
+            </ul>
+          </section>
+          {{- end }}
         </section>
-        {{- end }}
       </main>
     </div>
   </body>

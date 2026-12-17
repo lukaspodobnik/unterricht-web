@@ -157,3 +157,29 @@ func assertInOrder(t *testing.T, output string, parts []string) {
 		previous = position
 	}
 }
+
+func TestScreenNavigation(t *testing.T) {
+	root := exampleProject(t)
+	if _, err := Build(root); err != nil {
+		t.Fatal(err)
+	}
+	home := readTestFile(t, root, "web/index.html")
+	assertInOrder(t, home, []string{
+		"<h1>Unterrichtsmaterialien</h1>", `href="uebungen/">Trainer &amp; Spiele`,
+		`<h2 id="subject-title">Informatik</h2>`, `id="jahrgang-9"`, `href="informatik/09/"`,
+	})
+	if strings.Contains(home, "grade-navigation") || strings.Contains(home, "zehnfingertrainer/") {
+		t.Error("Doppelte Jahrgangsauswahl oder direkter Trainerlink auf der Startseite")
+	}
+	for _, file := range []string{"web/index.html", "web/uebungen/index.html", "web/uebungen/zehnfingertrainer/index.html",
+		"web/informatik/09/index.html", lessonOutput, practiceOutput, theoryOutput, summaryOutput, presentationOutput} {
+		out := readTestFile(t, root, file)
+		screen := file != summaryOutput && file != presentationOutput
+		if strings.Contains(out, "css/sonnengelb.css?v=") != screen {
+			t.Errorf("Unerwartete Einbindung des Bildschirmstils in %s", file)
+		}
+		if strings.Contains(out, "js/section-navigation.js?v=") != strings.Contains(out, `class="section-links"`) {
+			t.Errorf("Abschnittsmarkierung stimmt nicht mit Navigation überein in %s", file)
+		}
+	}
+}
