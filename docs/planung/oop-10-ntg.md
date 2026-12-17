@@ -80,7 +80,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
 | Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben in drei Stufen bleiben vorerst unverändert. Endgültige Freigabe offen. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
-| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
+| Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Zwei A4-Seiten zu Klassendefinition und Methodenaufruf vom 17. Dezember zur Durchsicht. |
 
 ## Beschluss zum Testen der Schülerprogramme
 
@@ -90,7 +90,7 @@ Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine m�
 
 ## Nächste Arbeitsschritte
 
-1. Im zweiten Wiederholungsblock die geänderten Materialien gemeinsam prüfen und die Sicherung ausarbeiten.
+1. Im zweiten Wiederholungsblock die geänderten Materialien und die Sicherung gemeinsam prüfen.
 2. Vor dem Unterrichtseinsatz die gemeinsame IDE-Einbettung auf PC und Tablet prüfen, die bekannte Worker-/Laufzeitbereitstellung klären und den Umgang mit laufenden Bearbeitungen und Datei-Export/-Import festlegen. Dafür sind weder neue Logins noch ein eigener Server beschlossen.
 3. Anschließend den Lerntrainer nach der oben festgehaltenen Reihenfolge planen, technisch erproben und als kleine Referenzanwendung entwickeln.
 
@@ -98,7 +98,7 @@ Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine m�
 
 ## Noch offene Planungsentscheidungen
 
-- Lernziele, Unterrichtsverlauf und Zeitbedarf anhand der aktuellen Materialien abschließend abstimmen; fehlende Bestandteile des zweiten Blocks ausarbeiten.
+- Lernziele, Unterrichtsverlauf und Zeitbedarf anhand der aktuellen Materialien abschließend abstimmen.
 - Der genaue Mindestumfang des Lerntrainers. Ein möglicher Kern ist: Frage anzeigen, Antwort aufdecken und den eigenen Wissensstand einschätzen. Kartenverwaltung und weitere Funktionen sind noch festzulegen.
 - Sinnvolle Anlässe für die neuen OOP-Inhalte. Insbesondere Vererbung und Polymorphismus ergeben sich nicht automatisch aus einer einfachen Vorderseite-Rückseite-Kartei. Unterschiedliche Fragetypen oder ein ergänzendes unabhängiges Beispiel erst didaktisch prüfen.
 - Die vorhandene IDE-Einbettung für den Unterrichtseinsatz vervollständigen und prüfen: lokale Laufzeit/Worker, Tabletbedienung, Erhalt der Quelltexte sowie Export und Import. Eine zusätzliche automatische Ausgabeprüfung ist für den ersten Block ausdrücklich nicht vorgesehen.

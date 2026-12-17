@@ -6,14 +6,142 @@
   <meta name="robots" content="noindex">
   <title>Klassen und Objekte · Sicherung</title>
   <link rel="stylesheet" href="../../../../../css/summary-print.css?v=8333e7e2df1e">
-  <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47">
+  <link rel="stylesheet" href="../../../../../css/subtasks.css?v=2b559203dc47"><link rel="stylesheet" href="../../../../../css/model-cards.css?v=a4863758e1b8"><link rel="stylesheet" href="../../../../../css/oop-summary.css?v=2b98d7b0556d"><link rel="stylesheet" href="../../../../../css/oop-objects-summary.css?v=6ff2b2d07100">
   <script src="../../../../../js/work-state.js?v=295251c1c125" defer></script>
-  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script>
+  <script src="../../../../../js/summary-content.js?v=3ec62a86383d" defer></script><script src="../../../../../js/java-highlight.js?v=5b38d4246ccd" defer></script>
 </head>
 <body data-unit-id="oop-klassen-objekte" data-work-role="student">
-  <main data-summary-document><article class="print-page" aria-label="Sicherung">
+  <main data-summary-document><article class="print-page ko-summary" aria-label="Klassen und Objekte">
   <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>Klassen und Objekte</h1></header>
-  
+
+  <section class="print-section">
+    <h2>Eine Klasse, zwei Objekte</h2>
+    <p>Eine <strong>Klasse</strong> legt fest, welche Attribute und Methoden ihre Objekte besitzen. Ein <strong>Objekt</strong> ist ein einzelnes Exemplar der Klasse. Seine aktuellen Attributwerte beschreiben seinen <strong>Zustand</strong>.</p>
+    <div class="ko-print-pair">
+      <figure class="ko-scheinwerfer">
+  <figcaption>Klassenkarte</figcaption>
+  <div class="model-card model-card--class model-card--oop" role="group" aria-label="Klasse Scheinwerfer">
+  <div class="model-card-title">Scheinwerfer</div>
+  <div class="model-card-section"><code>− helligkeit: int</code></div>
+  <div class="model-card-section"><code>&#43; heller(schritt: int): void</code><code>&#43; gibHelligkeit(): int</code></div>
+</div>
+  <p><code>+</code> steht für <code>public</code> (öffentlich), <code>−</code> für <code>private</code> (privat).</p>
+</figure>
+      <figure>
+        <figcaption>Objektkarten der beiden Scheinwerfer</figcaption>
+        <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Scheinwerfer">
+  <div class="model-card-title"><code>links : Scheinwerfer</code></div>
+  <div class="model-card-section"><code>helligkeit = 20</code></div>
+</div>
+        <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt rechts der Klasse Scheinwerfer">
+  <div class="model-card-title"><code>rechts : Scheinwerfer</code></div>
+  <div class="model-card-section"><code>helligkeit = 80</code></div>
+</div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="print-section">
+    <h2>Die Klasse in Java definieren</h2>
+    <div class="ko-print-definition">
+      <pre><code data-java>class Scheinwerfer {
+    private int helligkeit;
+
+    public Scheinwerfer(int startwert) {
+        helligkeit = startwert;
+    }
+
+    public void heller(int schritt) {
+        int neuerWert = helligkeit + schritt;
+        helligkeit = neuerWert;
+    }
+
+    public int gibHelligkeit() {
+        return helligkeit;
+    }
+}</code></pre>
+      <dl>
+        <div>
+          <dt>Attribut</dt>
+          <dd>Das Attribut <code>helligkeit</code> speichert einen Wert pro Objekt. Nur Code innerhalb der Klasse darf direkt auf das private Attribut zugreifen.</dd>
+        </div>
+        <div>
+          <dt>Konstruktor</dt>
+          <dd>Er heißt wie die Klasse und hat keinen Rückgabetyp. Hier setzt er die Helligkeit des neuen Objekts auf den Startwert.</dd>
+        </div>
+        <div>
+          <dt>Methoden</dt>
+          <dd><code>heller</code> erhöht die Helligkeit. <code>gibHelligkeit</code> liefert den aktuellen Wert. Beide Methoden sind <code>public</code> und können von außen aufgerufen werden.</dd>
+        </div>
+      </dl>
+    </div>
+    <p>Die Karte zeigt für jede Methode den Namen, die Parameter und den Rückgabetyp. Den Konstruktor und den Code der Methoden lassen wir in der Karte weg.</p>
+  </section>
+
+  <section class="print-section">
+    <h2>Objekte erzeugen</h2>
+    <pre><code data-java>Scheinwerfer links = new Scheinwerfer(20);
+Scheinwerfer rechts = new Scheinwerfer(80);</code></pre>
+    <p>Mit <code data-java>new</code> entstehen zwei Objekte mit den Anfangswerten 20 und 80. Die Variablen <code>links</code> und <code>rechts</code> speichern je einen <strong>Verweis</strong> auf das zugehörige Objekt.</p>
+  </section>
+  <footer class="print-footer"><span>L. Podobnik</span></footer>
+</article>
+
+<article class="print-page ko-summary" aria-label="Methoden definieren und aufrufen">
+  <header class="print-header"><p class="print-context">Informatik 10 · Objektorientierte Programmierung</p><h1>Methoden definieren und aufrufen</h1></header>
+
+  <section class="print-section">
+    <h2>Der Methodenkopf</h2>
+    <p>Der <strong>Methodenkopf</strong> steht vor der öffnenden geschweiften Klammer. Der <strong>Methodenrumpf</strong> enthält die Anweisungen, die bei einem Aufruf ausgeführt werden.</p>
+    <table>
+      <thead><tr><th>Sichtbarkeit</th><th>Rückgabetyp</th><th>Methodenname</th><th>Parameterliste</th></tr></thead>
+      <tbody>
+        <tr><td><code data-java>public</code></td><td><code data-java>void</code></td><td><code>heller</code></td><td><code data-java>(int schritt)</code></td></tr>
+        <tr><td><code data-java>public</code></td><td><code data-java>int</code></td><td><code>gibHelligkeit</code></td><td><code>()</code></td></tr>
+      </tbody>
+    </table>
+    <p>Die <strong>Signatur</strong> besteht hier aus dem Methodennamen und den Typen der Parameter in ihrer Reihenfolge. Die beiden Signaturen lauten <code>heller(int)</code> und <code>gibHelligkeit()</code>.</p>
+  </section>
+
+  <section class="print-section">
+    <h2>Den Zustand eines Objekts ändern</h2>
+    <div class="ko-print-call">
+      <pre><code data-java>links.heller(15);</code></pre>
+      <p>Der Aufruf wirkt auf den linken Scheinwerfer. Das <strong>Argument</strong> <code>15</code> ist der Wert für den Parameter <code>schritt</code>.</p>
+    </div>
+    <figure>
+      <figcaption>Ablauf bei einer Anfangshelligkeit von 20</figcaption>
+      <table>
+        <thead><tr><th>Variable</th><th>Rolle</th><th>Wert beim Aufruf von <code>heller</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>helligkeit</code></td><td>Attribut</td><td>Zu Beginn 20, nach der Zuweisung 35.</td></tr>
+          <tr><td><code>schritt</code></td><td>Parameter</td><td>Der übergebene Wert ist 15.</td></tr>
+          <tr><td><code>neuerWert</code></td><td>Lokale Variable</td><td>Die Summe aus 20 und 15 ergibt 35.</td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <p>Der Parameter und die lokale Variable gehören nur zu diesem Aufruf. Der neue Attributwert bleibt im linken Scheinwerfer erhalten. Der rechte Scheinwerfer bleibt unverändert.</p>
+    <div class="ko-print-pair">
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt links der Klasse Scheinwerfer">
+  <div class="model-card-title"><code>links : Scheinwerfer</code></div>
+  <div class="model-card-section"><code>helligkeit = 35</code></div>
+</div>
+      <div class="model-card model-card--object model-card--oop" role="group" aria-label="Objekt rechts der Klasse Scheinwerfer">
+  <div class="model-card-title"><code>rechts : Scheinwerfer</code></div>
+  <div class="model-card-section"><code>helligkeit = 80</code></div>
+</div>
+    </div>
+  </section>
+
+  <section class="print-section">
+    <h2>Einen Wert zurückgeben</h2>
+    <p><code data-java>void</code> bedeutet, dass die Methode keinen Wert zurückgibt. Bei <code>gibHelligkeit()</code> ist der <strong>Rückgabetyp</strong> <code data-java>int</code>. Mit <code data-java>return helligkeit;</code> gibt die Methode die aktuelle Helligkeit zurück.</p>
+    <div class="ko-print-call">
+      <pre><code data-java>int aktuell = links.gibHelligkeit();
+println(aktuell);</code></pre>
+      <p>Die Variable <code>aktuell</code> erhält den Wert <code>35</code>. <code>println</code> gibt ihn in der Online-IDE aus. Die Helligkeit bleibt unverändert.</p>
+    </div>
+  </section>
   <footer class="print-footer"><span>L. Podobnik</span></footer>
 </article></main>
 </body>

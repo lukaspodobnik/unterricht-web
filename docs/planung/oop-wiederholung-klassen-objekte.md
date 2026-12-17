@@ -84,6 +84,10 @@ Die neun bisherigen Aufgaben und vier IDE-Arbeitsbereiche behalten ihre IDs. Fr�
 
 Geprüft am 17. Dezember im Browser mit PC- und Tabletbreite, einschließlich Aufgabenauswahl, Direktlink, Eingabeprüfung und Öffnen der zehn IDE-Vorlagen. Die zehn Musterlösungen und vier zusätzliche Grenzfälle liefen lokal mit Java und angepasstem Hauptprogramm.
 
+## [Sicherung](../../content/informatik/10/programmierung/klassen-objekte/sicherung.html)
+
+Entwurf vom 17. Dezember zur Durchsicht. Zwei A4-Seiten lassen Platz für die vollständige Java-Klasse und einen zusammenhängenden Methodenaufruf. Die erste Seite verbindet Klassen- und Objektkarten, Klassendefinition und Konstruktor. Die zweite Seite zeigt am selben Scheinwerfer Methodenkopf, Signatur, Zustandsänderung und Rückgabe. Feste Beispiele ohne eigene Eingaben. Druck-PDF mit zwei A4-Seiten und getrennten Kopf- und Fußzeilen geprüft.
+
 ## Als Nächstes
 
-Entwürfe gemeinsam sichten, dann die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Entwürfe gemeinsam sichten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
