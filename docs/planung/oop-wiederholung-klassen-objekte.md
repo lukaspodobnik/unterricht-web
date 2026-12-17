@@ -2,7 +2,7 @@
 
 **Am 17. Dezember 2026 zur Veröffentlichung freigegeben.** Theorie vom 15. Dezember und Unterrichtsaufgabe 1 sind fachlich bestätigt. Die Rückmeldungen zu den Folien und zur Sicherung sind umgesetzt.
 
-17. Dezember 2026 · Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
+17. Dezember 2026 · Präsentation, Ablaufmarkierungen und Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
 
 ## Bestätigter Rahmen
 
@@ -68,7 +68,7 @@ Vorschlag für etwa drei Schulstunden. In der ersten Stunde Klasse und Objekte u
 | 3 · Klassenkarte → Java | Die Nebelmaschine mit Füllstand, Verbrauch und drei Methoden implementieren. Zwei Sprühvorgänge an nur einem von zwei Objekten testen. | Beim Vorhang Klassenrahmen, Attribut, Konstruktor mit Aufruf, Methodenkopf und Rumpf aufbauen. Abschließend einen Schülerentwurf mit beiden Maschinen ausführen und die getrennten Zustände besprechen. |
 | 4 · Methoden definieren | In zwei unabhängigen Programmen ein Maximum zurückgeben und die Helligkeit beim Aufblenden auf 100 begrenzen. | Den linken Lautsprecher aus dem Einstieg erneut aufgreifen. Bei 4a) den Rückgabewert bestimmen, bei 4b) die Zustandsänderung verfolgen. |
 
-Die sieben Folien vom 17. Dezember stehen zur Durchsicht. Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
+Die sieben Folien sind inhaltlich freigegeben. Die Einstiegsfrage gehört zum ersten Kartenvergleich. Die fünf Aufgabenhinweise erscheinen jeweils nach dem Beispiel und verlinken direkt zur Bearbeitung. Vor- und Rückwärtsschritte sowie den Wechsel zur Übung bei 1280 × 720 und 820 × 1080 geprüft.
 
 Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Die Umstellung vom 17. Dezember erhält alle Sprungziele, Aufgaben- und Arbeitsbereichs-IDs. Eingaben aus der früheren Ausgabeaufgabe bleiben getrennt von den beiden Methodenaufträgen.
 

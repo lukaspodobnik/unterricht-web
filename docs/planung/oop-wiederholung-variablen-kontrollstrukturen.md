@@ -4,7 +4,7 @@
 
 Rahmenentscheidungen stehen in der [OOP-Planung für Informatik 10 (NTG)](oop-10-ntg.md).
 
-17. Dezember 2026 · Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
+17. Dezember 2026 · Präsentation, Ablaufmarkierungen und Sicherung in Sonnengelb zur Durchsicht. Die fachliche Freigabe bleibt bestehen.
 
 ## Bestätigter Rahmen
 

@@ -1,4 +1,10 @@
-.ko-slide-question { font-size: clamp(1.25rem, 2vw, 2rem); margin: 0 0 1.5rem; }
+.ko-slide-question {
+  color: var(--ink);
+  border-left: .16em solid var(--gold);
+  padding-left: .7em;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  margin: 0 0 1.5rem;
+}
 .ko-slide-pair {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -8,13 +14,16 @@
 }
 .ko-slide-method { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 .ko-slide-pair > * { min-width: 0; }
-.ko-slide-pair pre { padding: .8em 1em; line-height: 1.55; }
+.ko-slide-pair pre { padding: .8em 1em; line-height: 1.55; background: var(--sidebar); color: var(--text); border-radius: var(--radius); }
 .ko-slide-pair pre, .ko-slide-pair code, .ko-slide-pair .model-card { font-size: inherit; }
 .ko-slide-pair pre + pre, .ko-slide-pair .model-card + pre { margin-top: 1.25em; }
 .ko-slide-objects { display: grid; gap: .75em; }
-.ko-slide-arrow { text-align: center; color: var(--accent); margin: -.25em 0 .4em; }
+.ko-slide-arrow { text-align: center; color: var(--accent); margin: -.25em 0 .4em; font-weight: 600; }
 .ko-slide-key, .ko-slide-result { display: flex; justify-content: center; gap: 1em; margin: 1em 0 0; }
-.ko-slide-result { align-items: center; color: var(--accent-hover); }
+.ko-slide-key code { background: none; color: var(--muted); }
+.ko-slide-result { align-items: center; color: var(--accent); }
+.ko-slide-result code { background: none; color: var(--ink); }
+.ko-slide-result code:last-child { background: var(--mint); color: var(--teal); }
 @media (max-width: 990px) {
   .ko-slide-pair { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
@@ -24,13 +33,17 @@
 
 /* Die Vorlage hebt jeweils nur den gerade übertragenen Eintrag hervor. */
 @media screen {
+  .ko-from-java :is(.ko-name, .ko-attribute, .ko-method),
+  .ko-from-card :is(.model-card-title, .model-card-section) {
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+  }
   .deck-ready .ko-from-java:has([data-reveal="1"]:not(.fragment-pending)):has([data-reveal="2"].fragment-pending) .ko-name,
   .deck-ready .ko-from-java:has([data-reveal="2"]:not(.fragment-pending)):has([data-reveal="3"].fragment-pending) .ko-attribute,
   .deck-ready .slide:has(.slide-task-cue.fragment-pending) .ko-from-java:has([data-reveal="3"]:not(.fragment-pending)) .ko-method,
   .deck-ready .ko-from-card:has([data-reveal="1"]:not(.fragment-pending)):has([data-reveal="2"].fragment-pending) .model-card-title,
   .deck-ready .ko-from-card:has([data-reveal="2"]:not(.fragment-pending)):has([data-reveal="3"].fragment-pending) .model-card-title + .model-card-section,
   .deck-ready .ko-from-card:has([data-reveal="4"]:not(.fragment-pending)):has([data-reveal="5"].fragment-pending) .model-card-section:last-child {
-    background: var(--lavender);
+    background: var(--tint);
     box-shadow: inset 0 -2px var(--accent);
   }
   .deck-ready :is(.ko-from-java, .ko-from-card) [data-reveal] { transform: none; }
