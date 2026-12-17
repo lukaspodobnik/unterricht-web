@@ -48,16 +48,15 @@ export function prepareExam({ stage, on, finish }) {
   const sample = document.getElementById("sample");
   const duration = document.getElementById("exam-duration");
   const counter = document.getElementById("counter");
-  document.getElementById("instructions").textContent =
-    "Schreibe ab, bis die Zeit abläuft. Bis dahin kannst du deine Eingabe korrigieren.";
-  let limit, block, started, timer;
+  const instructions = document.getElementById("instructions");
+  let limit, preparedMinutes, started, timer;
   let accepted = "";
 
   function prepareText() {
-    const minutes = Number(duration.querySelector(":checked").value);
-    limit = minutes * 60_000;
-    block = exam_text(stage, minutes);
-    sample.textContent = block;
+    preparedMinutes = Number(duration.querySelector(":checked").value);
+    limit = preparedMinutes * 60_000;
+    instructions.textContent = "Schreibe ab, bis die Zeit abläuft. Für einen Zeilenwechsel genügt ein Leerzeichen.";
+    sample.textContent = exam_text(stage, preparedMinutes);
     sample.scrollTop = 0;
     counter.textContent = clockLabel(limit);
   }
@@ -68,8 +67,10 @@ export function prepareExam({ stage, on, finish }) {
     clearTimeout(timer);
     input.disabled = submit.disabled = true;
     const seconds = elapsed / 1000;
-    const reference = sample.textContent;
-    const result = assess(stage, reference, accepted, seconds);
+    // Ein Zeilenwechsel oder Absatz zählt wie ein Leerzeichen.
+    const reference = sample.textContent.replaceAll("\n", " ");
+    const answer = accepted.replaceAll("\n", " ");
+    const result = assess(stage, reference, answer, seconds);
     const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
     finish([
       ["Anschläge/min", number.format(result.per_minute)],
@@ -80,7 +81,7 @@ export function prepareExam({ stage, on, finish }) {
     timing.textContent = limit / 60_000 + "-Minuten-Test. " + (elapsed < limit ? "Vorzeitig abgegeben. " : "") + result.strokes +
       " Vorlagenanschläge in " + number.format(seconds) + " Sekunden. Erforderliche Umschaltungen zählen mit.";
     timing.hidden = false;
-    showComparison(result.alignment(), reference, accepted);
+    showComparison(result.alignment(), reference, answer);
     result.free();
   }
 
@@ -115,7 +116,12 @@ export function prepareExam({ stage, on, finish }) {
     if (expired()) { input.value = accepted; return; }
     accepted = input.value;
     submit.disabled = !accepted.trim();
-    if (accepted.length + 80 >= sample.firstChild.length) sample.firstChild.appendData(" " + block);
+    const text = sample.firstChild;
+    if (accepted.length + 80 >= text.length) {
+      // Das nächste Stück kommt aus derselben laufenden Vorlage. Die Uhr läuft weiter.
+      const longer = exam_text(stage, ++preparedMinutes);
+      text.appendData(longer.slice(text.length));
+    }
     followCaret(sample, input.selectionStart);
   });
   on(submit, "click", () => { if (!expired()) end(Math.min(limit, performance.now() - started)); });

@@ -1,3 +1,5 @@
+mod text;
+
 use crate::{
     DifficultKeys,
     alignment::align_prefix,

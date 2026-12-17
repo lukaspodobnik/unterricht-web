@@ -7,16 +7,27 @@ const rows = [
   ["a", "s", "d", "fg", "hj", "k", "l", "öä#"],
   ["<y", "x", "c", "vb", "nm", ",", ".", "-"],
 ];
-const fingers = [
-  "Linker kleiner Finger", "Linker Ringfinger", "Linker Mittelfinger", "Linker Zeigefinger",
-  "Rechter Zeigefinger", "Rechter Mittelfinger", "Rechter Ringfinger", "Rechter kleiner Finger",
-];
 
 export function keyName(char) {
   return char === " " ? "Leertaste" : char;
 }
 
-export function createKeyboard(container) {
+export function createKeyboard(guide) {
+  const container = guide.querySelector("#keyboard");
+  function finger(side, digit, name) {
+    return { node: guide.querySelector("." + side + " [data-finger=" + digit + "]"), name };
+  }
+  const fingers = [
+    finger("left", "pinky", "Linker kleiner Finger"),
+    finger("left", "ring", "Linker Ringfinger"),
+    finger("left", "middle", "Linker Mittelfinger"),
+    finger("left", "index", "Linker Zeigefinger"),
+    finger("right", "index", "Rechter Zeigefinger"),
+    finger("right", "middle", "Rechter Mittelfinger"),
+    finger("right", "ring", "Rechter Ringfinger"),
+    finger("right", "pinky", "Rechter kleiner Finger"),
+    finger("right", "thumb", "Rechter Daumen"),
+  ];
   const keys = new Map();
   function add(row, key, label, finger) {
     const cap = document.createElement("span");
@@ -47,19 +58,23 @@ export function createKeyboard(container) {
   const row = document.createElement("div");
   row.className = "key-row";
   container.append(row);
-  add(row, " ", "Leertaste");
+  add(row, " ", "Leertaste", 8);
 
   return (target) => {
     for (const { cap } of keys.values()) cap.classList.remove("target-key", "shift-key");
+    for (const { node } of fingers) node.classList.remove("active", "shift");
     const base = base_key(target);
     const key = keys.get(base);
     if (!key) return "";
     key.cap.classList.add("target-key");
-    if (base === " ") return "Daumen";
-    if (base === target) return fingers[key.finger];
+    const digit = fingers[key.finger];
+    digit.node.classList.add("active");
+    if (base === target) return digit.name;
     const leftShift = key.finger >= 4;
-    keys.get(leftShift ? "ShiftLeft" : "ShiftRight").cap.classList.add("shift-key");
-    return fingers[key.finger] + (leftShift ? " · Umschalt links" : " · Umschalt rechts");
+    const shift = keys.get(leftShift ? "ShiftLeft" : "ShiftRight");
+    shift.cap.classList.add("shift-key");
+    fingers[shift.finger].node.classList.add("active", "shift");
+    return digit.name + (leftShift ? " · Umschalt links" : " · Umschalt rechts");
   };
 }
 
