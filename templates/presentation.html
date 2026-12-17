@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/site.css" }}">
     <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/subtasks.css" }}">
     {{- range .Styles }}<link rel="stylesheet" href="{{ $.RootPath }}{{ asset . }}">{{ end }}
+    <link rel="stylesheet" href="{{ .RootPath }}{{ asset "css/sonnengelb-palette.css" }}">
     {{- range .Scripts }}<script src="{{ $.RootPath }}{{ asset . }}" defer></script>{{ end }}
   </head>
   <body class="presentation-page" data-unit-id="{{ .UnitID }}" data-work-role="teacher">

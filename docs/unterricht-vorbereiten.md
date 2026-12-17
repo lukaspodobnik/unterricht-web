@@ -85,7 +85,7 @@ Beispiel nach einem Programmablauf:
 
 Für Auftrag → Arbeitsbeginn → Lösung auf derselben Folie: `Step: 1`, `HideAt: 2`, ohne `After`; die Lösung erhält `data-reveal="2"`. Vorhandene Ausgangsdaten bleiben bis Schritt 2 sichtbar. Der Folienkopf reserviert den Platz auch bei verborgenem Hinweis. Überschrift und übrige direkte Inhaltsblöcke werden während der Arbeitsphase gemeinsam abgeblendet; direkt an der Folie liegende Einblendungsfragmente bei Bedarf in einen Inhaltsblock legen, damit sich die beiden Sichtbarkeiten nicht überlagern. Die vorhandenen Programmablaufmarkierungen verschwinden nur optisch und werden beim Zurückschalten wieder sichtbar. Formulare bleiben bedienbar und ihre Eingaben erhalten.
 
-Keine Kopien von Gestaltung oder Verhalten pro Präsentation anlegen. Die Einblendungsreihenfolge bleibt eine didaktische Entscheidung pro Folie. Dafür ist keine Erweiterung des Generators nötig. Die OOP-Wiederholung und „Grundlagen von Datenbanken“ verwenden die gemeinsamen Vorlagen. Die Datenbankfassung steht zur gemeinsamen Durchsicht; weitere bestehende Präsentationen werden erst bei ihrer jeweiligen Durchsicht angepasst.
+Bildschirmseiten und Folien teilen sich [Farben und Schriftarten](../web/css/sonnengelb-palette.css). Gestaltung und Bedienung in [der Folienvorlage](../web/css/presentation.css) und der gemeinsamen Steuerung pflegen. Keine Kopien pro Präsentation anlegen. Gelb markiert den aktuellen Schritt, Grün ein Ergebnis. Die Schrittfolge richtet sich nach dem Lernziel.
 
 Die Abschlussfolie zur selbstständigen Übung verwendet `components/presentation-practice`. Sie übernimmt die Gestaltung der OOP-Wiederholung: vertikal zentrierter Auftrag „Bearbeitet jetzt die Aufgaben auf der Übungsseite.“ und darunter der Link „Übungsseite öffnen“. Ein zusätzliches Aufgabenbanner ist hier nicht nötig. `ID` bestimmt die stabile Folien-ID, `URL` verweist auf die zugehörige Übungsseite; die Gestaltung liegt ebenfalls in `web/css/presentation.css`.
 
@@ -123,7 +123,7 @@ Je Lernbereich und Kursvariante eine Datei mit Stundenrahmen laut Lehrplan, Komp
 
 Geplant ist eine automatische Übersicht aus [Kursverzeichnis](../content/courses.yaml) und Planungen, einschließlich ungeplanter Lernbereiche. Bis dahin Tabelle und Detailplanung gemeinsam pflegen.
 
-Stand am 17. Dezember 2026.
+Stand am 17. Dezember 2026. Die Sonnengelb-Gestaltung aller sieben Präsentationen steht zur Durchsicht. Bisherige inhaltliche Beschlüsse bleiben bestehen.
 
 Datenbanken 9 · Zur Durchsicht stehen die [Tabellennamen und die drei Hinweise zur Sicherung](planung/datenbanken-09-pruefstand.md#offene-durchsicht).
 

@@ -175,6 +175,9 @@ func TestScreenNavigation(t *testing.T) {
 		"web/informatik/09/index.html", lessonOutput, practiceOutput, theoryOutput, summaryOutput, presentationOutput} {
 		out := readTestFile(t, root, file)
 		screen := file != summaryOutput && file != presentationOutput
+		if strings.Contains(out, "css/sonnengelb-palette.css?v=") != (screen || file == presentationOutput) {
+			t.Errorf("Unerwartete Einbindung der gemeinsamen Farbpalette in %s", file)
+		}
 		if strings.Contains(out, "css/sonnengelb.css?v=") != screen {
 			t.Errorf("Unerwartete Einbindung des Bildschirmstils in %s", file)
 		}

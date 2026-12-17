@@ -1,35 +1,6 @@
 :root.sonnengelb {
-  --lavender: var(--tint);
-  --code: var(--sidebar);
-  --teal: #185f47;
-  --mint: #e0f0e2;
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, Menlo, Consolas, monospace;
-  --page: #faf8ef;
-  --surface: #fffef9;
-  --sidebar: #edece1;
-  --line: #d7d6c9;
-  --text: #263638;
-  --muted: #505b58;
-  --accent: #244650;
-  --accent-hover: #132d35;
-  --tint: #fff0ae;
-  --radius: .28rem;
-  --gold: #ffce1b;
-  --sand: #fff1bd;
-  --ink: #172f36;
-  --heading: var(--sans);
   --gutter: clamp(min(1.2rem, 6vw), 3.6vw, 3rem);
   --measure: 64rem;
-  --field-border: color-mix(in srgb, var(--ink) 49%, var(--surface));
-  --literal: #8d3931;
-  --number: #805307;
-  --primary: var(--gold);
-  --primary-hover: #f3bb0a;
-  --on-primary: #132a30;
-  --focus: #005f85;
-  --rule: color-mix(in srgb, var(--accent) 32%, var(--line));
-  --error: #952e1e;
   --art: url("../bilder/sonnengelb.svg");
   --grade: #ffefb0;
 
@@ -333,10 +304,6 @@
   .sql-code-editor .sql-editor, .sql-code-editor .sql-highlight { font: 1rem/1.65 var(--mono); }
   .sql-code-editor.is-highlighted .sql-editor::selection { background: #a7c7b477; color: transparent; }
   .sql-code-editor:focus-within { outline: 3px solid var(--accent); }
-  .sql-token-string, .java-string { color: var(--literal); }
-  .sql-token-number, .java-number { color: var(--number); }
-  .sql-token-operator, .java-operator { color: #305274; }
-  .java-comment, .sql-token-comment { color: var(--muted); }
   .work-query, .sql-solution pre { border-left: 3px solid #82a088; }
   .sql-actions { margin-top: .85rem; gap: .6rem; }
   .sql-actions .quiet-button:not(:disabled) { font-weight: 550; }
@@ -553,7 +520,6 @@
   .sql-code-editor { border-left: 5px solid var(--gold); }
   .sql-task-navigation, .practice-task-navigation { background: var(--tint); }
   .sql-task-navigation label, .practice-task-navigation label { font-weight: 650; }
-  .sql-token-keyword, .java-keyword { color: #045a76; }
   :is(.demo-steps, .term-controls, .code-explorer-topics) button[aria-pressed=true],
   :is(.form-actions, .sql-actions, .round-actions, .output-exercise, .trainer-panel) button:not([class]):enabled,
   button:is([data-sql-run],[data-check],[data-order-check]):enabled {
