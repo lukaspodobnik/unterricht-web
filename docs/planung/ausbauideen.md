@@ -44,7 +44,9 @@ Eine digitale Aktivität soll Schüler beim Kennenlernen und Reflektieren von Le
 
 ## Zehnfingertrainer
 
-Der Trainer für die physische deutsche QWERTZ-Tastatur ist als Browseranwendung in Rust umgesetzt. Der Zugang erfolgt über die jahrgangsübergreifenden Übungen. Grifftraining, fallende Buchstaben und Abschreibtest teilen sich eine Lernstufe. Aus den Ergebnissen kann eine kurze Übung für schwierige Tasten gestartet werden. Der Stand gilt für die laufende Sitzung. Weitere Spielformen und eine dauerhafte Fortschrittsspeicherung sind offen. Die Projektstruktur und der Build sind im [README](../../README.md#zehnfingertrainer) beschrieben.
+Unter „Trainer & Spiele“ teilen sich Grifftraining, fallende Buchstaben und Abschreibtest eine Lernstufe. Der [Rust-Trainer](../../README.md#zehnfingertrainer) nutzt eine deutsche QWERTZ-Tastatur und bietet gezieltes Nachüben an. Der Stand gilt für die laufende Sitzung. Weitere Spielformen und dauerhafte Speicherung bleiben offen.
+
+**17.12.2026 · Zur Durchsicht** – Rund 120 Zeichen pro Griffrunde, zwei Hände mit Fingeranzeige und neue Abschreibtexte. Als Nächstes Lesbarkeit und Übungslänge am Schul-PC prüfen.
 
 ## Mausübungen
 
