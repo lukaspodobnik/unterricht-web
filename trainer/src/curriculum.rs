@@ -1,4 +1,3 @@
-use crate::Random;
 use wasm_bindgen::prelude::*;
 
 pub struct Level {
@@ -321,58 +320,6 @@ pub fn practice_lines(stage: usize) -> Vec<&'static str> {
     lines
 }
 
-const STORIES: &str = include_str!("../material/abschriften.txt");
-
-// Schulklassen erhalten bei gleicher Stufe dieselbe Reihenfolge. Die Schreibzeit
-// bestimmt nur die Länge. Zeilenwechsel markieren jeweils ein Leerzeichen.
-#[wasm_bindgen]
-pub fn exam_text(stage: usize, minutes: usize) -> String {
-    let keys = allowed_keys(stage);
-    let long_text = keys.contains('.');
-    let mut passages = if long_text {
-        STORIES
-            .split("\n\n")
-            .map(str::trim)
-            .filter(|text| !text.is_empty() && text.chars().all(|c| keys.contains(c)))
-            .collect::<Vec<_>>()
-    } else {
-        practice_lines(stage)
-    };
-    if passages.is_empty() {
-        passages = level(stage).lines.to_vec();
-    }
-    let mut rng = Random(501);
-    let mut text = String::new();
-    let mut length = 0;
-    let target = minutes.clamp(1, 10) * 950;
-    while length < target {
-        if !long_text {
-            // Zu Beginn drei Zeilen der gewählten Stufe, danach gemischt.
-            let start = if text.is_empty() {
-                3.min(passages.len())
-            } else {
-                0
-            };
-            rng.shuffle(&mut passages[start..]);
-            if text.ends_with(passages[0]) {
-                passages.rotate_left(1);
-            }
-        }
-        for passage in &passages {
-            if !text.is_empty() {
-                text.push(if long_text { ' ' } else { '\n' });
-                length += 1;
-            }
-            text.push_str(passage);
-            length += passage.chars().count();
-            if length >= target {
-                break;
-            }
-        }
-    }
-    text
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -386,46 +333,6 @@ mod tests {
                 for c in line.chars() {
                     assert!(keys.contains(c), "Stufe {}: {c} in {line}", stage + 1);
                 }
-            }
-        }
-        let keys = allowed_keys(LEVELS.len() - 1);
-        for c in STORIES.trim().chars() {
-            assert!(c == '\n' || keys.contains(c), "Unbekanntes Zeichen: {c}");
-        }
-    }
-
-    #[test]
-    fn stories_last_ten_minutes_without_repetition() {
-        for stage in 0..level_count() {
-            if !allowed_keys(stage).contains('.') {
-                continue;
-            }
-            let text = exam_text(stage, 10);
-            for story in STORIES.trim().split("\n\n") {
-                assert!(text.matches(story).count() <= 1);
-            }
-        }
-    }
-
-    #[test]
-    fn timed_passages_fit_the_level_and_selected_duration() {
-        for i in 0..level_count() {
-            let keys = allowed_keys(i);
-            let mut shorter = String::new();
-            for minutes in [1, 3, 5, 10] {
-                let text = exam_text(i, minutes);
-                if !keys.contains('.') {
-                    assert!(
-                        text.lines()
-                            .take(3)
-                            .all(|line| level(i).lines.contains(&line))
-                    );
-                }
-                assert!(text.chars().count() >= minutes * 950);
-                assert!(text.starts_with(&shorter));
-                assert!(text.replace('\n', " ").chars().all(|c| keys.contains(c)));
-                assert!(text.lines().zip(text.lines().skip(1)).all(|(a, b)| a != b));
-                shorter = text;
             }
         }
     }

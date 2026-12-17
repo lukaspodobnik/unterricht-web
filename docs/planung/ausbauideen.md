@@ -46,7 +46,7 @@ Eine digitale Aktivität soll Schüler beim Kennenlernen und Reflektieren von Le
 
 Unter „Trainer & Spiele“ teilen sich Grifftraining, fallende Buchstaben und Abschreibtest eine Lernstufe. Der [Rust-Trainer](../../README.md#zehnfingertrainer) nutzt eine deutsche QWERTZ-Tastatur und bietet gezieltes Nachüben an. Der Stand gilt für die laufende Sitzung. Weitere Spielformen und dauerhafte Speicherung bleiben offen.
 
-**17.12.2026 · Zur Durchsicht** – Rund 120 Zeichen pro Griffrunde, zwei Hände mit Fingeranzeige und neue Abschreibtexte. Als Nächstes Lesbarkeit und Übungslänge am Schul-PC prüfen.
+**17.12.2026 · Zur Durchsicht** – Rund 120 Zeichen pro Griffrunde und zwei Hände mit Fingeranzeige. Der Abschreibtest bietet auf Stufe 1 bis 9 je nach Zeichenvorrat auch Griff- und Wortgruppen, ab Stufe 10 mindestens 9.500 Zeichen in Geschichten. Alle 72 Kombinationen aus Stufe und Dauer sind auf zulässige Zeichen und Wiederholungen geprüft. Als Nächstes Lesbarkeit und Übungslänge am Schul-PC prüfen.
 
 ## Mausübungen
 

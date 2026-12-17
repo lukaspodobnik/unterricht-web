@@ -49,17 +49,14 @@ export function prepareExam({ stage, on, finish }) {
   const duration = document.getElementById("exam-duration");
   const counter = document.getElementById("counter");
   const instructions = document.getElementById("instructions");
-  let limit, block, started, timer;
+  let limit, preparedMinutes, started, timer;
   let accepted = "";
 
   function prepareText() {
-    const minutes = Number(duration.querySelector(":checked").value);
-    limit = minutes * 60_000;
-    block = exam_text(stage, minutes);
-    instructions.textContent = "Schreibe ab, bis die Zeit abläuft. " + (block.includes("\n")
-      ? "Trenne die Zeilen mit einem Leerzeichen."
-      : "Bis dahin kannst du deine Eingabe korrigieren.");
-    sample.textContent = block;
+    preparedMinutes = Number(duration.querySelector(":checked").value);
+    limit = preparedMinutes * 60_000;
+    instructions.textContent = "Schreibe ab, bis die Zeit abläuft. Für einen Zeilenwechsel genügt ein Leerzeichen.";
+    sample.textContent = exam_text(stage, preparedMinutes);
     sample.scrollTop = 0;
     counter.textContent = clockLabel(limit);
   }
@@ -70,9 +67,9 @@ export function prepareExam({ stage, on, finish }) {
     clearTimeout(timer);
     input.disabled = submit.disabled = true;
     const seconds = elapsed / 1000;
-    // Ein Zeilenwechsel in den kurzen Vorlagen zählt wie ein Leerzeichen.
+    // Ein Zeilenwechsel oder Absatz zählt wie ein Leerzeichen.
     const reference = sample.textContent.replaceAll("\n", " ");
-    const answer = block.includes("\n") ? accepted.replaceAll("\n", " ") : accepted;
+    const answer = accepted.replaceAll("\n", " ");
     const result = assess(stage, reference, answer, seconds);
     const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
     finish([
@@ -119,8 +116,11 @@ export function prepareExam({ stage, on, finish }) {
     if (expired()) { input.value = accepted; return; }
     accepted = input.value;
     submit.disabled = !accepted.trim();
-    if (accepted.length + 80 >= sample.firstChild.length) {
-      sample.firstChild.appendData((block.includes("\n") ? "\n" : " ") + block);
+    const text = sample.firstChild;
+    if (accepted.length + 80 >= text.length) {
+      // Das nächste Stück kommt aus derselben laufenden Vorlage. Die Uhr läuft weiter.
+      const longer = exam_text(stage, ++preparedMinutes);
+      text.appendData(longer.slice(text.length));
     }
     followCaret(sample, input.selectionStart);
   });
