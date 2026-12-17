@@ -78,7 +78,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | --- | --- | --- |
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Aufgabe 2 zur Durchsicht, Aufgaben 3 und 4 beibehalten. |
-| Übung | Alle drei Übungsstufen bestätigt. | Klassenkarte in Aufgabe 3 zur Durchsicht. Die übrigen acht Aufgaben behalten ihren Entwurfsstand. |
+| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben in drei Stufen mit Aufgabenauswahl und Lösungen vom 17. Dezember zur Durchsicht. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Nur der leere A4-Rahmen vorhanden. |
 
@@ -90,7 +90,7 @@ Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine m�
 
 ## Nächste Arbeitsschritte
 
-1. Im zweiten Wiederholungsblock die Übungen überarbeiten, Unterricht und Präsentation gemeinsam prüfen und die Sicherung ausarbeiten.
+1. Im zweiten Wiederholungsblock die geänderten Materialien gemeinsam prüfen und die Sicherung ausarbeiten.
 2. Vor dem Unterrichtseinsatz die gemeinsame IDE-Einbettung auf PC und Tablet prüfen, die bekannte Worker-/Laufzeitbereitstellung klären und den Umgang mit laufenden Bearbeitungen und Datei-Export/-Import festlegen. Dafür sind weder neue Logins noch ein eigener Server beschlossen.
 3. Anschließend den Lerntrainer nach der oben festgehaltenen Reihenfolge planen, technisch erproben und als kleine Referenzanwendung entwickeln.
 

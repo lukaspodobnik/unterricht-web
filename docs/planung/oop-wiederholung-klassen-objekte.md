@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Freigegeben am 17. Dezember 2026** ist Unterrichtsaufgabe 1. Aufgaben 3 und 4 bleiben wie am 16. Dezember. Die Theorie ist seit 15. Dezember bis auf die nachträglich ergänzten Sichtbarkeiten freigegeben. Als Nächstes Aufgabe 2 mit eigener Methodendefinition, die Präsentation und die Übungsreihe sichten.
+**Freigegeben am 17. Dezember 2026** ist Unterrichtsaufgabe 1. Aufgaben 3 und 4 bleiben wie am 16. Dezember. Die Theorie ist seit 15. Dezember bis auf die nachträglich ergänzten Sichtbarkeiten freigegeben. Aufgabe 2, Präsentation und Übungsreihe vom 17. Dezember stehen zur Durchsicht.
 
 ## Bestätigter Rahmen
 
@@ -70,6 +70,20 @@ Die sieben Folien vom 17. Dezember stehen zur Durchsicht. Die Einstiegsfrage geh
 
 Kommentierte Vorlagen öffnen sich direkt in der IDE auf voller Breite. Bestehende Arbeitsbereiche bleiben erhalten und können daher frühere Kommentare enthalten. Die neuen Methodenaufträge erhalten eigene IDE-Arbeitsbereiche. Der frühere Stand von Aufgabe 2 wird weder eingelesen noch überschrieben.
 
+## [Übung](../../content/informatik/10/programmierung/klassen-objekte/uebung.html)
+
+Pro Stufe fünf Aufgaben mit gemeinsamer Aufgabenauswahl und aufklappbaren Lösungen. Je nach Übungsbedarf auswählen.
+
+- **Stufe I** umfasst Objektzustände, Variablenrollen, Methodenköpfe, die Mikrofonkarte und eine erste Methode im Zähler.
+- **Stufe II** führt von zwei Fehlerkorrekturen über getrennte Zähler und eine boolesche Rückgabe zur Klasse `Tarif` mit einem Preis vom Typ `double`.
+- **Stufe III** verbindet Grenzen, Textausgabe, private Methoden in der Lichtpultkarte, eine Zählschleife und die Reservierung von Plätzen mit Zustandsänderung und Rückgabe.
+
+Die ersten drei Aufgaben und beide Klassenkarten bieten direkte Rückmeldung. In den zehn Programmieraufgaben testen die Schüler ihre Programme selbst. Die Karten zu `Tarif` und `Saal` stehen mit den Teilaufträgen über dem Editor auf voller Breite.
+
+Die neun bisherigen Aufgaben und vier IDE-Arbeitsbereiche behalten ihre IDs. Frühere Freitextantworten bleiben im Arbeitsstand unter ihren alten Schlüsseln erhalten und erscheinen in den neuen Feldern nicht. Die bisherigen Vorlagen können bei lokal gespeicherten Programmen abweichen.
+
+Geprüft am 17. Dezember im Browser mit PC- und Tabletbreite, einschließlich Aufgabenauswahl, Direktlink, Eingabeprüfung und Öffnen der zehn IDE-Vorlagen. Die zehn Musterlösungen und vier zusätzliche Grenzfälle liefen lokal mit Java und angepasstem Hauptprogramm.
+
 ## Als Nächstes
 
-Aufgabe 2 und Präsentation sichten, Übungen überarbeiten, danach die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Entwürfe gemeinsam sichten, dann die Sicherung planen. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
