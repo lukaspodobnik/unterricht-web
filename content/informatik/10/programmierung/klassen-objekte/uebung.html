@@ -139,7 +139,7 @@ navigation:
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-zaehler" "Einen Zähler erhöhen") }}
 {{ define "task/oop-ko-uebung-zaehler" -}}
-<p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt.</p>
+<p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 {{ $vorlage := `Zaehler z = new Zaehler();
 z.erhoehen();
 z.erhoehen();
@@ -156,7 +156,7 @@ class Zaehler {
         return wert;
     }
 }` }}
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1"
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-zaehler-v1" "Tests" (javaSource "oop-ko/zaehler-tests")
   "Starter" (printf $vorlage "// Erhöhe den Zähler um eins.")
   "Solution" (printf $vorlage "wert = wert + 1;")) }}
 {{- end }}
@@ -168,7 +168,7 @@ class Zaehler {
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-konstruktor" "Einen Konstruktor korrigieren") }}
 {{ define "task/oop-ko-uebung-konstruktor" -}}
-<p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80.</p>
+<p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 {{ $vorlage := `Scheinwerfer spot = new Scheinwerfer(45);
 println(spot.gibHelligkeit());
 
@@ -183,7 +183,7 @@ class Scheinwerfer {
         return helligkeit;
     }
 }` }}
-{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-konstruktor-v1" "Starter" (printf $vorlage "int helligkeit = startwert;  // Prüfe diese Zeile.")) }}
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-konstruktor-v1" "Tests" (javaSource "oop-ko/konstruktor-tests") "Starter" (printf $vorlage "int helligkeit = startwert;  // Prüfe diese Zeile.")) }}
 <details class="program-solution"><summary>Musterlösung</summary>
   <p>Mit <code>int</code> deklariert Bob eine lokale Variable. Ohne <code>int</code> erhält das Attribut den Startwert.</p>
   <pre class="java-example"><code data-java>{{ printf $vorlage "helligkeit = startwert;" }}</code></pre>
@@ -192,11 +192,11 @@ class Scheinwerfer {
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-rueckgabe" "Lesen ohne Nebenwirkung") }}
 {{ define "task/oop-ko-uebung-rueckgabe" -}}
-<p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern.</p>
+<p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 {{ $probe := `Scheinwerfer spot = new Scheinwerfer(35);
 println(spot.gibHelligkeit());
 println(spot.gibHelligkeit());` }}
-{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-rueckgabe-v1" "Starter" (print $probe `
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-rueckgabe-v1" "Tests" (javaSource "oop-ko/rueckgabe-tests") "Starter" (print $probe `
 
 class Scheinwerfer {
     private int helligkeit;
@@ -314,9 +314,9 @@ class Tarif {
 {{ define "task/oop-ko-begrenzen" -}}
 <ol class="subtasks" type="a">
   <li>Ändere <code>dunkler(int schritt)</code> so, dass die Helligkeit um den angegebenen Wert sinkt, aber nie unter 0 fällt.</li>
-  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie.</li>
+  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
-{{ template "components/java-editor" (dict "ID" "oop-ko-begrenzen-v1" "Starter" (javaSource "oop-ko/begrenzen-test-start" "oop-ko/scheinwerfer-dimmen")) }}
+{{ template "components/java-editor" (dict "ID" "oop-ko-begrenzen-v1" "Tests" (javaSource "oop-ko/begrenzen-tests") "Starter" (javaSource "oop-ko/begrenzen-test-start" "oop-ko/scheinwerfer-dimmen")) }}
 <details class="program-solution"><summary>Musterlösung</summary>
   <p>Der erste Scheinwerfer erreicht die Untergrenze 0. Beim zweiten sinkt die Helligkeit auf 20.</p>
   <pre class="java-example"><code data-java>{{ javaSource "oop-ko/begrenzen-test" "oop-ko/begrenzen-loesung" }}</code></pre>
@@ -325,7 +325,7 @@ class Tarif {
 
 {{ template "components/practice-task" (practiceTask "oop-ko-uebung-anzeige" "Freie Plätze anzeigen") }}
 {{ define "task/oop-ko-uebung-anzeige" -}}
-<p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle.</p>
+<p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 <ul>
   <li>Bei 0 freien Plätzen lautet die Meldung „Ausverkauft“.</li>
   <li>Bei einem freien Platz lautet sie „1 Platz frei“.</li>
@@ -349,7 +349,7 @@ class Anzeige {
         %s
     }
 }` }}
-{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-anzeige-v1"
+{{ template "components/practice-program" (dict "ID" "oop-ko-uebung-anzeige-v1" "Tests" (javaSource "oop-ko/anzeige-tests")
   "Starter" (printf $vorlage `// Ersetze die vorläufige Rückgabe durch die passende Meldung.
         return "";`)
   "Solution" (printf $vorlage `if (frei == 0) {
@@ -404,12 +404,12 @@ class Anzeige {
 <p>Ein Scheinwerfer wird in gleich großen Schritten dunkler. Die letzte Verringerung kann kleiner ausfallen. Bei Helligkeit 25 und Schrittweite 10 durchläuft er die Werte 25 → 15 → 5 → 0.</p>
 <ol class="subtasks" type="a">
   <li>Vervollständige die öffentliche Methode <code>schritteBisAus(int schritt)</code>. Sie gibt die Anzahl der nötigen Schritte als <code>int</code> zurück, ohne die Helligkeit zu ändern. Verwende eine Schleife. Die Schrittweite ist immer positiv.</li>
-  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit.</li>
+  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
 {{ $probe := `Scheinwerfer spot = new Scheinwerfer(25);
 println(spot.schritteBisAus(10));
 println(spot.gibHelligkeit());` }}
-{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-abblenden-v1" "Starter" (print `// b) Ändere zum Testen den Startwert.
+{{ template "components/java-editor" (dict "ID" "oop-ko-uebung-abblenden-v1" "Tests" (javaSource "oop-ko/abblenden-tests") "Starter" (print `// b) Ändere zum Testen den Startwert.
 ` $probe "\n\n" (javaSource "oop-ko/spot-rumpf") `
     public int schritteBisAus(int schritt) {
         // a) Zähle die Schritte und ersetze die vorläufige Rückgabe.

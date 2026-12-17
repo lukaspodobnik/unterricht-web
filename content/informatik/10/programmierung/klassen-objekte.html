@@ -169,8 +169,8 @@ navigation:
   <p class="task-label">Aufgabe 4</p>
   <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
   <ol class="subtasks" type="a">
-    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt.
-      {{ template "components/java-editor" (dict "ID" "oop-ko-maximum-v1" "Starter" (javaSource "oop-ko/maximum-start")) }}
+    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt. Starte anschließend die Tests im <strong>Testrunner</strong>.
+      {{ template "components/java-editor" (dict "ID" "oop-ko-maximum-v1" "Tests" (javaSource "oop-ko/maximum-tests") "Starter" (javaSource "oop-ko/maximum-start")) }}
     </li>
     <li id="aufblenden">Definiere die öffentliche Methode <code>aufblenden(int schritt)</code> ohne Rückgabewert. Sie erhöht die Helligkeit um den angegebenen Schritt, höchstens auf 100. Rufe sie bei Anfangshelligkeit 70 zweimal mit dem Wert 20 auf. Gib nach jedem Aufruf die Helligkeit aus und prüfe das Ergebnis.
       {{ template "components/java-editor" (dict "ID" "oop-ko-aufblenden-v1" "Starter" (javaSource "oop-ko/aufblenden-start")) }}

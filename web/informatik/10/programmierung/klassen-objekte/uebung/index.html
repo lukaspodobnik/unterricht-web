@@ -321,7 +321,7 @@
 <article class="practice-task" id="oop-ko-uebung-zaehler" data-task-id="oop-ko-uebung-zaehler">
   <p class="task-label">Aufgabe 5</p>
   <h3>Einen Zähler erhöhen</h3>
-  <p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt.</p>
+  <p>Am Eingang zählt ein Schüler die Gäste. Ergänze <code>erhoehen()</code> so, dass bei jedem Aufruf der Wert um eins steigt. Prüfe, ob das Testprogramm nach zwei Aufrufen 2 ausgibt. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 
 <div class="java-task" data-java-task="oop-ko-uebung-zaehler-v1">
   <pre class="java-example"><code data-java data-java-initial>Zaehler z = new Zaehler();
@@ -340,6 +340,24 @@ class Zaehler {
         return wert;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void ersterGast() {
+        Zaehler tor = new Zaehler();
+        assertEquals(0, tor.gibWert(), &#34;Vor dem ersten Gast muss der Zähler auf 0 stehen.&#34;);
+        tor.erhoehen();
+        assertEquals(1, tor.gibWert(), &#34;Ein Aufruf zählt genau einen Gast.&#34;);
+    }
+
+    @Test
+    public void weitereGaeste() {
+        Zaehler tor = new Zaehler();
+        tor.erhoehen();
+        tor.erhoehen();
+        tor.erhoehen();
+        assertEquals(3, tor.gibWert(), &#34;Zähle bei jedem Aufruf vom bisherigen Stand weiter.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -371,7 +389,7 @@ class Zaehler {
 <article class="practice-task" id="oop-ko-uebung-konstruktor" data-task-id="oop-ko-uebung-konstruktor">
   <p class="task-label">Aufgabe 6</p>
   <h3>Einen Konstruktor korrigieren</h3>
-  <p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80.</p>
+  <p>Bob übergibt dem Konstruktor den Wert 45. Führe das Programm aus und untersuche, warum es 0 ausgibt. Korrigiere im Konstruktor genau eine Zeile. Prüfe deine Änderung auch mit dem Startwert 80. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 
 <div class="java-task" data-java-task="oop-ko-uebung-konstruktor-v1">
   <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(45);
@@ -388,6 +406,21 @@ class Scheinwerfer {
         return helligkeit;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void startwert() {
+        Scheinwerfer spot = new Scheinwerfer(45);
+        assertEquals(45, spot.gibHelligkeit(), &#34;Prüfe, wo der Konstruktor den Startwert speichert.&#34;);
+    }
+
+    @Test
+    public void zweiStartwerte() {
+        Scheinwerfer links = new Scheinwerfer(100);
+        Scheinwerfer rechts = new Scheinwerfer(0);
+        assertEquals(100, links.gibHelligkeit(), &#34;Der linke Scheinwerfer muss seinen Startwert behalten.&#34;);
+        assertEquals(0, rechts.gibHelligkeit(), &#34;Auch 0 ist ein möglicher Startwert.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -415,7 +448,7 @@ class Scheinwerfer {
 <article class="practice-task" id="oop-ko-uebung-rueckgabe" data-task-id="oop-ko-uebung-rueckgabe">
   <p class="task-label">Aufgabe 7</p>
   <h3>Lesen ohne Nebenwirkung</h3>
-  <p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern.</p>
+  <p>Die Lichtsteuerung fragt zweimal unmittelbar nacheinander die Helligkeit ab. Vergleiche die Ausgaben. Korrigiere <code>gibHelligkeit()</code> so, dass die Methode nur den gespeicherten Wert zurückgibt. Prüfe, ob beide Aufrufe 35 liefern. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 
 <div class="java-task" data-java-task="oop-ko-uebung-rueckgabe-v1">
   <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(35);
@@ -435,6 +468,20 @@ class Scheinwerfer {
         return helligkeit;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void zweimalLesen() {
+        Scheinwerfer spot = new Scheinwerfer(35);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Schon beim ersten Lesen muss der gespeicherte Wert erscheinen.&#34;);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Durch erneutes Lesen darf sich die Helligkeit nicht ändern.&#34;);
+    }
+
+    @Test
+    public void andererStartwert() {
+        Scheinwerfer spot = new Scheinwerfer(100);
+        assertEquals(100, spot.gibHelligkeit(), &#34;Lies auch bei voller Helligkeit den tatsächlichen Wert aus.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -634,7 +681,7 @@ class Tarif {
   <h3>Die Helligkeit begrenzen</h3>
   <ol class="subtasks" type="a">
   <li>Ändere <code>dunkler(int schritt)</code> so, dass die Helligkeit um den angegebenen Wert sinkt, aber nie unter 0 fällt.</li>
-  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie.</li>
+  <li>Teste die Anfangshelligkeit 10 mit Schritt 15 und die Anfangshelligkeit 30 mit Schritt 10. Gib jeweils die neue Helligkeit aus und prüfe sie. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
 <div class="java-task" data-java-task="oop-ko-begrenzen-v1">
   <pre class="java-example"><code data-java data-java-initial>Scheinwerfer links = new Scheinwerfer(10);
@@ -665,6 +712,30 @@ class Scheinwerfer {
         helligkeit = neuerWert;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void normalerSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(30);
+        spot.dunkler(10);
+        assertEquals(20, spot.gibHelligkeit(), &#34;Prüfe, um wie viel die Helligkeit sinkt.&#34;);
+    }
+
+    @Test
+    public void genauBisNull() {
+        Scheinwerfer spot = new Scheinwerfer(15);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Sind Schritt und Helligkeit gleich, erlischt das Licht.&#34;);
+        spot.dunkler(5);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Ein ausgeschalteter Scheinwerfer bleibt bei 0.&#34;);
+    }
+
+    @Test
+    public void zuGrosserSchritt() {
+        Scheinwerfer spot = new Scheinwerfer(10);
+        spot.dunkler(15);
+        assertEquals(0, spot.gibHelligkeit(), &#34;Der Schritt ist größer als die verbleibende Helligkeit.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -709,7 +780,7 @@ class Scheinwerfer {
 <article class="practice-task" id="oop-ko-uebung-anzeige" data-task-id="oop-ko-uebung-anzeige">
   <p class="task-label">Aufgabe 12</p>
   <h3>Freie Plätze anzeigen</h3>
-  <p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle.</p>
+  <p>Vervollständige in <code>Anzeige</code> die öffentliche Methode <code>meldung()</code> ohne Parameter. Sie gibt passend zur Anzahl freier Plätze einen <code>String</code> zurück. Teste die drei Fälle. Starte anschließend die Tests im <strong>Testrunner</strong>.</p>
 <ul>
   <li>Bei 0 freien Plätzen lautet die Meldung „Ausverkauft“.</li>
   <li>Bei einem freien Platz lautet sie „1 Platz frei“.</li>
@@ -736,6 +807,25 @@ class Anzeige {
         return &#34;&#34;;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void keinPlatz() {
+        Anzeige saal = new Anzeige(0);
+        assertEquals(&#34;Ausverkauft&#34;, saal.meldung(), &#34;Prüfe die Meldung für einen vollen Saal.&#34;);
+    }
+
+    @Test
+    public void einPlatz() {
+        Anzeige saal = new Anzeige(1);
+        assertEquals(&#34;1 Platz frei&#34;, saal.meldung(), &#34;Bei einem Platz steht das Wort Platz im Singular.&#34;);
+    }
+
+    @Test
+    public void mehrerePlaetze() {
+        Anzeige saal = new Anzeige(12);
+        assertEquals(&#34;12 Plätze frei&#34;, saal.meldung(), &#34;Verwende die aktuelle Anzahl und achte auf die Leerzeichen.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>
@@ -829,7 +919,7 @@ class Anzeige {
   <p>Ein Scheinwerfer wird in gleich großen Schritten dunkler. Die letzte Verringerung kann kleiner ausfallen. Bei Helligkeit 25 und Schrittweite 10 durchläuft er die Werte 25 → 15 → 5 → 0.</p>
 <ol class="subtasks" type="a">
   <li>Vervollständige die öffentliche Methode <code>schritteBisAus(int schritt)</code>. Sie gibt die Anzahl der nötigen Schritte als <code>int</code> zurück, ohne die Helligkeit zu ändern. Verwende eine Schleife. Die Schrittweite ist immer positiv.</li>
-  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit.</li>
+  <li>Teste die Anfangshelligkeiten 25, 20 und 0 mit Schrittweite 10. Prüfe nach jedem Aufruf auch die Helligkeit. Starte anschließend die Tests im <strong>Testrunner</strong>.</li>
 </ol>
 
 <div class="java-task" data-java-task="oop-ko-uebung-abblenden-v1">
@@ -854,6 +944,32 @@ class Scheinwerfer {
         return 0;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void schonDunkel() {
+        Scheinwerfer spot = new Scheinwerfer(0);
+        assertEquals(0, spot.schritteBisAus(10), &#34;Bei Helligkeit 0 ist kein Schritt nötig.&#34;);
+    }
+
+    @Test
+    public void ganzeSchritte() {
+        Scheinwerfer spot = new Scheinwerfer(24);
+        assertEquals(4, spot.schritteBisAus(6), &#34;Prüfe die Schrittzahl, wenn kein Rest bleibt.&#34;);
+    }
+
+    @Test
+    public void letzterSchrittKleiner() {
+        Scheinwerfer spot = new Scheinwerfer(25);
+        assertEquals(3, spot.schritteBisAus(10), &#34;Zähle auch den letzten, kleineren Schritt mit.&#34;);
+    }
+
+    @Test
+    public void helligkeitBleibtGleich() {
+        Scheinwerfer spot = new Scheinwerfer(8);
+        spot.schritteBisAus(10);
+        assertEquals(8, spot.gibHelligkeit(), &#34;Das Zählen darf die Helligkeit nicht verändern.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>

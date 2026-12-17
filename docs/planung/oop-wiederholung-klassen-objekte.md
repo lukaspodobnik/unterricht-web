@@ -1,6 +1,6 @@
 # Wiederholung: Klassen und Objekte
 
-**Freigegeben am 17. Dezember 2026** ist Unterrichtsaufgabe 1. Die Theorie ist seit 15. Dezember bis auf die nachträglich ergänzten Sichtbarkeiten freigegeben. Die Reihenfolge der Aufgaben 2 bis 4 und die Präsentation stehen zur Durchsicht. Die 15 Übungen bleiben vorerst unverändert.
+**Freigegeben am 17. Dezember 2026** ist Unterrichtsaufgabe 1. Die Theorie ist seit 15. Dezember bis auf die nachträglich ergänzten Sichtbarkeiten freigegeben. Die Reihenfolge der Aufgaben 2 bis 4, die Präsentation, die Sicherung und die Testklassen stehen zur Durchsicht. Die 15 Übungen bleiben inhaltlich bestehen. Eine abschließende Freigabe steht aus.
 
 ## Bestätigter Rahmen
 
@@ -88,6 +88,15 @@ Geprüft am 17. Dezember im Browser mit PC- und Tabletbreite, einschließlich Au
 
 Entwurf vom 17. Dezember zur Durchsicht. Zwei A4-Seiten lassen Platz für die vollständige Java-Klasse und einen zusammenhängenden Methodenaufruf. Die erste Seite verbindet Klassen- und Objektkarten, Klassendefinition und Konstruktor. Die zweite Seite zeigt am selben Scheinwerfer Methodenkopf, Signatur, Zustandsänderung und Rückgabe. Feste Beispiele ohne eigene Eingaben. Druck-PDF mit zwei A4-Seiten und getrennten Kopf- und Fußzeilen geprüft.
 
+## [Testklassen](../../templates/components/oop-objects-tests.html)
+
+Seit 17. Dezember können die Schüler im [Testrunner](https://www.learnj.de/doku.php?id=api:documentation:junit:start) die schreibgeschützte Datei `Tests.java` manuell ausführen. Die Aufträge nennen den Testrunner. Die Prüfung umfasst das Verhalten der vorgegebenen Methoden, keine Bewertung von Quelltext oder Hauptprogramm.
+
+- Unterricht 4a) prüft Maximum, Gleichheit und unveränderte Helligkeit. Bei 3 und 4b) fehlen die selbst zu definierenden Methoden in der Vorlage.
+- Übungen 5, 6, 7, 11, 12 und 14 prüfen Zähler, Konstruktor, Getter, Untergrenze, Meldung und Schrittzahl. Bei 8 schreiben die Schüler nur das Hauptprogramm. Bei 9, 10 und 15 definieren sie die fehlenden Methoden selbst.
+
+Alle 13 Startprogramme kompilierten in der eingebetteten IDE. Die sieben Testklassen starteten nur auf Anforderung. Die unfertigen Vorlagen ergaben passende Fehlermeldungen, die korrekten Lösungen bestanden alle 20 Tests. Schreibschutz und unangetastete Programmvorlagen geprüft.
+
 ## Als Nächstes
 
-Entwürfe gemeinsam sichten. Programmtests mit vorgegebenen Unit-Tests bleiben eine offene Möglichkeit. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.
+Entwürfe gemeinsam sichten. Für die IDE gelten die [bekannten technischen Grenzen](oop-wiederholung-variablen-kontrollstrukturen.md) zu Worker, Gerätewechsel und Dateiübertragung.

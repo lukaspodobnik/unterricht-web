@@ -250,7 +250,7 @@ class Nebelmaschine {
   <p class="task-label">Aufgabe 4</p>
   <h2 id="objekte-verwenden-titel">Methoden für einen Scheinwerfer definieren</h2>
   <ol class="subtasks" type="a">
-    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt.
+    <li id="maximum">Vervollständige die Methode <code>maximumMit(int vergleich)</code>. Sie gibt das Maximum aus <code>helligkeit</code> und <code>vergleich</code> als <code>int</code> zurück. Teste die Methode mit 40, 60 und 80. Prüfe, ob die Helligkeit des Scheinwerfers dabei unverändert bleibt. Starte anschließend die Tests im <strong>Testrunner</strong>.
       <div class="java-task" data-java-task="oop-ko-maximum-v1">
   <pre class="java-example"><code data-java data-java-initial>Scheinwerfer spot = new Scheinwerfer(60);
 println(spot.maximumMit(40));
@@ -274,6 +274,34 @@ class Scheinwerfer {
         return 0;
     }
 }</code></pre>
+  <template data-java-tests>class Tests {
+    @Test
+    public void helligkeitGroesser() {
+        Scheinwerfer spot = new Scheinwerfer(70);
+        assertEquals(70, spot.maximumMit(30), &#34;Die Helligkeit ist größer als der Vergleichswert.&#34;);
+    }
+
+    @Test
+    public void vergleichGroesser() {
+        Scheinwerfer spot = new Scheinwerfer(20);
+        assertEquals(90, spot.maximumMit(90), &#34;Der Vergleichswert ist größer als die Helligkeit.&#34;);
+    }
+
+    @Test
+    public void gleicheWerte() {
+        Scheinwerfer spot = new Scheinwerfer(45);
+        assertEquals(45, spot.maximumMit(45), &#34;Prüfe den Fall zweier gleicher Werte.&#34;);
+    }
+
+    @Test
+    public void helligkeitBleibtGleich() {
+        Scheinwerfer spot = new Scheinwerfer(35);
+        spot.maximumMit(100);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Der Vergleich darf den Scheinwerfer nicht heller stellen.&#34;);
+        spot.maximumMit(0);
+        assertEquals(35, spot.gibHelligkeit(), &#34;Der Vergleich darf den Scheinwerfer nicht dunkler stellen.&#34;);
+    }
+}</template>
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>

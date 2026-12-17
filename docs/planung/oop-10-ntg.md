@@ -78,7 +78,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 | --- | --- | --- |
 | Theorie | Abgeschlossen, einschließlich `else if` und vollständiger Struktogramme. | Freigabe vom 15. Dezember 2026 bleibt bestehen. Nur die Klassenkarte mit Sichtbarkeiten steht erneut zur Durchsicht. |
 | Unterricht | Vier Unterrichtsaufgaben bestätigt. | Aufgabe 1 am 17. Dezember freigegeben. Neue Reihenfolge zur Durchsicht. Erst beide Übersetzungsrichtungen, dann die Methoden. |
-| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben in drei Stufen bleiben vorerst unverändert. Endgültige Freigabe offen. |
+| Übung | Alle drei Übungsstufen bestätigt. | 15 Aufgaben bleiben inhaltlich bestehen. Ergänzte Tests zur Durchsicht. |
 | Präsentation | Acht Folien einschließlich Schlussfolie bestätigt. | Sieben Folien vom 17. Dezember zur Durchsicht. |
 | Sicherung | Einseitige A4-Sicherung mit zwei einleitenden Stichpunkten bestätigt. | Zwei A4-Seiten zu Klassendefinition und Methodenaufruf vom 17. Dezember zur Durchsicht. |
 
@@ -86,7 +86,7 @@ Beide Wiederholungseinheiten sind über die Kursübersicht erreichbar und besitz
 
 Im ersten Wiederholungsblock keine Unit-Tests und keinen automatischen Vergleich der Programmausgaben einführen. Die Schüler prüfen ihre Programme durch Ausführen mit den vorgegebenen Anfangswerten und anhand der Struktogramme. Dafür keine Klassen oder Methoden allein als Testrahmen vorgeben. Die vorhandenen Prüfungen eingetragener Antworten bleiben bestehen.
 
-Vorgegebene Unit-Tests ab der Wiederholung von Klassen und Methoden sind eine mögliche spätere Ergänzung. Noch keine Testklassen oder zusätzliche Ausgabeschnittstelle eingerichtet und keine flächendeckende Einführung beschlossen.
+In „Klassen und Objekte“ manuell gestartete, schreibgeschützte Testklassen bei bereits vorhandenen Methodenköpfen verwenden. Die Auswahl der Aufgaben und Prüfergebnisse stehen in der [Einheitenplanung](oop-wiederholung-klassen-objekte.md#testklassen).
 
 ## Nächste Arbeitsschritte
 
