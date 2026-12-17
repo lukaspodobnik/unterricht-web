@@ -6,7 +6,7 @@
   const frames = new Map();
   const literal = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
-  function frameDocument(id, source) {
+  function frameDocument(id, source, tests) {
     const config = { id, theme: "light", withBottomPanel: true, withFileList: true,
       withErrorList: true, withConsole: false, withPCode: false, withClassDiagram: false,
       cacheUserEdits: true, enableFileAccess: true };
@@ -18,9 +18,18 @@
       const root = document.querySelector('.java-online');
       // Das Einbettungsformat verwendet einfache Anführungszeichen (LearnJ).
       root.setAttribute('data-java-online', JSON.stringify(${literal(config)}).replaceAll('"', "'"));
-      const file = document.createElement('script');
-      file.type = 'text/plain'; file.title = 'Programm.java';
-      file.textContent = ${literal(source)}; root.append(file);
+      function addFile(name, source, readOnly = false) {
+        const file = document.createElement('script');
+        file.type = 'text/plain';
+        file.title = name;
+        file.dataset.type = 'java';
+        if (readOnly) file.dataset.onlineIde = "{'readOnly': true}";
+        file.textContent = source;
+        root.append(file);
+      }
+      addFile('Programm.java', ${literal(source)});
+      const tests = ${literal(tests)};
+      if (tests) addFile('Tests.java', tests, true);
       window.online_ide_onReady = () => parent.postMessage({type:'uw-java-ready',id:${literal(id)}}, ${literal(location.origin)});
       <\/script><script type="module" crossorigin src="${runtime}online-ide-embedded.js"
         onerror="parent.postMessage({type:'uw-java-error'}, '*')"><\/script></body></html>`;
@@ -45,7 +54,8 @@
         frame.title = `Java-Editor · ${task.closest("section").querySelector("h2").textContent}`;
         frame.className = "java-workspace";
         frames.set(frame, { status, id });
-        frame.srcdoc = frameDocument(id, source.textContent);
+        const tests = task.querySelector("[data-java-tests]")?.content.textContent;
+        frame.srcdoc = frameDocument(id, source.textContent, tests || "");
         host.append(frame);
         status.textContent = "Online-IDE wird geladen …";
       }

@@ -9,6 +9,9 @@
   {{- else }}
   {{ template "components/java-starter" . }}
   {{- end }}
+  {{- with index . "Tests" }}
+  <template data-java-tests>{{ . }}</template>
+  {{- end }}
   <button type="button" data-java-open disabled>Programm bearbeiten</button>
   <div data-java-frame></div>
   <p class="work-feedback" data-java-status role="status"></p>

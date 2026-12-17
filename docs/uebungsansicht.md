@@ -50,10 +50,12 @@ In HTML-Übungsseiten vergibt `practiceTask` die Nummer in der Reihenfolge der A
 Der Aufgabenbaustein erhält `.ID` und `.Number`. Werkzeuge übernehmen daraus ihren Speicherschlüssel bzw. die Nummer für die Beschriftung ihrer Eingabe. Die Java-Editoren erhalten ihre eigene dauerhafte Workspace-ID. Für einen Editor mit zunächst eingeklappter Programmvorlage lautet der Aufruf beispielsweise
 
 ```html
-{{ template "components/java-editor" (dict "ID" "mein-java-beispiel-v1" "Starter" (javaSource "oop-ko/verwenden-start" "oop-ko/scheinwerfer") "Folded" true) }}
+{{ template "components/java-editor" (dict "ID" "mein-java-beispiel-v1" "Starter" (javaSource "oop-ko/maximum-start") "Folded" true) }}
 ```
 
 `Starter` akzeptiert auch direkt Java-Text. `components/practice-program` kombiniert denselben Editor mit einer aufklappbaren Musterlösung.
+
+Für Unterricht und Übung bindet das optionale Feld `Tests` eine schreibgeschützte `Tests.java` ein. Die Testklasse mit `javaSource` übergeben. Schüler starten sie im [Testrunner](https://www.learnj.de/doku.php?id=api:documentation:junit:start). Die Vorlage muss mit den Tests bereits beim Öffnen kompilieren. Fehlt die zu definierende Methode noch ganz, den Test weglassen.
 
 ## Aufgabenauswahl für andere Lernwerkzeuge
 
