@@ -35,7 +35,7 @@ Ein Push auf `main` veröffentlicht nach erfolgreichen Tests den Inhalt von `web
 
 ## Aktueller Stand
 
-[Einheiten und nächste Schritte](docs/unterricht-vorbereiten.md#aktuelle-planung) · [Datenbanken 9](docs/planung/datenbanken-09-pruefstand.md) · [OOP 10](docs/planung/oop-10-ntg.md)
+[Einheiten und nächste Schritte](docs/unterricht-vorbereiten.md#aktuelle-planung) · [Datenbanken 9](docs/planung/datenbanken-09-pruefstand.md) · [OOP 10](docs/planung/oop-10-ntg.md) · [Notizen](docs/planung/notizen.md)
 
 - **Arbeitsstände** speichert `web/js/work-state.js` im Browser je Einheit und Rolle unter `unterricht-web:<Einheiten-ID>:<student|teacher>:v2`. Lehrer- und Schülerantworten bleiben getrennt. Wo „Arbeitsstand mitnehmen“ angeboten wird, ist ein Gerätewechsel per Datei möglich.
 - **[Datenbankeinführung](docs/planung/datenbanken-einfuehrung.md)** verwendet denselben Bibliothekskatalog in Theorie, Unterricht und Präsentation. Der Katalog filtert in JavaScript. Eigene SQL-Abfragen laufen mit SQLite über sql.js in einem Web Worker.
